@@ -101,6 +101,7 @@ export function SeekBar({ onHold }: { onHold?: (held: boolean) => void }) {
             onPointerCancel={letGo}
             onContextMenu={onContextMenu}
         >
+            <span className="seek-glow" />
             <i style={{ width: place }} />
             <span className="bubble" style={{ left: place }}>
                 {clock(time)}

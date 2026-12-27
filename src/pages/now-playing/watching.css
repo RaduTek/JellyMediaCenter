@@ -31,6 +31,6 @@
     pointer-events: none;
 }
 /* An enlarged bar of controls pushes up what stands above it. */
-html[data-input='pointer'] :is(.seek, .details) {
+html[data-input='pointer'] .details {
     margin-bottom: var(--controls-lift, 0);
 }

@@ -8,16 +8,32 @@
     position: absolute;
     left: calc(267 * var(--u));
     right: calc(262 * var(--u));
-    bottom: calc(80 * var(--u));
+    /*
+     * A little higher than the original's. Stays above an enlarged bar of controls also while that is
+     * away, or it would drop as the two fade out together.
+     */
+    bottom: calc(100 * var(--u) + var(--controls-lift, 0px));
     height: calc(24 * var(--u));
     cursor: pointer;
     touch-action: none;
+    /* Keeps the glow behind the bar, and in front of the picture. */
+    isolation: isolate;
 }
 /* What can be pressed: a good deal more than what is seen. */
 .seek::after {
     content: '';
     position: absolute;
     inset: calc(-16 * var(--u)) calc(-24 * var(--u));
+}
+/* Sets the bar and both times off from a bright picture or the wall of covers. */
+.seek-glow {
+    position: absolute;
+    inset: calc(-36 * var(--u)) calc(-90 * var(--u)) calc(-24 * var(--u));
+    border-radius: calc(40 * var(--u));
+    background: rgb(8 48 112 / 0.9);
+    z-index: -1;
+    filter: blur(calc(32 * var(--u)));
+    pointer-events: none;
 }
 .seek::before,
 .seek > i {
