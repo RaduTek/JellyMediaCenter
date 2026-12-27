@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 141">
+    <circle cx="128" cy="70.500" r="37" fill="url(#blueBall)" />
+    <path d="M93 70.500A35 35 0 0 1 163 70.500C145.500 63.500 110.500 63.500 93 70.500Z" fill="url(#blueGloss)" opacity=".7" />
+    <circle cx="128" cy="70.500" r="37" fill="none" stroke="url(#ballRim)" stroke-width="2" />
+    <g filter="url(#lift)">
+        <path d="M-6-8C-6-12-3.500-14.500 0.300-14.500C4-14.500 6.500-12.300 6.500-9C6.500-4 0.300-3.500 0.300 3.500" transform="translate(128 72.500) scale(1.350)" fill="none" stroke="#f2f6fb" stroke-width="5.200" />
+        <circle cx="128.4" cy="90.3" r="3.9" fill="#f2f6fb" />
+    </g>
+</svg>

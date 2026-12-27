@@ -26,7 +26,7 @@ Settings > Pages > Source: **GitHub Actions**. Pages are always served over http
 
 The first time the app opens it shows the welcome page of Windows Media Center, a carousel about what it can do, with the layout and keyframes of the original (`FR.WelcomeScreen.mcml`). "Continue" leads to a choice between connecting to Jellyfin and a demo mode, which is not available yet. Connecting asks for the address of the server and then shows a Quick Connect code; "Sign In Manually" asks for a user name and password instead. Once signed in, the start menu comes in as it does at the end of the intro.
 After signing out, the app opens on that choice, not on the carousel.
-With a mouse or touch, Back and Start are shown in grey on all of these pages, because there is nowhere for them to lead yet; the full screen button works as everywhere else.
+With a mouse or touch, Back and Start are shown in grey on all of these pages except the help, because there is nowhere for them to lead yet; the full screen button works as everywhere else.
 
 ## Connecting to Jellyfin
 
@@ -40,6 +40,7 @@ With a mouse or touch, Back and Start are shown in grey on all of these pages, b
 
 Opening the app on the start menu plays the intro of Windows Media Center, with the layers and keyframes of the original (`src/app/introLayers.ts`, and `src/pages/start/launch.ts` for the menu that follows); any key, click or tap skips it. Opened on any other page, the app only fades in from black.
 Browsers decide whether a page may make sound before it is first used: installed apps and sites that are visited often usually may, otherwise the intro is silent. It is also silent with the menu sounds turned off, and left out when the system asks for less motion.
+When the app opens (`src/lib/autoplay.ts`) it tries to play a moment of silence. If the browser refuses, a dialog asks to allow autoplay for the site, also on the welcome page. "Help" opens the page about it; "Don't show again" can be undone there.
 
 ## Phones
 
@@ -57,6 +58,8 @@ The settings can enlarge the controls up to twice their size (Interface), and hi
 On phones and tablets that let web pages vibrate (Android, not iPhones), Interface also offers a light click whenever the selection moves or a tap does something, in five strengths.
 
 ## Keys
+
+The app lists these itself, under Tasks > Help, together with a picture of the controller. `src/pages/help/keys.ts` holds the lists and `src/icons/svg/help/controller.svg` the picture: keep them in step with the tables here.
 
 | Key | Action |
 | --- | --- |
@@ -113,8 +116,8 @@ The haptics in the settings (Interface) also work with the motors of a controlle
 One component per file, with its stylesheet beside it.
 
 - `app/` the shell: which page is shown, keys and pointer behaviour shared by all of them, the moving backdrop, the `Waves` that replace it behind the song list, the `Film` going on behind the start menu, `FullScreenNotice` (what phones are asked before anything else) and the `Opening` (the intro on the start menu, a fade from black on other pages). `Onboarding` takes the place of all pages while nobody is signed in
-- `pages/` a folder per screen, with the parts only it uses: `start`, `library` (also folders, search and continue watching), `series`, `photo`, `now-playing` (`Watching` for video, with its `SeekBar` and `Details`, and `Music`, which can show the seek bar too), `welcome` (the carousel of the first run), `setup` (connect or demo), `connect` (the steps of signing in, on `WizardPage`), `settings` (`parts.ts` lists its pages), `queue` (the song list behind the music player, with its pages to edit and save it)
-- `components/` what several screens share: `gallery` (`fastRun.ts` is its fast scrolling), `slide-deck` (details of albums, songs and videos), `context-menu`, `dialog` (a question in the bottom right corner, asked with `ask` from `lib/dialog.ts`), `mosaic` (the wall of album covers behind music, which the settings can stop or leave out), `overlay` (the mouse and touch controls), `volume-panel` (the volume in the corner while it changes), `inset` (the preview in the corner), `spinner` (a value with - and + buttons), `check-box` (something on or off), `radio-group` (a choice between a few values), `faded-title` (the name of a page in its top left corner), `play-state` (the sign for play, pause, skips and additions on the picture of what is playing), `video-host` (the one video element, and `VideoCopy` for a second picture of it), `clock`
+- `pages/` a folder per screen, with the parts only it uses: `start`, `library` (also folders, search and continue watching), `series`, `photo`, `now-playing` (`Watching` for video, with its `SeekBar` and `Details`, and `Music`, which can show the seek bar too), `welcome` (the carousel of the first run), `setup` (connect or demo), `connect` (the steps of signing in, on `WizardPage`), `settings` (`parts.ts` lists its pages), `help` (`topics.ts` lists its pages; also open to those who are not signed in), `queue` (the song list behind the music player, with its pages to edit and save it)
+- `components/` what several screens share: `gallery` (`fastRun.ts` is its fast scrolling), `slide-deck` (details of albums, songs and videos), `context-menu`, `dialog` (a question in the bottom right corner, asked with `ask` from `lib/dialog.ts`), `mosaic` (the wall of album covers behind music, which the settings can stop or leave out), `overlay` (the mouse and touch controls), `volume-panel` (the volume in the corner while it changes), `inset` (the preview in the corner), `spinner` (a value with - and + buttons), `check-box` (something on or off), `radio-group` (a choice between a few values), `sections` (the list of pages that settings and help are made of), `reading` (text that is scrolled with the arrow keys), `faded-title` (the name of a page in its top left corner), `play-state` (the sign for play, pause, skips and additions on the picture of what is playing), `video-host` (the one video element, and `VideoCopy` for a second picture of it), `clock`
 - `icons/` redrawn SVG artwork, one file each in `svg/`; `index.ts` gives them their names. `defs.svg` holds the gradients they share, so icons that use it look incomplete when opened on their own
 - `api/` Jellyfin requests, session and image addresses
 - `player/` the single media element, queue, HLS and progress reporting; `deviceProfile.ts` what this browser can decode

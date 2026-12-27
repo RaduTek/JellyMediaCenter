@@ -2,22 +2,20 @@ import { useState } from 'react';
 import { VERSION } from '../../api/constants';
 import { memory } from '../../lib/memory';
 import { cameBack, go } from '../../lib/router';
-import { PARTS } from './parts';
+import { Section } from './Sections';
 
-const SLOT = 'settings';
-
-export function PartList() {
+export function SectionList({ page, sections }: { page: string; sections: Section[] }) {
     // Coming back from a page selects it again.
-    const [first] = useState(() => (cameBack() ? (memory.get(SLOT) ?? 0) : 0));
+    const [first] = useState(() => (cameBack() ? (memory.get(page) ?? 0) : 0));
 
     const open = (at: number) => {
-        memory.set(SLOT, at);
-        go('settings', PARTS[at].id);
+        memory.set(page, at);
+        go(page, sections[at].id);
     };
 
     return (
         <>
-            {PARTS.map(({ id, title }, i) => (
+            {sections.map(({ id, title }, i) => (
                 <button
                     key={id}
                     className="btn wide"

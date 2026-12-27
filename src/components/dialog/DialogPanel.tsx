@@ -5,6 +5,7 @@ import { playTracks } from '../../lib/keyframes';
 import { still } from '../../lib/motion';
 import { sound } from '../../lib/sound';
 import { keepFocus } from '../overlay/keepFocus';
+import { DialogOption } from './DialogOption';
 import { BUTTON_HIDE, BUTTON_SHOW, CONTENT_SHOW, PANEL_HIDE, PANEL_SHOW } from './tracks';
 
 /** A held key that opened the dialog must not answer it as well. */
@@ -29,8 +30,19 @@ async function answer(choice: Choice) {
     }
 }
 
+/** What is selected on the page afterwards: nothing was, when the dialog came by itself. */
+function pageTarget(opener: Element | null) {
+    const usable = opener instanceof HTMLElement && opener.isConnected;
+
+    if (usable && opener !== document.body) {
+        return opener;
+    }
+
+    return document.querySelector<HTMLElement>('.base [data-autofocus]');
+}
+
 export function DialogPanel({ shown }: { shown: OpenDialog }) {
-    const { title, message, choices, first, opener, closing } = shown;
+    const { title, message, option, choices, first, opener, closing } = shown;
     const panel = useRef<HTMLDivElement>(null);
     const content = useRef<HTMLDivElement>(null);
     const buttons = useRef<HTMLDivElement>(null);
@@ -38,9 +50,7 @@ export function DialogPanel({ shown }: { shown: OpenDialog }) {
     useLayoutEffect(() => {
         if (closing) {
             // The page can be used again while the dialog is still fading.
-            if (opener instanceof HTMLElement && opener.isConnected) {
-                opener.focus({ preventScroll: true });
-            }
+            pageTarget(opener)?.focus({ preventScroll: true });
         } else {
             const selected = buttons.current!.children[first] as HTMLElement;
             selected.focus({ preventScroll: true });
@@ -82,6 +92,7 @@ export function DialogPanel({ shown }: { shown: OpenDialog }) {
                     <div ref={content}>
                         <h2 id="dialog-title">{title}</h2>
                         <p id="dialog-message">{message}</p>
+                        {option && <DialogOption {...option} />}
                         <div className="dialog-buttons" ref={buttons}>
                             {choices.map((choice, i) => (
                                 <button

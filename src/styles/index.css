@@ -28,7 +28,10 @@
 @import '../components/radio-group/radio-group.css';
 @import '../components/faded-title/faded-title.css';
 @import './details.css';
+@import '../components/sections/sections.css';
+@import '../components/reading/reading.css';
 @import '../pages/settings/settings.css';
+@import '../pages/help/help.css';
 @import '../pages/series/series.css';
 @import '../pages/photo/photo.css';
 @import '../components/video-host/video-host.css';

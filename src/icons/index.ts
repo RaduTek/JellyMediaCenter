@@ -13,6 +13,7 @@ import DeckNext from './svg/deck/next.svg?react';
 import DeckPlay from './svg/deck/play.svg?react';
 import DeckPrevious from './svg/deck/previous.svg?react';
 import DeckRestart from './svg/deck/restart.svg?react';
+import HelpController from './svg/help/controller.svg?react';
 import LibraryContinue from './svg/library/continue.svg?react';
 import LibraryPlay from './svg/library/play.svg?react';
 import LibrarySearch from './svg/library/search.svg?react';
@@ -33,6 +34,8 @@ import SpinnerMinus from './svg/spinner/minus.svg?react';
 import SpinnerPlus from './svg/spinner/plus.svg?react';
 import StartDisc from './svg/start/disc.svg?react';
 import StartExtras from './svg/start/extras.svg?react';
+import StartHelp from './svg/start/help.svg?react';
+import StartHelpLarge from './svg/start/help-large.svg?react';
 import StartMediaonly from './svg/start/mediaonly.svg?react';
 import StartMovies from './svg/start/movies.svg?react';
 import StartMusic from './svg/start/music.svg?react';
@@ -68,6 +71,9 @@ import TransportSound from './svg/transport/sound.svg?react';
 import TransportStop from './svg/transport/stop.svg?react';
 
 export { Defs };
+
+/** A game controller, with what its buttons do. */
+export { HelpController as ControllerMap };
 
 /** Round buttons. */
 export {
@@ -153,6 +159,7 @@ export const LIBRARY = {
 export const START = {
     disc: StartDisc,
     extras: StartExtras,
+    help: StartHelp,
     mediaonly: StartMediaonly,
     movies: StartMovies,
     music: StartMusic,
@@ -173,6 +180,7 @@ export type StartIcon = keyof typeof START;
  * the glass over it.
  */
 export {
+    StartHelpLarge as HelpLarge,
     StartPowerLarge as PowerLarge,
     StartSettingsLarge as SettingsLarge,
     StartTileGlass as TileGlass,

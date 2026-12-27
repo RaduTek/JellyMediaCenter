@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 372">
+    <g fill="url(#plate)" stroke="#e6eefb" stroke-width="1.800">
+        <path d="M284 112C286 80 304 64 324 68C340 71 344 84 345 104Z" />
+        <path d="M516 112C514 80 496 64 476 68C460 71 456 84 455 104Z" />
+        <path d="M262 142C272 116 300 102 352 102L368 124L300 140Z" />
+        <path d="M538 142C528 116 500 102 448 102L432 124L500 140Z" />
+        <path d="M318 122C340 116 360 126 372 128H428C440 126 460 116 482 122C520 130 540 152 552 192C566 238 580 290 574 322C568 352 536 356 518 334C500 312 486 292 462 288H338C314 292 300 312 282 334C264 356 232 352 226 322C220 290 234 238 248 192C260 152 280 130 318 122Z" />
+    </g>
+    <g fill="#0a1a38" stroke="#e6eefb" stroke-width="1.600">
+        <circle cx="312" cy="178" r="25" />
+        <circle cx="312" cy="178" r="16" fill="url(#plate)" />
+        <circle cx="448" cy="242" r="25" />
+        <circle cx="448" cy="242" r="16" fill="url(#plate)" />
+        <circle cx="352" cy="242" r="27" />
+        <path d="M346 222H358V236H372V248H358V262H346V248H332V236H346Z" fill="url(#plate)" />
+        <circle cx="400" cy="148" r="12" />
+        <circle cx="376" cy="178" r="8" />
+        <circle cx="424" cy="178" r="8" />
+    </g>
+    <g fill="none" stroke="#e6eefb" stroke-width="1.300">
+        <path d="M372.500 176H377V180.500H372.500ZM375 174H379.500V178.500" />
+        <path d="M420.500 175H427.500M420.500 178H427.500M420.500 181H427.500" />
+    </g>
+    <g>
+        <text class="on-button" x="318" y="92">LT</text>
+        <text class="on-button" x="482" y="92">RT</text>
+        <text class="on-button" x="312" y="119">LB</text>
+        <text class="on-button" x="488" y="119">RB</text>
+        <circle cx="488" cy="155" r="11" fill="#0a1a38" stroke="#f0cf4a" stroke-width="1.600" />
+        <text class="on-button" x="488" y="159.6" style="fill:#f0cf4a">Y</text>
+        <circle cx="464" cy="178" r="11" fill="#0a1a38" stroke="#6fb4ff" stroke-width="1.600" />
+        <text class="on-button" x="464" y="182.6" style="fill:#6fb4ff">X</text>
+        <circle cx="512" cy="178" r="11" fill="#0a1a38" stroke="#ff8078" stroke-width="1.600" />
+        <text class="on-button" x="512" y="182.6" style="fill:#ff8078">B</text>
+        <circle cx="488" cy="201" r="11" fill="#0a1a38" stroke="#8fdc6a" stroke-width="1.600" />
+        <text class="on-button" x="488" y="205.6" style="fill:#8fdc6a">A</text>
+    </g>
+    <g fill="none" stroke="#97d9ff" stroke-width="1.400" stroke-opacity=".8">
+        <path d="M208 60H270L294 80" />
+        <path d="M208 112H256L272 124" />
+        <path d="M208 182H287" />
+        <path d="M208 246H325" />
+        <path d="M376 170V28" />
+        <path d="M424 170V28" />
+        <path d="M592 60H530L506 80" />
+        <path d="M592 112H544L528 124" />
+        <path d="M592 155H499" />
+        <path d="M592 186H560L552 178H523" />
+        <path d="M592 217H556L540 201H499" />
+        <path d="M592 248H556L536 226H476L464 212V189" />
+        <path d="M592 288H530L472 249" />
+    </g>
+    <g>
+        <text class="left" x="200" y="66">Page back</text>
+        <text class="left more" x="200" y="84">Player: rewind</text>
+        <text class="left" x="200" y="118">Previous tab</text>
+        <text class="left more" x="200" y="136">Player: previous</text>
+        <text class="left" x="200" y="182">Move the selection</text>
+        <text class="left more" x="200" y="200">Press: full screen</text>
+        <text class="left" x="200" y="252">Move the selection</text>
+        <text class="right" x="600" y="66">Page forward</text>
+        <text class="right more" x="600" y="84">Player: fast forward</text>
+        <text class="right" x="600" y="114">Next tab</text>
+        <text class="right more" x="600" y="132">Player: next</text>
+        <text class="right" x="600" y="161">Player, song list</text>
+        <text class="right" x="600" y="192">Back</text>
+        <text class="right" x="600" y="223">Select</text>
+        <text class="right" x="600" y="254">Play / pause</text>
+        <text class="right" x="600" y="292">Volume</text>
+        <text class="right more" x="600" y="310">Press: mute</text>
+        <text class="left" x="372" y="20">Start menu</text>
+        <text x="428" y="20">Menu of the item</text>
+    </g>
+</svg>

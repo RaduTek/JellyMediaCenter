@@ -1,0 +1,24 @@
+/* It fades out at the bottom, where there is more to come. */
+.reading {
+    max-height: calc(545 * var(--u));
+    padding: 0 calc(17 * var(--u)) calc(40 * var(--u));
+    outline: none;
+    overflow-y: auto;
+    scrollbar-width: none;
+    font-size: calc(22 * var(--u));
+    line-height: 1.36;
+    color: #f2f2f2;
+    mask-image: linear-gradient(#000 calc(100% - 44 * var(--u)), transparent);
+}
+.reading h3 {
+    margin: calc(20 * var(--u)) 0 calc(6 * var(--u));
+    font-size: calc(24 * var(--u));
+    font-weight: 400;
+    color: #97d9ff;
+}
+.reading > h3:first-child {
+    margin-top: 0;
+}
+.reading p {
+    margin: 0 0 calc(12 * var(--u));
+}

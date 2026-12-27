@@ -1,0 +1,117 @@
+/* Its parts arrive by themselves. */
+.screen.sections {
+    animation: none;
+}
+/* The original's 768 high layout, centred when the screen is taller than that. */
+.sections-stage {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(50% - 384 * var(--u));
+    height: calc(768 * var(--u));
+}
+/*
+ * Both come flying from the middle of the screen, the title after "ccRight.Enter" and the content
+ * after "SubHomeContent.LongEnter".
+ */
+.sections .faded-title,
+.sections-content {
+    transform-origin: 0 0;
+}
+.sections .faded-title {
+    --far: calc(var(--screen-width) / 2 - 263 * var(--u));
+    animation: sections-title-in 0.6s backwards;
+}
+.sections-content {
+    /* The column beside the title: 306 from the left on a 4:3 screen, which is in the middle here. */
+    --left: min(497 * var(--u), var(--screen-width) / 2 - 186 * var(--u));
+    --far: calc(var(--screen-width) / 2 - 46 * var(--u) - var(--left));
+    position: absolute;
+    left: var(--left);
+    top: calc(155 * var(--u));
+    width: calc(585 * var(--u));
+    animation: sections-in 0.85s backwards;
+}
+/* The pages open after "Left.Enter". */
+.sections.part .sections-content {
+    animation: sections-part-in 0.6s backwards;
+}
+/* On the way back the list comes from the front, after "CommonRight.EnterBack". */
+.sections.returned .faded-title {
+    --from-x: -480;
+    animation: sections-back 0.25s cubic-bezier(0.2, 0.6, 0.4, 1) backwards;
+}
+.sections.returned .sections-content {
+    --from-x: 40;
+    animation: sections-back 0.25s cubic-bezier(0.2, 0.6, 0.4, 1) backwards;
+}
+@keyframes sections-title-in {
+    0%,
+    16.7% {
+        translate: var(--far) calc(320 * var(--u));
+        scale: 0;
+        opacity: 0;
+        animation-timing-function: cubic-bezier(0.25, 0.43, 0.65, 0.78);
+    }
+    50% {
+        translate: calc(16 * var(--u)) calc(8 * var(--u));
+        scale: 0.95;
+        opacity: 1;
+        animation-timing-function: linear;
+    }
+}
+@keyframes sections-in {
+    0% {
+        translate: var(--far) calc(240 * var(--u));
+        scale: 0.1;
+        opacity: 0.24;
+        animation-timing-function: cubic-bezier(0.33, 0.26, 0.67, 0.58);
+    }
+    53% {
+        translate: calc(0.1 * var(--far)) calc(28 * var(--u));
+        scale: 0.9;
+        opacity: 1;
+        animation-timing-function: cubic-bezier(0.15, 0.48, 0.6, 0.83);
+    }
+}
+@keyframes sections-part-in {
+    0%,
+    16.7% {
+        translate: calc(-240 * var(--u)) calc(200 * var(--u));
+        scale: 0;
+        opacity: 0;
+        animation-timing-function: cubic-bezier(0.25, 0.43, 0.65, 0.78);
+    }
+    50% {
+        translate: calc(10 * var(--u)) calc(4 * var(--u));
+        scale: 0.95;
+        opacity: 1;
+        animation-timing-function: linear;
+    }
+}
+@keyframes sections-back {
+    0% {
+        translate: calc(var(--from-x) * var(--u)) calc(-240 * var(--u));
+        scale: 3;
+        opacity: 0;
+    }
+}
+/* Panel.RightColumnLabel */
+.sections-name {
+    position: absolute;
+    left: calc(17 * var(--u));
+    bottom: calc(100% + 10 * var(--u));
+    font-size: calc(34 * var(--u));
+    font-weight: 400;
+    line-height: calc(44 * var(--u));
+    white-space: nowrap;
+    color: #f2f2f2;
+}
+.sections-content > .btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+}
+.sections .facts {
+    padding: calc(16 * var(--u)) calc(17 * var(--u)) 0;
+}

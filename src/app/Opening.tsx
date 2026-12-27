@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { getSession } from '../api/session';
+import { askForAutoplay } from '../lib/askForAutoplay';
+import { autoplayAllowed } from '../lib/autoplay';
 import { endLaunch, holdEntrance, releaseEntrance } from '../lib/entrance';
 import { still } from '../lib/motion';
 import { onboardingPage } from '../lib/onboarding';
@@ -47,6 +49,18 @@ export function Opening() {
     const fadeOut = useRef<(() => void) | null>(null);
     const onStart = route.length === 0;
     const holding = phase === 'loading' || phase === 'playing';
+
+    // Has to be found out before anything is pressed.
+    useEffect(() => void autoplayAllowed(), []);
+
+    // The welcome page does this itself, after its own opening.
+    useEffect(() => {
+        const welcome = !getSession() && onboardingPage(route) === 'welcome';
+
+        if (phase === 'done' && !welcome) {
+            void askForAutoplay();
+        }
+    }, [phase]);
 
     // The page behind stays hidden until it is its turn.
     useLayoutEffect(() => {

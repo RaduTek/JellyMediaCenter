@@ -1,3 +1,4 @@
+import { Help } from '../pages/help/Help';
 import { ContinueScreen } from '../pages/library/ContinueScreen';
 import { FolderScreen } from '../pages/library/FolderScreen';
 import { LibraryScreen } from '../pages/library/LibraryScreen';
@@ -27,6 +28,8 @@ export function Screen({ route }: { route: string[] }) {
             return <ContinueScreen key={a} kind={a} />;
         case 'settings':
             return <Settings key={a} part={a} />;
+        case 'help':
+            return <Help key={a} topic={a} />;
         case 'queue':
             return <Queue part={a} />;
         case 'playing':

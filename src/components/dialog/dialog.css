@@ -92,3 +92,11 @@
         0 0 0 calc(1 * var(--u)) rgb(255 255 255 / 0.11),
         inset 0 0 0 calc(1 * var(--u)) rgb(255 255 255 / 0.1);
 }
+.dialog .check-box {
+    margin-bottom: calc(6 * var(--u));
+    font-size: calc(24 * var(--u));
+    font-weight: 600;
+}
+.dialog .check-box:not(:focus) {
+    color: rgb(242 242 242 / 0.5);
+}

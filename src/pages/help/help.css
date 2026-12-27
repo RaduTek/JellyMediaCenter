@@ -1,0 +1,53 @@
+/* The keymap needs more room than the settings do. */
+.help.part .sections-content {
+    width: min(800 * var(--u), var(--screen-width) - var(--left) - 40 * var(--u));
+}
+/* Room for the check box below. */
+.help .reading:has(+ .check-box) {
+    max-height: calc(484 * var(--u));
+    margin-bottom: calc(8 * var(--u));
+}
+.help .check-box {
+    padding-left: calc(10 * var(--u));
+}
+.help .help-state {
+    /* Keeps its place until it is known. */
+    min-height: 1.36em;
+    color: #97d9ff;
+}
+.controller-map {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.controller-map text {
+    font-size: 18px;
+    fill: #f2f2f2;
+}
+.controller-map .more {
+    font-size: 14.5px;
+    fill: #97d9ff;
+}
+.controller-map .on-button {
+    font-size: 13px;
+    font-weight: 600;
+    text-anchor: middle;
+}
+.controller-map .left {
+    text-anchor: end;
+}
+.key-table {
+    margin: 0;
+}
+.key-table > div {
+    display: grid;
+    grid-template-columns: 36% 1fr;
+    gap: calc(20 * var(--u));
+    padding: calc(5 * var(--u)) 0;
+}
+.key-table dt {
+    color: rgb(242 242 242 / 0.7);
+}
+.key-table dd {
+    margin: 0;
+}

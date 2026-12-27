@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { askForAutoplay } from '../../lib/askForAutoplay';
 import { still } from '../../lib/motion';
 import { decoded } from '../../lib/preload';
 import { cameBack, go } from '../../lib/router';
@@ -17,6 +18,8 @@ type Phase = 'loading' | 'launching' | 'arriving' | 'ready';
 
 /** It does not wait longer than this for its pictures and sound. */
 const PATIENCE = 4000;
+/** Milliseconds until everything has arrived. */
+const ARRIVAL = 800;
 
 /** What the app opens with for the first time, after the original's FR.WelcomeScreen.mcml. */
 export function Welcome() {
@@ -53,6 +56,16 @@ export function Welcome() {
         }
 
         const timer = setTimeout(() => setPhase('arriving'), LAUNCH_TIME);
+
+        return () => clearTimeout(timer);
+    }, [phase]);
+
+    useEffect(() => {
+        if (phase !== 'arriving' && phase !== 'ready') {
+            return;
+        }
+
+        const timer = setTimeout(askForAutoplay, phase === 'arriving' ? ARRIVAL : 0);
 
         return () => clearTimeout(timer);
     }, [phase]);

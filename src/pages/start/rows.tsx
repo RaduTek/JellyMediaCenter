@@ -1,7 +1,7 @@
 import { primaryImage } from '../../api/images';
 import { Item } from '../../api/types';
 import { VideoCopy } from '../../components/video-host/VideoCopy';
-import { PowerLarge, SettingsLarge, StartIcon } from '../../icons';
+import { HelpLarge, PowerLarge, SettingsLarge, StartIcon } from '../../icons';
 import { askToSignOut } from '../../lib/askToSignOut';
 import { toggleFullscreen } from '../../lib/fullscreen';
 import { go } from '../../lib/router';
@@ -178,6 +178,13 @@ export function buildRows(views: Item[], playing: Item | null): Row[] {
                 small: 'mediaonly',
                 art: art('mediaonly'),
                 run: toggleFullscreen,
+            },
+            {
+                id: 'help',
+                label: 'help',
+                small: 'help',
+                art: <HelpLarge />,
+                run: () => go('help'),
             },
         ],
     });

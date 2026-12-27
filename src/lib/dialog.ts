@@ -10,10 +10,17 @@ export interface Choice {
     run?: () => unknown;
 }
 
+/** Something to tick, above the choices. It counts at once, whatever is chosen. */
+export interface Option {
+    label: string;
+    onChange: (on: boolean) => void;
+}
+
 export interface Question {
     title: string;
     /** May hold line breaks. */
     message: string;
+    option?: Option;
     choices: Choice[];
     /** The choice that is selected when it opens. */
     first: number;
