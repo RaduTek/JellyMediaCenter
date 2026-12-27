@@ -25,8 +25,6 @@ import { shapeOf, SHAPES } from './shapes';
 const GAP = 1.8;
 /** Where the first column stands: straight below the selected tab. */
 const LEFT = 224;
-/** The selection moves freely across this many columns before the wall moves along. */
-const FREE = 3;
 /** Extra space between the last column and the first, where the gallery starts over. */
 const SEAM = 70;
 /** A jump to a far column only travels this many of them, the rest is skipped. */
@@ -34,13 +32,14 @@ const RUN_UP = 10;
 
 /**
  * Wall of covers that runs in a circle. Items flow down columns. The selection keeps to the first
- * three columns, starting below the selected tab; beyond those the wall moves instead. Columns are
- * numbered on endlessly (column "cols" is the first one again), and only those near the screen are
- * in the DOM, so libraries with thousands of titles stay smooth. A wall short enough to be seen
+ * three columns, starting below the selected tab; beyond those the wall moves instead. Items
+ * without pictures are plain names in wider columns, and there it keeps to the first one. Columns
+ * are numbered on endlessly (column "cols" is the first one again), and only those near the screen
+ * are in the DOM, so libraries with thousands of titles stay smooth. A wall short enough to be seen
  * whole stands still and the selection moves across it instead. Only pointing at a cover can select
- * one outside those three columns; the wall catches up once the pointer is no longer in use. A
- * cover cut off by the edge of the screen brings the wall along by one column. Holding left or
- * right for long enough starts a fast run, see fastRun.ts.
+ * one outside those columns; the wall catches up once the pointer is no longer in use. A cover cut
+ * off by the edge of the screen brings the wall along by one column. Holding left or right for long
+ * enough starts a fast run, see fastRun.ts.
  */
 export function Gallery(p: {
     items: Item[];
@@ -51,7 +50,7 @@ export function Gallery(p: {
     library?: Entry[];
 }) {
     const { items, memoryKey } = p;
-    const { rows, w, h, pop, lean } = SHAPES[shapeOf(items)];
+    const { rows, w, h, pop, lean, free } = SHAPES[shapeOf(items)];
     const text = shapeOf(items) === 'text';
     const pitch = w + GAP;
     const cols = Math.ceil(items.length / rows);
@@ -69,7 +68,7 @@ export function Gallery(p: {
     });
 
     /** How many columns the selection stands from the first one in view. */
-    const slot = () => Math.max(0, Math.min(FREE - 1, sel.c - Math.round(glide.target)));
+    const slot = () => Math.max(0, Math.min(free - 1, sel.c - Math.round(glide.target)));
 
     const [glide] = useState(() => {
         if (!loops) {
@@ -151,7 +150,7 @@ export function Gallery(p: {
         }
 
         const front = wall ?? Math.round(glide.target);
-        memory.set(`${memoryKey}.slot`, Math.max(0, Math.min(FREE - 1, c - front)));
+        memory.set(`${memoryKey}.slot`, Math.max(0, Math.min(free - 1, c - front)));
 
         if (wall === undefined) {
             return;
@@ -163,7 +162,7 @@ export function Gallery(p: {
     };
 
     /** The least the wall has to move to have a column among the free ones. */
-    const toShow = (c: number) => Math.max(c - FREE + 1, Math.min(c, Math.round(glide.target)));
+    const toShow = (c: number) => Math.max(c - free + 1, Math.min(c, Math.round(glide.target)));
 
     /** One column along if a column is cut off by an edge of the screen, else where the wall is. */
     const toReveal = (c: number) => {
@@ -246,7 +245,7 @@ export function Gallery(p: {
             void sound('move');
         }
 
-        const wall = c >= front && c < front + FREE ? front : c;
+        const wall = c >= front && c < front + free ? front : c;
 
         if (loops && Math.abs(wall - glide.pos) > RUN_UP) {
             glide.jump(wall - Math.sign(wall - glide.pos) * RUN_UP);
@@ -301,7 +300,7 @@ export function Gallery(p: {
         const r = index % rows;
         const first = Math.floor(index / rows);
         const c = first + Math.round((glide.pos - first) / cols) * cols;
-        const wall = dir > 0 ? c - FREE + 1 : c;
+        const wall = dir > 0 ? c - free + 1 : c;
 
         row.current = r;
         wantFocus.current = true;

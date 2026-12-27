@@ -17,9 +17,11 @@ export function GalleryCover(p: {
     const watched = item.UserData?.Played;
     const progress = item.UserData?.PlayedPercentage;
 
+    const classes = ['cover', p.text && 'text', selected && 'selected'];
+
     return (
         <button
-            className={selected ? 'cover selected' : 'cover'}
+            className={classes.filter(Boolean).join(' ')}
             data-nav
             data-current={selected || undefined}
             tabIndex={selected ? 0 : -1}

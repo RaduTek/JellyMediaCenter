@@ -52,11 +52,31 @@
     font-size: calc(17 * var(--u));
     padding: calc(8 * var(--u));
 }
-.gallery.text .cover {
-    background: linear-gradient(rgb(90 160 235 / 0.35), rgb(20 70 140 / 0.35));
+/* Nothing but a name, which grows to the right and lights up when selected. */
+.cover.text {
+    background: none;
+    color: #97d9ff;
+    transform-origin: 0 50%;
+    transition:
+        transform 0.2s cubic-bezier(0.2, 0.7, 0.3, 1),
+        color 0.2s;
 }
-.gallery.text .cover em {
-    font-size: calc(20 * var(--u));
+.cover.text em {
+    display: block;
+    /* Leaves room to grow. */
+    padding: 0 calc(60 * var(--u)) 0 0;
+    font-size: calc(38 * var(--u));
+    line-height: calc(90.6 * var(--u));
+    text-align: left;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.cover.text::after {
+    display: none;
+}
+.lib:not(:has(.lib-head :focus)):not(:has(~ .inset:focus)) .cover.text.selected {
+    box-shadow: none;
+    color: #fff;
 }
 .gallery-info,
 .gallery-count {
