@@ -4,8 +4,10 @@ import '@fontsource/selawik/600.css';
 import './styles/index.css';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
+import { limitKeyRepeat } from './input/repeat';
 import { keepPreloaded } from './lib/preload';
 
 keepPreloaded();
+limitKeyRepeat();
 
 createRoot(document.getElementById('root')!).render(<App />);

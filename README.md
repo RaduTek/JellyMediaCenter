@@ -39,7 +39,7 @@ In a gallery, pointing at a cover selects it and a click opens it; with touch, t
 
 | Key | Action |
 | --- | --- |
-| Arrows, Enter | Move, select |
+| Arrows, Enter | Move, select; a held arrow moves five items per second |
 | Esc or Backspace | Back (playback continues in the corner). In a text field, Backspace goes back once it is empty |
 | Letters and digits in a gallery | Jump to the item with that name; keep typing to narrow it down, Backspace takes a letter back |
 | Page Up, Page Down | A page of covers or list items |
@@ -77,7 +77,7 @@ One component per file, with its stylesheet beside it.
 - `icons/` redrawn SVG artwork, one file each in `svg/`; `index.ts` gives them their names. `defs.svg` holds the gradients they share, so icons that use it look incomplete when opened on their own
 - `api/` Jellyfin requests, session and image addresses
 - `player/` the single media element, queue, HLS and progress reporting; `deviceProfile.ts` what this browser can decode
-- `input/` keyboard or pointer mode, arrow key focus, `shortcuts.ts` (those of Windows Media Center), `gestures.ts` and `glide.ts` (touch, touchpad and wheel with the settling motion), `useTyping.ts` (jumping to an item by its name), `press.ts` (the light that crosses a common button, class `btn`)
+- `input/` keyboard or pointer mode, arrow key focus, `shortcuts.ts` (those of Windows Media Center), `gestures.ts` and `glide.ts` (touch, touchpad and wheel with the settling motion), `useTyping.ts` (jumping to an item by its name), `repeat.ts` (the pace of held keys), `press.ts` (the light that crosses a common button, class `btn`)
 - `lib/` hash routes, data loading, formatting, sounds, and `unit.ts`: the layout unit `--u`, one pixel of the original at 1366 x 768
 - `styles/` shared styles; `index.css` lists every stylesheet of the app. Their order matters, so add new ones there instead of importing them from components
 
