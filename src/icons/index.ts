@@ -20,6 +20,8 @@ import PlayerNote from './svg/player/note.svg?react';
 import PlayerPause from './svg/player/pause.svg?react';
 import PlayerPaused from './svg/player/paused.svg?react';
 import PlayerPlay from './svg/player/play.svg?react';
+import SpinnerMinus from './svg/spinner/minus.svg?react';
+import SpinnerPlus from './svg/spinner/plus.svg?react';
 import StartDisc from './svg/start/disc.svg?react';
 import StartExtras from './svg/start/extras.svg?react';
 import StartMediaonly from './svg/start/mediaonly.svg?react';
@@ -76,6 +78,9 @@ export const TRANSPORT = {
     sound: TransportSound,
     stop: TransportStop,
 } as const;
+
+/** Buttons that change a value in the settings. */
+export const SPINNER = { minus: SpinnerMinus, plus: SpinnerPlus } as const;
 
 /** Commands on a slide deck, and the arrows that turn its slides. */
 export const DECK = {

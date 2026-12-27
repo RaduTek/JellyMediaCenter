@@ -1,0 +1,51 @@
+/* After the original's SPINNER pictures, 51 high: a dark bar and two glass buttons. */
+.spinner {
+    display: flex;
+    gap: calc(4 * var(--u));
+    height: calc(51 * var(--u));
+}
+.spinner input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 calc(17 * var(--u));
+    border: calc(1.5 * var(--u)) solid transparent;
+    border-radius: calc(3 * var(--u));
+    background: rgb(4 16 43 / 0.4);
+    font-size: calc(28 * var(--u));
+    color: #97d9ff;
+}
+.spinner input:focus {
+    border-color: #dcebfa;
+    box-shadow: 0 0 calc(12 * var(--u)) rgb(150 210 255 / 0.5);
+    color: #f2f2f2;
+}
+.spinner button {
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    width: calc(50 * var(--u));
+    color: #fff;
+}
+.spinner button::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: calc(5 * var(--u));
+    border: calc(1.5 * var(--u)) solid rgb(255 255 255 / 0.45);
+    border-radius: calc(4 * var(--u));
+}
+.spinner button:focus::before {
+    inset: calc(2 * var(--u));
+    border: calc(2 * var(--u)) solid #c9d6e8;
+    background: linear-gradient(165deg, #8398bd, #2b4777 45%, #0c2352 50%, #17356b);
+}
+.spinner button svg {
+    width: 100%;
+    height: 100%;
+}
+.spinner button[aria-disabled='true'] svg {
+    opacity: 0.3;
+}
+.spinner button[aria-disabled='true']:not(:focus)::before {
+    border-color: transparent;
+}

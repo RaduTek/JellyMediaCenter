@@ -10,6 +10,7 @@ function onKeyDown(e: React.KeyboardEvent) {
 
 /** The one layout shared by everything that shows a wall of covers. */
 export function Page(p: {
+    /** Our own titles are written in lowercase; names of things keep their capitals. */
     title?: string;
     actions?: PageAction[];
     header?: React.ReactNode;
@@ -20,7 +21,7 @@ export function Page(p: {
             <div className="lib-stage">
                 {p.children}
                 <header className="lib-head">
-                    <h1>{p.title?.toLowerCase() ?? ' '}</h1>
+                    <h1>{p.title ?? ' '}</h1>
                     <div className="lib-actions" onKeyDown={onKeyDown}>
                         {p.actions?.slice(0, 3).map((a) => {
                             const Icon = LIBRARY[a.icon];

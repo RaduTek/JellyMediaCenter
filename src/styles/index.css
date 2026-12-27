@@ -16,6 +16,7 @@
 @import '../components/gallery/fast-scroll.css';
 @import '../components/context-menu/context-menu.css';
 @import '../components/slide-deck/slide-deck.css';
+@import '../components/spinner/spinner.css';
 @import './details.css';
 @import '../pages/settings/settings.css';
 @import '../pages/series/series.css';

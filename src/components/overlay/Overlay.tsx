@@ -1,4 +1,6 @@
+import { useEffect, useRef } from 'react';
 import { BackBall, Orb, PauseBall, PlayBall, TRANSPORT } from '../../icons';
+import { watchControls } from '../../lib/controls';
 import { back, home } from '../../lib/router';
 import { player } from '../../player/Player';
 import { usePlayer } from '../../player/usePlayer';
@@ -14,6 +16,9 @@ export function Overlay() {
     const s = usePlayer();
     const active = !!s.item;
     const playing = active && !s.paused;
+    const bar = useRef<HTMLDivElement>(null);
+
+    useEffect(() => watchControls(bar.current!), []);
 
     const key = (label: string, name: keyof typeof TRANSPORT, run?: () => void, on = active) => {
         const Icon = TRANSPORT[name];
@@ -54,37 +59,43 @@ export function Overlay() {
                     <Orb />
                 </button>
             </div>
-            <div className="overlay bottom" onMouseDown={keepFocus}>
+            <div className="overlay bottom" ref={bar} onMouseDown={keepFocus}>
                 {/* Recording and channels belong to live TV, which is not there yet. */}
-                {key('Record', 'record')}
-                {key('Guide', 'guide')}
-                {key('Channel down', 'minus')}
-                {key('Channel up', 'plus')}
+                <div>
+                    {key('Record', 'record')}
+                    {key('Guide', 'guide')}
+                    {key('Channel down', 'minus')}
+                    {key('Channel up', 'plus')}
+                </div>
                 <i />
-                {key('Stop', 'stop', () => void player.stop())}
+                <div>{key('Stop', 'stop', () => void player.stop())}</div>
                 <i />
-                {key('Rewind', 'rewind', () => player.skip(-10))}
-                {key('Previous', 'previous', () => void player.prev())}
-                <button
-                    className="ball"
-                    aria-label={playing ? 'Pause' : 'Play'}
-                    tabIndex={-1}
-                    disabled={!active}
-                    onClick={() => player.toggle()}
-                >
-                    {playing ? <PauseBall /> : <PlayBall />}
-                </button>
-                {key('Next', 'next', () => void player.next(), active && player.hasNext())}
-                {key('Fast forward', 'forward', () => player.skip(30))}
+                <div>
+                    {key('Rewind', 'rewind', () => player.skip(-10))}
+                    {key('Previous', 'previous', () => void player.prev())}
+                    <button
+                        className="ball"
+                        aria-label={playing ? 'Pause' : 'Play'}
+                        tabIndex={-1}
+                        disabled={!active}
+                        onClick={() => player.toggle()}
+                    >
+                        {playing ? <PauseBall /> : <PlayBall />}
+                    </button>
+                    {key('Next', 'next', () => void player.next(), active && player.hasNext())}
+                    {key('Fast forward', 'forward', () => player.skip(30))}
+                </div>
                 <i />
-                {key(
-                    s.muted ? 'Unmute' : 'Mute',
-                    s.muted ? 'muted' : 'sound',
-                    () => player.toggleMute(),
-                    true,
-                )}
-                {key('Volume down', 'minus', () => player.setVolume(s.volume - 0.05), true)}
-                {key('Volume up', 'plus', () => player.setVolume(s.volume + 0.05), true)}
+                <div>
+                    {key(
+                        s.muted ? 'Unmute' : 'Mute',
+                        s.muted ? 'muted' : 'sound',
+                        () => player.toggleMute(),
+                        true,
+                    )}
+                    {key('Volume down', 'minus', () => player.setVolume(s.volume - 0.05), true)}
+                    {key('Volume up', 'plus', () => player.setVolume(s.volume + 0.05), true)}
+                </div>
             </div>
         </>
     );

@@ -35,6 +35,10 @@
     transition: scale 0.2s;
     pointer-events: none;
 }
+/* The panel stands where the name of what is playing was. */
+.ctx-item .inset-text {
+    display: none !important;
+}
 @keyframes ctx-pop {
     from {
         scale: var(--from);

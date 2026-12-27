@@ -1,11 +1,24 @@
 .settings .actions {
     position: absolute;
-    top: 12rem;
+    top: 17.5rem;
     left: 13rem;
     width: 24rem;
 }
 .settings .facts {
     position: absolute;
-    top: 27rem;
+    top: 29.5rem;
     left: 13rem;
+}
+.settings .setting {
+    position: absolute;
+    /* High enough to be out of reach of the controls at their largest. */
+    top: 11rem;
+    left: 13rem;
+    width: 24rem;
+}
+.setting h2 {
+    padding: 0 calc(17 * var(--u)) calc(4 * var(--u));
+    font-size: calc(22 * var(--u));
+    font-weight: 400;
+    color: #97d9ff;
 }

@@ -33,7 +33,7 @@ export function SeriesScreen({ id, seasonId }: { id: string; seasonId?: string }
                         className={s.Id === season ? 'active' : ''}
                         onClick={() => swap('series', id, s.Id)}
                     >
-                        {s.Name.toLowerCase()}
+                        {s.Name}
                     </button>
                 ))}
             </nav>

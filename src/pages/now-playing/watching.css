@@ -145,3 +145,7 @@
 .popup .btn {
     padding-right: calc(48 * var(--u));
 }
+/* An enlarged bar of controls pushes up what stands above it. */
+html[data-input='pointer'] :is(.osd .title, .seek, .words, .popup) {
+    margin-bottom: var(--controls-lift, 0);
+}

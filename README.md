@@ -34,6 +34,7 @@ Settings > Pages > Source: **GitHub Actions**. Pages are always served over http
 Moving the mouse or touching the screen shows Back, Start and the transport controls; any key hides them again, and so does leaving the mouse alone for 8 seconds.
 The start menu and galleries follow swipes and two-finger touchpad scrolling.
 In a gallery, pointing at a cover selects it and a click opens it; with touch, the first tap selects and the second opens. Covers at the edge of the screen scroll into view when selected.
+The settings can enlarge the controls up to twice their size.
 
 ## Keys
 
@@ -73,7 +74,7 @@ One component per file, with its stylesheet beside it.
 
 - `app/` the shell: which page is shown, keys and pointer behaviour shared by all of them, the moving backdrop
 - `pages/` a folder per screen, with the parts only it uses: `start`, `library` (also folders, search and continue watching), `series`, `photo`, `now-playing` (`Watching` for video, `Music`), `login`, `settings`
-- `components/` what several screens share: `gallery` (`fastRun.ts` is its fast scrolling), `slide-deck` (details of albums and videos), `context-menu`, `mosaic` (the wall of album covers behind music), `overlay` (the mouse and touch controls), `inset` (the preview in the corner), `video-host`, `clock`
+- `components/` what several screens share: `gallery` (`fastRun.ts` is its fast scrolling), `slide-deck` (details of albums and videos), `context-menu`, `mosaic` (the wall of album covers behind music), `overlay` (the mouse and touch controls), `inset` (the preview in the corner), `spinner` (a value with - and + buttons), `video-host`, `clock`
 - `icons/` redrawn SVG artwork, one file each in `svg/`; `index.ts` gives them their names. `defs.svg` holds the gradients they share, so icons that use it look incomplete when opened on their own
 - `api/` Jellyfin requests, session and image addresses
 - `player/` the single media element, queue, HLS and progress reporting; `deviceProfile.ts` what this browser can decode

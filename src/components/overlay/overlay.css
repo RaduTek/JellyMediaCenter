@@ -1,4 +1,6 @@
 .overlay {
+    /* The original's pixel, enlarged as chosen in the settings. */
+    --k: calc(var(--u) * var(--controls, 1));
     position: absolute;
     z-index: 20;
     display: flex;
@@ -13,30 +15,42 @@ html[data-idle] .video .overlay {
     visibility: hidden;
 }
 .overlay.top {
-    left: calc(15 * var(--u));
-    top: calc(9 * var(--u));
-    gap: calc(15 * var(--u));
-    height: calc(40 * var(--u));
+    left: calc(15 * var(--k));
+    top: calc(9 * var(--k));
+    gap: calc(15 * var(--k));
+    height: calc(40 * var(--k));
 }
 .overlay.bottom {
-    right: calc(10 * var(--u));
-    bottom: calc(10 * var(--u));
-    height: calc(42 * var(--u));
-    gap: calc(4 * var(--u));
+    right: calc(10 * var(--k));
+    bottom: calc(10 * var(--k));
+    max-width: calc(100% - 20 * var(--k));
+    /* Enlarged, they may need a second row. */
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    /* The page can be used through the space beside a second row. */
+    pointer-events: none;
+    gap: calc(4 * var(--k));
 }
-/* Over a picture or the wall of covers the controls need a glow to stand out. */
-.app:is(.video, :has(> .mosaic)) .overlay::before {
+.overlay.bottom > div {
+    display: flex;
+    align-items: center;
+    gap: calc(4 * var(--k));
+    height: calc(42 * var(--k));
+    pointer-events: auto;
+}
+/* A glow that makes the controls stand out from whatever is behind them. */
+.overlay::before {
     content: '';
     position: absolute;
     z-index: -1;
     pointer-events: none;
 }
-.app:is(.video, :has(> .mosaic)) .overlay.top::before {
-    inset: calc(-9 * var(--u)) calc(-90 * var(--u)) calc(-40 * var(--u)) calc(-15 * var(--u));
+.overlay.top::before {
+    inset: calc(-9 * var(--k)) calc(-90 * var(--k)) calc(-40 * var(--k)) calc(-15 * var(--k));
     background: radial-gradient(farthest-side at 0 0, rgb(8 44 110 / 0.9), transparent);
 }
-.app:is(.video, :has(> .mosaic)) .overlay.bottom::before {
-    inset: calc(-26 * var(--u)) calc(-10 * var(--u)) calc(-10 * var(--u)) calc(-70 * var(--u));
+.overlay.bottom::before {
+    inset: calc(-26 * var(--k)) calc(-10 * var(--k)) calc(-10 * var(--k)) calc(-70 * var(--k));
     background: linear-gradient(
         to right,
         transparent,
@@ -47,7 +61,7 @@ html[data-idle] .video .overlay {
 }
 /* Covers are brighter than most films: a wider and denser glow. */
 .app:has(> .mosaic) .overlay.top::before {
-    inset: calc(-9 * var(--u)) calc(-130 * var(--u)) calc(-65 * var(--u)) calc(-15 * var(--u));
+    inset: calc(-9 * var(--k)) calc(-130 * var(--k)) calc(-65 * var(--k)) calc(-15 * var(--k));
     background: radial-gradient(
         farthest-side at 0 0,
         rgb(8 44 110 / 0.95),
@@ -56,28 +70,28 @@ html[data-idle] .video .overlay {
     );
 }
 .app:has(> .mosaic) .overlay.bottom::before {
-    inset: calc(-45 * var(--u)) calc(-10 * var(--u)) calc(-10 * var(--u)) calc(-200 * var(--u));
+    inset: calc(-45 * var(--k)) calc(-10 * var(--k)) calc(-10 * var(--k)) calc(-200 * var(--k));
 }
 .ball {
-    width: calc(40 * var(--u));
-    height: calc(40 * var(--u));
+    width: calc(40 * var(--k));
+    height: calc(40 * var(--k));
     border-radius: 50%;
     flex: none;
     transition: filter 0.15s;
 }
 .overlay.bottom i:first-of-type {
-    margin-right: calc(-3 * var(--u));
+    margin-right: calc(-3 * var(--k));
 }
 .overlay.bottom i:last-of-type {
-    margin-left: var(--u);
+    margin-left: var(--k);
 }
 .overlay.bottom .ball {
-    margin: 0 var(--u);
+    margin: 0 var(--k);
 }
 .ball.small {
-    width: calc(29 * var(--u));
-    height: calc(29 * var(--u));
-    margin-left: calc(4 * var(--u));
+    width: calc(29 * var(--k));
+    height: calc(29 * var(--k));
+    margin-left: calc(4 * var(--k));
 }
 .ball svg {
     width: 100%;
@@ -85,7 +99,7 @@ html[data-idle] .video .overlay {
     overflow: visible;
 }
 .ball:hover {
-    filter: brightness(1.22) drop-shadow(0 0 calc(5 * var(--u)) rgb(140 215 255 / 0.7));
+    filter: brightness(1.22) drop-shadow(0 0 calc(5 * var(--k)) rgb(140 215 255 / 0.7));
 }
 .ball:active {
     filter: brightness(0.7);
@@ -96,9 +110,9 @@ html[data-idle] .video .overlay {
 }
 .tkey {
     position: relative;
-    width: calc(38 * var(--u));
-    height: calc(31 * var(--u));
-    border-radius: calc(4 * var(--u));
+    width: calc(38 * var(--k));
+    height: calc(31 * var(--k));
+    border-radius: calc(4 * var(--k));
 }
 .tkey svg {
     position: relative;
@@ -114,7 +128,7 @@ html[data-idle] .video .overlay {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    border: calc(1.5 * var(--u)) solid rgb(214 228 245 / 0.8);
+    border: calc(1.5 * var(--k)) solid rgb(214 228 245 / 0.8);
     background: linear-gradient(
         rgb(255 255 255 / 0.38),
         rgb(255 255 255 / 0.1) 48%,
@@ -125,9 +139,9 @@ html[data-idle] .video .overlay {
     border-color: transparent;
 }
 .overlay.bottom i {
-    width: calc(2 * var(--u));
-    height: calc(20 * var(--u));
-    margin: 0 calc(-1 * var(--u));
+    width: calc(2 * var(--k));
+    height: calc(20 * var(--k));
+    margin: 0 calc(-1 * var(--k));
     background: linear-gradient(to right, #8f9dbd, #46598a);
 }
 /* Fingers need more room than the original's mouse targets had. */
@@ -136,7 +150,7 @@ html[data-idle] .video .overlay {
     .ball::after {
         content: '';
         position: absolute;
-        inset: calc(-9 * var(--u)) calc(-2 * var(--u));
+        inset: calc(-9 * var(--k)) calc(-2 * var(--k));
     }
     .ball {
         position: relative;

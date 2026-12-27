@@ -13,6 +13,7 @@
 .playing.audio .stage {
     visibility: hidden;
 }
-.playing:not(.shown) {
+/* While watching, the cursor goes together with the other controls. Music has none to go with. */
+.playing:not(.audio, .shown) {
     cursor: none;
 }

@@ -1,32 +1,52 @@
 import { primaryImage } from '../../api/images';
-import { clock } from '../../lib/format';
+import { facts } from '../../lib/format';
 import { go } from '../../lib/router';
 import { usePlayer } from '../../player/usePlayer';
 import { menuFor } from '../context-menu/menuFor';
 import { VideoHost } from '../video-host/VideoHost';
 
+const open = () => go('playing');
+
+/**
+ * What is playing, in the corner of every page. Selecting it brings it forward with its name beside
+ * it, while the page steps back.
+ */
 export function Inset() {
     const s = usePlayer();
-    const audio = s.item?.MediaType === 'Audio';
-    const art = audio ? primaryImage(s.item!, 300) : undefined;
+    const { item } = s;
+
+    if (!item) {
+        return null;
+    }
+
+    const audio = item.MediaType === 'Audio';
+    const art = audio ? primaryImage(item, 300) : undefined;
+    const [about] = facts(item);
+
+    let state = '';
+
+    if (s.error) {
+        state = 'Cannot play';
+    } else if (s.paused) {
+        state = 'Paused';
+    }
 
     return (
         <button
-            className={`inset ${audio ? 'audio' : ''}`}
+            className={audio ? 'inset audio' : 'inset'}
             data-nav
-            onClick={() => go('playing')}
-            onContextMenu={s.item ? menuFor(s.item, { open: () => go('playing') }) : undefined}
-            aria-label={`Now playing: ${s.item?.Name}`}
+            onClick={open}
+            onContextMenu={menuFor(item, { open })}
+            aria-label={`Now playing: ${item.Name}`}
         >
-            <VideoHost />
-            {audio && (art ? <img src={art} alt="" /> : <span className="disc" />)}
-            <span className="caption">
-                <b>{s.item?.Name}</b>
-                {audio && <span>{s.item?.AlbumArtist}</span>}
-                <span>
-                    {s.error ? 'Cannot play' : clock(s.time)}
-                    {s.paused && !s.error && ' paused'}
-                </span>
+            <span className="inset-picture">
+                <VideoHost />
+                {audio && (art ? <img src={art} alt="" /> : <span className="disc" />)}
+            </span>
+            <span className="inset-text">
+                <b>{item.Name}</b>
+                {about && <span>{about}</span>}
+                {state && <span>{state}</span>}
             </span>
         </button>
     );

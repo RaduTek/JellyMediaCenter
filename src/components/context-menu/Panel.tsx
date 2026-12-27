@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { afterSwoosh } from '../../input/press';
 import { sound } from '../../lib/sound';
+import { controlsLift } from '../../lib/controls';
 import { unit } from '../../lib/unit';
 import { copyOf } from './copyOf';
 import { closeMenu, Entry, getMenu, OpenMenu } from './menu';
@@ -46,7 +47,7 @@ export function Panel({ shown: { el, sections, at, closing } }: { shown: OpenMen
 
         // Level with the middle of the item, but clear of the transport controls at the bottom.
         const middle = y - box.offsetHeight / 2;
-        const lowest = innerHeight - 62 * u - box.offsetHeight;
+        const lowest = innerHeight - 62 * u - controlsLift() - box.offsetHeight;
         const top = Math.max(edge, Math.min(middle, lowest));
 
         box.style.left = `${place}px`;

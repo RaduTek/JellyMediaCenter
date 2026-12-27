@@ -53,7 +53,7 @@ export function buildRows(views: Item[], playing: Item | null): Row[] {
     const libraries = (k: Kind, label: string, small: StartIcon, picture: string): Action[] =>
         of(k).map((v, _i, all) => ({
             id: v.Id,
-            label: all.length === 1 && k !== 'extras' ? label : v.Name.toLowerCase(),
+            label: all.length === 1 && k !== 'extras' ? label : v.Name,
             small,
             art: art(picture),
             run: () => go('library', v.Id),

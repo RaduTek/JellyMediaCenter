@@ -1,59 +1,135 @@
 .inset {
     position: absolute;
-    left: 2rem;
-    bottom: 1rem;
-    width: 14.4rem;
-    height: 8.1rem;
     z-index: 3;
-    overflow: hidden;
-    background: #000;
-    border: 0.1rem solid rgb(255 255 255 / 0.5);
-    border-radius: 0.2rem;
+    isolation: isolate;
+    left: calc(36 * var(--u));
+    bottom: calc(32 * var(--u));
+    width: calc(177 * var(--u));
+    height: calc(100 * var(--u));
+    transition:
+        left 0.2s cubic-bezier(0.2, 0.7, 0.3, 1),
+        bottom 0.2s cubic-bezier(0.2, 0.7, 0.3, 1),
+        width 0.2s cubic-bezier(0.2, 0.7, 0.3, 1),
+        height 0.2s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
-.inset .video-host {
+.inset.audio {
+    width: calc(118 * var(--u));
+    height: calc(118 * var(--u));
+}
+/* Selected, it comes forward and away from the corner. */
+.inset:focus {
+    left: calc(97 * var(--u));
+    bottom: calc(52 * var(--u));
+    width: calc(236 * var(--u));
+    height: calc(133 * var(--u));
+}
+.inset.audio:focus {
+    width: calc(137 * var(--u));
+    height: calc(137 * var(--u));
+}
+/* A mouse in the corner still points at it after it has moved. */
+.inset:focus::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 calc(-20 * var(--u)) calc(-61 * var(--u));
+}
+/* Keeps the text readable over whatever the page has there. */
+.inset::before {
+    content: '';
+    position: absolute;
+    z-index: -2;
+    left: calc(-260 * var(--u));
+    bottom: calc(-190 * var(--u));
+    width: calc(1100 * var(--u));
+    height: calc(520 * var(--u));
+    background: radial-gradient(
+        closest-side,
+        rgb(8 58 150 / 0.95),
+        rgb(6 44 122 / 0.8) 45%,
+        rgb(4 32 100 / 0.35) 75%,
+        transparent
+    );
+    opacity: 0;
+    transition: opacity 0.25s;
+    pointer-events: none;
+}
+.inset:focus::before {
+    opacity: 1;
+}
+.inset-picture {
     position: absolute;
     inset: 0;
+    overflow: hidden;
+    background: #000;
+    border: calc(1.7 * var(--u)) solid rgb(255 255 255 / 0.5);
+    border-radius: calc(3 * var(--u));
 }
+.inset:focus .inset-picture {
+    border: calc(2.4 * var(--u)) solid #c9d9ea;
+    box-shadow:
+        0 0 calc(5 * var(--u)) rgb(190 225 255 / 0.6),
+        calc(8 * var(--u)) calc(10 * var(--u)) calc(20 * var(--u)) rgb(0 6 30 / 0.65);
+}
+.inset .video-host,
 .inset img,
 .inset .disc {
     position: absolute;
-    left: 0;
-    top: 0;
+    inset: 0;
+    width: 100%;
     height: 100%;
-    aspect-ratio: 1;
     object-fit: cover;
 }
-.inset .caption {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 0.8rem 0.6rem 0.3rem;
-    font-size: 0.95rem;
-    line-height: 1.3;
-    background: linear-gradient(transparent, rgb(0 0 0 / 0.8));
+.disc {
+    background: repeating-radial-gradient(circle, #0c2448 0 0.3rem, #14386e 0.35rem 0.6rem);
+    display: block;
 }
-.inset .caption > * {
+.inset-text {
+    position: absolute;
+    left: calc(100% + 41 * var(--u));
+    top: 50%;
+    width: calc(640 * var(--u));
+    transform: translateY(-50%);
+    font-size: calc(24 * var(--u));
+    line-height: calc(34 * var(--u));
+    color: #97d0f8;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.inset:focus .inset-text {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.25s 0.1s;
+}
+.inset-text > * {
     display: block;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
-.inset b {
-    font-weight: 400;
+.inset-text b {
+    font-size: calc(29 * var(--u));
+    line-height: calc(40 * var(--u));
+    font-weight: 600;
+    color: #f2f2f2;
 }
-.inset.audio {
-    width: 19rem;
-    height: 6.4rem;
-    background: linear-gradient(#174a8c, #0a2a5e);
+/* The whole page steps back behind it, as it does behind a menu. */
+.base > .screen {
+    transform-origin: calc(790 * var(--u)) 50%;
+    transition:
+        transform 0.25s cubic-bezier(0.1, 0.7, 0.2, 1),
+        opacity 0.25s;
 }
-.inset.audio .caption {
-    left: 6.4rem;
-    top: 0;
-    background: none;
-    padding-top: 0.6rem;
+.base:has(> .inset:focus) > .screen {
+    transform: scale(0.951);
+    opacity: 0.6;
 }
-.disc {
-    background: repeating-radial-gradient(circle, #0c2448 0 0.3rem, #14386e 0.35rem 0.6rem);
-    display: block;
+/* What it says about the selection is where the text of the preview goes. */
+.lib .gallery-info,
+.lib .gallery-count {
+    transition: opacity 0.25s;
+}
+.lib:has(~ .inset:focus) :is(.gallery-info, .gallery-count) {
+    opacity: 0;
 }

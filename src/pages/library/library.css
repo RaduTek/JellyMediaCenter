@@ -8,8 +8,7 @@
     --back: 0;
     transition: --back 0.28s cubic-bezier(0.2, 0.6, 0.3, 1);
 }
-.lib:has(.lib-head :focus),
-.lib:has(~ .inset:focus) {
+.lib:has(.lib-head :focus) {
     --back: 1;
 }
 /* The original's 768 high layout, centred when the screen is taller than that. */
@@ -184,18 +183,4 @@
     top: calc(330 * var(--u));
     left: calc(225 * var(--u));
     font-size: calc(26 * var(--u));
-}
-/* Here the preview of what is playing stands clear of the lines about the selection. */
-.lib ~ .inset {
-    left: calc(36 * var(--u));
-    bottom: calc(32 * var(--u));
-    width: calc(177 * var(--u));
-    height: calc(100 * var(--u));
-}
-.lib ~ .inset.audio {
-    width: calc(118 * var(--u));
-    height: calc(118 * var(--u));
-}
-.lib ~ .inset .caption {
-    display: none;
 }
