@@ -1,11 +1,15 @@
 import { useSyncExternalStore } from 'react';
 import { createFlag } from './flag';
+import { onPhone } from './phone';
 
 /** Some browsers only offer it for videos, iPhones for example. */
 export const canFullscreen = document.fullscreenEnabled;
 
-/** Whether the button in the corner goes away while full screen is on. */
-export const hideFullscreenButton = createFlag('jmc.hideFullscreenButton', false);
+/**
+ * Whether the button in the corner goes away while full screen is on. Phones, which are asked for
+ * full screen when the app opens, have a gesture of their own to leave it.
+ */
+export const hideFullscreenButton = createFlag('jmc.hideFullscreenButton', onPhone);
 
 /** Resolves once the browser has done it, or has refused. */
 export async function enterFullscreen() {
