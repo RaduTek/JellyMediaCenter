@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Clock } from '../../components/clock/Clock';
 import { VideoHost } from '../../components/video-host/VideoHost';
 import { DIRS } from '../../input/focus';
+import { trembles } from '../../input/mode';
 import { combo } from '../../input/shortcuts';
 import { toggleFullscreen } from '../../lib/fullscreen';
 import { tick } from '../../lib/haptics';
@@ -12,6 +13,7 @@ import { usePlayer } from '../../player/usePlayer';
 import { Details } from './Details';
 import { SeekBar } from './SeekBar';
 import { streamsOf, Tab } from './tabs';
+import { useTapToHide } from './useTapToHide';
 
 const TAB_KEYS: Record<string, 'audio' | 'subtitles' | undefined> = {
     'ctrl+shift+a': 'audio',
@@ -22,6 +24,9 @@ const TAB_KEYS: Record<string, 'audio' | 'subtitles' | undefined> = {
 const ABOVE_BAR = 6;
 const ABOVE_DETAILS = 9;
 
+/** Milliseconds in which a second click makes it full screen instead of hiding the controls. */
+const DOUBLE_CLICK = 250;
+
 export function Watching() {
     const s = usePlayer();
     const [shown, setShown] = useState(true);
@@ -29,15 +34,26 @@ export function Watching() {
     const [open, setOpen] = useState(false);
     /** Stays the same while the details fade. */
     const [tab, setTab] = useState<Tab>('program information');
+    /** Put away by a tap, which also holds while paused. */
+    const [away, setAway] = useState(false);
     const timer = useRef(0);
     const inUse = shown || held || open;
-    const visible = inUse || s.paused || !!s.error;
+    const visible = inUse || (s.paused && !away) || !!s.error;
 
     const wake = () => {
         setShown(true);
+        setAway(false);
         clearTimeout(timer.current);
         timer.current = window.setTimeout(() => setShown(false), 4000);
     };
+
+    const putAway = () => {
+        clearTimeout(timer.current);
+        setShown(false);
+        setAway(true);
+    };
+
+    const tap = useTapToHide({ blocked: open, wait: DOUBLE_CLICK, onHide: putAway });
 
     const show = (next: Tab) => {
         setTab(next);
@@ -79,6 +95,9 @@ export function Watching() {
 
         return () => interceptBack(null);
     }, [open]);
+
+    // Pausing or going on shows the controls again, wherever it was asked for.
+    useEffect(() => setAway(false), [s.paused]);
 
     // The info button opens the details, and closes them again.
     useEffect(() => {
@@ -174,10 +193,26 @@ export function Watching() {
         toggleFullscreen();
     };
 
+    const onPointerDown = (e: React.PointerEvent) => {
+        tap.onPointerDown(e);
+        wake();
+    };
+
+    const onMouseMove = (e: React.MouseEvent) => {
+        if (!trembles(e)) {
+            wake();
+        }
+    };
+
     const classes = ['screen playing', visible && 'shown', open && 'detailed'];
 
     return (
-        <main className={classes.filter(Boolean).join(' ')} onMouseMove={wake} onPointerDown={wake}>
+        <main
+            className={classes.filter(Boolean).join(' ')}
+            onMouseMove={onMouseMove}
+            onPointerDown={onPointerDown}
+            onClick={tap.onClick}
+        >
             <div className="stage" onPointerDown={onStage} onDoubleClick={onDoubleClick}>
                 <VideoHost />
             </div>

@@ -4,10 +4,12 @@ import { back, cameBack } from '../../lib/router';
 import { player } from '../../player/Player';
 import { usePlayer } from '../../player/usePlayer';
 import { Music } from './Music';
+import { useTapToHide } from './useTapToHide';
 import { Watching } from './Watching';
 
 export function NowPlaying() {
     const { item } = usePlayer();
+    const tap = useTapToHide({});
     // Kept after playback ends, so the screen does not change while it is being left.
     const last = useRef(item);
 
@@ -38,7 +40,7 @@ export function NowPlaying() {
     }
 
     return (
-        <main className="screen playing audio">
+        <main className="screen playing audio" {...tap}>
             <div className="stage">
                 <VideoHost />
             </div>

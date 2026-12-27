@@ -39,6 +39,27 @@ let touch = false;
 
 export const byTouch = () => touch;
 
+/** The overlay was on the screen when the press under way, or the last one, began. */
+let shownAtPress = false;
+
+export const overlayAtPress = () => shownAtPress;
+
+/** Where the last press was, in screen coordinates. */
+let pressAt = { x: -1, y: -1 };
+/** The same for the press that put the overlay away, as long as that lasts. */
+let hiddenAt: { x: number; y: number } | null = null;
+
+/** A hand on the mouse is never quite still, which must not bring the overlay straight back. */
+export const trembles = (e: { screenX: number; screenY: number }) =>
+    !!hiddenAt && Math.hypot(e.screenX - hiddenAt.x, e.screenY - hiddenAt.y) < 12;
+
+/** Whether it can be seen; the player also puts it away when the pointer is idle. */
+function overlayShown() {
+    const idles = 'idle' in root.dataset && !!document.querySelector('.app.video');
+
+    return !usingKeys() && !idles;
+}
+
 /** Put off the return to the remote-control layout. */
 const stay = () => {
     clearTimeout(leaving);
@@ -57,6 +78,7 @@ const stay = () => {
 };
 
 const awake = () => {
+    hiddenAt = null;
     delete root.dataset.idle;
     clearTimeout(idle);
 
@@ -72,6 +94,10 @@ const awake = () => {
  * it.
  */
 export function pointerMoved(e: MouseEvent) {
+    if (trembles(e)) {
+        return false;
+    }
+
     const moved =
         last.x >= 0 && (Math.abs(e.screenX - last.x) > 1 || Math.abs(e.screenY - last.y) > 1);
 
@@ -103,6 +129,8 @@ export function watchInput() {
 
     const down = (e: PointerEvent) => {
         kind(e);
+        shownAtPress = overlayShown();
+        pressAt = { x: e.screenX, y: e.screenY };
         pressed = true;
         set('pointer');
         awake();
@@ -136,3 +164,9 @@ export const showOverlay = () => {
     set('pointer');
     awake();
 };
+
+/** Puts it away until the pointer is really moved, or pressed again. */
+export function hideOverlay() {
+    set('keys');
+    hiddenAt = pressAt;
+}
