@@ -7,14 +7,15 @@ import { unit } from '../../lib/unit';
 import { player } from '../../player/Player';
 import { usePlayer } from '../../player/usePlayer';
 import { useGlide } from './useGlide';
+import { useSeekScroll } from './useSeekScroll';
 
 /** A press this close to the thumb takes hold of it, in pixels of the original. */
 const REACH = 24;
 
 /**
  * Where the film or song is. A press on the bar goes there; the thumb and the time above it can be
- * dragged. Playback only follows once it is let go, because every jump may have to be converted
- * first.
+ * dragged, or moved with two fingers on a touchpad. Playback only follows once it is let go,
+ * because every jump may have to be converted first.
  */
 export function SeekBar({ onHold }: { onHold?: (held: boolean) => void }) {
     const s = usePlayer();
@@ -23,6 +24,8 @@ export function SeekBar({ onHold }: { onHold?: (held: boolean) => void }) {
     const [aim, setAim] = useState<number | null>(null);
     /** How far beside the middle of the thumb it was taken hold of. */
     const grip = useRef(0);
+    /** It is moved by a press, not by a touchpad. */
+    const pressed = useRef(false);
 
     const now = s.duration ? clamp(s.time / s.duration, 0, 1) : 0;
     const at = aim ?? now;
@@ -36,6 +39,45 @@ export function SeekBar({ onHold }: { onHold?: (held: boolean) => void }) {
         return clamp((x - left) / width, 0, 1);
     };
 
+    const hold = (to: number) => {
+        stopGlide();
+        setAim(to);
+        onHold?.(true);
+    };
+
+    const letGo = () => {
+        pressed.current = false;
+        setAim(null);
+        onHold?.(false);
+    };
+
+    /** Taking hold of the thumb without moving it changes nothing. */
+    const seek = () => {
+        if (aim !== null && aim !== now) {
+            player.seek(aim * s.duration);
+            tick();
+        }
+
+        letGo();
+    };
+
+    const stopScroll = useSeekScroll(bar, {
+        onBegin: () => {
+            if (pressed.current || !s.duration) {
+                return false;
+            }
+
+            hold(now);
+
+            return true;
+        },
+        onMove: (by) => {
+            const { width } = bar.current!.getBoundingClientRect();
+            setAim((from) => clamp((from ?? now) + by / width, 0, 1));
+        },
+        onEnd: seek,
+    });
+
     const onPointerDown = (e: React.PointerEvent) => {
         if (e.button !== 0 || !e.isPrimary || !s.duration) {
             return;
@@ -46,37 +88,30 @@ export function SeekBar({ onHold }: { onHold?: (held: boolean) => void }) {
         const onBubble = !!(e.target as Element).closest('.bubble');
         const holds = onBubble || Math.abs(beside) < REACH * unit();
 
-        stopGlide();
+        stopScroll();
+        pressed.current = true;
         grip.current = holds ? beside : 0;
         bar.current!.setPointerCapture(e.pointerId);
-        setAim(aimAt(e.clientX - grip.current));
-        onHold?.(true);
+        hold(aimAt(e.clientX - grip.current));
         tick();
     };
 
     const onPointerMove = (e: React.PointerEvent) => {
-        if (aim !== null) {
+        if (pressed.current) {
             setAim(aimAt(e.clientX - grip.current));
         }
     };
 
-    const letGo = () => {
-        setAim(null);
-        onHold?.(false);
+    const onPointerUp = () => {
+        if (pressed.current) {
+            seek();
+        }
     };
 
-    const onPointerUp = () => {
-        if (aim === null) {
-            return;
+    const onPointerCancel = () => {
+        if (pressed.current) {
+            letGo();
         }
-
-        // Taking hold of the thumb without moving it changes nothing.
-        if (aim !== now) {
-            player.seek(aim * s.duration);
-            tick();
-        }
-
-        letGo();
     };
 
     // A finger that rests on the thumb is not asking for the details.
@@ -98,7 +133,7 @@ export function SeekBar({ onHold }: { onHold?: (held: boolean) => void }) {
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
-            onPointerCancel={letGo}
+            onPointerCancel={onPointerCancel}
             onContextMenu={onContextMenu}
         >
             <span className="seek-glow" />

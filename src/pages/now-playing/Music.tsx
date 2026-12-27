@@ -192,7 +192,7 @@ export function Music({ item }: { item: Item }) {
             </div>
             {seekBar && (
                 <div className="np-seek">
-                    <SeekBar />
+                    <SeekBar onHold={() => wakeNow.current()} />
                 </div>
             )}
         </div>
