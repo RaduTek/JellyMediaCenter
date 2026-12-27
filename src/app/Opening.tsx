@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { getSession } from '../api/session';
 import { endLaunch, holdEntrance, releaseEntrance } from '../lib/entrance';
 import { still } from '../lib/motion';
+import { onboardingPage } from '../lib/onboarding';
 import { decoded } from '../lib/preload';
 import { useRoute } from '../lib/router';
 import { loadIntro, playIntro } from '../lib/sound';
@@ -30,10 +32,15 @@ function firstPhase(route: string[]): Phase {
         return 'done';
     }
 
+    if (!getSession()) {
+        // The welcome page has an opening of its own.
+        return onboardingPage(route) === 'welcome' ? 'done' : 'fade';
+    }
+
     return route.length === 0 ? 'loading' : 'fade';
 }
 
-/** What the app opens with: the intro on the start menu, a fade from black on any other page. */
+/** What the app opens with: the intro on the start menu, a fade from black on other pages. */
 export function Opening() {
     const route = useRoute();
     const [phase, setPhase] = useState(() => firstPhase(route));

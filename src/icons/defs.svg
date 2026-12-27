@@ -118,5 +118,25 @@
             <stop offset="0" stop-color="#fff" stop-opacity=".7" />
             <stop offset="1" stop-color="#fff" stop-opacity=".12" />
         </linearGradient>
+        <radialGradient id="setupBall" cx=".5" cy="1" r="1">
+            <stop offset="0" stop-color="#a2dbff" />
+            <stop offset=".16" stop-color="#7fb9f0" />
+            <stop offset=".36" stop-color="#3b6bb5" />
+            <stop offset=".56" stop-color="#1b3468" />
+            <stop offset=".76" stop-color="#0b1426" />
+            <stop offset="1" stop-color="#0a0e18" />
+        </radialGradient>
+        <linearGradient id="setupGloss" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8b93a6" stop-opacity=".8" />
+            <stop offset="1" stop-color="#4a5163" stop-opacity=".35" />
+        </linearGradient>
+        <linearGradient id="setupGlyph" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="200">
+            <stop offset="0" stop-color="#c4e6fb" />
+            <stop offset=".6" stop-color="#a9dafa" />
+            <stop offset="1" stop-color="#7db4de" />
+        </linearGradient>
+        <filter id="setupLift" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000b20" flood-opacity=".7" />
+        </filter>
     </defs>
 </svg>

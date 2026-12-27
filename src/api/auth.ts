@@ -1,5 +1,7 @@
+import { wait } from '../lib/wait';
 import { api, ApiError, request } from './client';
 import { setSession } from './session';
+import { Session } from './types';
 
 interface AuthResult {
     AccessToken: string;
@@ -66,15 +68,15 @@ export async function findServer(input: string): Promise<{ server: string; name:
     );
 }
 
-const finish = (server: string, serverName: string, r: AuthResult) =>
-    setSession({
-        server,
-        serverName,
-        userId: r.User.Id,
-        userName: r.User.Name,
-        token: r.AccessToken,
-    });
+const sessionOf = (server: string, serverName: string, r: AuthResult): Session => ({
+    server,
+    serverName,
+    userId: r.User.Id,
+    userName: r.User.Name,
+    token: r.AccessToken,
+});
 
+/** The session is not in use until it is given to setSession. */
 export async function signIn(server: string, name: string, Username: string, Pw: string) {
     try {
         const result = await request<AuthResult>(server, undefined, '/Users/AuthenticateByName', {
@@ -82,7 +84,7 @@ export async function signIn(server: string, name: string, Username: string, Pw:
             body: { Username, Pw },
         });
 
-        finish(server, name, result);
+        return sessionOf(server, name, result);
     } catch (e) {
         if (e instanceof ApiError && e.status === 401) {
             throw new Error('That user name or password is not right.');
@@ -92,20 +94,14 @@ export async function signIn(server: string, name: string, Username: string, Pw:
     }
 }
 
-/** Quick Connect: shows a code, resolves once it was approved on another device. */
-export async function quickConnect(
-    server: string,
-    name: string,
-    onCode: (c: string) => void,
-    signal: AbortSignal,
-) {
-    let start: { Secret: string; Code: string };
-
+async function newCode(server: string, signal: AbortSignal) {
     try {
-        start = await request(server, undefined, '/QuickConnect/Initiate', {
-            method: 'POST',
-            signal,
-        });
+        return await request<{ Secret: string; Code: string }>(
+            server,
+            undefined,
+            '/QuickConnect/Initiate',
+            { method: 'POST', signal },
+        );
     } catch (e) {
         if (e instanceof ApiError) {
             throw new Error('Quick Connect is turned off on this server.');
@@ -113,39 +109,72 @@ export async function quickConnect(
 
         throw e;
     }
+}
 
-    onCode(start.Code);
-
-    while (!signal.aborted) {
-        await new Promise((r) => setTimeout(r, 3000));
-
-        if (signal.aborted) {
-            return;
-        }
-
-        const state = await request<{ Authenticated: boolean }>(
+/** Whether a code was approved, or is no longer known to the server. */
+async function stateOf(secret: string, server: string, signal: AbortSignal) {
+    try {
+        const { Authenticated } = await request<{ Authenticated: boolean }>(
             server,
             undefined,
             '/QuickConnect/Connect',
-            {
-                query: { secret: start.Secret },
-                signal,
-            },
+            { query: { secret }, signal },
         );
 
-        if (state.Authenticated) {
-            const result = await request<AuthResult>(
-                server,
-                undefined,
-                '/Users/AuthenticateWithQuickConnect',
-                { method: 'POST', body: { Secret: start.Secret } },
-            );
+        return Authenticated ? 'approved' : 'waiting';
+    } catch (e) {
+        if (e instanceof ApiError && e.status === 404) {
+            return 'expired';
+        }
 
-            finish(server, name, result);
+        if (e instanceof ApiError || signal.aborted) {
+            throw e;
+        }
 
-            return;
+        // The network was gone for a moment, as on a phone that was asleep.
+        return 'waiting';
+    }
+}
+
+/** How often the server is asked about a code, in milliseconds. */
+const POLL = 3000;
+
+/**
+ * Quick Connect: tells a code, and resolves to a session once it was approved on another device. A
+ * code that expires is followed by another one. Rejects when "signal" is aborted.
+ */
+export async function quickConnect(
+    server: string,
+    name: string,
+    onCode: (code: string) => void,
+    signal: AbortSignal,
+) {
+    let { Secret, Code } = await newCode(server, signal);
+    onCode(Code);
+
+    while (true) {
+        await wait(POLL);
+        signal.throwIfAborted();
+        const state = await stateOf(Secret, server, signal);
+
+        if (state === 'approved') {
+            break;
+        }
+
+        if (state === 'expired') {
+            ({ Secret, Code } = await newCode(server, signal));
+            onCode(Code);
         }
     }
+
+    const result = await request<AuthResult>(
+        server,
+        undefined,
+        '/Users/AuthenticateWithQuickConnect',
+        { method: 'POST', body: { Secret }, signal },
+    );
+
+    return sessionOf(server, name, result);
 }
 
 export async function signOut() {

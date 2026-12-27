@@ -1,0 +1,194 @@
+/* After the original's FR.WelcomeScreen.mcml. It opens from black. */
+.welcome {
+    animation: none;
+}
+.welcome::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+}
+.welcome[data-phase='loading']::after {
+    opacity: 1;
+}
+.welcome[data-phase='launching']::after {
+    animation: appear 1s linear reverse both;
+}
+.welcome-launch,
+.welcome-carousel {
+    position: absolute;
+    inset: 0;
+}
+.welcome-launch {
+    pointer-events: none;
+}
+.welcome-launch img,
+.welcome-track img,
+.welcome-view {
+    position: absolute;
+    left: calc(50% - 286 * var(--u));
+    width: calc(572 * var(--u));
+    height: calc(450 * var(--u));
+    max-width: none;
+}
+.welcome-launch img {
+    top: calc(159 * var(--u));
+    opacity: 0;
+}
+/* The part it covers: the pictures and the words below them, but not the button. */
+.welcome-carousel {
+    bottom: calc(108 * var(--u));
+    touch-action: none;
+    /* The middle of the pictures and the arrows, which is what it shrinks towards. */
+    transform-origin: 50% calc(357 * var(--u));
+    transition: scale 0.3s linear;
+}
+.welcome-carousel.left {
+    scale: 0.7;
+}
+.welcome-track {
+    position: absolute;
+    inset: 0;
+    transition: translate 0.3s linear;
+}
+.welcome-track[data-dragged] {
+    transition: none;
+}
+.welcome-track img,
+.welcome-view {
+    top: calc(115 * var(--u));
+}
+.welcome-track img {
+    scale: 0.7;
+    opacity: 0.4;
+    cursor: pointer;
+    transition:
+        transform 0.3s linear,
+        scale 0.2s cubic-bezier(0.4, 0, 1, 1),
+        opacity 0.2s linear;
+}
+html[data-input='pointer'] .welcome-track img:hover {
+    opacity: 0.85;
+}
+.welcome-carousel:not(.left) .welcome-track img[data-current] {
+    z-index: 1;
+    scale: 1;
+    opacity: 1;
+}
+.welcome-view {
+    z-index: 1;
+}
+.welcome-words h1,
+.welcome-words p,
+.welcome-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    text-align: center;
+}
+.welcome-words h1 {
+    top: calc(505 * var(--u));
+    font-size: calc(46.7 * var(--u));
+    line-height: 1.33;
+    white-space: nowrap;
+    color: #f2f2f2;
+    animation: appear 0.3s 0.2s linear backwards;
+}
+.welcome-words p,
+.welcome-hint {
+    top: calc(590 * var(--u));
+    max-width: calc(650 * var(--u));
+    margin: 0 auto;
+    font-size: calc(24 * var(--u));
+    font-weight: 400;
+    line-height: 1.33;
+    color: #97d9ff;
+}
+.welcome-words p {
+    animation: appear 0.2s 0.3s linear backwards;
+}
+.welcome-turn {
+    position: absolute;
+    z-index: 1;
+    top: calc(555 * var(--u));
+    width: calc(45 * var(--u));
+    height: calc(45 * var(--u));
+    padding: calc(9 * var(--u)) calc(11.5 * var(--u));
+    color: #97d9ff;
+    opacity: 0.8;
+}
+.welcome-turn:hover {
+    color: #f2f2f2;
+    opacity: 1;
+}
+.welcome-turn:nth-last-child(2) {
+    left: calc(50 * var(--u));
+}
+.welcome-turn:last-child {
+    right: calc(50 * var(--u));
+}
+.welcome-turn svg {
+    width: 100%;
+    height: 100%;
+}
+.welcome-carousel.left .welcome-turn {
+    visibility: hidden;
+}
+.welcome-continue {
+    position: absolute;
+    left: calc(50% - 100 * var(--u));
+    top: calc(673 * var(--u));
+    width: calc(200 * var(--u));
+    height: calc(45 * var(--u));
+    font-size: calc(24 * var(--u));
+    animation: appear 0.3s 0.3s linear backwards;
+}
+.welcome-hint {
+    opacity: 0;
+    transition: opacity 0.2s linear;
+}
+.welcome-continue:focus + .welcome-hint {
+    opacity: 1;
+}
+
+/* The carousel is there from the start, for the keys, but not seen before the pictures landed. */
+.welcome:is([data-phase='loading'], [data-phase='launching'])
+    :is(.welcome-carousel, .welcome-continue) {
+    opacity: 0;
+    pointer-events: none;
+}
+.welcome:is([data-phase='loading'], [data-phase='launching'])
+    :is(.welcome-words *, .welcome-continue) {
+    animation: none;
+}
+.welcome[data-phase='arriving'] .welcome-words h1 {
+    animation-delay: 0s;
+}
+.welcome[data-phase='arriving'] .welcome-words p {
+    animation-delay: 0.1s;
+}
+.welcome[data-phase='arriving'] :is(.welcome-continue, .welcome-turn) {
+    animation: appear 0.3s 0.3s linear backwards;
+}
+
+/* A phone held upright: the measures of the original would be too small to read. */
+@media (max-width: 599px) and (orientation: portrait) {
+    .welcome {
+        --u: calc(100vw / 760);
+    }
+    .welcome-turn:nth-last-child(2) {
+        left: calc(8 * var(--u));
+    }
+    .welcome-turn:last-child {
+        right: calc(8 * var(--u));
+    }
+    .welcome-continue {
+        top: calc(680 * var(--u));
+        width: calc(300 * var(--u));
+        height: calc(72 * var(--u));
+        left: calc(50% - 150 * var(--u));
+        font-size: calc(30 * var(--u));
+    }
+}

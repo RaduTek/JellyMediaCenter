@@ -1,0 +1,241 @@
+/*
+ * After the original's first run pages: FR.Common.xml and FR.Background.xml, with the measures of
+ * their styles in CommonStyles.xml. They are 1024 wide, in the middle of a wider screen.
+ */
+/* The banners are darkest where they meet the page. They grow with the space around the layout. */
+.wizard {
+    --banner: calc(50% - 272 * var(--u));
+    font-weight: 600;
+}
+.wizard::before,
+.wizard::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: var(--banner);
+}
+.wizard::before {
+    top: 0;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.38));
+}
+.wizard::after {
+    bottom: 0;
+    background: linear-gradient(rgb(0 0 0 / 0.38), transparent);
+}
+.wizard-stage {
+    position: absolute;
+    z-index: 1;
+    left: calc(50% - 512 * var(--u));
+    top: calc(50% - 384 * var(--u));
+    width: calc(1024 * var(--u));
+    height: calc(768 * var(--u));
+}
+/* FIRSTRUN.BG.SPOTLIGHT */
+.wizard-stage::before {
+    content: '';
+    position: absolute;
+    left: calc(-327 * var(--u));
+    top: calc(108 * var(--u));
+    width: calc(654 * var(--u));
+    height: calc(662 * var(--u));
+    background: radial-gradient(
+        closest-side,
+        rgb(255 255 255 / 0.33),
+        rgb(255 255 255 / 0.31) 18%,
+        rgb(255 255 255 / 0.21) 37%,
+        rgb(255 255 255 / 0.11) 55%,
+        rgb(255 255 255 / 0.04) 73%,
+        transparent
+    );
+}
+.wizard h1 {
+    position: absolute;
+    left: calc(73 * var(--u));
+    top: calc(51 * var(--u));
+    font-size: calc(40 * var(--u));
+    font-weight: 600;
+    line-height: 1.33;
+    white-space: nowrap;
+    color: #f2f2f2;
+}
+.wizard-logo {
+    position: absolute;
+    right: calc(37 * var(--u));
+    top: calc(62 * var(--u));
+    display: flex;
+    align-items: center;
+    gap: calc(4 * var(--u));
+    font-size: calc(22 * var(--u));
+    font-weight: 400;
+    white-space: nowrap;
+    color: #f2f2f2;
+}
+.wizard-logo b {
+    font-weight: 600;
+}
+.wizard-logo svg {
+    width: calc(36 * var(--u));
+    height: calc(36 * var(--u));
+}
+/* Only the page changes from step to step, while its frame stays. */
+.wizard-page {
+    --from: 40;
+    position: absolute;
+    inset: 0;
+    animation: wizard-in 0.25s ease-out backwards;
+}
+.wizard.returned .wizard-page {
+    --from: -40;
+}
+@keyframes wizard-in {
+    from {
+        opacity: 0;
+        translate: calc(var(--from) * var(--u)) 0;
+    }
+}
+/* FIRSTRUN.BIG1 and its brothers. */
+.wizard-step {
+    position: absolute;
+    left: calc(649 * var(--u));
+    top: calc(144 * var(--u));
+    width: calc(304 * var(--u));
+    text-align: center;
+    font-size: calc(286 * var(--u));
+    font-weight: 600;
+    line-height: calc(305 * var(--u));
+    color: rgb(200 225 250 / 0.15);
+}
+.wizard h2 {
+    position: absolute;
+    left: calc(73 * var(--u));
+    top: calc(139 * var(--u));
+    width: calc(877 * var(--u));
+    font-size: calc(34.7 * var(--u));
+    font-weight: 600;
+    line-height: 1.33;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #f2f2f2;
+}
+.wizard-content {
+    position: absolute;
+    left: calc(73 * var(--u));
+    top: calc(204 * var(--u));
+    width: calc(877 * var(--u));
+    font-size: calc(26.7 * var(--u));
+    line-height: 1.33;
+    color: #97d9ff;
+}
+.wizard-content :is(p, label) {
+    display: block;
+    font-weight: 600;
+}
+.wizard-content input {
+    display: block;
+    width: calc(500 * var(--u));
+    height: calc(44 * var(--u));
+    margin: calc(12 * var(--u)) 0 calc(20 * var(--u));
+    padding: 0 calc(12 * var(--u));
+    border: 0;
+    border-radius: calc(3 * var(--u));
+    background: rgb(200 215 232 / 0.5);
+    box-shadow: inset 0 calc(1.5 * var(--u)) calc(3 * var(--u)) rgb(0 0 0 / 0.45);
+    font-size: calc(26 * var(--u));
+    color: #0a1a30;
+    user-select: text;
+}
+.wizard-content input:focus {
+    background: #f1f1f1;
+    color: #000;
+}
+.wizard-content .wizard-example {
+    font-size: calc(21.3 * var(--u));
+}
+.wizard-content .wizard-message {
+    margin-top: calc(28 * var(--u));
+    color: #f2f2f2;
+}
+.wizard-code {
+    display: block;
+    /* Keeps its place until the code has come. */
+    min-height: calc(75 * var(--u));
+    margin: calc(28 * var(--u)) 0;
+    font-size: calc(56 * var(--u));
+    line-height: calc(75 * var(--u));
+    letter-spacing: calc(4 * var(--u));
+    color: #f2f2f2;
+    user-select: text;
+}
+.wizard nav {
+    position: absolute;
+    left: calc(73 * var(--u));
+    right: calc(74 * var(--u));
+    top: calc(713 * var(--u));
+    display: flex;
+    justify-content: flex-end;
+    gap: calc(20 * var(--u));
+}
+.wizard nav .btn {
+    width: calc(166 * var(--u));
+    height: calc(32 * var(--u));
+    font-size: calc(21.3 * var(--u));
+}
+/* Another way to go on, apart from the others. */
+.wizard nav .btn.other {
+    width: calc(220 * var(--u));
+    margin-right: auto;
+}
+
+/* A phone held upright: larger, and at the top, where the keyboard does not cover it. */
+@media (max-width: 599px) and (orientation: portrait) {
+    .wizard {
+        --u: calc(100vw / 600);
+        --banner: calc(112 * var(--u));
+    }
+    .wizard::after {
+        top: calc(610 * var(--u));
+        height: auto;
+    }
+    .wizard-stage {
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+    .wizard :is(h1, h2),
+    .wizard-content {
+        left: calc(36 * var(--u));
+        width: calc(528 * var(--u));
+    }
+    .wizard-logo {
+        right: calc(36 * var(--u));
+    }
+    /* There is no room for the name beside the title. */
+    .wizard-logo span {
+        display: none;
+    }
+    .wizard-step {
+        left: auto;
+        right: 0;
+    }
+    .wizard-content input {
+        width: 100%;
+        height: calc(56 * var(--u));
+    }
+    .wizard nav {
+        left: calc(36 * var(--u));
+        right: calc(36 * var(--u));
+        top: calc(640 * var(--u));
+        flex-wrap: wrap;
+        gap: calc(16 * var(--u));
+    }
+    .wizard nav .btn {
+        flex: 1;
+        height: calc(64 * var(--u));
+        font-size: calc(26 * var(--u));
+    }
+    .wizard nav .btn.other {
+        flex-basis: 100%;
+    }
+}

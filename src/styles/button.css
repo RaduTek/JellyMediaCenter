@@ -85,6 +85,15 @@
     stroke: #e8eaee;
     stroke-width: 3.6;
 }
+/* On the pages for setting up, a faint frame shows where the buttons are: COMMON.BUTTON.FIRSTRUN. */
+.btn.framed {
+    padding-block: 0 0.1em;
+    text-align: center;
+}
+.btn.framed:not(:focus) {
+    border-radius: calc(4 * var(--u));
+    box-shadow: inset 0 0 0 calc(2 * var(--u)) rgb(255 255 255 / 0.13);
+}
 /* A small square button with a sign on it, 50 x 51. */
 .glass-key {
     position: relative;

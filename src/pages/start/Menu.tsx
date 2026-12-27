@@ -4,7 +4,7 @@ import { Orb, START, TileGlass } from '../../icons';
 import { DIRS } from '../../input/focus';
 import { gestures } from '../../input/gestures';
 import { Glide } from '../../input/glide';
-import { isLaunching, useEntranceHeld } from '../../lib/entrance';
+import { takeLaunch, useEntranceHeld } from '../../lib/entrance';
 import { lerp } from '../../lib/math';
 import { still } from '../../lib/motion';
 import { sound } from '../../lib/sound';
@@ -259,7 +259,7 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
     /**
      * On entering, the contents zoom out into place around the top left corner of the frame: titles
      * stand on it, the strip hangs from it. The frame itself only fades in with the screen.
-     * At the end of the intro it is the longer animation of launch.ts instead.
+     * At the end of the intro and after signing in it is the longer animation of launch.ts instead.
      * Animates "scale", which adds to the transforms written by paint() and wrap().
      */
     useLayoutEffect(() => {
@@ -267,7 +267,7 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
             return;
         }
 
-        if (isLaunching()) {
+        if (takeLaunch()) {
             const row = glide.rows.stop;
             const { strip, rest } = launchMenu(root.current!, row);
             launching.current = { row, strip };

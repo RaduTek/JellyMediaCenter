@@ -136,6 +136,9 @@ html[data-aspect='full'] .overlay {
     opacity: 1;
     filter: none;
 }
+.overlay.top .ball:disabled {
+    filter: grayscale(1);
+}
 .tkey {
     position: relative;
     width: calc(38 * var(--k));

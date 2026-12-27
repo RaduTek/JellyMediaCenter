@@ -1,0 +1,82 @@
+/* After the original's FR.ChooseSetup.mcml. */
+.setup h1 {
+    position: absolute;
+    top: calc(70 * var(--u));
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: calc(60 * var(--u));
+    line-height: 1.33;
+    color: #97d9ff;
+}
+.setup-choices {
+    position: absolute;
+    top: calc(195 * var(--u));
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+}
+.setup-choice {
+    position: relative;
+    width: calc(242 * var(--u));
+}
+/* The selected one makes room for itself. */
+.setup-choice:focus-within {
+    margin: 0 calc(50 * var(--u));
+}
+.setup-choice button {
+    display: block;
+    width: 100%;
+    height: calc(242 * var(--u));
+    border-radius: 50%;
+    opacity: 0.5;
+    scale: 0.55;
+    transition: scale 0.1s cubic-bezier(0, 0, 0.4, 1);
+}
+.setup-choice button:focus {
+    opacity: 1;
+    scale: 1;
+}
+.setup-choice h2,
+.setup-choice p {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    text-align: center;
+    font-weight: 600;
+    line-height: 1.33;
+}
+.setup-choice h2 {
+    top: calc(192 * var(--u));
+    font-size: calc(24 * var(--u));
+    white-space: nowrap;
+    color: #97d9ff;
+    opacity: 0.5;
+}
+.setup-choice:focus-within h2 {
+    top: calc(248 * var(--u));
+    font-size: calc(44 * var(--u));
+    color: #f2f2f2;
+    opacity: 1;
+}
+.setup-choice p {
+    top: calc(317 * var(--u));
+    width: calc(525 * var(--u));
+    font-size: calc(21.3 * var(--u));
+    color: #f2f2f2;
+    visibility: hidden;
+}
+.setup-choice:focus-within p {
+    visibility: visible;
+}
+
+/* A phone held upright: the measures of the original would be too small to read. */
+@media (max-width: 599px) and (orientation: portrait) {
+    .setup {
+        --u: calc(100vw / 640);
+    }
+    .setup-choice p {
+        width: calc(370 * var(--u));
+    }
+}

@@ -1,24 +1,17 @@
 import { useEffect, useRef } from 'react';
-import { BackBall, Orb, PauseBall, PlayBall, TRANSPORT } from '../../icons';
+import { PauseBall, PlayBall, TRANSPORT } from '../../icons';
 import { watchControls } from '../../lib/controls';
 import { useFlag } from '../../lib/flag';
-import {
-    canFullscreen,
-    hideFullscreenButton,
-    toggleFullscreen,
-    useFullscreen,
-} from '../../lib/fullscreen';
 import { useInfo } from '../../lib/info';
-import { back, home } from '../../lib/router';
 import { useSelection } from '../../lib/selection';
 import { player } from '../../player/Player';
 import { isPlayable, playOrPause } from '../../player/actions';
 import { usePlayer } from '../../player/usePlayer';
 import { builtInVolume } from '../../player/volume';
+import { FullScreenKey } from './FullScreenKey';
+import { keepFocus } from './keepFocus';
+import { TopBalls } from './TopBalls';
 import { VolumeKey } from './VolumeKey';
-
-/** Clicking a control must not take the selection away from the screen underneath. */
-const keepFocus = (e: React.MouseEvent) => e.preventDefault();
 
 /**
  * The mouse and touch controls, identical on every screen: back and Start in the top left, full
@@ -29,10 +22,7 @@ export function Overlay() {
     const s = usePlayer();
     const selection = useSelection();
     const info = useInfo();
-    const fullscreen = useFullscreen();
     const volume = useFlag(builtInVolume);
-    const hideButton = useFlag(hideFullscreenButton);
-    const hasWindowKey = canFullscreen && !(fullscreen && hideButton);
     const active = !!s.item;
     const playing = active && !s.paused;
     const bar = useRef<HTMLDivElement>(null);
@@ -58,36 +48,8 @@ export function Overlay() {
 
     return (
         <>
-            <div className="overlay top" onMouseDown={keepFocus}>
-                <button
-                    className="ball small"
-                    aria-label="Back"
-                    title="Back"
-                    tabIndex={-1}
-                    onClick={back}
-                >
-                    <BackBall />
-                </button>
-                <button
-                    className="ball"
-                    aria-label="Start"
-                    title="Start"
-                    tabIndex={-1}
-                    onClick={home}
-                >
-                    <Orb />
-                </button>
-            </div>
-            {hasWindowKey && (
-                <div className="overlay window" onMouseDown={keepFocus}>
-                    {key(
-                        fullscreen ? 'Leave full screen' : 'Full screen',
-                        fullscreen ? 'restore' : 'maximize',
-                        toggleFullscreen,
-                        true,
-                    )}
-                </div>
-            )}
+            <TopBalls />
+            <FullScreenKey />
             <div className="overlay bottom" ref={bar} onMouseDown={keepFocus}>
                 {/* Stands where the original has recording and channels, which need live TV. */}
                 <div>{key('Details', 'info', info ?? undefined)}</div>

@@ -39,5 +39,8 @@
 @import '../pages/now-playing/details.css';
 @import '../pages/now-playing/watching.css';
 @import '../pages/queue/queue.css';
-@import '../pages/login/login.css';
+@import '../app/onboarding.css';
+@import '../pages/welcome/welcome.css';
+@import '../pages/setup/setup.css';
+@import '../pages/connect/connect.css';
 @import './reduced-motion.css';

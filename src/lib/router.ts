@@ -87,6 +87,28 @@ export function back() {
     }
 }
 
+/** Leaves several pages at once, or opens another one when they were not opened from here. */
+export function backBy(steps: number, ...otherwise: string[]) {
+    if (depth < steps) {
+        swap(...otherwise);
+
+        return;
+    }
+
+    returned = true;
+    depth -= steps;
+    history.go(-steps);
+}
+
+/** Be on the start menu at once, with nothing to go back to. */
+export function restart() {
+    returned = false;
+    depth = 0;
+    route = [];
+    listeners.forEach((l) => l());
+    swap();
+}
+
 /** Whether the current page was returned to, rather than opened. */
 export const cameBack = () => returned;
 

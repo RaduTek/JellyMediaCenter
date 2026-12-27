@@ -8,13 +8,14 @@ import { Decks } from '../components/slide-deck/Decks';
 import { VolumePanel } from '../components/volume-panel/VolumePanel';
 import { Defs } from '../icons';
 import { musicBackground } from '../lib/musicBackground';
-import { baseOf, isDeck, useRoute } from '../lib/router';
+import { isOnboarding, welcomed } from '../lib/onboarding';
+import { baseOf, isDeck, restart, useRoute } from '../lib/router';
 import { useSession } from '../lib/useSession';
-import { Login } from '../pages/login/Login';
 import { player } from '../player/Player';
 import { usePlayer } from '../player/usePlayer';
 import { Backdrop } from './Backdrop';
 import { Film } from './Film';
+import { Onboarding } from './Onboarding';
 import { Screen } from './Screen';
 import { useGlobalInput } from './useGlobalInput';
 import { useReturnFocus } from './useReturnFocus';
@@ -29,18 +30,24 @@ export function App() {
     useReturnFocus(!!session && isDeck(route));
 
     useEffect(() => {
-        if (!session) {
+        if (session) {
+            welcomed.set(true);
+        } else {
             void player.stop();
         }
     }, [session]);
 
+    // The browser can still go back to the pages that led here.
+    const outdated = !!session && isOnboarding(route);
+
+    useEffect(() => {
+        if (outdated) {
+            restart();
+        }
+    }, [outdated]);
+
     if (!session) {
-        return (
-            <div className="app">
-                <Backdrop />
-                <Login />
-            </div>
-        );
+        return <Onboarding />;
     }
 
     const deck = isDeck(route);

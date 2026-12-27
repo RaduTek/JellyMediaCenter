@@ -1,0 +1,18 @@
+/* The dark hall behind the welcome page and the choice that follows it. */
+.onboarding-floor {
+    position: absolute;
+    inset: 0;
+    background: url('/wmc/welcome.floor.webp') center / 100% 100%;
+}
+/* The original's 768 high layout, centred when the screen is taller than that. */
+.onboarding-stage {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(50% - 384 * var(--u));
+    height: calc(768 * var(--u));
+}
+/* These pages are dark at the top already, so the controls need no glow behind them. */
+.onboarding .overlay::before {
+    display: none;
+}

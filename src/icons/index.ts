@@ -27,6 +27,8 @@ import PlayerMuted from './svg/player/muted.svg?react';
 import PlayerNote from './svg/player/note.svg?react';
 import PlayerPause from './svg/player/pause.svg?react';
 import PlayerPlay from './svg/player/play.svg?react';
+import SetupConnect from './svg/setup/connect.svg?react';
+import SetupDemo from './svg/setup/demo.svg?react';
 import SpinnerMinus from './svg/spinner/minus.svg?react';
 import SpinnerPlus from './svg/spinner/plus.svg?react';
 import StartDisc from './svg/start/disc.svg?react';
@@ -112,6 +114,9 @@ export const TRANSPORT = {
     sound: TransportSound,
     stop: TransportStop,
 } as const;
+
+/** The large glass balls one chooses from when nobody is signed in. */
+export const SETUP = { connect: SetupConnect, demo: SetupDemo } as const;
 
 /** Buttons that change a value in the settings. */
 export const SPINNER = { minus: SpinnerMinus, plus: SpinnerPlus } as const;

@@ -22,6 +22,12 @@ Its icon is the Start orb.
 `.github/workflows/pages.yml` builds and publishes every push to `main`. Turn it on once under
 Settings > Pages > Source: **GitHub Actions**. Pages are always served over https, so the Jellyfin server has to be too.
 
+## First run
+
+The first time the app opens it shows the welcome page of Windows Media Center, a carousel about what it can do, with the layout and keyframes of the original (`FR.WelcomeScreen.mcml`). "Continue" leads to a choice between connecting to Jellyfin and a demo mode, which is not available yet. Connecting asks for the address of the server and then shows a Quick Connect code; "Sign In Manually" asks for a user name and password instead. Once signed in, the start menu comes in as it does at the end of the intro.
+After signing out, the app opens on that choice, not on the carousel.
+With a mouse or touch, Back and Start are shown in grey on all of these pages, because there is nowhere for them to lead yet; the full screen button works as everywhere else.
+
 ## Connecting to Jellyfin
 
 - **CORS**: Jellyfin allows every origin by default. If you restricted "CORS hosts" under
@@ -85,14 +91,14 @@ A browser may keep some of these to itself in a normal tab, Ctrl+Shift+T above a
 
 One component per file, with its stylesheet beside it.
 
-- `app/` the shell: which page is shown, keys and pointer behaviour shared by all of them, the moving backdrop, the `Waves` that replace it behind the song list, the `Film` going on behind the start menu, `FullScreenNotice` (what phones are asked before anything else) and the `Opening` (the intro on the start menu, a fade from black on other pages)
-- `pages/` a folder per screen, with the parts only it uses: `start`, `library` (also folders, search and continue watching), `series`, `photo`, `now-playing` (`Watching` for video, with its `SeekBar` and `Details`, and `Music`, which can show the seek bar too), `login`, `settings` (`parts.ts` lists its pages), `queue` (the song list behind the music player, with its pages to edit and save it)
+- `app/` the shell: which page is shown, keys and pointer behaviour shared by all of them, the moving backdrop, the `Waves` that replace it behind the song list, the `Film` going on behind the start menu, `FullScreenNotice` (what phones are asked before anything else) and the `Opening` (the intro on the start menu, a fade from black on other pages). `Onboarding` takes the place of all pages while nobody is signed in
+- `pages/` a folder per screen, with the parts only it uses: `start`, `library` (also folders, search and continue watching), `series`, `photo`, `now-playing` (`Watching` for video, with its `SeekBar` and `Details`, and `Music`, which can show the seek bar too), `welcome` (the carousel of the first run), `setup` (connect or demo), `connect` (the steps of signing in, on `WizardPage`), `settings` (`parts.ts` lists its pages), `queue` (the song list behind the music player, with its pages to edit and save it)
 - `components/` what several screens share: `gallery` (`fastRun.ts` is its fast scrolling), `slide-deck` (details of albums, songs and videos), `context-menu`, `mosaic` (the wall of album covers behind music, which the settings can stop or leave out), `overlay` (the mouse and touch controls), `volume-panel` (the volume in the corner while it changes), `inset` (the preview in the corner), `spinner` (a value with - and + buttons), `check-box` (something on or off), `radio-group` (a choice between a few values), `faded-title` (the name of a page in its top left corner), `play-state` (the sign for play, pause, skips and additions on the picture of what is playing), `video-host` (the one video element, and `VideoCopy` for a second picture of it), `clock`
 - `icons/` redrawn SVG artwork, one file each in `svg/`; `index.ts` gives them their names. `defs.svg` holds the gradients they share, so icons that use it look incomplete when opened on their own
 - `api/` Jellyfin requests, session and image addresses
 - `player/` the single media element, queue, HLS and progress reporting; `deviceProfile.ts` what this browser can decode
 - `input/` keyboard or pointer mode, arrow key focus, `shortcuts.ts` (those of Windows Media Center), `gestures.ts` and `glide.ts` (touch, touchpad and wheel with the settling motion), `useTyping.ts` (jumping to an item by its name), `repeat.ts` (the pace of held keys), `press.ts` (the light that crosses a common button, class `btn`)
-- `lib/` hash routes, data loading, formatting, sounds and haptics, `keyframes.ts` (animations with the timing curves of Windows Media Center), `entrance.ts` (pages wait with entering until the intro lets them), `flag.ts` (settings that are on or off), and `unit.ts`: the layout unit `--u`, one pixel of the original at 1366 x 768. `screen.ts` holds the part of the window that is used, which the settings can limit to 16:9 or 4:3; use its `--screen-width` and `--screen-height` instead of `vw` and `vh`
+- `lib/` hash routes, data loading, formatting, sounds and haptics, `keyframes.ts` (animations with the timing curves of Windows Media Center), `entrance.ts` (pages wait with entering until the intro lets them), `onboarding.ts` (which page is shown while nobody is signed in), `flag.ts` (settings that are on or off), and `unit.ts`: the layout unit `--u`, one pixel of the original at 1366 x 768. `screen.ts` holds the part of the window that is used, which the settings can limit to 16:9 or 4:3; use its `--screen-width` and `--screen-height` instead of `vw` and `vh`
 - `styles/` shared styles; `index.css` lists every stylesheet of the app. Their order matters, so add new ones there instead of importing them from components
 
 `api`, `player`, `input` and `lib` do not import from `components` or `pages`, and pages do not import from each other.
@@ -103,6 +109,8 @@ automatically, `npm run lint` checks it.
 ## Artwork and sounds
 
 The logo is our own: a jellyfish in the glass ball of the original Start orb. `tools/logo/orb.svg` is its source, from which `tools/build-logo.sh` makes the pictures of the intro (`public/wmc/intro.*`), `public/icon.svg` and `public/icons/`. The icons that phones cut into shape, `maskable.png` and `apple-touch.png`, have `tools/logo/tile-glass.svg` behind the jellyfish instead of the ball. The small orb in the interface, `src/icons/svg/balls/orb.svg`, is a copy by hand that shares its gradients in `defs.svg`.
+
+The pictures of the carousel (`public/wmc/welcome.*`) are photographs of the app itself with an invented library, whose posters and covers are drawn by code. `tools/welcome/build.mjs` makes them again, for example after the look of a page changed; how to run it is written at its top.
 
 `public/wmc/` holds Windows Media Center artwork upscaled with waifu2x. Rebuild it from `ehres/PNG` with
 `tools/upscale-art.sh /path/to/waifu2x-ncnn-vulkan`. `public/wmc/sounds/` holds the

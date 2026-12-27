@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 242">
+    <circle cx="121" cy="120" r="115" fill="#070d18" />
+    <circle cx="121" cy="120" r="109" fill="url(#setupBall)" />
+    <path d="M14 112A108 108 0 0 1 228 112C190 76 160 84 121 84S52 76 14 112Z" fill="url(#setupGloss)" />
+    <g filter="url(#setupLift)" fill="url(#setupGlyph)">
+        <path d="M84 70Q84 54 98 62L176 109Q188 117 176 126L98 173Q84 181 84 165Z" />
+    </g>
+</svg>
