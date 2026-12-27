@@ -37,7 +37,7 @@ export function Onboarding() {
                 {Page ? <Page /> : <Help key={route[1]} topic={route[1]} />}
             </div>
             <Dialog />
-            <TopBalls disabled={!help || asking} />
+            <TopBalls asking={asking} noStart={!help} />
             <FullScreenKey />
         </div>
     );

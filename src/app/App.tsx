@@ -10,7 +10,7 @@ import { VolumePanel } from '../components/volume-panel/VolumePanel';
 import { Defs } from '../icons';
 import { useDialog } from '../lib/dialog';
 import { musicBackground } from '../lib/musicBackground';
-import { isOnboarding, welcomed } from '../lib/onboarding';
+import { isOnboarding } from '../lib/onboarding';
 import { baseOf, isDeck, restart, useRoute } from '../lib/router';
 import { useSession } from '../lib/useSession';
 import { player } from '../player/Player';
@@ -33,9 +33,7 @@ export function App() {
     useReturnFocus(!!session && isDeck(route));
 
     useEffect(() => {
-        if (session) {
-            welcomed.set(true);
-        } else {
+        if (!session) {
             void player.stop();
         }
     }, [session]);

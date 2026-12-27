@@ -1,5 +1,9 @@
 const source = (name: string) => `./wmc/welcome.${name}.webp`;
 
+const SCREENS =
+    'Made for TVs, computers, tablets and phones. ' +
+    'Use a keyboard, a mouse, touch or a game controller.';
+
 /** What the app can do, in the order of the carousel. tools/welcome makes the pictures. */
 export const SLIDES = [
     {
@@ -25,7 +29,7 @@ export const SLIDES = [
     {
         picture: source('devices'),
         title: 'On all of your screens',
-        text: 'Made for TVs, computers, tablets and phones, with a mouse or touch as well.',
+        text: SCREENS,
     },
     {
         picture: source('music'),

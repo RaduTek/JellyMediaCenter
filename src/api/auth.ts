@@ -1,3 +1,4 @@
+import { restart } from '../lib/router';
 import { wait } from '../lib/wait';
 import { api, ApiError, request } from './client';
 import { setSession } from './session';
@@ -177,7 +178,9 @@ export async function quickConnect(
     return sessionOf(server, name, result);
 }
 
+/** Leads to the welcome page, as if the app was opened for the first time. */
 export async function signOut() {
     await api('/Sessions/Logout', { method: 'POST' }).catch(() => {});
+    restart();
     setSession(null);
 }

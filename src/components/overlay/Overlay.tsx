@@ -49,7 +49,7 @@ export function Overlay({ asking }: { asking: boolean }) {
 
     return (
         <>
-            <TopBalls disabled={asking} />
+            <TopBalls asking={asking} />
             <FullScreenKey />
             <div className="overlay bottom" ref={bar} onMouseDown={keepFocus}>
                 {/* Stands where the original has recording and channels, which need live TV. */}

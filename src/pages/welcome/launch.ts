@@ -53,6 +53,9 @@ export const LAUNCH: { slide: number; tracks: Tracks }[] = [
             opacity: [
                 [0.1, 0],
                 [0.25, 1],
+                // On a wide screen it is still there when it stops.
+                [1.15, 1],
+                [2.15, 0],
             ],
             scale: [
                 [0.1, 0.5],

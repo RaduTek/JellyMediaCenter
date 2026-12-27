@@ -3,21 +3,32 @@ import { DECK } from '../../icons';
 import { DIRS } from '../../input/focus';
 import { gestures } from '../../input/gestures';
 import { mod } from '../../lib/math';
+import { answerTabs } from '../../lib/tabSteps';
 import { sound } from '../../lib/sound';
-import { u, unit } from '../../lib/unit';
+import { u } from '../../lib/unit';
 import { SLIDES } from './slides';
 
-/** From the middle of one picture to the middle of the next: they are 572 wide and overlap. */
+/**
+ * From the middle of one picture to the middle of the next. They are 572 wide, and all but the
+ * selected one are smaller. launch.ts brings the first ones to the same places.
+ */
 const PITCH = 507;
+const WIDTH = 572;
 
-/** Pictures on either side of the selected one; enough for the widest of screens. */
-const BESIDE = 3;
+/**
+ * Pictures on either side of the selected one. They come and go at the ends, which has to stay out
+ * of sight on the widest of screens, even while several are swiped past at once.
+ */
+const BESIDE = 6;
 
 /** How far a picture has to be dragged to give way to the next one, as a part of the pitch. */
 const ENOUGH = 0.15;
 
 /** A flick this fast turns to the next picture however short it is, in CSS pixels per second. */
 const FLICK = 300;
+
+/** Milliseconds the pictures take to their places after a swipe. The same as in welcome.css. */
+const SETTLE = 300;
 
 /** Clicking around the pictures must not take the selection away from them. */
 const keepFocus = (e: React.MouseEvent) => e.preventDefault();
@@ -51,23 +62,60 @@ export function Carousel({
         const el = root.current!;
         const track = el.querySelector<HTMLElement>('.welcome-track')!;
         let travelled = 0;
+        /** What was still left to go when the pictures were caught on their way. */
+        let ahead = 0;
+        let settling = 0;
+
+        /** In CSS pixels. Measured, because phones held upright have larger pictures. */
+        const pitch = () => {
+            const picture = track.children[BESIDE] as HTMLElement;
+
+            return (picture.offsetWidth / WIDTH) * PITCH;
+        };
+
+        /** The closer a picture is to the middle, the larger and brighter it gets. */
+        const place = (distance: number) => {
+            const stops = distance / pitch();
+            const pictures = [...track.children] as HTMLElement[];
+
+            pictures.forEach((picture, i) => {
+                const near = Math.max(0, 1 - Math.abs(i - BESIDE - stops));
+                picture.style.setProperty('--near', `${near}`);
+            });
+
+            track.style.translate = `${-distance}px`;
+            el.style.setProperty('--away', `${Math.min(1, Math.abs(stops) * 2)}`);
+        };
 
         const follow = (distance: number) => {
             travelled = distance;
-            track.style.translate = `${-distance}px`;
+            place(ahead + distance);
+        };
+
+        /** How far the selected picture is from the middle right now. */
+        const remaining = () => {
+            const x = (target: Element) => parseFloat(getComputedStyle(target).translate) || 0;
+
+            return -x(track) - x(track.children[BESIDE]);
         };
 
         const handlers = {
             begin: () => {
+                clearTimeout(settling);
+                ahead = remaining();
+                delete track.dataset.settling;
                 track.dataset.dragged = '';
+                view.current?.focus({ preventScroll: true });
                 follow(0);
             },
             move: (_axis: 'x' | 'y', distance: number) => follow(distance),
             end: (_axis: 'x' | 'y', velocity: number) => {
-                const stops = travelled / (PITCH * unit());
+                const stops = travelled / pitch();
                 const far = Math.abs(stops) > ENOUGH || Math.abs(velocity) > FLICK;
                 delete track.dataset.dragged;
-                follow(0);
+                track.dataset.settling = '';
+                settling = window.setTimeout(() => delete track.dataset.settling, SETTLE);
+                place(0);
 
                 if (far) {
                     live.current(Math.sign(stops) * Math.max(1, Math.round(Math.abs(stops))));
@@ -76,7 +124,19 @@ export function Carousel({
             notch: (_axis: 'x' | 'y', dir: 1 | -1) => live.current(dir),
         };
 
-        return gestures(el, handlers, { sideways: true });
+        const unwatch = gestures(el, handlers, { sideways: true });
+
+        return () => {
+            clearTimeout(settling);
+            unwatch();
+        };
+    }, []);
+
+    // The shoulder buttons of a controller.
+    useEffect(() => {
+        answerTabs((by) => live.current(by));
+
+        return () => answerTabs(null);
     }, []);
 
     const onKeyDown = (e: React.KeyboardEvent) => {
@@ -91,6 +151,12 @@ export function Carousel({
     // It also loses the focus with the whole window, but gets it back then.
     const onBlur = (e: React.FocusEvent) => setSelected(e.target === document.activeElement);
 
+    const styleOf = (stops: number) => {
+        const near = stops === 0 ? 1 : 0;
+
+        return { translate: u(stops * PITCH), '--near': near } as React.CSSProperties;
+    };
+
     const pictures = Array.from({ length: 2 * BESIDE + 1 }, (_, i) => {
         const place = at - BESIDE + i;
 
@@ -99,10 +165,10 @@ export function Carousel({
                 key={place}
                 src={SLIDES[mod(place, SLIDES.length)].picture}
                 alt=""
+                decoding="sync"
                 draggable={false}
                 data-tap
-                data-current={place === at || undefined}
-                style={{ transform: `translateX(${u((place - at) * PITCH)})` }}
+                style={styleOf(place - at)}
                 onClick={() => turn(place - at)}
             />
         );

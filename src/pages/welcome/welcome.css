@@ -53,32 +53,44 @@
     inset: 0;
     transition: translate 0.3s linear;
 }
-.welcome-track[data-dragged] {
+/* A swipe moves them itself, and then they all go on to their places together. */
+.welcome-track[data-dragged],
+.welcome-track[data-dragged] img {
     transition: none;
+}
+.welcome-track[data-settling],
+.welcome-track[data-settling] img {
+    transition-duration: 0.3s;
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
 }
 .welcome-track img,
 .welcome-view {
     top: calc(115 * var(--u));
 }
 .welcome-track img {
-    scale: 0.7;
-    opacity: 0.4;
+    /* "--near" is 1 for the selected picture and 0 for the others, or in between during a swipe. */
+    scale: calc(0.7 + 0.3 * var(--near));
+    opacity: calc(0.4 + 0.6 * var(--near));
     cursor: pointer;
     transition:
-        transform 0.3s linear,
+        translate 0.3s linear,
         scale 0.2s cubic-bezier(0.4, 0, 1, 1),
         opacity 0.2s linear;
 }
-html[data-input='pointer'] .welcome-track img:hover {
+/* Not while they pass below a pointer that rests. */
+html[data-input='pointer'] .welcome-track:not([data-dragged], [data-settling]) img:hover {
     opacity: 0.85;
 }
-.welcome-carousel:not(.left) .welcome-track img[data-current] {
-    z-index: 1;
-    scale: 1;
-    opacity: 1;
+.welcome-carousel.left .welcome-track img {
+    scale: 0.7;
+    opacity: 0.4;
 }
 .welcome-view {
     z-index: 1;
+}
+/* "--away" goes from 0 to 1 while a swipe leaves the picture they belong to. */
+.welcome-words {
+    opacity: calc(1 - var(--away, 0));
 }
 .welcome-words h1,
 .welcome-words p,
@@ -162,6 +174,13 @@ html[data-input='pointer'] .welcome-track img:hover {
 .welcome:is([data-phase='loading'], [data-phase='launching'])
     :is(.welcome-words *, .welcome-continue) {
     animation: none;
+}
+/*
+ * On a wide screen there is room for more than the three pictures that landed, which are the ones in
+ * the middle of 13.
+ */
+.welcome[data-phase='arriving'] .welcome-track img:is(:nth-child(-n + 5), :nth-child(n + 9)) {
+    animation: appear 0.3s linear backwards;
 }
 .welcome[data-phase='arriving'] .welcome-words h1 {
     animation-delay: 0s;

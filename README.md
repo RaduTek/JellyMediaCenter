@@ -24,9 +24,9 @@ Settings > Pages > Source: **GitHub Actions**. Pages are always served over http
 
 ## First run
 
-The first time the app opens it shows the welcome page of Windows Media Center, a carousel about what it can do, with the layout and keyframes of the original (`FR.WelcomeScreen.mcml`). "Continue" leads to a choice between connecting to Jellyfin and a demo mode, which is not available yet. Connecting asks for the address of the server and then shows a Quick Connect code; "Sign In Manually" asks for a user name and password instead. Once signed in, the start menu comes in as it does at the end of the intro.
-After signing out, the app opens on that choice, not on the carousel.
-With a mouse or touch, Back and Start are shown in grey on all of these pages except the help, because there is nowhere for them to lead yet; the full screen button works as everywhere else.
+While nobody is signed in, the app opens with the welcome page of Windows Media Center, a carousel about what it can do, with the layout and keyframes of the original (`FR.WelcomeScreen.mcml`). "Continue" leads to a choice between connecting to Jellyfin and a demo mode, which is not available yet. Connecting asks for the address of the server and then shows a Quick Connect code; "Sign In Manually" asks for a user name and password instead. Once signed in, the start menu comes in as it does at the end of the intro, and nothing leads back to these pages.
+Signing out leads back to the welcome page.
+With a mouse or touch, Start is shown in grey on all of these pages except the help, because there is no start menu yet, while Back works wherever there is something to go back to; the full screen button works as everywhere else.
 
 ## Connecting to Jellyfin
 
@@ -104,7 +104,7 @@ Game controllers work in browsers that know their layout, over https or on local
 | Y | The player; from the music player its song list, and back |
 | Menu | Menu of the selected item, details while watching |
 | View | Start menu |
-| LB, RB | Previous, next tab. In the player previous, next song, or back 10 s / forward 30 s while watching |
+| LB, RB | Previous, next tab, or picture of the welcome page. In the player previous, next song, or back 10 s / forward 30 s while watching |
 | LT, RT | A page of covers or list items. In the player they move the position, faster the further they are pressed; playback follows once they are let go |
 | Right stick up, down, pressed | Volume, mute |
 | Left stick pressed | Full screen, where the browser allows it from a controller |

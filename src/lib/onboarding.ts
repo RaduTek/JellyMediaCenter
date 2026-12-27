@@ -1,8 +1,3 @@
-import { createFlag } from './flag';
-
-/** Somebody has been signed in on this browser before, and needs no introduction any more. */
-export const welcomed = createFlag('jmc.welcomed', false);
-
 export type OnboardingPage = 'welcome' | 'setup' | 'connect';
 
 const PAGES: string[] = ['welcome', 'setup', 'connect'] satisfies OnboardingPage[];
@@ -19,5 +14,5 @@ export function onboardingPage(route: string[]): OnboardingPage | 'help' {
         return route[0] as OnboardingPage;
     }
 
-    return welcomed.get() ? 'setup' : 'welcome';
+    return 'welcome';
 }

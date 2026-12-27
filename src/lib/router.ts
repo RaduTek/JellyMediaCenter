@@ -7,13 +7,31 @@ const parse = () =>
     location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
 
 let route = parse();
-let depth = 0;
 let returned = false;
 const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((l) => l());
+
+/**
+ * How many pages of the app lie before this one. Every entry of the history keeps its own number,
+ * so that it stays right after a reload, and when the buttons of the browser are used.
+ */
+const keptDepth = (): number | undefined => history.state?.depth;
+let depth = keptDepth() ?? 0;
+const keepDepth = () => history.replaceState({ depth }, '');
+keepDepth();
 
 window.addEventListener('hashchange', () => {
+    const kept = keptDepth();
     route = parse();
-    listeners.forEach((l) => l());
+
+    // An address that was typed has none yet.
+    if (kept === undefined) {
+        keepDepth();
+    } else {
+        depth = kept;
+    }
+
+    notify();
 });
 
 function subscribe(listener: () => void) {
@@ -58,11 +76,13 @@ export function go(...segments: string[]) {
     returned = false;
     depth++;
     location.hash = hash;
+    keepDepth();
 }
 
 /** Swap the current screen without adding a step to "back" (used by pivots). */
 export function swap(...segments: string[]) {
     location.replace('#/' + segments.map(encodeURIComponent).join('/'));
+    keepDepth();
 }
 
 /** Something in front of the page that "back" closes first. */
@@ -70,7 +90,13 @@ let inFront: (() => void) | null = null;
 
 export function interceptBack(close: (() => void) | null) {
     inFront = close;
+    notify();
 }
+
+const canGoBack = () => !!inFront || depth > 0 || route.length > 0;
+
+/** Whether "back" leads anywhere. */
+export const useCanGoBack = () => useSyncExternalStore(subscribe, canGoBack);
 
 export function back() {
     if (inFront) {
@@ -100,13 +126,23 @@ export function backBy(steps: number, ...otherwise: string[]) {
     history.go(-steps);
 }
 
-/** Be on the start menu at once, with nothing to go back to. */
+/**
+ * Be on the start menu at once, with nothing to go back to: it takes the place of the first page
+ * the app was opened with.
+ */
 export function restart() {
+    const steps = depth;
     returned = false;
     depth = 0;
     route = [];
-    listeners.forEach((l) => l());
-    swap();
+    notify();
+
+    if (steps) {
+        window.addEventListener('popstate', () => swap(), { once: true });
+        history.go(-steps);
+    } else {
+        swap();
+    }
 }
 
 /** Whether the current page was returned to, rather than opened. */
