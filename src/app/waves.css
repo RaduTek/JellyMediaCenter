@@ -1,7 +1,7 @@
 /*
  * The original's "AudioAnimated" background. Its pictures are known, but not how they move: that is
- * described in a file that is not among the resources. Lengths and heights are measured from a
- * screenshot, the speeds are a guess.
+ * described in a file that is not among the resources. Lengths are measured from a screenshot,
+ * heights are twice what they are there, and the speeds are a guess.
  */
 .waves {
     position: absolute;
@@ -20,55 +20,83 @@
     visibility: visible;
     transition: opacity 0.5s;
 }
-/* All of them hang from the same height and are one wave longer than the screen. */
+/*
+ * All of them swing around the middle of the screen. They are one wave longer than it, for the
+ * drift, with a thin tip at both ends that is only seen while they come in.
+ */
 .waves i {
     position: absolute;
-    top: 57%;
-    left: 0;
-    width: calc(100% + var(--length));
+    top: calc(50% - var(--height) / 2);
+    --tip: calc(350 * var(--u));
+    left: calc(-1 * var(--tip));
+    width: calc(100% + var(--length) + 2 * var(--tip));
     height: var(--height);
-    background: url('/wmc/wave.small.webp') 0 0 / var(--length) 100% repeat-x;
+    background: url('/wmc/wave.small.webp') var(--tip) 0 / var(--length) 100% repeat-x;
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--tip),
+        #000 calc(100% - var(--tip)),
+        transparent
+    );
     opacity: 0.05;
-    transform-origin: 0 0;
+    transform-origin: 0 50%;
     animation:
         wave-drift var(--time) linear infinite,
         wave-swell calc(var(--time) * 0.37) ease-in-out infinite alternate;
     animation-play-state: paused;
 }
+/* They rush in from the side they drift from, taller than usual, and settle into the slow drift.
+   However late they start, all have arrived after two seconds. */
 .waves.on i {
-    animation-play-state: running;
+    animation:
+        wave-drift var(--time) linear infinite,
+        wave-swell calc(var(--time) * 0.37) ease-in-out infinite alternate,
+        wave-enter calc(2s - var(--late, 0s)) var(--late, 0s) cubic-bezier(0.3, 0.5, 0.4, 1)
+            backwards;
 }
 .waves .thick {
     --length: calc(1300 * var(--u));
-    --height: calc(38 * var(--u));
+    --height: calc(76 * var(--u));
     --time: 70s;
     background-image: url('/wmc/wave.large.webp');
 }
 .waves i:nth-child(2) {
     --length: calc(630 * var(--u));
-    --height: calc(78 * var(--u));
+    --height: calc(156 * var(--u));
     --time: 46s;
-    animation-direction: reverse, alternate;
+    --late: 0.12s;
+    --side: 100%;
+    animation-direction: reverse, alternate, normal;
 }
 .waves i:nth-child(3) {
     --length: calc(790 * var(--u));
-    --height: calc(100 * var(--u));
+    --height: calc(200 * var(--u));
     --time: 62s;
+    --late: 0.06s;
 }
 .waves i:nth-child(4) {
     --length: calc(880 * var(--u));
-    --height: calc(46 * var(--u));
+    --height: calc(92 * var(--u));
     --time: 54s;
-    animation-direction: reverse, alternate-reverse;
+    --late: 0.2s;
+    --side: 100%;
+    animation-direction: reverse, alternate-reverse, normal;
 }
 .waves i:nth-child(5) {
     --length: calc(1120 * var(--u));
-    --height: calc(66 * var(--u));
+    --height: calc(132 * var(--u));
     --time: 83s;
+    --late: 0.28s;
 }
 @keyframes wave-drift {
     from {
         translate: calc(-1 * var(--length));
+    }
+}
+@keyframes wave-enter {
+    from {
+        transform: translateX(var(--side, -100%)) scaleY(2.2);
     }
 }
 @keyframes wave-swell {

@@ -32,7 +32,9 @@ const BASES = 'jmc.bases';
 const bases = new Map<string, string[]>(JSON.parse(sessionStorage.getItem(BASES) ?? '[]'));
 const deckKey = (r: string[]) => r.slice(0, 2).join('/');
 
-export const isDeck = (r: string[]) => r[0] === 'album' || r[0] === 'item';
+const DECKS = ['album', 'song', 'item'];
+
+export const isDeck = (r: string[]) => DECKS.includes(r[0]);
 
 /** The page behind a deck; the start menu when it was opened from a bare link. */
 const NOWHERE: string[] = [];

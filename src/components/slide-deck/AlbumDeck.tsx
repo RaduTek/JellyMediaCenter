@@ -2,6 +2,7 @@ import { TICKS } from '../../api/constants';
 import { primaryImage } from '../../api/images';
 import { getItem } from '../../api/library';
 import { clock, facts } from '../../lib/format';
+import { back, go } from '../../lib/router';
 import { useData } from '../../lib/useData';
 import { player } from '../../player/Player';
 import { albumTracks, playMusic } from '../../player/actions';
@@ -23,13 +24,22 @@ export function AlbumDeck({ id, ...showing }: { id: string } & Showing) {
         text: t.Name,
         end: clock((t.RunTimeTicks ?? 0) / TICKS),
         current: t.Id === playing?.Id,
-        run: () => playMusic(tracks, i),
+        run: () => go('song', t.Id),
+        play: () => playMusic(tracks, i),
         item: t,
     }));
 
+    /** Leaves for wherever the album was opened from, where the preview shows that it was added. */
+    const add = () => {
+        if (tracks.length) {
+            player.enqueue(tracks);
+            back();
+        }
+    };
+
     const actions: Line[] = [
         { id: 'shuffle', text: 'shuffle album', run: () => playMusic(shuffled(tracks)) },
-        { id: 'next', text: 'play next', run: () => void player.enqueue(tracks, true) },
+        { id: 'next', text: 'play next', run: () => player.enqueue(tracks, true) },
         ...(album ? [favorite(album, refresh)] : []),
     ];
 
@@ -43,7 +53,7 @@ export function AlbumDeck({ id, ...showing }: { id: string } & Showing) {
                     id: 'add',
                     label: 'add to now playing',
                     icon: 'add',
-                    run: () => void player.enqueue(tracks),
+                    run: add,
                 },
                 {
                     id: 'play',
@@ -53,7 +63,7 @@ export function AlbumDeck({ id, ...showing }: { id: string } & Showing) {
                 },
             ]}
             slides={[
-                { title: 'album', content: <Lines lines={lines} /> },
+                { title: 'album', content: <Lines lines={lines} memoryKey={`deck.${id}.line`} /> },
                 { title: 'actions', content: <Lines lines={actions} /> },
             ]}
             error={album ? undefined : error}

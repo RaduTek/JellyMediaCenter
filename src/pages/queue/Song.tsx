@@ -3,6 +3,7 @@ import { TICKS } from '../../api/constants';
 import { Item } from '../../api/types';
 import { menuFor } from '../../components/context-menu/menuFor';
 import { clock } from '../../lib/format';
+import { openItem } from '../../lib/openItem';
 import { go } from '../../lib/router';
 import { player } from '../../player/Player';
 import { Equalizer } from './Equalizer';
@@ -16,7 +17,8 @@ interface Props {
 }
 
 export const Song = memo(function Song({ song, at, playing, moving }: Props) {
-    const open = () => {
+    /** What its menu offers. */
+    const play = () => {
         if (playing) {
             go('playing');
         } else {
@@ -31,8 +33,8 @@ export const Song = memo(function Song({ song, at, playing, moving }: Props) {
                 data-nav
                 data-current={playing || undefined}
                 aria-current={playing || undefined}
-                onClick={open}
-                onContextMenu={menuFor(song, { open })}
+                onClick={() => openItem(song)}
+                onContextMenu={menuFor(song, { open: play })}
             >
                 <span>{song.Name}</span>
                 <time>{clock((song.RunTimeTicks ?? 0) / TICKS)}</time>

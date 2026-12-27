@@ -43,6 +43,7 @@ import StartStar from './svg/start/star.svg?react';
 import StartTileGlass from './svg/start/tile-glass.svg?react';
 import StartTv from './svg/start/tv.svg?react';
 import StartVideos from './svg/start/videos.svg?react';
+import StateAdd from './svg/state/add.svg?react';
 import StateForward from './svg/state/forward.svg?react';
 import StateNext from './svg/state/next.svg?react';
 import StatePause from './svg/state/pause.svg?react';
@@ -77,6 +78,7 @@ export {
 
 /** What playback is doing, in the corner of its picture. */
 export const STATE = {
+    add: StateAdd,
     forward: StateForward,
     next: StateNext,
     pause: StatePause,

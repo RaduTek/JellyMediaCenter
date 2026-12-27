@@ -1,5 +1,4 @@
 import { Item } from '../api/types';
-import { player } from '../player/Player';
 import { go } from './router';
 
 /** What Enter does on an item, wherever it is shown. */
@@ -17,7 +16,7 @@ export function openItem(item: Item, viewId = '') {
         case 'Genre':
             return go('library', viewId, 'genres', item.Id);
         case 'Audio':
-            return void player.play([item]);
+            return go('song', item.Id);
         case 'Photo':
             return go('photo', item.Id);
         default:

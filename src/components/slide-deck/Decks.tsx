@@ -1,8 +1,14 @@
 import { useState } from 'react';
 import { AlbumDeck } from './AlbumDeck';
+import { SongDeck } from './SongDeck';
 import { VideoDeck } from './VideoDeck';
 
-/** Shows the deck for a route, and lets it leave before it is taken away. */
+const KINDS: Record<string, typeof AlbumDeck> = { album: AlbumDeck, song: SongDeck };
+
+/**
+ * Shows the deck for a route, and lets it leave before it is taken away. One that is replaced by
+ * another is gone at once; the other arrives as usual, also on the way back.
+ */
 export function Decks({ route, instantly }: { route: string[] | null; instantly: boolean }) {
     const [shown, setShown] = useState(route);
 
@@ -17,7 +23,7 @@ export function Decks({ route, instantly }: { route: string[] | null; instantly:
     }
 
     const [kind, id] = shown;
-    const Kind = kind === 'album' ? AlbumDeck : VideoDeck;
+    const Kind = KINDS[kind] ?? VideoDeck;
 
     return <Kind key={id} id={id} open={!!route} onClosed={() => setShown(null)} />;
 }

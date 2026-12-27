@@ -1,9 +1,9 @@
 import { useSyncExternalStore } from 'react';
 import { Item } from '../api/types';
-import { player, Skip } from './Player';
+import { Act, player } from './Player';
 
 /** The signs of the original's PlayStateView.mcml. */
-export type Sign = 'play' | 'pause' | Skip;
+export type Sign = 'play' | 'pause' | Act;
 
 /** Its FadeTimeout. */
 const STAYS = 3000;
@@ -12,7 +12,7 @@ let sign: Sign | null = null;
 /** What the play sign was last shown for; nothing after a pause. */
 let announced: Item | null = null;
 let resting = false;
-let skips = player.state.skips;
+let acts = player.state.acts;
 let timer = 0;
 const listeners = new Set<() => void>();
 
@@ -51,24 +51,24 @@ function clear() {
 }
 
 function update() {
-    const { item, paused, loading, error, skipped } = player.state;
+    const { item, paused, loading, error, act } = player.state;
 
     if (!item || error) {
         announced = null;
         resting = false;
-        skips = player.state.skips;
+        acts = player.state.acts;
         clear();
 
         return;
     }
 
-    if (skips !== player.state.skips) {
-        skips = player.state.skips;
-        flash(skipped!);
+    if (acts !== player.state.acts) {
+        acts = player.state.acts;
+        flash(act!);
     }
 
     if (isPaused()) {
-        // A skip while it was paused already shows its own sign first.
+        // What is done while it was paused already shows its own sign first.
         if (!resting || !timer) {
             clearTimeout(timer);
             timer = 0;
@@ -93,7 +93,7 @@ function update() {
 
     announced = item;
 
-    // After a skip, that sign says enough.
+    // After a skip or an addition, that sign says enough.
     if (!timer || sign === 'play') {
         flash('play');
     }

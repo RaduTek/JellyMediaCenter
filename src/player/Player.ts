@@ -8,8 +8,8 @@ import { sound } from '../lib/sound';
 import { deviceProfile } from './deviceProfile';
 import { shuffled } from './shuffled';
 
-/** Ways to go on elsewhere: within what is playing, or in the queue. */
-export type Skip = 'rewind' | 'forward' | 'previous' | 'next';
+/** What is done to playback besides pausing it: skipping, in time or in the queue, and adding. */
+export type Act = 'rewind' | 'forward' | 'previous' | 'next' | 'add';
 
 export interface PlayerState {
     queue: Item[];
@@ -28,9 +28,9 @@ export interface PlayerState {
     shuffle: boolean;
     repeat: boolean;
     error: string | null;
-    /** The last skip that was asked for, and how many there have been. */
-    skipped: Skip | null;
-    skips: number;
+    /** The last of these that was asked for, and how many there have been. */
+    act: Act | null;
+    acts: number;
     /** Bumped when watched state changed on the server, so screens refetch. */
     dataVersion: number;
 }
@@ -71,8 +71,8 @@ class Player {
         shuffle: false,
         repeat: false,
         error: null,
-        skipped: null,
-        skips: 0,
+        act: null,
+        acts: 0,
         dataVersion: 0,
     };
 
@@ -211,14 +211,22 @@ class Player {
     enqueue(items: Item[], next = false) {
         const { item, queue, index } = this.state;
 
+        if (!items.length) {
+            return;
+        }
+
         if (!item) {
-            return this.play(items);
+            void this.play(items);
+            this.tell('add');
+
+            return;
         }
 
         const at = next ? index + 1 : queue.length;
         const place = next ? this.order.indexOf(item) + 1 : this.order.length;
         this.order = [...this.order.slice(0, place), ...items, ...this.order.slice(place)];
         this.set({ queue: [...queue.slice(0, at), ...items, ...queue.slice(at)] });
+        this.tell('add');
     }
 
     /** Puts one song somewhere else in the queue, without disturbing what is playing. */
@@ -553,8 +561,8 @@ class Player {
         }
     };
 
-    private tell(skipped: Skip) {
-        this.set({ skipped, skips: this.state.skips + 1 });
+    private tell(act: Act) {
+        this.set({ act, acts: this.state.acts + 1 });
     }
 
     hasNext = () =>
