@@ -167,8 +167,8 @@ export function buildRows(views: Library[], playing: Item | null): Row[] {
     }
 
     if (of('tv').length) {
-        add('tv', 'TV', [
-            ...libraries('tv', 'tv library', 'tv', 'recordedtv'),
+        add('tv', 'Shows', [
+            ...libraries('tv', 'show library', 'tv', 'recordedtv'),
             resume('tv'),
             search('tv'),
         ]);

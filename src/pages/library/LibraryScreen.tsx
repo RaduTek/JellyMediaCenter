@@ -18,7 +18,7 @@ import { pivotsFor } from './pivots';
 const TITLES: Partial<Record<LibraryType, string>> = {
     music: 'music library',
     movies: 'movie library',
-    tv: 'tv library',
+    tv: 'show library',
     pictures: 'picture library',
     videos: 'video library',
 };

@@ -61,11 +61,11 @@ The start menu sorts the libraries of the server by what is in them:
 | --- | --- |
 | Home videos and photos | Pictures + Videos: "picture library", "video library", or both if it holds both. Each then shows only its own part, also inside of folders |
 | Music, music videos | Music |
-| Movies, shows | Movies, TV |
+| Movies, shows | Movies, Shows |
 | Playlists | Those with music are a tab of the music library. Any others, and lists without a single playable entry such as an IPTV `.m3u`, are under Extras > Playlists, which is only there if it is needed |
 | Everything else | Extras |
 
-Several libraries of a kind go by their own names. Under Settings > Media Library each one can be left out, or be given another type than the one that was recognized. That type decides on its place, name and picture; a library Jellyfin has no type for ("mixed", recordings) also gets the tabs of movies, TV or music. Both are kept in this browser only.
+Several libraries of a kind go by their own names. Under Settings > Media Library each one can be left out, or be given another type than the one that was recognized. That type decides on its place, name and picture; a library Jellyfin has no type for ("mixed", recordings) also gets the tabs of movies, shows or music. Both are kept in this browser only.
 
 A playlist file has no type in Jellyfin; its first entry decides whether it is music.
 
@@ -111,7 +111,7 @@ These are Windows Media Center's own shortcuts:
 | --- | --- |
 | Ctrl+D | Menu of the selected item, details while watching |
 | Ctrl+M, Ctrl+I, Ctrl+E | Music, pictures, videos (movies if there are no videos) |
-| Ctrl+O or Ctrl+Shift+T | TV |
+| Ctrl+O or Ctrl+Shift+T | Shows |
 | Ctrl+P, Ctrl+Shift+P, Ctrl+Shift+S | Play / pause, play, stop. With nothing playing, the first two play the selected music |
 | Ctrl+B, Ctrl+F | Replay, skip (with music: previous, next song) |
 | Ctrl+Shift+B, Ctrl+Shift+F | Rewind 10 s, fast forward 30 s; hold to keep going |

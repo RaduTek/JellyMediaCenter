@@ -10,7 +10,7 @@ import { Results } from './Results';
 
 const SEARCH: Record<string, { title: string; types: string }> = {
     movies: { title: 'search: movies', types: 'Movie' },
-    tv: { title: 'search: tv', types: 'Series,Episode' },
+    tv: { title: 'search: shows', types: 'Series,Episode' },
     music: { title: 'search: music', types: 'MusicAlbum,MusicArtist,Audio' },
     pictures: { title: 'search: pictures', types: 'Photo,PhotoAlbum' },
     videos: { title: 'search: videos', types: 'Video' },

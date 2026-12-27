@@ -49,7 +49,7 @@ export const KEYBOARD: { title: string; keys: Key[] }[] = [
             ['Ctrl+M', 'Music'],
             ['Ctrl+I', 'Pictures'],
             ['Ctrl+E', 'Videos'],
-            ['Ctrl+O', 'TV'],
+            ['Ctrl+O', 'Shows'],
         ],
     },
 ];

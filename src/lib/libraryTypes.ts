@@ -7,7 +7,7 @@ export type LibraryType =
 /** In the order they are offered. */
 export const TYPE_NAMES: Record<LibraryType, string> = {
     movies: 'Movies',
-    tv: 'TV',
+    tv: 'Shows',
     music: 'Music',
     musicvideos: 'Music videos',
     pictures: 'Pictures',
