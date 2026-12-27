@@ -1,5 +1,4 @@
 import { Query } from '../../api/types';
-import { Entry } from '../../components/context-menu/menu';
 import { Part } from '../../lib/homeLibraries';
 import { go } from '../../lib/router';
 import { playAll, playNextEpisode } from '../../player/actions';
@@ -53,9 +52,3 @@ export const seriesActions = (seriesId: string): PageAction[] => [
     { label: 'play next episode', icon: 'play', run: () => void playNextEpisode(seriesId) },
     ...actionsFor(seriesId, 'tvshows'),
 ];
-
-/** The page's actions as they are written on the context menu. */
-export const asEntry = (a: PageAction): Entry => ({
-    label: a.label[0].toUpperCase() + a.label.slice(1),
-    run: a.run,
-});

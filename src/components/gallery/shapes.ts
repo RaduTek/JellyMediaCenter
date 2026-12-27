@@ -1,8 +1,8 @@
 import { Item } from '../../api/types';
 
-export type Shape = 'poster' | 'square' | 'wide' | 'text' | 'named';
+export type Shape = 'poster' | 'large' | 'square' | 'wide' | 'text' | 'named';
 
-/** Every shape fills the same height. */
+/** Every shape fills the same height, except for "large", which takes three quarters of it. */
 interface Layout {
     rows: number;
     w: number;
@@ -25,6 +25,7 @@ interface Layout {
 export const SHAPES: Record<Shape, Layout> = {
     square: { rows: 3, w: 122, h: 122, pop: 1.27, lean: 10, free: 3 },
     poster: { rows: 2, w: 122, h: 183.9, pop: 1.2, lean: 12, free: 3 },
+    large: { rows: 1, w: 184, h: 277.2, pop: 1.12, lean: 8, free: 3 },
     wide: { rows: 3, w: 217, h: 122, pop: 1.2, lean: 8, free: 3 },
     text: { rows: 4, w: 458, h: 90.6, pop: 1.12, lean: 0, free: 1 },
     named: { rows: 4, w: 520, h: 90.6, pop: 1.15, lean: 6, free: 1, hang: 72 },

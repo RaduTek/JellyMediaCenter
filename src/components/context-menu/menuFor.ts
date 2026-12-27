@@ -16,9 +16,12 @@ import { shuffled } from '../../player/shuffled';
 import { Entry, openMenu } from './menu';
 
 interface Options {
-    /** Where the item was found: the library, and what its page offers. */
+    /** The library the item was found in. */
     viewId?: string;
-    library?: Entry[] | null;
+    /** Other ways to show the items around it. */
+    views?: Entry[];
+    /** The page has commands of its own, such as the search, which are not repeated here. */
+    hasCommands?: boolean;
     /** Which part of a home library it was found in. */
     part?: Part;
     /** What selecting the item does, where that is not the usual thing. */
@@ -169,8 +172,10 @@ function itemEntries(item: Item, o: Options): Entry[] {
 /** Goes on whatever stands for an item: onContextMenu={menuFor(item)}. */
 export const menuFor =
     (item: Item, o: Options = {}) =>
-    (e: React.MouseEvent<HTMLElement>) =>
-        openMenu(e.currentTarget, [
-            itemEntries(item, o),
-            [...(o.library ?? libraryEntries(item)), ...link('Settings', 'settings')],
-        ]);
+    (e: React.MouseEvent<HTMLElement>) => {
+        const views = o.views ?? [];
+        const commands = o.hasCommands ? [] : libraryEntries(item);
+        const settings = link('Settings', 'settings');
+
+        openMenu(e.currentTarget, [itemEntries(item, o), [...views, ...commands, ...settings]]);
+    };

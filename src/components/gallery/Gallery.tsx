@@ -53,7 +53,10 @@ export function Gallery(p: {
     onOpen: (i: Item) => void;
     autoFocus?: boolean;
     viewId?: string;
-    library?: Entry[];
+    /** Entries of the menu that change how the items are shown. */
+    views?: Entry[];
+    /** The page has commands of its own, which the menu does not repeat. */
+    hasCommands?: boolean;
     /** Which part of a home library is shown. */
     part?: Part;
     /** Where it is not the usual one for these items. */
@@ -655,7 +658,13 @@ export function Gallery(p: {
     };
 
     const onContextMenu = (e: React.MouseEvent<HTMLElement>, item: Item) => {
-        const open = menuFor(item, { viewId: p.viewId, library: p.library, part: p.part });
+        const open = menuFor(item, {
+            viewId: p.viewId,
+            part: p.part,
+            views: p.views,
+            hasCommands: p.hasCommands,
+        });
+
         asking.current = true;
         open(e);
         asking.current = false;
