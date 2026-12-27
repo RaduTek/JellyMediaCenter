@@ -1,0 +1,19 @@
+.film,
+.film .video-host,
+.film > i {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.film {
+    background: #000;
+    visibility: hidden;
+}
+.film.shown {
+    visibility: visible;
+}
+/* The glow behind the strip of the start menu, as it is over the wall of covers. */
+.film > i {
+    background: url('/wmc/mask.start.webp') center / 100% 100%;
+    animation: appear 0.5s;
+}

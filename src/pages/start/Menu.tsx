@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Clock } from '../../components/clock/Clock';
-import { VideoHost } from '../../components/video-host/VideoHost';
 import { Orb, START, TileGlass } from '../../icons';
 import { DIRS } from '../../input/focus';
 import { gestures } from '../../input/gestures';
@@ -483,7 +482,6 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
                                 <div key={row.id}>
                                     {row.actions.map((a) => (
                                         <span className="sm-art" key={a.id}>
-                                            {row.id === 'playing' && <VideoHost />}
                                             {a.art}
                                         </span>
                                     ))}

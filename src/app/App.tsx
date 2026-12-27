@@ -12,6 +12,7 @@ import { Login } from '../pages/login/Login';
 import { player } from '../player/Player';
 import { usePlayer } from '../player/usePlayer';
 import { Backdrop } from './Backdrop';
+import { Film } from './Film';
 import { Screen } from './Screen';
 import { useGlobalInput } from './useGlobalInput';
 import { useReturnFocus } from './useReturnFocus';
@@ -74,6 +75,7 @@ export function App() {
             <Defs aria-hidden />
             <Backdrop />
             <Waves on={waves} />
+            {item && start && <Film shown={!audio} />}
             <Mosaic on={mosaic()} />
             <div className={deck ? 'base behind' : 'base'} inert={deck || receded}>
                 <Screen route={page} />

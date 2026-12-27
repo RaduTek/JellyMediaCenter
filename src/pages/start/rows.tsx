@@ -1,6 +1,7 @@
 import { signOut } from '../../api/auth';
 import { primaryImage } from '../../api/images';
 import { Item } from '../../api/types';
+import { VideoCopy } from '../../components/video-host/VideoCopy';
 import { PowerLarge, SettingsLarge, StartIcon } from '../../icons';
 import { toggleFullscreen } from '../../lib/fullscreen';
 import { go } from '../../lib/router';
@@ -120,7 +121,7 @@ export function buildRows(views: Item[], playing: Item | null): Row[] {
                     id: 'playing',
                     label: playing.Name,
                     detail: audio ? playing.AlbumArtist : playing.SeriesName,
-                    art: cover,
+                    art: audio ? cover : <VideoCopy />,
                     run: () => go('playing'),
                 },
             ],

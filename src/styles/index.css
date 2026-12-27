@@ -7,6 +7,7 @@
 @import './forms.css';
 @import '../app/backdrop.css';
 @import '../app/waves.css';
+@import '../app/film.css';
 @import '../components/overlay/overlay.css';
 @import './button.css';
 @import './cover.css';
