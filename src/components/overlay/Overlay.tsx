@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { BackBall, Orb, PauseBall, PlayBall, TRANSPORT } from '../../icons';
 import { watchControls } from '../../lib/controls';
+import { canFullscreen, toggleFullscreen, useFullscreen } from '../../lib/fullscreen';
 import { useInfo } from '../../lib/info';
 import { back, home } from '../../lib/router';
 import { useSelection } from '../../lib/selection';
@@ -12,13 +13,15 @@ import { usePlayer } from '../../player/usePlayer';
 const keepFocus = (e: React.MouseEvent) => e.preventDefault();
 
 /**
- * The mouse and touch controls, identical on every screen: back and Start in the top left,
- * transport in the bottom right. CSS hides them while a keyboard or remote is in use.
+ * The mouse and touch controls, identical on every screen: back and Start in the top left, full
+ * screen in the top right, where the original has its window controls, and transport in the bottom
+ * right. CSS hides them while a keyboard or remote is in use.
  */
 export function Overlay() {
     const s = usePlayer();
     const selection = useSelection();
     const info = useInfo();
+    const fullscreen = useFullscreen();
     const active = !!s.item;
     const playing = active && !s.paused;
     const bar = useRef<HTMLDivElement>(null);
@@ -64,6 +67,16 @@ export function Overlay() {
                     <Orb />
                 </button>
             </div>
+            {canFullscreen && (
+                <div className="overlay window" onMouseDown={keepFocus}>
+                    {key(
+                        fullscreen ? 'Leave full screen' : 'Full screen',
+                        fullscreen ? 'restore' : 'maximize',
+                        toggleFullscreen,
+                        true,
+                    )}
+                </div>
+            )}
             <div className="overlay bottom" ref={bar} onMouseDown={keepFocus}>
                 {/* Stands where the original has recording and channels, which need live TV. */}
                 <div>{key('Details', 'info', info ?? undefined)}</div>

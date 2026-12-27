@@ -52,11 +52,13 @@ import StatePrevious from './svg/state/previous.svg?react';
 import StateRewind from './svg/state/rewind.svg?react';
 import TransportForward from './svg/transport/forward.svg?react';
 import TransportInfo from './svg/transport/info.svg?react';
+import TransportMaximize from './svg/transport/maximize.svg?react';
 import TransportMinus from './svg/transport/minus.svg?react';
 import TransportMuted from './svg/transport/muted.svg?react';
 import TransportNext from './svg/transport/next.svg?react';
 import TransportPlus from './svg/transport/plus.svg?react';
 import TransportPrevious from './svg/transport/previous.svg?react';
+import TransportRestore from './svg/transport/restore.svg?react';
 import TransportRewind from './svg/transport/rewind.svg?react';
 import TransportSound from './svg/transport/sound.svg?react';
 import TransportStop from './svg/transport/stop.svg?react';
@@ -90,11 +92,13 @@ export const STATE = {
 export const TRANSPORT = {
     forward: TransportForward,
     info: TransportInfo,
+    maximize: TransportMaximize,
     minus: TransportMinus,
     muted: TransportMuted,
     next: TransportNext,
     plus: TransportPlus,
     previous: TransportPrevious,
+    restore: TransportRestore,
     rewind: TransportRewind,
     sound: TransportSound,
     stop: TransportStop,
