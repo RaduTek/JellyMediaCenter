@@ -14,6 +14,13 @@ Edit `config.json` next to `index.html` to prefill the server address:
 
     { "server": "http://192.168.1.10:8096" }
 
+Browsers can install it as an app of its own (`public/manifest.webmanifest`). That needs https or localhost.
+
+## GitHub Pages
+
+`.github/workflows/pages.yml` builds and publishes every push to `main`. Turn it on once under
+Settings > Pages > Source: **GitHub Actions**. Pages are always served over https, so the Jellyfin server has to be too.
+
 ## Connecting to Jellyfin
 
 - **CORS**: Jellyfin allows every origin by default. If you restricted "CORS hosts" under
@@ -78,7 +85,6 @@ A browser may keep some of these to itself in a normal tab, Ctrl+Shift+T above a
 
 `public/wmc/` holds Windows Media Center artwork upscaled with waifu2x. Rebuild it from `ehres/PNG` with
 `tools/upscale-art.sh /path/to/waifu2x-ncnn-vulkan`. `public/wmc/sounds/` holds the
-original interface sounds, copied by `tools/copy-sounds.sh`. All of it belongs to Microsoft: leave out `ehres/` and
-`public/wmc/` if you publish this project. Segoe Media Center fonts are used when installed, otherwise Segoe UI, which is loaded from Microsoft's server, or Selawik when that cannot be reached.
+original interface sounds, copied by `tools/copy-sounds.sh`. Segoe Media Center fonts are used when installed, otherwise Segoe UI, which is loaded from Microsoft's server, or Selawik when that cannot be reached.
 
 Not affiliated with Microsoft or Jellyfin.
