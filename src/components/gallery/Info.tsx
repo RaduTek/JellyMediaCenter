@@ -25,7 +25,7 @@ export function Info({ item, shape }: { item: Item; shape: Shape }) {
     );
 
     const known = data?.Id === item.Id ? data : item;
-    const inSeason = shape === 'named' && item.Type === 'Episode';
+    const inSeason = shape === 'episode' && item.Type === 'Episode';
     const [second, third] = inSeason ? episodeFacts(known) : facts(known);
 
     return (

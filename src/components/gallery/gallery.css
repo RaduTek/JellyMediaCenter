@@ -98,20 +98,26 @@
 }
 /* A name as well, beside a picture that comes off the wall like the others. */
 .cover.named {
+    --number: 0px;
+    --picture: calc(90.6 * var(--u));
     display: flex;
     background: none;
     color: #97d9ff;
     text-align: left;
     /* The middle of the picture. */
-    transform-origin: calc(152.5 * var(--u)) 50%;
+    transform-origin: calc(var(--number) + var(--picture) / 2) 50%;
     transition:
         transform 0.2s cubic-bezier(0.2, 0.7, 0.3, 1),
         color 0.2s;
 }
+.cover.named.numbered {
+    --number: calc(72 * var(--u));
+    --picture: calc(161 * var(--u));
+}
 .cover-number {
     flex: none;
     align-self: center;
-    width: calc(72 * var(--u));
+    width: var(--number);
     padding-right: calc(14 * var(--u));
     text-align: right;
     font-size: calc(50 * var(--u));
@@ -124,7 +130,7 @@
 .cover-thumb {
     position: relative;
     flex: none;
-    width: calc(161 * var(--u));
+    width: var(--picture);
     height: 100%;
     background: linear-gradient(160deg, #3f86cf, #164a8f 55%, #0d2f66);
     transition: box-shadow 0.2s;
@@ -147,9 +153,9 @@
 }
 /* The frame goes round the picture only. */
 .cover.named::after {
-    left: calc(69.6 * var(--u));
+    left: calc(var(--number) - 2.4 * var(--u));
     right: auto;
-    width: calc(161 * var(--u));
+    width: var(--picture);
 }
 .lib:not(:has(.lib-head :focus)):not(:has(~ .inset:focus)) .cover.named.selected {
     box-shadow: none;

@@ -55,7 +55,7 @@ export function SeriesScreen({ id, seasonId }: { id: string; seasonId?: string }
                     load={() => active.load(id)}
                     viewId=""
                     actions={actions}
-                    shape="named"
+                    shape="episode"
                     startId={next?.Id}
                 />
             </TabContents>
