@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { afterSwoosh } from '../../input/press';
+import { tick } from '../../lib/haptics';
 import { sound } from '../../lib/sound';
 import { controlsLift } from '../../lib/controls';
 import { screenSize } from '../../lib/screen';
@@ -98,6 +99,7 @@ export function Panel({ shown: { el, sections, at, closing } }: { shown: OpenMen
 
     const onClick = (e: React.MouseEvent) => {
         if (!panel.current!.contains(e.target as Node)) {
+            tick();
             dismiss();
         }
     };

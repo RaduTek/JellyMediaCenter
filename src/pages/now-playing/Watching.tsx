@@ -4,6 +4,7 @@ import { VideoHost } from '../../components/video-host/VideoHost';
 import { DIRS } from '../../input/focus';
 import { combo } from '../../input/shortcuts';
 import { toggleFullscreen } from '../../lib/fullscreen';
+import { tick } from '../../lib/haptics';
 import { answerInfo } from '../../lib/info';
 import { interceptBack } from '../../lib/router';
 import { player } from '../../player/Player';
@@ -163,15 +164,21 @@ export function Watching() {
     // Not with the right button, which asks for the details.
     const onStage = (e: React.PointerEvent) => {
         if (open && e.button === 0) {
+            tick();
             close();
         }
+    };
+
+    const onDoubleClick = () => {
+        tick();
+        toggleFullscreen();
     };
 
     const classes = ['screen playing', visible && 'shown', open && 'detailed'];
 
     return (
         <main className={classes.filter(Boolean).join(' ')} onMouseMove={wake} onPointerDown={wake}>
-            <div className="stage" onPointerDown={onStage} onDoubleClick={toggleFullscreen}>
+            <div className="stage" onPointerDown={onStage} onDoubleClick={onDoubleClick}>
                 <VideoHost />
             </div>
             {s.error ? (

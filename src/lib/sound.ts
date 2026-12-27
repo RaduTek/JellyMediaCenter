@@ -1,4 +1,5 @@
 import { createFlag } from './flag';
+import { tick } from './haptics';
 
 /** The interface sounds of Windows Media Center, at their original volume. */
 const FILES = {
@@ -39,7 +40,13 @@ if (menuSounds.get()) {
     }
 }
 
-export async function sound(name: Name) {
+/** "felt" is off where the device gives its own feedback. */
+export async function sound(name: Name, felt = true) {
+    // Can be felt with the sounds turned off, too.
+    if (felt && (name === 'move' || name === 'select')) {
+        tick();
+    }
+
     // Browsers stay silent until the first key press or click.
     if (!menuSounds.get() || navigator.userActivation?.hasBeenActive === false) {
         return;

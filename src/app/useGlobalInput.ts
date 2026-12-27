@@ -5,6 +5,7 @@ import { byTouch, pointerMoved, showOverlay, watchInput } from '../input/mode';
 import { swoosh } from '../input/press';
 import { runShortcut } from '../input/shortcuts';
 import { toggleFullscreen } from '../lib/fullscreen';
+import { tick } from '../lib/haptics';
 import { back, home } from '../lib/router';
 import { sound } from '../lib/sound';
 import { player } from '../player/Player';
@@ -118,10 +119,15 @@ export function useGlobalInput() {
                 return;
             }
 
-            const el = (e.target as Element).closest?.<HTMLElement>('[data-nav]');
+            const target = e.target as Element;
+            const el = target.closest?.<HTMLElement>('[data-nav]');
 
+            // What cannot be selected with the keys makes no sound, but is felt all the same.
+            // "data-tap" marks what does something without being a button.
             if (el) {
                 void sound('select');
+            } else if (target.closest?.('button, [data-tap]')) {
+                tick();
             }
 
             if (el?.matches('.btn')) {

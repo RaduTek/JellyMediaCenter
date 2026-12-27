@@ -45,7 +45,7 @@ export function Cover({ item, resting }: { item: Item; resting: Place | null }) 
 
     return (
         <div className="np-cover">
-            <div ref={box} onMouseDown={keepFocus} onClick={() => player.toggle()}>
+            <div ref={box} data-tap onMouseDown={keepFocus} onClick={() => player.toggle()}>
                 {shown ? (
                     <img src={shown} alt="" draggable={false} />
                 ) : (

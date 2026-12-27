@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { byTouch, usingKeys } from '../../input/mode';
 import { interceptBack } from '../../lib/router';
 import { sound } from '../../lib/sound';
 
@@ -55,7 +56,9 @@ export function openMenu(el: HTMLElement, sections: Entry[][]) {
     }
 
     el.focus({ preventScroll: true });
-    void sound('select');
+    // Browsers on phones already answer a long press with a click of their own.
+    const longPress = byTouch() && !usingKeys();
+    void sound('select', !longPress);
     interceptBack(closeMenu);
     set({ el, sections: sections.filter((s) => s.length), at: performance.now(), closing: false });
 }

@@ -37,6 +37,7 @@ The start menu and galleries follow swipes and two-finger touchpad scrolling.
 In a gallery, pointing at a cover selects it and a click opens it; with touch, the first tap selects and the second opens. Covers at the edge of the screen scroll into view when selected.
 The arrows below the song list turn a page.
 The settings can enlarge the controls up to twice their size (Interface), and hide the full screen button while full screen is on (Display).
+On phones and tablets that let web pages vibrate (Android, not iPhones), Interface also offers a light click whenever the selection moves or a tap does something, in five strengths.
 
 ## Keys
 
@@ -82,7 +83,7 @@ One component per file, with its stylesheet beside it.
 - `api/` Jellyfin requests, session and image addresses
 - `player/` the single media element, queue, HLS and progress reporting; `deviceProfile.ts` what this browser can decode
 - `input/` keyboard or pointer mode, arrow key focus, `shortcuts.ts` (those of Windows Media Center), `gestures.ts` and `glide.ts` (touch, touchpad and wheel with the settling motion), `useTyping.ts` (jumping to an item by its name), `repeat.ts` (the pace of held keys), `press.ts` (the light that crosses a common button, class `btn`)
-- `lib/` hash routes, data loading, formatting, sounds, `flag.ts` (settings that are on or off), and `unit.ts`: the layout unit `--u`, one pixel of the original at 1366 x 768. `screen.ts` holds the part of the window that is used, which the settings can limit to 16:9 or 4:3; use its `--screen-width` and `--screen-height` instead of `vw` and `vh`
+- `lib/` hash routes, data loading, formatting, sounds and haptics, `flag.ts` (settings that are on or off), and `unit.ts`: the layout unit `--u`, one pixel of the original at 1366 x 768. `screen.ts` holds the part of the window that is used, which the settings can limit to 16:9 or 4:3; use its `--screen-width` and `--screen-height` instead of `vw` and `vh`
 - `styles/` shared styles; `index.css` lists every stylesheet of the app. Their order matters, so add new ones there instead of importing them from components
 
 `api`, `player`, `input` and `lib` do not import from `components` or `pages`, and pages do not import from each other.

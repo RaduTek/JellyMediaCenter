@@ -106,7 +106,7 @@ export function SlideDeck({
             role="dialog"
             aria-label={heading?.[0]}
         >
-            <div className="deck-away" onClick={back} />
+            <div className="deck-away" data-tap onClick={back} />
             <div className="deck-card" ref={card}>
                 <div className="deck-sheet" />
                 <SlideTitles strip={strip} slides={slides} at={at} onTurn={turn} />

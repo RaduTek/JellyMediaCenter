@@ -440,6 +440,7 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
                         {rows.map((row, r) => (
                             <h2
                                 className="sm-title"
+                                data-tap
                                 key={row.id}
                                 onClick={() => select(r, across(row).stop)}
                             >

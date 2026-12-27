@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { SeekPause, SeekPlay } from '../../icons';
 import { clamp } from '../../lib/math';
 import { clock } from '../../lib/format';
+import { tick } from '../../lib/haptics';
 import { unit } from '../../lib/unit';
 import { player } from '../../player/Player';
 import { usePlayer } from '../../player/usePlayer';
@@ -45,6 +46,7 @@ export function SeekBar({ onHold }: { onHold: (held: boolean) => void }) {
         bar.current!.setPointerCapture(e.pointerId);
         setAim(aimAt(e.clientX - grip.current));
         onHold(true);
+        tick();
     };
 
     const onPointerMove = (e: React.PointerEvent) => {
@@ -66,6 +68,7 @@ export function SeekBar({ onHold }: { onHold: (held: boolean) => void }) {
         // Taking hold of the thumb without moving it changes nothing.
         if (aim !== now) {
             player.seek(aim * s.duration);
+            tick();
         }
 
         letGo();
