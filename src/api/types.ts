@@ -4,6 +4,8 @@ export interface Session {
     userId: string;
     userName: string;
     token: string;
+    /** Has no server: src/api/demo answers instead. */
+    demo?: boolean;
 }
 
 export interface MediaStream {
@@ -20,6 +22,8 @@ export interface MediaSource {
     Container?: string;
     SupportsDirectPlay: boolean;
     TranscodingUrl?: string;
+    /** Where the file is, in the demo. */
+    DirectUrl?: string;
     MediaStreams?: MediaStream[];
     DefaultAudioStreamIndex?: number;
     DefaultSubtitleStreamIndex?: number;

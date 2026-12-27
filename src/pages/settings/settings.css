@@ -45,6 +45,12 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+.account-note {
+    margin: 0;
+    padding: 0 calc(17 * var(--u)) calc(18 * var(--u));
+    font-size: calc(24 * var(--u));
+    color: #f2f2f2;
+}
 /* Eight whole rows, which end above the controls. */
 .library-list {
     height: auto;

@@ -1,20 +1,24 @@
+import { DEMO_SESSION } from '../../api/demo/types';
+import { setSession } from '../../api/session';
 import { SETUP } from '../../icons';
-import { go } from '../../lib/router';
-import { sound } from '../../lib/sound';
+import { launchNext } from '../../lib/entrance';
+import { go, restart } from '../../lib/router';
 import { SetupChoice } from './SetupChoice';
 
 const CONNECT = 'Use your own Jellyfin server. You will need its address and an account on it.';
 
-const DEMO = 'Look around with a sample library, without a server. This is not available yet.';
+const DEMO =
+    'Look around with a sample library of music, pictures and videos, without a server. ' +
+    'They are streamed from Wikimedia Commons.';
+
+function startDemo() {
+    launchNext();
+    setSession(DEMO_SESSION);
+    restart();
+}
 
 /** How to go on from the welcome page, after the original's FR.ChooseSetup.mcml. */
 export function Setup() {
-    // Will open the app with a library of its own. The click is not to sound as if it did.
-    const onDemo = (e: React.MouseEvent) => {
-        e.preventDefault();
-        void sound('error');
-    };
-
     return (
         <main className="screen setup">
             <div className="onboarding-stage">
@@ -33,8 +37,7 @@ export function Setup() {
                         Icon={SETUP.demo}
                         title="Demo Mode"
                         text={DEMO}
-                        unavailable
-                        onChoose={onDemo}
+                        onChoose={startDemo}
                     />
                 </div>
             </div>

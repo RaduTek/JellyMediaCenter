@@ -1,4 +1,5 @@
 import { primaryImage } from '../../api/images';
+import { getSession } from '../../api/session';
 import { Item } from '../../api/types';
 import { VideoCopy } from '../../components/video-host/VideoCopy';
 import { HelpLarge, PowerLarge, SettingsLarge, StartIcon } from '../../icons';
@@ -180,7 +181,7 @@ export function buildRows(views: Library[], playing: Item | null): Row[] {
         actions: [
             {
                 id: 'signout',
-                label: 'sign out',
+                label: getSession()?.demo ? 'leave demo' : 'sign out',
                 small: 'power',
                 art: <PowerLarge />,
                 run: askToSignOut,

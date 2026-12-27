@@ -1,0 +1,3450 @@
+{
+    "items": [
+        {
+            "Id": "music",
+            "Name": "Music",
+            "Type": "CollectionFolder",
+            "CollectionType": "music",
+            "IsFolder": true
+        },
+        {
+            "Id": "album-open-goldberg-variations",
+            "Name": "Open Goldberg Variations",
+            "Type": "MusicAlbum",
+            "ParentId": "music",
+            "IsFolder": true,
+            "ChildCount": 6,
+            "RunTimeTicks": 9099230750,
+            "ImageTags": {
+                "Primary": "1500x1500 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Cover_of_the_Open_Goldberg_Variations.jpg/{width}px-Cover_of_the_Open_Goldberg_Variations.jpg"
+            },
+            "AlbumArtist": "Kimiko Ishizaka",
+            "ArtistIds": ["artist-kimiko-ishizaka"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2012,
+            "DateCreated": "2026-12-01T00:00:00.000Z"
+        },
+        {
+            "Id": "song-open-goldberg-variations-1",
+            "Name": "Aria",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-open-goldberg-variations",
+            "AlbumId": "album-open-goldberg-variations",
+            "Album": "Open Goldberg Variations",
+            "AlbumPrimaryImageTag": "1500x1500 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Cover_of_the_Open_Goldberg_Variations.jpg/{width}px-Cover_of_the_Open_Goldberg_Variations.jpg",
+            "IndexNumber": 1,
+            "RunTimeTicks": 2995461000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations%2C_BWV_988_%28Piano%29_-_01_Aria.mp3",
+            "UserData": { "IsFavorite": true },
+            "AlbumArtist": "Kimiko Ishizaka",
+            "ArtistIds": ["artist-kimiko-ishizaka"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2012,
+            "DateCreated": "2026-12-01T00:00:00.000Z"
+        },
+        {
+            "Id": "song-open-goldberg-variations-2",
+            "Name": "Variation 1",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-open-goldberg-variations",
+            "AlbumId": "album-open-goldberg-variations",
+            "Album": "Open Goldberg Variations",
+            "AlbumPrimaryImageTag": "1500x1500 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Cover_of_the_Open_Goldberg_Variations.jpg/{width}px-Cover_of_the_Open_Goldberg_Variations.jpg",
+            "IndexNumber": 2,
+            "RunTimeTicks": 1155134250,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations%2C_BWV_988_%28Piano%29_-_02_Variatio_1_a_1_Clav.mp3",
+            "AlbumArtist": "Kimiko Ishizaka",
+            "ArtistIds": ["artist-kimiko-ishizaka"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2012,
+            "DateCreated": "2026-12-01T00:00:00.000Z"
+        },
+        {
+            "Id": "song-open-goldberg-variations-3",
+            "Name": "Variation 2",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-open-goldberg-variations",
+            "AlbumId": "album-open-goldberg-variations",
+            "Album": "Open Goldberg Variations",
+            "AlbumPrimaryImageTag": "1500x1500 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Cover_of_the_Open_Goldberg_Variations.jpg/{width}px-Cover_of_the_Open_Goldberg_Variations.jpg",
+            "IndexNumber": 3,
+            "RunTimeTicks": 1237942500,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations%2C_BWV_988_%28Piano%29_-_03_Variatio_2_a_1_Clav.mp3",
+            "AlbumArtist": "Kimiko Ishizaka",
+            "ArtistIds": ["artist-kimiko-ishizaka"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2012,
+            "DateCreated": "2026-12-01T00:00:00.000Z"
+        },
+        {
+            "Id": "song-open-goldberg-variations-4",
+            "Name": "Variation 4",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-open-goldberg-variations",
+            "AlbumId": "album-open-goldberg-variations",
+            "Album": "Open Goldberg Variations",
+            "AlbumPrimaryImageTag": "1500x1500 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Cover_of_the_Open_Goldberg_Variations.jpg/{width}px-Cover_of_the_Open_Goldberg_Variations.jpg",
+            "IndexNumber": 4,
+            "RunTimeTicks": 686236500,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations%2C_BWV_988_%28Piano%29_-_05_Variatio_4_a_1_Clav.mp3",
+            "AlbumArtist": "Kimiko Ishizaka",
+            "ArtistIds": ["artist-kimiko-ishizaka"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2012,
+            "DateCreated": "2026-12-01T00:00:00.000Z"
+        },
+        {
+            "Id": "song-open-goldberg-variations-5",
+            "Name": "Variation 7",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-open-goldberg-variations",
+            "AlbumId": "album-open-goldberg-variations",
+            "Album": "Open Goldberg Variations",
+            "AlbumPrimaryImageTag": "1500x1500 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Cover_of_the_Open_Goldberg_Variations.jpg/{width}px-Cover_of_the_Open_Goldberg_Variations.jpg",
+            "IndexNumber": 5,
+            "RunTimeTicks": 1322840500,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations%2C_BWV_988_%28Piano%29_-_08_Variatio_7_a_1_ovvero_2_Clav.mp3",
+            "AlbumArtist": "Kimiko Ishizaka",
+            "ArtistIds": ["artist-kimiko-ishizaka"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2012,
+            "DateCreated": "2026-12-01T00:00:00.000Z"
+        },
+        {
+            "Id": "song-open-goldberg-variations-6",
+            "Name": "Aria da Capo",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-open-goldberg-variations",
+            "AlbumId": "album-open-goldberg-variations",
+            "Album": "Open Goldberg Variations",
+            "AlbumPrimaryImageTag": "1500x1500 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Cover_of_the_Open_Goldberg_Variations.jpg/{width}px-Cover_of_the_Open_Goldberg_Variations.jpg",
+            "IndexNumber": 6,
+            "RunTimeTicks": 1701616000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations%2C_BWV_988_%28Piano%29_-_31_Aria_da_Capo_%C3%A8_Fine.mp3",
+            "AlbumArtist": "Kimiko Ishizaka",
+            "ArtistIds": ["artist-kimiko-ishizaka"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2012,
+            "DateCreated": "2026-12-01T00:00:00.000Z"
+        },
+        {
+            "Id": "album-peer-gynt-suite-no-1",
+            "Name": "Peer Gynt Suite No. 1",
+            "Type": "MusicAlbum",
+            "ParentId": "music",
+            "IsFolder": true,
+            "ChildCount": 4,
+            "RunTimeTicks": 8967298959,
+            "ImageTags": {
+                "Primary": "2327x2980 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg/{width}px-Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg"
+            },
+            "AlbumArtist": "Musopen Symphony",
+            "ArtistIds": ["artist-musopen-symphony"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2012,
+            "DateCreated": "2026-11-30T00:00:00.000Z"
+        },
+        {
+            "Id": "song-peer-gynt-suite-no-1-1",
+            "Name": "Morning Mood",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-peer-gynt-suite-no-1",
+            "AlbumId": "album-peer-gynt-suite-no-1",
+            "Album": "Peer Gynt Suite No. 1",
+            "AlbumPrimaryImageTag": "2327x2980 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg/{width}px-Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg",
+            "IndexNumber": 1,
+            "RunTimeTicks": 2291830417,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c2/Grieg_-_Peer_Gynt_Suite_No._1%2C_Op._46_-_I._Morning_Mood_%28Musopen_Symphony%29.flac/Grieg_-_Peer_Gynt_Suite_No._1%2C_Op._46_-_I._Morning_Mood_%28Musopen_Symphony%29.flac.mp3",
+            "AlbumArtist": "Musopen Symphony",
+            "ArtistIds": ["artist-musopen-symphony"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2012,
+            "DateCreated": "2026-11-30T00:00:00.000Z"
+        },
+        {
+            "Id": "song-peer-gynt-suite-no-1-2",
+            "Name": "The Death of Åse",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-peer-gynt-suite-no-1",
+            "AlbumId": "album-peer-gynt-suite-no-1",
+            "Album": "Peer Gynt Suite No. 1",
+            "AlbumPrimaryImageTag": "2327x2980 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg/{width}px-Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg",
+            "IndexNumber": 2,
+            "RunTimeTicks": 2737971667,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/35/Grieg_-_Peer_Gynt_Suite_No._1%2C_Op._46_-_II._The_Death_of_Aase_%28Musopen_Symphony%29.flac/Grieg_-_Peer_Gynt_Suite_No._1%2C_Op._46_-_II._The_Death_of_Aase_%28Musopen_Symphony%29.flac.mp3",
+            "AlbumArtist": "Musopen Symphony",
+            "ArtistIds": ["artist-musopen-symphony"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2012,
+            "DateCreated": "2026-11-30T00:00:00.000Z"
+        },
+        {
+            "Id": "song-peer-gynt-suite-no-1-3",
+            "Name": "Anitra's Dance",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-peer-gynt-suite-no-1",
+            "AlbumId": "album-peer-gynt-suite-no-1",
+            "Album": "Peer Gynt Suite No. 1",
+            "AlbumPrimaryImageTag": "2327x2980 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg/{width}px-Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg",
+            "IndexNumber": 3,
+            "RunTimeTicks": 2396586667,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4a/Grieg_-_Peer_Gynt_Suite_No._1%2C_Op._46_-_III._Anitra%27s_Dance_%28Musopen_Symphony%29.flac/Grieg_-_Peer_Gynt_Suite_No._1%2C_Op._46_-_III._Anitra%27s_Dance_%28Musopen_Symphony%29.flac.mp3",
+            "AlbumArtist": "Musopen Symphony",
+            "ArtistIds": ["artist-musopen-symphony"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2012,
+            "DateCreated": "2026-11-30T00:00:00.000Z"
+        },
+        {
+            "Id": "song-peer-gynt-suite-no-1-4",
+            "Name": "In the Hall of the Mountain King",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-peer-gynt-suite-no-1",
+            "AlbumId": "album-peer-gynt-suite-no-1",
+            "Album": "Peer Gynt Suite No. 1",
+            "AlbumPrimaryImageTag": "2327x2980 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg/{width}px-Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg",
+            "IndexNumber": 4,
+            "RunTimeTicks": 1540910208,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/84/Grieg_-_Peer_Gynt_Suite_No._1%2C_Op._46_-_IV._In_the_Hall_of_the_Mountain_King_%28Musopen_Symphony%29.flac/Grieg_-_Peer_Gynt_Suite_No._1%2C_Op._46_-_IV._In_the_Hall_of_the_Mountain_King_%28Musopen_Symphony%29.flac.mp3",
+            "UserData": { "IsFavorite": true },
+            "AlbumArtist": "Musopen Symphony",
+            "ArtistIds": ["artist-musopen-symphony"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2012,
+            "DateCreated": "2026-11-30T00:00:00.000Z"
+        },
+        {
+            "Id": "album-trois-gymnopedies",
+            "Name": "Trois Gymnopédies",
+            "Type": "MusicAlbum",
+            "ParentId": "music",
+            "IsFolder": true,
+            "ChildCount": 3,
+            "RunTimeTicks": 4422530611,
+            "ImageTags": {
+                "Primary": "20000x13313 https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg/{width}px-A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg"
+            },
+            "AlbumArtist": "Michael Laucke",
+            "ArtistIds": ["artist-michael-laucke"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2010,
+            "DateCreated": "2026-11-29T00:00:00.000Z"
+        },
+        {
+            "Id": "song-trois-gymnopedies-1",
+            "Name": "Gymnopédie No. 1",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-trois-gymnopedies",
+            "AlbumId": "album-trois-gymnopedies",
+            "Album": "Trois Gymnopédies",
+            "AlbumPrimaryImageTag": "20000x13313 https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg/{width}px-A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg",
+            "IndexNumber": 1,
+            "RunTimeTicks": 1719118367,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a6/Satie_Gymnopedie_No_1_performed_by_Michael_Laucke.flac/Satie_Gymnopedie_No_1_performed_by_Michael_Laucke.flac.mp3",
+            "UserData": { "IsFavorite": true },
+            "AlbumArtist": "Michael Laucke",
+            "ArtistIds": ["artist-michael-laucke"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2010,
+            "DateCreated": "2026-11-29T00:00:00.000Z"
+        },
+        {
+            "Id": "song-trois-gymnopedies-2",
+            "Name": "Gymnopédie No. 2",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-trois-gymnopedies",
+            "AlbumId": "album-trois-gymnopedies",
+            "Album": "Trois Gymnopédies",
+            "AlbumPrimaryImageTag": "20000x13313 https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg/{width}px-A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg",
+            "IndexNumber": 2,
+            "RunTimeTicks": 1472261224,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3d/Satie_Gymnopedie_No_2_performed_by_Michael_Laucke.flac/Satie_Gymnopedie_No_2_performed_by_Michael_Laucke.flac.mp3",
+            "AlbumArtist": "Michael Laucke",
+            "ArtistIds": ["artist-michael-laucke"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2010,
+            "DateCreated": "2026-11-29T00:00:00.000Z"
+        },
+        {
+            "Id": "song-trois-gymnopedies-3",
+            "Name": "Gymnopédie No. 3",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-trois-gymnopedies",
+            "AlbumId": "album-trois-gymnopedies",
+            "Album": "Trois Gymnopédies",
+            "AlbumPrimaryImageTag": "20000x13313 https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg/{width}px-A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg",
+            "IndexNumber": 3,
+            "RunTimeTicks": 1231151020,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/db/Satie_Gymnopedie_No_3_performed_by_Michael_Laucke.flac/Satie_Gymnopedie_No_3_performed_by_Michael_Laucke.flac.mp3",
+            "AlbumArtist": "Michael Laucke",
+            "ArtistIds": ["artist-michael-laucke"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2010,
+            "DateCreated": "2026-11-29T00:00:00.000Z"
+        },
+        {
+            "Id": "album-complex-numbers",
+            "Name": "Complex Numbers",
+            "Type": "MusicAlbum",
+            "ParentId": "music",
+            "IsFolder": true,
+            "ChildCount": 5,
+            "RunTimeTicks": 9982298542,
+            "ImageTags": {
+                "Primary": "1000x657 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Vassily_Kandinsky%2C_1913_-_Composition_7.jpg/{width}px-Vassily_Kandinsky%2C_1913_-_Composition_7.jpg"
+            },
+            "AlbumArtist": "Complex Numbers",
+            "ArtistIds": ["artist-complex-numbers"],
+            "Genres": ["Electronic"],
+            "GenreIds": ["genre-electronic"],
+            "ProductionYear": 2015,
+            "DateCreated": "2026-11-28T00:00:00.000Z"
+        },
+        {
+            "Id": "song-complex-numbers-1",
+            "Name": "Take a Step",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-complex-numbers",
+            "AlbumId": "album-complex-numbers",
+            "Album": "Complex Numbers",
+            "AlbumPrimaryImageTag": "1000x657 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Vassily_Kandinsky%2C_1913_-_Composition_7.jpg/{width}px-Vassily_Kandinsky%2C_1913_-_Composition_7.jpg",
+            "IndexNumber": 1,
+            "RunTimeTicks": 1697231875,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a0/02-take-a-step.opus/02-take-a-step.opus.mp3",
+            "UserData": { "IsFavorite": true },
+            "AlbumArtist": "Complex Numbers",
+            "ArtistIds": ["artist-complex-numbers"],
+            "Genres": ["Electronic"],
+            "GenreIds": ["genre-electronic"],
+            "ProductionYear": 2015,
+            "DateCreated": "2026-11-28T00:00:00.000Z"
+        },
+        {
+            "Id": "song-complex-numbers-2",
+            "Name": "Automatization",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-complex-numbers",
+            "AlbumId": "album-complex-numbers",
+            "Album": "Complex Numbers",
+            "AlbumPrimaryImageTag": "1000x657 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Vassily_Kandinsky%2C_1913_-_Composition_7.jpg/{width}px-Vassily_Kandinsky%2C_1913_-_Composition_7.jpg",
+            "IndexNumber": 2,
+            "RunTimeTicks": 1532933333,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c4/07-automatization.opus/07-automatization.opus.mp3",
+            "AlbumArtist": "Complex Numbers",
+            "ArtistIds": ["artist-complex-numbers"],
+            "Genres": ["Electronic"],
+            "GenreIds": ["genre-electronic"],
+            "ProductionYear": 2015,
+            "DateCreated": "2026-11-28T00:00:00.000Z"
+        },
+        {
+            "Id": "song-complex-numbers-3",
+            "Name": "Dream",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-complex-numbers",
+            "AlbumId": "album-complex-numbers",
+            "Album": "Complex Numbers",
+            "AlbumPrimaryImageTag": "1000x657 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Vassily_Kandinsky%2C_1913_-_Composition_7.jpg/{width}px-Vassily_Kandinsky%2C_1913_-_Composition_7.jpg",
+            "IndexNumber": 3,
+            "RunTimeTicks": 2900000000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5e/19-dream.opus/19-dream.opus.mp3",
+            "AlbumArtist": "Complex Numbers",
+            "ArtistIds": ["artist-complex-numbers"],
+            "Genres": ["Electronic"],
+            "GenreIds": ["genre-electronic"],
+            "ProductionYear": 2015,
+            "DateCreated": "2026-11-28T00:00:00.000Z"
+        },
+        {
+            "Id": "song-complex-numbers-4",
+            "Name": "Night",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-complex-numbers",
+            "AlbumId": "album-complex-numbers",
+            "Album": "Complex Numbers",
+            "AlbumPrimaryImageTag": "1000x657 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Vassily_Kandinsky%2C_1913_-_Composition_7.jpg/{width}px-Vassily_Kandinsky%2C_1913_-_Composition_7.jpg",
+            "IndexNumber": 4,
+            "RunTimeTicks": 832666667,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/17/26-night.opus/26-night.opus.mp3",
+            "AlbumArtist": "Complex Numbers",
+            "ArtistIds": ["artist-complex-numbers"],
+            "Genres": ["Electronic"],
+            "GenreIds": ["genre-electronic"],
+            "ProductionYear": 2015,
+            "DateCreated": "2026-11-28T00:00:00.000Z"
+        },
+        {
+            "Id": "song-complex-numbers-5",
+            "Name": "Winter",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-complex-numbers",
+            "AlbumId": "album-complex-numbers",
+            "Album": "Complex Numbers",
+            "AlbumPrimaryImageTag": "1000x657 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Vassily_Kandinsky%2C_1913_-_Composition_7.jpg/{width}px-Vassily_Kandinsky%2C_1913_-_Composition_7.jpg",
+            "IndexNumber": 5,
+            "RunTimeTicks": 3019466667,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ce/31-winter.opus/31-winter.opus.mp3",
+            "AlbumArtist": "Complex Numbers",
+            "ArtistIds": ["artist-complex-numbers"],
+            "Genres": ["Electronic"],
+            "GenreIds": ["genre-electronic"],
+            "ProductionYear": 2015,
+            "DateCreated": "2026-11-28T00:00:00.000Z"
+        },
+        {
+            "Id": "album-chopin-impromptus",
+            "Name": "Chopin Impromptus",
+            "Type": "MusicAlbum",
+            "ParentId": "music",
+            "IsFolder": true,
+            "ChildCount": 4,
+            "RunTimeTicks": 13632161979,
+            "ImageTags": {
+                "Primary": "2536x3391 https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Eug%C3%A8ne_Ferdinand_Victor_Delacroix_043.jpg/{width}px-Eug%C3%A8ne_Ferdinand_Victor_Delacroix_043.jpg"
+            },
+            "AlbumArtist": "Frank Lévy",
+            "ArtistIds": ["artist-frank-levy"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2016,
+            "DateCreated": "2026-11-27T00:00:00.000Z"
+        },
+        {
+            "Id": "song-chopin-impromptus-1",
+            "Name": "Impromptu No. 1",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-chopin-impromptus",
+            "AlbumId": "album-chopin-impromptus",
+            "Album": "Chopin Impromptus",
+            "AlbumPrimaryImageTag": "2536x3391 https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Eug%C3%A8ne_Ferdinand_Victor_Delacroix_043.jpg/{width}px-Eug%C3%A8ne_Ferdinand_Victor_Delacroix_043.jpg",
+            "IndexNumber": 1,
+            "RunTimeTicks": 2800603542,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/73/Chopin_-_Impromptu_No._1_in_A-flat_major%2C_Op._29_%28Frank_Levy%29.flac/Chopin_-_Impromptu_No._1_in_A-flat_major%2C_Op._29_%28Frank_Levy%29.flac.mp3",
+            "AlbumArtist": "Frank Lévy",
+            "ArtistIds": ["artist-frank-levy"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2016,
+            "DateCreated": "2026-11-27T00:00:00.000Z"
+        },
+        {
+            "Id": "song-chopin-impromptus-2",
+            "Name": "Impromptu No. 2",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-chopin-impromptus",
+            "AlbumId": "album-chopin-impromptus",
+            "Album": "Chopin Impromptus",
+            "AlbumPrimaryImageTag": "2536x3391 https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Eug%C3%A8ne_Ferdinand_Victor_Delacroix_043.jpg/{width}px-Eug%C3%A8ne_Ferdinand_Victor_Delacroix_043.jpg",
+            "IndexNumber": 2,
+            "RunTimeTicks": 3676058646,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6e/Chopin_-_Impromptu_No._2_in_F-sharp_major%2C_Op._36_%28Frank_Levy%29.flac/Chopin_-_Impromptu_No._2_in_F-sharp_major%2C_Op._36_%28Frank_Levy%29.flac.mp3",
+            "AlbumArtist": "Frank Lévy",
+            "ArtistIds": ["artist-frank-levy"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2016,
+            "DateCreated": "2026-11-27T00:00:00.000Z"
+        },
+        {
+            "Id": "song-chopin-impromptus-3",
+            "Name": "Impromptu No. 3",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-chopin-impromptus",
+            "AlbumId": "album-chopin-impromptus",
+            "Album": "Chopin Impromptus",
+            "AlbumPrimaryImageTag": "2536x3391 https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Eug%C3%A8ne_Ferdinand_Victor_Delacroix_043.jpg/{width}px-Eug%C3%A8ne_Ferdinand_Victor_Delacroix_043.jpg",
+            "IndexNumber": 3,
+            "RunTimeTicks": 3886628958,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/da/Chopin_-_Impromptu_No._3_in_G-flat_major%2C_Op._51_%28Frank_Levy%29.flac/Chopin_-_Impromptu_No._3_in_G-flat_major%2C_Op._51_%28Frank_Levy%29.flac.mp3",
+            "AlbumArtist": "Frank Lévy",
+            "ArtistIds": ["artist-frank-levy"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2016,
+            "DateCreated": "2026-11-27T00:00:00.000Z"
+        },
+        {
+            "Id": "song-chopin-impromptus-4",
+            "Name": "Fantaisie-Impromptu",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-chopin-impromptus",
+            "AlbumId": "album-chopin-impromptus",
+            "Album": "Chopin Impromptus",
+            "AlbumPrimaryImageTag": "2536x3391 https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Eug%C3%A8ne_Ferdinand_Victor_Delacroix_043.jpg/{width}px-Eug%C3%A8ne_Ferdinand_Victor_Delacroix_043.jpg",
+            "IndexNumber": 4,
+            "RunTimeTicks": 3268870833,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d6/Chopin_-_Impromptu_No._4_in_C-sharp_minor%2C_Op._66_%27Fantaisie-Impromptu%27_%28Frank_Levy%29.flac/Chopin_-_Impromptu_No._4_in_C-sharp_minor%2C_Op._66_%27Fantaisie-Impromptu%27_%28Frank_Levy%29.flac.mp3",
+            "AlbumArtist": "Frank Lévy",
+            "ArtistIds": ["artist-frank-levy"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2016,
+            "DateCreated": "2026-11-27T00:00:00.000Z"
+        },
+        {
+            "Id": "album-quiet-hours",
+            "Name": "Quiet Hours",
+            "Type": "MusicAlbum",
+            "ParentId": "music",
+            "IsFolder": true,
+            "ChildCount": 5,
+            "RunTimeTicks": 13761044898,
+            "ImageTags": {
+                "Primary": "2342x2250 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg/{width}px-Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg"
+            },
+            "AlbumArtist": "Kevin MacLeod",
+            "ArtistIds": ["artist-kevin-macleod"],
+            "Genres": ["Ambient"],
+            "GenreIds": ["genre-ambient"],
+            "ProductionYear": 2011,
+            "DateCreated": "2026-11-26T00:00:00.000Z"
+        },
+        {
+            "Id": "song-quiet-hours-1",
+            "Name": "Calmant",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-quiet-hours",
+            "AlbumId": "album-quiet-hours",
+            "Album": "Quiet Hours",
+            "AlbumPrimaryImageTag": "2342x2250 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg/{width}px-Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg",
+            "IndexNumber": 1,
+            "RunTimeTicks": 2040685714,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3c/Kevin_MacLeod_-_Calmant.ogg/Kevin_MacLeod_-_Calmant.ogg.mp3",
+            "AlbumArtist": "Kevin MacLeod",
+            "ArtistIds": ["artist-kevin-macleod"],
+            "Genres": ["Ambient"],
+            "GenreIds": ["genre-ambient"],
+            "ProductionYear": 2011,
+            "DateCreated": "2026-11-26T00:00:00.000Z"
+        },
+        {
+            "Id": "song-quiet-hours-2",
+            "Name": "Silver Blue Light",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-quiet-hours",
+            "AlbumId": "album-quiet-hours",
+            "Album": "Quiet Hours",
+            "AlbumPrimaryImageTag": "2342x2250 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg/{width}px-Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg",
+            "IndexNumber": 2,
+            "RunTimeTicks": 3500669388,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/85/Kevin_MacLeod_-_Silver_Blue_Light.ogg/Kevin_MacLeod_-_Silver_Blue_Light.ogg.mp3",
+            "AlbumArtist": "Kevin MacLeod",
+            "ArtistIds": ["artist-kevin-macleod"],
+            "Genres": ["Ambient"],
+            "GenreIds": ["genre-ambient"],
+            "ProductionYear": 2011,
+            "DateCreated": "2026-11-26T00:00:00.000Z"
+        },
+        {
+            "Id": "song-quiet-hours-3",
+            "Name": "Soporific",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-quiet-hours",
+            "AlbumId": "album-quiet-hours",
+            "Album": "Quiet Hours",
+            "AlbumPrimaryImageTag": "2342x2250 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg/{width}px-Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg",
+            "IndexNumber": 3,
+            "RunTimeTicks": 2901942857,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/90/Kevin_MacLeod_-_Soporific.ogg/Kevin_MacLeod_-_Soporific.ogg.mp3",
+            "AlbumArtist": "Kevin MacLeod",
+            "ArtistIds": ["artist-kevin-macleod"],
+            "Genres": ["Ambient"],
+            "GenreIds": ["genre-ambient"],
+            "ProductionYear": 2011,
+            "DateCreated": "2026-11-26T00:00:00.000Z"
+        },
+        {
+            "Id": "song-quiet-hours-4",
+            "Name": "Clean Soul",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-quiet-hours",
+            "AlbumId": "album-quiet-hours",
+            "Album": "Quiet Hours",
+            "AlbumPrimaryImageTag": "2342x2250 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg/{width}px-Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg",
+            "IndexNumber": 4,
+            "RunTimeTicks": 3067297959,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/43/Kevin_MacLeod_-_Clean_Soul.ogg/Kevin_MacLeod_-_Clean_Soul.ogg.mp3",
+            "AlbumArtist": "Kevin MacLeod",
+            "ArtistIds": ["artist-kevin-macleod"],
+            "Genres": ["Ambient"],
+            "GenreIds": ["genre-ambient"],
+            "ProductionYear": 2011,
+            "DateCreated": "2026-11-26T00:00:00.000Z"
+        },
+        {
+            "Id": "song-quiet-hours-5",
+            "Name": "On the Passing of Time",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-quiet-hours",
+            "AlbumId": "album-quiet-hours",
+            "Album": "Quiet Hours",
+            "AlbumPrimaryImageTag": "2342x2250 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg/{width}px-Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg",
+            "IndexNumber": 5,
+            "RunTimeTicks": 2250448980,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fe/Kevin_MacLeod_-_On_the_Passing_of_Time.ogg/Kevin_MacLeod_-_On_the_Passing_of_Time.ogg.mp3",
+            "AlbumArtist": "Kevin MacLeod",
+            "ArtistIds": ["artist-kevin-macleod"],
+            "Genres": ["Ambient"],
+            "GenreIds": ["genre-ambient"],
+            "ProductionYear": 2011,
+            "DateCreated": "2026-11-26T00:00:00.000Z"
+        },
+        {
+            "Id": "album-comic-relief",
+            "Name": "Comic Relief",
+            "Type": "MusicAlbum",
+            "ParentId": "music",
+            "IsFolder": true,
+            "ChildCount": 5,
+            "RunTimeTicks": 7507536060,
+            "ImageTags": {
+                "Primary": "2048x1171 https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Franz_Marc_005.jpg/{width}px-Franz_Marc_005.jpg"
+            },
+            "AlbumArtist": "Kevin MacLeod",
+            "ArtistIds": ["artist-kevin-macleod"],
+            "Genres": ["Soundtrack"],
+            "GenreIds": ["genre-soundtrack"],
+            "ProductionYear": 2012,
+            "DateCreated": "2026-11-25T00:00:00.000Z"
+        },
+        {
+            "Id": "song-comic-relief-1",
+            "Name": "Scheming Weasel",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-comic-relief",
+            "AlbumId": "album-comic-relief",
+            "Album": "Comic Relief",
+            "AlbumPrimaryImageTag": "2048x1171 https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Franz_Marc_005.jpg/{width}px-Franz_Marc_005.jpg",
+            "IndexNumber": 1,
+            "RunTimeTicks": 891297959,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9e/Kevin_MacLeod_-_Scheming_Weasel_%28faster%29.wav/Kevin_MacLeod_-_Scheming_Weasel_%28faster%29.wav.mp3",
+            "UserData": { "IsFavorite": true },
+            "AlbumArtist": "Kevin MacLeod",
+            "ArtistIds": ["artist-kevin-macleod"],
+            "Genres": ["Soundtrack"],
+            "GenreIds": ["genre-soundtrack"],
+            "ProductionYear": 2012,
+            "DateCreated": "2026-11-25T00:00:00.000Z"
+        },
+        {
+            "Id": "song-comic-relief-2",
+            "Name": "Spazzmatica Polka",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-comic-relief",
+            "AlbumId": "album-comic-relief",
+            "Album": "Comic Relief",
+            "AlbumPrimaryImageTag": "2048x1171 https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Franz_Marc_005.jpg/{width}px-Franz_Marc_005.jpg",
+            "IndexNumber": 2,
+            "RunTimeTicks": 960480000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3b/SpazzmaticaPolkaKevinMacLeod.wav/SpazzmaticaPolkaKevinMacLeod.wav.mp3",
+            "AlbumArtist": "Kevin MacLeod",
+            "ArtistIds": ["artist-kevin-macleod"],
+            "Genres": ["Soundtrack"],
+            "GenreIds": ["genre-soundtrack"],
+            "ProductionYear": 2012,
+            "DateCreated": "2026-11-25T00:00:00.000Z"
+        },
+        {
+            "Id": "song-comic-relief-3",
+            "Name": "Meatball Parade",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-comic-relief",
+            "AlbumId": "album-comic-relief",
+            "Album": "Comic Relief",
+            "AlbumPrimaryImageTag": "2048x1171 https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Franz_Marc_005.jpg/{width}px-Franz_Marc_005.jpg",
+            "IndexNumber": 3,
+            "RunTimeTicks": 2048522500,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Meatball_Parade_%28ISRC_USUAN1500014%29.mp3",
+            "AlbumArtist": "Kevin MacLeod",
+            "ArtistIds": ["artist-kevin-macleod"],
+            "Genres": ["Soundtrack"],
+            "GenreIds": ["genre-soundtrack"],
+            "ProductionYear": 2012,
+            "DateCreated": "2026-11-25T00:00:00.000Z"
+        },
+        {
+            "Id": "song-comic-relief-4",
+            "Name": "Dirt Rhodes",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-comic-relief",
+            "AlbumId": "album-comic-relief",
+            "Album": "Comic Relief",
+            "AlbumPrimaryImageTag": "2048x1171 https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Franz_Marc_005.jpg/{width}px-Franz_Marc_005.jpg",
+            "IndexNumber": 4,
+            "RunTimeTicks": 1200587755,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c2/Kevin_MacLeod_-_07_-_Dirt_Rhodes.ogg/Kevin_MacLeod_-_07_-_Dirt_Rhodes.ogg.mp3",
+            "AlbumArtist": "Kevin MacLeod",
+            "ArtistIds": ["artist-kevin-macleod"],
+            "Genres": ["Soundtrack"],
+            "GenreIds": ["genre-soundtrack"],
+            "ProductionYear": 2012,
+            "DateCreated": "2026-11-25T00:00:00.000Z"
+        },
+        {
+            "Id": "song-comic-relief-5",
+            "Name": "Home Base Groove",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-comic-relief",
+            "AlbumId": "album-comic-relief",
+            "Album": "Comic Relief",
+            "AlbumPrimaryImageTag": "2048x1171 https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Franz_Marc_005.jpg/{width}px-Franz_Marc_005.jpg",
+            "IndexNumber": 5,
+            "RunTimeTicks": 2406647846,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7f/Home_Base_Groove_%28Kevin_MacLeod%29_Time_4-01_%28ISRC_USUAN1100563%29.oga/Home_Base_Groove_%28Kevin_MacLeod%29_Time_4-01_%28ISRC_USUAN1100563%29.oga.mp3",
+            "AlbumArtist": "Kevin MacLeod",
+            "ArtistIds": ["artist-kevin-macleod"],
+            "Genres": ["Soundtrack"],
+            "GenreIds": ["genre-soundtrack"],
+            "ProductionYear": 2012,
+            "DateCreated": "2026-11-25T00:00:00.000Z"
+        },
+        {
+            "Id": "album-tales-of-old",
+            "Name": "Tales of Old",
+            "Type": "MusicAlbum",
+            "ParentId": "music",
+            "IsFolder": true,
+            "ChildCount": 4,
+            "RunTimeTicks": 5892702469,
+            "ImageTags": {
+                "Primary": "3000x2151 https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Pieter_Bruegel_d._%C3%84._106b.jpg/{width}px-Pieter_Bruegel_d._%C3%84._106b.jpg"
+            },
+            "AlbumArtist": "Kevin MacLeod",
+            "ArtistIds": ["artist-kevin-macleod"],
+            "Genres": ["Soundtrack"],
+            "GenreIds": ["genre-soundtrack"],
+            "ProductionYear": 2013,
+            "DateCreated": "2026-11-24T00:00:00.000Z"
+        },
+        {
+            "Id": "song-tales-of-old-1",
+            "Name": "Minstrel Guild",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-tales-of-old",
+            "AlbumId": "album-tales-of-old",
+            "Album": "Tales of Old",
+            "AlbumPrimaryImageTag": "3000x2151 https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Pieter_Bruegel_d._%C3%84._106b.jpg/{width}px-Pieter_Bruegel_d._%C3%84._106b.jpg",
+            "IndexNumber": 1,
+            "RunTimeTicks": 1858090000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Minstrel_Guild_%28ISRC_USUAN1200098%29.mp3",
+            "AlbumArtist": "Kevin MacLeod",
+            "ArtistIds": ["artist-kevin-macleod"],
+            "Genres": ["Soundtrack"],
+            "GenreIds": ["genre-soundtrack"],
+            "ProductionYear": 2013,
+            "DateCreated": "2026-11-24T00:00:00.000Z"
+        },
+        {
+            "Id": "song-tales-of-old-2",
+            "Name": "Exotic Battle",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-tales-of-old",
+            "AlbumId": "album-tales-of-old",
+            "Album": "Tales of Old",
+            "AlbumPrimaryImageTag": "3000x2151 https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Pieter_Bruegel_d._%C3%84._106b.jpg/{width}px-Pieter_Bruegel_d._%C3%84._106b.jpg",
+            "IndexNumber": 2,
+            "RunTimeTicks": 1685681750,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Exotic_Battle_%28ISRC_USUAN1100451%29.mp3",
+            "AlbumArtist": "Kevin MacLeod",
+            "ArtistIds": ["artist-kevin-macleod"],
+            "Genres": ["Soundtrack"],
+            "GenreIds": ["genre-soundtrack"],
+            "ProductionYear": 2013,
+            "DateCreated": "2026-11-24T00:00:00.000Z"
+        },
+        {
+            "Id": "song-tales-of-old-3",
+            "Name": "Ghost Dance",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-tales-of-old",
+            "AlbumId": "album-tales-of-old",
+            "Album": "Tales of Old",
+            "AlbumPrimaryImageTag": "3000x2151 https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Pieter_Bruegel_d._%C3%84._106b.jpg/{width}px-Pieter_Bruegel_d._%C3%84._106b.jpg",
+            "IndexNumber": 3,
+            "RunTimeTicks": 733257250,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Ghost_Dance_%28ISRC_USUAN1100573%29.mp3",
+            "AlbumArtist": "Kevin MacLeod",
+            "ArtistIds": ["artist-kevin-macleod"],
+            "Genres": ["Soundtrack"],
+            "GenreIds": ["genre-soundtrack"],
+            "ProductionYear": 2013,
+            "DateCreated": "2026-11-24T00:00:00.000Z"
+        },
+        {
+            "Id": "song-tales-of-old-4",
+            "Name": "Ouroboros",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-tales-of-old",
+            "AlbumId": "album-tales-of-old",
+            "Album": "Tales of Old",
+            "AlbumPrimaryImageTag": "3000x2151 https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Pieter_Bruegel_d._%C3%84._106b.jpg/{width}px-Pieter_Bruegel_d._%C3%84._106b.jpg",
+            "IndexNumber": 4,
+            "RunTimeTicks": 1615673469,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/42/Kevin_MacLeod_-_Ouroboros_-_Full_Mix.ogg/Kevin_MacLeod_-_Ouroboros_-_Full_Mix.ogg.mp3",
+            "AlbumArtist": "Kevin MacLeod",
+            "ArtistIds": ["artist-kevin-macleod"],
+            "Genres": ["Soundtrack"],
+            "GenreIds": ["genre-soundtrack"],
+            "ProductionYear": 2013,
+            "DateCreated": "2026-11-24T00:00:00.000Z"
+        },
+        {
+            "Id": "album-water-music",
+            "Name": "Water Music",
+            "Type": "MusicAlbum",
+            "ParentId": "music",
+            "IsFolder": true,
+            "ChildCount": 6,
+            "RunTimeTicks": 9286860000,
+            "ImageTags": {
+                "Primary": "3859x2594 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Tsunami_by_hokusai_19th_century.jpg/{width}px-Tsunami_by_hokusai_19th_century.jpg"
+            },
+            "AlbumArtist": "United States Marine Band",
+            "ArtistIds": ["artist-united-states-marine-band"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2010,
+            "DateCreated": "2026-11-23T00:00:00.000Z"
+        },
+        {
+            "Id": "song-water-music-1",
+            "Name": "Allegro",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-water-music",
+            "AlbumId": "album-water-music",
+            "Album": "Water Music",
+            "AlbumPrimaryImageTag": "3859x2594 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Tsunami_by_hokusai_19th_century.jpg/{width}px-Tsunami_by_hokusai_19th_century.jpg",
+            "IndexNumber": 1,
+            "RunTimeTicks": 1251810000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/de/Handel%27s_Water_Music_-_11._Allegro_-_Chamber_Orchestra_-_United_States_Marine_Band.opus/Handel%27s_Water_Music_-_11._Allegro_-_Chamber_Orchestra_-_United_States_Marine_Band.opus.mp3",
+            "AlbumArtist": "United States Marine Band",
+            "ArtistIds": ["artist-united-states-marine-band"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2010,
+            "DateCreated": "2026-11-23T00:00:00.000Z"
+        },
+        {
+            "Id": "song-water-music-2",
+            "Name": "Alla Hornpipe",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-water-music",
+            "AlbumId": "album-water-music",
+            "Album": "Water Music",
+            "AlbumPrimaryImageTag": "3859x2594 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Tsunami_by_hokusai_19th_century.jpg/{width}px-Tsunami_by_hokusai_19th_century.jpg",
+            "IndexNumber": 2,
+            "RunTimeTicks": 2286610000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5c/Handel%27s_Water_Music_-_12._Alla_hornpipe_-_Chamber_Orchestra_-_United_States_Marine_Band.opus/Handel%27s_Water_Music_-_12._Alla_hornpipe_-_Chamber_Orchestra_-_United_States_Marine_Band.opus.mp3",
+            "AlbumArtist": "United States Marine Band",
+            "ArtistIds": ["artist-united-states-marine-band"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2010,
+            "DateCreated": "2026-11-23T00:00:00.000Z"
+        },
+        {
+            "Id": "song-water-music-3",
+            "Name": "Minuet",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-water-music",
+            "AlbumId": "album-water-music",
+            "Album": "Water Music",
+            "AlbumPrimaryImageTag": "3859x2594 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Tsunami_by_hokusai_19th_century.jpg/{width}px-Tsunami_by_hokusai_19th_century.jpg",
+            "IndexNumber": 3,
+            "RunTimeTicks": 1953010000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c9/Handel%27s_Water_Music_-_13._Minuet_-_Chamber_Orchestra_-_United_States_Marine_Band.opus/Handel%27s_Water_Music_-_13._Minuet_-_Chamber_Orchestra_-_United_States_Marine_Band.opus.mp3",
+            "AlbumArtist": "United States Marine Band",
+            "ArtistIds": ["artist-united-states-marine-band"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2010,
+            "DateCreated": "2026-11-23T00:00:00.000Z"
+        },
+        {
+            "Id": "song-water-music-4",
+            "Name": "Lentement",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-water-music",
+            "AlbumId": "album-water-music",
+            "Album": "Water Music",
+            "AlbumPrimaryImageTag": "3859x2594 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Tsunami_by_hokusai_19th_century.jpg/{width}px-Tsunami_by_hokusai_19th_century.jpg",
+            "IndexNumber": 4,
+            "RunTimeTicks": 1355810000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/75/Handel%27s_Water_Music_-_14._Lentement_-_Chamber_Orchestra_-_United_States_Marine_Band.opus/Handel%27s_Water_Music_-_14._Lentement_-_Chamber_Orchestra_-_United_States_Marine_Band.opus.mp3",
+            "AlbumArtist": "United States Marine Band",
+            "ArtistIds": ["artist-united-states-marine-band"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2010,
+            "DateCreated": "2026-11-23T00:00:00.000Z"
+        },
+        {
+            "Id": "song-water-music-5",
+            "Name": "Bourrée",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-water-music",
+            "AlbumId": "album-water-music",
+            "Album": "Water Music",
+            "AlbumPrimaryImageTag": "3859x2594 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Tsunami_by_hokusai_19th_century.jpg/{width}px-Tsunami_by_hokusai_19th_century.jpg",
+            "IndexNumber": 5,
+            "RunTimeTicks": 757210000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2d/Handel%27s_Water_Music_-_15._Bourree_-_Chamber_Orchestra_-_United_States_Marine_Band.opus/Handel%27s_Water_Music_-_15._Bourree_-_Chamber_Orchestra_-_United_States_Marine_Band.opus.mp3",
+            "AlbumArtist": "United States Marine Band",
+            "ArtistIds": ["artist-united-states-marine-band"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2010,
+            "DateCreated": "2026-11-23T00:00:00.000Z"
+        },
+        {
+            "Id": "song-water-music-6",
+            "Name": "Sarabande",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-water-music",
+            "AlbumId": "album-water-music",
+            "Album": "Water Music",
+            "AlbumPrimaryImageTag": "3859x2594 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Tsunami_by_hokusai_19th_century.jpg/{width}px-Tsunami_by_hokusai_19th_century.jpg",
+            "IndexNumber": 6,
+            "RunTimeTicks": 1682410000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e8/Handel%27s_Water_Music_-_16._Sarabande_-_Chamber_Orchestra_-_United_States_Marine_Band.opus/Handel%27s_Water_Music_-_16._Sarabande_-_Chamber_Orchestra_-_United_States_Marine_Band.opus.mp3",
+            "AlbumArtist": "United States Marine Band",
+            "ArtistIds": ["artist-united-states-marine-band"],
+            "Genres": ["Classical"],
+            "GenreIds": ["genre-classical"],
+            "ProductionYear": 2010,
+            "DateCreated": "2026-11-23T00:00:00.000Z"
+        },
+        {
+            "Id": "album-sousa-marches",
+            "Name": "Sousa Marches",
+            "Type": "MusicAlbum",
+            "ParentId": "music",
+            "IsFolder": true,
+            "ChildCount": 3,
+            "RunTimeTicks": 6087575511,
+            "ImageTags": {
+                "Primary": "4719x3122 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Fireworks_over_Ponte_Vecchio.JPG/{width}px-Fireworks_over_Ponte_Vecchio.JPG"
+            },
+            "AlbumArtist": "United States Army Band",
+            "ArtistIds": ["artist-united-states-army-band"],
+            "Genres": ["Marches"],
+            "GenreIds": ["genre-marches"],
+            "ProductionYear": 2005,
+            "DateCreated": "2026-11-22T00:00:00.000Z"
+        },
+        {
+            "Id": "song-sousa-marches-1",
+            "Name": "The Liberty Bell",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-sousa-marches",
+            "AlbumId": "album-sousa-marches",
+            "Album": "Sousa Marches",
+            "AlbumPrimaryImageTag": "4719x3122 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Fireworks_over_Ponte_Vecchio.JPG/{width}px-Fireworks_over_Ponte_Vecchio.JPG",
+            "IndexNumber": 1,
+            "RunTimeTicks": 2068636735,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/54/The_Liberty_Bell_March_-_U.S._Army_Field_Band.ogg/The_Liberty_Bell_March_-_U.S._Army_Field_Band.ogg.mp3",
+            "AlbumArtist": "United States Army Band",
+            "ArtistIds": ["artist-united-states-army-band"],
+            "Genres": ["Marches"],
+            "GenreIds": ["genre-marches"],
+            "ProductionYear": 2005,
+            "DateCreated": "2026-11-22T00:00:00.000Z"
+        },
+        {
+            "Id": "song-sousa-marches-2",
+            "Name": "The Invincible Eagle",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-sousa-marches",
+            "AlbumId": "album-sousa-marches",
+            "Album": "Sousa Marches",
+            "AlbumPrimaryImageTag": "4719x3122 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Fireworks_over_Ponte_Vecchio.JPG/{width}px-Fireworks_over_Ponte_Vecchio.JPG",
+            "IndexNumber": 2,
+            "RunTimeTicks": 2109648980,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/06/The_Invincible_Eagle_-_U.S._Army_Band.ogg/The_Invincible_Eagle_-_U.S._Army_Band.ogg.mp3",
+            "AlbumArtist": "United States Army Band",
+            "ArtistIds": ["artist-united-states-army-band"],
+            "Genres": ["Marches"],
+            "GenreIds": ["genre-marches"],
+            "ProductionYear": 2005,
+            "DateCreated": "2026-11-22T00:00:00.000Z"
+        },
+        {
+            "Id": "song-sousa-marches-3",
+            "Name": "The Rifle Regiment",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-sousa-marches",
+            "AlbumId": "album-sousa-marches",
+            "Album": "Sousa Marches",
+            "AlbumPrimaryImageTag": "4719x3122 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Fireworks_over_Ponte_Vecchio.JPG/{width}px-Fireworks_over_Ponte_Vecchio.JPG",
+            "IndexNumber": 3,
+            "RunTimeTicks": 1909289796,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/98/The_Rifle_Regiment_-_U.S._Army_Band.ogg/The_Rifle_Regiment_-_U.S._Army_Band.ogg.mp3",
+            "AlbumArtist": "United States Army Band",
+            "ArtistIds": ["artist-united-states-army-band"],
+            "Genres": ["Marches"],
+            "GenreIds": ["genre-marches"],
+            "ProductionYear": 2005,
+            "DateCreated": "2026-11-22T00:00:00.000Z"
+        },
+        {
+            "Id": "album-piano-rags",
+            "Name": "Piano Rags",
+            "Type": "MusicAlbum",
+            "ParentId": "music",
+            "IsFolder": true,
+            "ChildCount": 5,
+            "RunTimeTicks": 10894577084,
+            "ImageTags": {
+                "Primary": "4482x3035 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Henri_Rousseau_005.jpg/{width}px-Henri_Rousseau_005.jpg"
+            },
+            "AlbumArtist": "Scott Joplin",
+            "ArtistIds": ["artist-scott-joplin"],
+            "Genres": ["Ragtime"],
+            "GenreIds": ["genre-ragtime"],
+            "ProductionYear": 1909,
+            "DateCreated": "2026-11-21T00:00:00.000Z"
+        },
+        {
+            "Id": "song-piano-rags-1",
+            "Name": "Maple Leaf Rag",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-piano-rags",
+            "AlbumId": "album-piano-rags",
+            "Album": "Piano Rags",
+            "AlbumPrimaryImageTag": "4482x3035 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Henri_Rousseau_005.jpg/{width}px-Henri_Rousseau_005.jpg",
+            "IndexNumber": 1,
+            "RunTimeTicks": 1853000625,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/54/Scott_Joplin_-_Maple_Leaf_Rag_%281899%29.ogg/Scott_Joplin_-_Maple_Leaf_Rag_%281899%29.ogg.mp3",
+            "UserData": { "IsFavorite": true },
+            "AlbumArtist": "Scott Joplin",
+            "ArtistIds": ["artist-scott-joplin"],
+            "Genres": ["Ragtime"],
+            "GenreIds": ["genre-ragtime"],
+            "ProductionYear": 1909,
+            "DateCreated": "2026-11-21T00:00:00.000Z"
+        },
+        {
+            "Id": "song-piano-rags-2",
+            "Name": "Original Rags",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-piano-rags",
+            "AlbumId": "album-piano-rags",
+            "Album": "Piano Rags",
+            "AlbumPrimaryImageTag": "4482x3035 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Henri_Rousseau_005.jpg/{width}px-Henri_Rousseau_005.jpg",
+            "IndexNumber": 2,
+            "RunTimeTicks": 2421262500,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e5/Scott_Joplin_-_Original_Rags_%281899%29.ogg/Scott_Joplin_-_Original_Rags_%281899%29.ogg.mp3",
+            "AlbumArtist": "Scott Joplin",
+            "ArtistIds": ["artist-scott-joplin"],
+            "Genres": ["Ragtime"],
+            "GenreIds": ["genre-ragtime"],
+            "ProductionYear": 1909,
+            "DateCreated": "2026-11-21T00:00:00.000Z"
+        },
+        {
+            "Id": "song-piano-rags-3",
+            "Name": "Peacherine Rag",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-piano-rags",
+            "AlbumId": "album-piano-rags",
+            "Album": "Piano Rags",
+            "AlbumPrimaryImageTag": "4482x3035 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Henri_Rousseau_005.jpg/{width}px-Henri_Rousseau_005.jpg",
+            "IndexNumber": 3,
+            "RunTimeTicks": 1941925417,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/15/Scott_Joplin_-_Peacherine_Rag_%281901%29.ogg/Scott_Joplin_-_Peacherine_Rag_%281901%29.ogg.mp3",
+            "AlbumArtist": "Scott Joplin",
+            "ArtistIds": ["artist-scott-joplin"],
+            "Genres": ["Ragtime"],
+            "GenreIds": ["genre-ragtime"],
+            "ProductionYear": 1909,
+            "DateCreated": "2026-11-21T00:00:00.000Z"
+        },
+        {
+            "Id": "song-piano-rags-4",
+            "Name": "Pine Apple Rag",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-piano-rags",
+            "AlbumId": "album-piano-rags",
+            "Album": "Piano Rags",
+            "AlbumPrimaryImageTag": "4482x3035 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Henri_Rousseau_005.jpg/{width}px-Henri_Rousseau_005.jpg",
+            "IndexNumber": 4,
+            "RunTimeTicks": 1982586250,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6a/Scott_Joplin_-_Pine_Apple_Rag_%281908%29.ogg/Scott_Joplin_-_Pine_Apple_Rag_%281908%29.ogg.mp3",
+            "AlbumArtist": "Scott Joplin",
+            "ArtistIds": ["artist-scott-joplin"],
+            "Genres": ["Ragtime"],
+            "GenreIds": ["genre-ragtime"],
+            "ProductionYear": 1909,
+            "DateCreated": "2026-11-21T00:00:00.000Z"
+        },
+        {
+            "Id": "song-piano-rags-5",
+            "Name": "Magnetic Rag",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-piano-rags",
+            "AlbumId": "album-piano-rags",
+            "Album": "Piano Rags",
+            "AlbumPrimaryImageTag": "4482x3035 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Henri_Rousseau_005.jpg/{width}px-Henri_Rousseau_005.jpg",
+            "IndexNumber": 5,
+            "RunTimeTicks": 2695802292,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/67/Scott_Joplin_-_Magnetic_Rag_%281914%29.ogg/Scott_Joplin_-_Magnetic_Rag_%281914%29.ogg.mp3",
+            "AlbumArtist": "Scott Joplin",
+            "ArtistIds": ["artist-scott-joplin"],
+            "Genres": ["Ragtime"],
+            "GenreIds": ["genre-ragtime"],
+            "ProductionYear": 1909,
+            "DateCreated": "2026-11-21T00:00:00.000Z"
+        },
+        {
+            "Id": "album-livery-stable-blues",
+            "Name": "Livery Stable Blues",
+            "Type": "MusicAlbum",
+            "ParentId": "music",
+            "IsFolder": true,
+            "ChildCount": 5,
+            "RunTimeTicks": 9457024673,
+            "ImageTags": {
+                "Primary": "545x335 https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/ODJBcard.JPG/{width}px-ODJBcard.JPG"
+            },
+            "AlbumArtist": "Original Dixieland Jass Band",
+            "ArtistIds": ["artist-original-dixieland-jass-band"],
+            "Genres": ["Jazz"],
+            "GenreIds": ["genre-jazz"],
+            "ProductionYear": 1917,
+            "DateCreated": "2026-11-20T00:00:00.000Z"
+        },
+        {
+            "Id": "song-livery-stable-blues-1",
+            "Name": "Livery Stable Blues",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-livery-stable-blues",
+            "AlbumId": "album-livery-stable-blues",
+            "Album": "Livery Stable Blues",
+            "AlbumPrimaryImageTag": "545x335 https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/ODJBcard.JPG/{width}px-ODJBcard.JPG",
+            "IndexNumber": 1,
+            "RunTimeTicks": 1903804082,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/42/ODJB_Livery_Stable_Blues_1917.ogg/ODJB_Livery_Stable_Blues_1917.ogg.mp3",
+            "AlbumArtist": "Original Dixieland Jass Band",
+            "ArtistIds": ["artist-original-dixieland-jass-band"],
+            "Genres": ["Jazz"],
+            "GenreIds": ["genre-jazz"],
+            "ProductionYear": 1917,
+            "DateCreated": "2026-11-20T00:00:00.000Z"
+        },
+        {
+            "Id": "song-livery-stable-blues-2",
+            "Name": "Tiger Rag",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-livery-stable-blues",
+            "AlbumId": "album-livery-stable-blues",
+            "Album": "Livery Stable Blues",
+            "AlbumPrimaryImageTag": "545x335 https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/ODJBcard.JPG/{width}px-ODJBcard.JPG",
+            "IndexNumber": 2,
+            "RunTimeTicks": 1848843764,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ea/Tiger_Rag_ODJB.ogg/Tiger_Rag_ODJB.ogg.mp3",
+            "UserData": { "IsFavorite": true },
+            "AlbumArtist": "Original Dixieland Jass Band",
+            "ArtistIds": ["artist-original-dixieland-jass-band"],
+            "Genres": ["Jazz"],
+            "GenreIds": ["genre-jazz"],
+            "ProductionYear": 1917,
+            "DateCreated": "2026-11-20T00:00:00.000Z"
+        },
+        {
+            "Id": "song-livery-stable-blues-3",
+            "Name": "Jazz Me Blues",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-livery-stable-blues",
+            "AlbumId": "album-livery-stable-blues",
+            "Album": "Livery Stable Blues",
+            "AlbumPrimaryImageTag": "545x335 https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/ODJBcard.JPG/{width}px-ODJBcard.JPG",
+            "IndexNumber": 3,
+            "RunTimeTicks": 1788571202,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/62/OriginalDixielandJassBand-JazzMeBlues.ogg/OriginalDixielandJassBand-JazzMeBlues.ogg.mp3",
+            "AlbumArtist": "Original Dixieland Jass Band",
+            "ArtistIds": ["artist-original-dixieland-jass-band"],
+            "Genres": ["Jazz"],
+            "GenreIds": ["genre-jazz"],
+            "ProductionYear": 1917,
+            "DateCreated": "2026-11-20T00:00:00.000Z"
+        },
+        {
+            "Id": "song-livery-stable-blues-4",
+            "Name": "Margie",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-livery-stable-blues",
+            "AlbumId": "album-livery-stable-blues",
+            "Album": "Livery Stable Blues",
+            "AlbumPrimaryImageTag": "545x335 https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/ODJBcard.JPG/{width}px-ODJBcard.JPG",
+            "IndexNumber": 4,
+            "RunTimeTicks": 2128836146,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/47/Margie_-_Original_Dixieland_Jazz_Band.flac/Margie_-_Original_Dixieland_Jazz_Band.flac.mp3",
+            "AlbumArtist": "Original Dixieland Jass Band",
+            "ArtistIds": ["artist-original-dixieland-jass-band"],
+            "Genres": ["Jazz"],
+            "GenreIds": ["genre-jazz"],
+            "ProductionYear": 1917,
+            "DateCreated": "2026-11-20T00:00:00.000Z"
+        },
+        {
+            "Id": "song-livery-stable-blues-5",
+            "Name": "Palesteena",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-livery-stable-blues",
+            "AlbumId": "album-livery-stable-blues",
+            "Album": "Livery Stable Blues",
+            "AlbumPrimaryImageTag": "545x335 https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/ODJBcard.JPG/{width}px-ODJBcard.JPG",
+            "IndexNumber": 5,
+            "RunTimeTicks": 1786969479,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2a/Palesteena_-_Original_Dixieland_Jazz_Band.flac/Palesteena_-_Original_Dixieland_Jazz_Band.flac.mp3",
+            "AlbumArtist": "Original Dixieland Jass Band",
+            "ArtistIds": ["artist-original-dixieland-jass-band"],
+            "Genres": ["Jazz"],
+            "GenreIds": ["genre-jazz"],
+            "ProductionYear": 1917,
+            "DateCreated": "2026-11-20T00:00:00.000Z"
+        },
+        {
+            "Id": "album-neon-dreams",
+            "Name": "Neon Dreams",
+            "Type": "MusicAlbum",
+            "ParentId": "music",
+            "IsFolder": true,
+            "ChildCount": 3,
+            "RunTimeTicks": 4319385986,
+            "ImageTags": {
+                "Primary": "4670x2000 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Hong_Kong_Night_Skyline.jpg/{width}px-Hong_Kong_Night_Skyline.jpg"
+            },
+            "AlbumArtist": "Alexi Action",
+            "ArtistIds": ["artist-alexi-action"],
+            "Genres": ["Electronic"],
+            "GenreIds": ["genre-electronic"],
+            "ProductionYear": 2022,
+            "DateCreated": "2026-11-19T00:00:00.000Z"
+        },
+        {
+            "Id": "song-neon-dreams-1",
+            "Name": "I Am a Robot",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-neon-dreams",
+            "AlbumId": "album-neon-dreams",
+            "Album": "Neon Dreams",
+            "AlbumPrimaryImageTag": "4670x2000 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Hong_Kong_Night_Skyline.jpg/{width}px-Hong_Kong_Night_Skyline.jpg",
+            "IndexNumber": 1,
+            "RunTimeTicks": 1440565986,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/17/Alexi_Action_-_I_Am_a_Robot_%28Dark_Synthwave%29.ogg/Alexi_Action_-_I_Am_a_Robot_%28Dark_Synthwave%29.ogg.mp3",
+            "AlbumArtist": "Alexi Action",
+            "ArtistIds": ["artist-alexi-action"],
+            "Genres": ["Electronic"],
+            "GenreIds": ["genre-electronic"],
+            "ProductionYear": 2022,
+            "DateCreated": "2026-11-19T00:00:00.000Z"
+        },
+        {
+            "Id": "song-neon-dreams-2",
+            "Name": "Lifelike",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-neon-dreams",
+            "AlbumId": "album-neon-dreams",
+            "Album": "Neon Dreams",
+            "AlbumPrimaryImageTag": "4670x2000 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Hong_Kong_Night_Skyline.jpg/{width}px-Hong_Kong_Night_Skyline.jpg",
+            "IndexNumber": 2,
+            "RunTimeTicks": 1440210000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c4/Alexi_Action_-_Lifelike_%28Dark_Glitch_Technology_Background_Music%29.opus/Alexi_Action_-_Lifelike_%28Dark_Glitch_Technology_Background_Music%29.opus.mp3",
+            "AlbumArtist": "Alexi Action",
+            "ArtistIds": ["artist-alexi-action"],
+            "Genres": ["Electronic"],
+            "GenreIds": ["genre-electronic"],
+            "ProductionYear": 2022,
+            "DateCreated": "2026-11-19T00:00:00.000Z"
+        },
+        {
+            "Id": "song-neon-dreams-3",
+            "Name": "Ocean Dreams",
+            "Type": "Audio",
+            "MediaType": "Audio",
+            "ParentId": "album-neon-dreams",
+            "AlbumId": "album-neon-dreams",
+            "Album": "Neon Dreams",
+            "AlbumPrimaryImageTag": "4670x2000 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Hong_Kong_Night_Skyline.jpg/{width}px-Hong_Kong_Night_Skyline.jpg",
+            "IndexNumber": 3,
+            "RunTimeTicks": 1438610000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/95/Alexi_Action%2C_AleXZavesa_-_Ocean_Dreams.opus/Alexi_Action%2C_AleXZavesa_-_Ocean_Dreams.opus.mp3",
+            "AlbumArtist": "Alexi Action",
+            "ArtistIds": ["artist-alexi-action"],
+            "Genres": ["Electronic"],
+            "GenreIds": ["genre-electronic"],
+            "ProductionYear": 2022,
+            "DateCreated": "2026-11-19T00:00:00.000Z"
+        },
+        {
+            "Id": "artist-kimiko-ishizaka",
+            "IsFolder": true,
+            "Name": "Kimiko Ishizaka",
+            "Type": "MusicArtist",
+            "ImageTags": {
+                "Primary": "1500x1500 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Cover_of_the_Open_Goldberg_Variations.jpg/{width}px-Cover_of_the_Open_Goldberg_Variations.jpg"
+            }
+        },
+        {
+            "Id": "artist-musopen-symphony",
+            "IsFolder": true,
+            "Name": "Musopen Symphony",
+            "Type": "MusicArtist",
+            "ImageTags": {
+                "Primary": "2327x2980 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg/{width}px-Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg"
+            }
+        },
+        {
+            "Id": "artist-michael-laucke",
+            "IsFolder": true,
+            "Name": "Michael Laucke",
+            "Type": "MusicArtist",
+            "ImageTags": {
+                "Primary": "20000x13313 https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg/{width}px-A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg"
+            }
+        },
+        {
+            "Id": "artist-complex-numbers",
+            "IsFolder": true,
+            "Name": "Complex Numbers",
+            "Type": "MusicArtist",
+            "ImageTags": {
+                "Primary": "1000x657 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Vassily_Kandinsky%2C_1913_-_Composition_7.jpg/{width}px-Vassily_Kandinsky%2C_1913_-_Composition_7.jpg"
+            }
+        },
+        {
+            "Id": "artist-frank-levy",
+            "IsFolder": true,
+            "Name": "Frank Lévy",
+            "Type": "MusicArtist",
+            "ImageTags": {
+                "Primary": "2536x3391 https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Eug%C3%A8ne_Ferdinand_Victor_Delacroix_043.jpg/{width}px-Eug%C3%A8ne_Ferdinand_Victor_Delacroix_043.jpg"
+            }
+        },
+        {
+            "Id": "artist-kevin-macleod",
+            "IsFolder": true,
+            "Name": "Kevin MacLeod",
+            "Type": "MusicArtist",
+            "ImageTags": {
+                "Primary": "2342x2250 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg/{width}px-Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg"
+            }
+        },
+        {
+            "Id": "artist-united-states-marine-band",
+            "IsFolder": true,
+            "Name": "United States Marine Band",
+            "Type": "MusicArtist",
+            "ImageTags": {
+                "Primary": "3859x2594 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Tsunami_by_hokusai_19th_century.jpg/{width}px-Tsunami_by_hokusai_19th_century.jpg"
+            }
+        },
+        {
+            "Id": "artist-united-states-army-band",
+            "IsFolder": true,
+            "Name": "United States Army Band",
+            "Type": "MusicArtist",
+            "ImageTags": {
+                "Primary": "4719x3122 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Fireworks_over_Ponte_Vecchio.JPG/{width}px-Fireworks_over_Ponte_Vecchio.JPG"
+            }
+        },
+        {
+            "Id": "artist-scott-joplin",
+            "IsFolder": true,
+            "Name": "Scott Joplin",
+            "Type": "MusicArtist",
+            "ImageTags": {
+                "Primary": "4482x3035 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Henri_Rousseau_005.jpg/{width}px-Henri_Rousseau_005.jpg"
+            }
+        },
+        {
+            "Id": "artist-original-dixieland-jass-band",
+            "IsFolder": true,
+            "Name": "Original Dixieland Jass Band",
+            "Type": "MusicArtist",
+            "ImageTags": {
+                "Primary": "545x335 https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/ODJBcard.JPG/{width}px-ODJBcard.JPG"
+            }
+        },
+        {
+            "Id": "artist-alexi-action",
+            "IsFolder": true,
+            "Name": "Alexi Action",
+            "Type": "MusicArtist",
+            "ImageTags": {
+                "Primary": "4670x2000 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Hong_Kong_Night_Skyline.jpg/{width}px-Hong_Kong_Night_Skyline.jpg"
+            }
+        },
+        { "Id": "genre-classical", "IsFolder": true, "Name": "Classical", "Type": "MusicGenre" },
+        { "Id": "genre-electronic", "IsFolder": true, "Name": "Electronic", "Type": "MusicGenre" },
+        { "Id": "genre-ambient", "IsFolder": true, "Name": "Ambient", "Type": "MusicGenre" },
+        { "Id": "genre-soundtrack", "IsFolder": true, "Name": "Soundtrack", "Type": "MusicGenre" },
+        { "Id": "genre-marches", "IsFolder": true, "Name": "Marches", "Type": "MusicGenre" },
+        { "Id": "genre-ragtime", "IsFolder": true, "Name": "Ragtime", "Type": "MusicGenre" },
+        { "Id": "genre-jazz", "IsFolder": true, "Name": "Jazz", "Type": "MusicGenre" },
+        {
+            "Id": "playlist-slow-evening",
+            "Name": "Slow Evening",
+            "Type": "Playlist",
+            "MediaType": "Audio",
+            "IsFolder": true,
+            "ChildCount": 5,
+            "Songs": [
+                "song-trois-gymnopedies-1",
+                "song-quiet-hours-1",
+                "song-open-goldberg-variations-1",
+                "song-quiet-hours-2",
+                "song-peer-gynt-suite-no-1-1"
+            ],
+            "ImageTags": {
+                "Primary": "20000x13313 https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg/{width}px-A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg"
+            }
+        },
+        {
+            "Id": "playlist-party-like-it-s-1920",
+            "Name": "Party Like It's 1920",
+            "Type": "Playlist",
+            "MediaType": "Audio",
+            "IsFolder": true,
+            "ChildCount": 6,
+            "Songs": [
+                "song-livery-stable-blues-2",
+                "song-piano-rags-1",
+                "song-livery-stable-blues-1",
+                "song-livery-stable-blues-3",
+                "song-piano-rags-4",
+                "song-livery-stable-blues-4"
+            ],
+            "ImageTags": {
+                "Primary": "545x335 https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/ODJBcard.JPG/{width}px-ODJBcard.JPG"
+            }
+        },
+        {
+            "Id": "home",
+            "Name": "Pictures and Videos",
+            "Type": "CollectionFolder",
+            "CollectionType": "homevideos",
+            "IsFolder": true
+        },
+        {
+            "Id": "folder-landscapes",
+            "Name": "Landscapes",
+            "Type": "Folder",
+            "ParentId": "home",
+            "IsFolder": true,
+            "ChildCount": 9,
+            "DateCreated": "2026-11-30T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "6100x2090 https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/A_Late_evening_view_to_Austnesfjorden_at_Sildpollnes_Church%2C_Austv%C3%A5g%C3%B8ya%2C_Lofoten%2C_Norway%2C_2015_April.jpg/{width}px-A_Late_evening_view_to_Austnesfjorden_at_Sildpollnes_Church%2C_Austv%C3%A5g%C3%B8ya%2C_Lofoten%2C_Norway%2C_2015_April.jpg"
+            }
+        },
+        {
+            "Id": "photo-austnesfjorden-lofoten",
+            "Name": "Austnesfjorden, Lofoten",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-landscapes",
+            "DateCreated": "2026-11-30T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "6100x2090 https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/A_Late_evening_view_to_Austnesfjorden_at_Sildpollnes_Church%2C_Austv%C3%A5g%C3%B8ya%2C_Lofoten%2C_Norway%2C_2015_April.jpg/{width}px-A_Late_evening_view_to_Austnesfjorden_at_Sildpollnes_Church%2C_Austv%C3%A5g%C3%B8ya%2C_Lofoten%2C_Norway%2C_2015_April.jpg"
+            }
+        },
+        {
+            "Id": "photo-ahuriri-river",
+            "Name": "Ahuriri River",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-landscapes",
+            "DateCreated": "2026-11-29T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "12379x3251 https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Ahuriri_River_before_sunrise%2C_Canterbury%2C_New_Zealand.jpg/{width}px-Ahuriri_River_before_sunrise%2C_Canterbury%2C_New_Zealand.jpg"
+            }
+        },
+        {
+            "Id": "photo-rainbow-over-washfold",
+            "Name": "Rainbow over Washfold",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-landscapes",
+            "DateCreated": "2026-11-28T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "4111x2018 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2013_Rainbow_over_Washfold.jpg/{width}px-2013_Rainbow_over_Washfold.jpg"
+            }
+        },
+        {
+            "Id": "photo-swaledale",
+            "Name": "Swaledale",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-landscapes",
+            "DateCreated": "2026-11-27T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "4608x3072 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/2015_Swaledale_from_Kisdon_Hill.jpg/{width}px-2015_Swaledale_from_Kisdon_Hill.jpg"
+            }
+        },
+        {
+            "Id": "photo-berchtesgaden",
+            "Name": "Berchtesgaden",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-landscapes",
+            "DateCreated": "2026-11-26T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "4861x2237 https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Berchtesgaden_02.jpg/{width}px-Berchtesgaden_02.jpg"
+            }
+        },
+        {
+            "Id": "photo-wilderness",
+            "Name": "Wilderness",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-landscapes",
+            "DateCreated": "2026-11-25T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "3506x2329 https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Alone_in_the_unspoilt_wilderness_%28Unsplash%29.jpg/{width}px-Alone_in_the_unspoilt_wilderness_%28Unsplash%29.jpg"
+            }
+        },
+        {
+            "Id": "photo-achensee-in-winter",
+            "Name": "Achensee in Winter",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-landscapes",
+            "DateCreated": "2026-11-24T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "2000x3008 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/AchenseeWinter01.JPG/{width}px-AchenseeWinter01.JPG"
+            }
+        },
+        {
+            "Id": "photo-sunrise-in-the-bieszczady",
+            "Name": "Sunrise in the Bieszczady",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-landscapes",
+            "DateCreated": "2026-11-23T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "3187x2304 https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Bieszczady_-_sunrise_from_Chatka_Puchatka_%282%29.jpg/{width}px-Bieszczady_-_sunrise_from_Chatka_Puchatka_%282%29.jpg"
+            }
+        },
+        {
+            "Id": "photo-bridge-to-don-khon",
+            "Name": "Bridge to Don Khon",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-landscapes",
+            "DateCreated": "2026-11-22T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "5813x4026 https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Bridge_to_Don_Khon_seen_from_Don_Det_with_water_reflection_of_stringy_orange_clouds_at_sunrise_in_Laos.jpg/{width}px-Bridge_to_Don_Khon_seen_from_Don_Det_with_water_reflection_of_stringy_orange_clouds_at_sunrise_in_Laos.jpg"
+            }
+        },
+        {
+            "Id": "folder-cities",
+            "Name": "Cities",
+            "Type": "Folder",
+            "ParentId": "home",
+            "IsFolder": true,
+            "ChildCount": 9,
+            "DateCreated": "2026-11-21T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "4670x2000 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Hong_Kong_Night_Skyline.jpg/{width}px-Hong_Kong_Night_Skyline.jpg"
+            }
+        },
+        {
+            "Id": "photo-hong-kong-at-night",
+            "Name": "Hong Kong at Night",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-cities",
+            "DateCreated": "2026-11-21T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "4670x2000 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Hong_Kong_Night_Skyline.jpg/{width}px-Hong_Kong_Night_Skyline.jpg"
+            }
+        },
+        {
+            "Id": "photo-eiffel-tower",
+            "Name": "Eiffel Tower",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-cities",
+            "DateCreated": "2026-11-20T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "2900x5367 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/{width}px-Tour_Eiffel_Wikimedia_Commons.jpg"
+            }
+        },
+        {
+            "Id": "photo-thames-at-sunset",
+            "Name": "Thames at Sunset",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-cities",
+            "DateCreated": "2026-11-19T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "13126x4876 https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/London_Thames_Sunset_panorama_-_Feb_2008.jpg/{width}px-London_Thames_Sunset_panorama_-_Feb_2008.jpg"
+            }
+        },
+        {
+            "Id": "photo-sydney-opera-house",
+            "Name": "Sydney Opera House",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-cities",
+            "DateCreated": "2026-11-18T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "2125x1405 https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Sydney_Opera_House_Sails.jpg/{width}px-Sydney_Opera_House_Sails.jpg"
+            }
+        },
+        {
+            "Id": "photo-rama-viii-bridge-bangkok",
+            "Name": "Rama VIII Bridge, Bangkok",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-cities",
+            "DateCreated": "2026-11-17T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "6000x4000 https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Bangkok_-_Rama_VIII_Bridge_at_sunrise_Jan_2024.jpg/{width}px-Bangkok_-_Rama_VIII_Bridge_at_sunrise_Jan_2024.jpg"
+            }
+        },
+        {
+            "Id": "photo-dawn-over-the-dnipro-kyiv",
+            "Name": "Dawn over the Dnipro, Kyiv",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-cities",
+            "DateCreated": "2026-11-16T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "4405x3010 https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/2017_-_%D0%9A%D0%B8%D1%97%D0%B2_-_%D0%A1%D0%B2%D1%96%D1%82%D0%B0%D0%BD%D0%BE%D0%BA_%D0%BD%D0%B0%D0%B4_%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE%D0%BC.jpg/{width}px-2017_-_%D0%9A%D0%B8%D1%97%D0%B2_-_%D0%A1%D0%B2%D1%96%D1%82%D0%B0%D0%BD%D0%BE%D0%BA_%D0%BD%D0%B0%D0%B4_%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE%D0%BC.jpg"
+            }
+        },
+        {
+            "Id": "photo-woljeonggyo-bridge-gyeongju",
+            "Name": "Woljeonggyo Bridge, Gyeongju",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-cities",
+            "DateCreated": "2026-11-15T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "6319x3160 https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Illuminated_Woljeonggyo_Bridge_at_blue_hour_in_Gyeongju_South_Korea.jpg/{width}px-Illuminated_Woljeonggyo_Bridge_at_blue_hour_in_Gyeongju_South_Korea.jpg"
+            }
+        },
+        {
+            "Id": "photo-fireworks-over-ponte-vecchio",
+            "Name": "Fireworks over Ponte Vecchio",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-cities",
+            "DateCreated": "2026-11-14T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "4719x3122 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Fireworks_over_Ponte_Vecchio.JPG/{width}px-Fireworks_over_Ponte_Vecchio.JPG"
+            }
+        },
+        {
+            "Id": "photo-karlstad-stone-bridge",
+            "Name": "Karlstad Stone Bridge",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-cities",
+            "DateCreated": "2026-11-13T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "7366x3969 https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Karlstad_Stonebridge.jpg/{width}px-Karlstad_Stonebridge.jpg"
+            }
+        },
+        {
+            "Id": "folder-animals",
+            "Name": "Animals",
+            "Type": "Folder",
+            "ParentId": "home",
+            "IsFolder": true,
+            "ChildCount": 10,
+            "DateCreated": "2026-11-12T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "3900x2583 https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Red_Panda_%2824986761703%29.jpg/{width}px-Red_Panda_%2824986761703%29.jpg"
+            }
+        },
+        {
+            "Id": "photo-red-panda",
+            "Name": "Red Panda",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-animals",
+            "DateCreated": "2026-11-12T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "3900x2583 https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Red_Panda_%2824986761703%29.jpg/{width}px-Red_Panda_%2824986761703%29.jpg"
+            }
+        },
+        {
+            "Id": "photo-fox",
+            "Name": "Fox",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-animals",
+            "DateCreated": "2026-11-11T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "3500x2333 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Fox_-_British_Wildlife_Centre_%2817429406401%29.jpg/{width}px-Fox_-_British_Wildlife_Centre_%2817429406401%29.jpg"
+            }
+        },
+        {
+            "Id": "photo-indian-elephant",
+            "Name": "Indian Elephant",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-animals",
+            "DateCreated": "2026-11-10T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "4942x3295 https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Indian_elephant_in_Kaziranga_National_Park_March_2025_by_Tisha_Mukherjee_04.jpg/{width}px-Indian_elephant_in_Kaziranga_National_Park_March_2025_by_Tisha_Mukherjee_04.jpg"
+            }
+        },
+        {
+            "Id": "photo-lion",
+            "Name": "Lion",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-animals",
+            "DateCreated": "2026-11-09T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "1280x960 https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Lion_waiting_in_Namibia.jpg/{width}px-Lion_waiting_in_Namibia.jpg"
+            }
+        },
+        {
+            "Id": "photo-lilac-breasted-roller",
+            "Name": "Lilac-breasted Roller",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-animals",
+            "DateCreated": "2026-11-08T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "4204x2803 https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/030_Lilac-breasted_roller_in_flight_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg/{width}px-030_Lilac-breasted_roller_in_flight_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg"
+            }
+        },
+        {
+            "Id": "photo-european-bee-eater",
+            "Name": "European Bee-eater",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-animals",
+            "DateCreated": "2026-11-07T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "7353x4902 https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/019_Stacked_images_of_an_European_Bee-eater_in_flight_Photo_by_Giles_Laurent.jpg/{width}px-019_Stacked_images_of_an_European_Bee-eater_in_flight_Photo_by_Giles_Laurent.jpg"
+            }
+        },
+        {
+            "Id": "photo-greater-flamingo",
+            "Name": "Greater Flamingo",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-animals",
+            "DateCreated": "2026-11-06T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "7120x4747 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/001_Greater_flamingo_in_flight_in_the_Camargue_Photo_by_Giles_Laurent.jpg/{width}px-001_Greater_flamingo_in_flight_in_the_Camargue_Photo_by_Giles_Laurent.jpg"
+            }
+        },
+        {
+            "Id": "photo-dalmatian-pelican",
+            "Name": "Dalmatian Pelican",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-animals",
+            "DateCreated": "2026-11-05T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "3982x2655 https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Dalmatian_pelican_%28Pelecanus_crispus%29_in_flight_Danube_delta.jpg/{width}px-Dalmatian_pelican_%28Pelecanus_crispus%29_in_flight_Danube_delta.jpg"
+            }
+        },
+        {
+            "Id": "photo-bald-eagle",
+            "Name": "Bald Eagle",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-animals",
+            "DateCreated": "2026-11-04T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "1933x1994 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Bald_eagle_in_a_nosedive.jpg/{width}px-Bald_eagle_in_a_nosedive.jpg"
+            }
+        },
+        {
+            "Id": "photo-green-violetear",
+            "Name": "Green Violetear",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-animals",
+            "DateCreated": "2026-11-03T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "2112x1320 https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Colibri-thalassinus-001-edit.jpg/{width}px-Colibri-thalassinus-001-edit.jpg"
+            }
+        },
+        {
+            "Id": "folder-space",
+            "Name": "Space",
+            "Type": "Folder",
+            "ParentId": "home",
+            "IsFolder": true,
+            "ChildCount": 9,
+            "DateCreated": "2026-11-02T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "2400x2400 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/NASA-Apollo8-Dec24-Earthrise.jpg/{width}px-NASA-Apollo8-Dec24-Earthrise.jpg"
+            }
+        },
+        {
+            "Id": "photo-earthrise",
+            "Name": "Earthrise",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-space",
+            "DateCreated": "2026-11-02T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "2400x2400 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/NASA-Apollo8-Dec24-Earthrise.jpg/{width}px-NASA-Apollo8-Dec24-Earthrise.jpg"
+            }
+        },
+        {
+            "Id": "photo-the-blue-marble",
+            "Name": "The Blue Marble",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-space",
+            "DateCreated": "2026-11-01T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "3000x3000 https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/The_Blue_Marble_%28remastered%29.jpg/{width}px-The_Blue_Marble_%28remastered%29.jpg"
+            }
+        },
+        {
+            "Id": "photo-buzz-aldrin-on-the-moon",
+            "Name": "Buzz Aldrin on the Moon",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-space",
+            "DateCreated": "2026-10-31T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "2700x2700 https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Aldrin_Apollo_11.jpg/{width}px-Aldrin_Apollo_11.jpg"
+            }
+        },
+        {
+            "Id": "photo-pillars-of-creation",
+            "Name": "Pillars of Creation",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-space",
+            "DateCreated": "2026-10-30T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "6780x7071 https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg/{width}px-Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg"
+            }
+        },
+        {
+            "Id": "photo-sombrero-galaxy",
+            "Name": "Sombrero Galaxy",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-space",
+            "DateCreated": "2026-10-29T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "11472x6429 https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/M104_ngc4594_sombrero_galaxy_hi-res.jpg/{width}px-M104_ngc4594_sombrero_galaxy_hi-res.jpg"
+            }
+        },
+        {
+            "Id": "photo-crab-nebula",
+            "Name": "Crab Nebula",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-space",
+            "DateCreated": "2026-10-28T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "3864x3864 https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/{width}px-Crab_Nebula.jpg"
+            }
+        },
+        {
+            "Id": "photo-saturn",
+            "Name": "Saturn",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-space",
+            "DateCreated": "2026-10-27T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "4613x2233 https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Saturn_during_Equinox.jpg/{width}px-Saturn_during_Equinox.jpg"
+            }
+        },
+        {
+            "Id": "photo-andromeda-galaxy",
+            "Name": "Andromeda Galaxy",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-space",
+            "DateCreated": "2026-10-26T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "3000x1971 https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Andromeda_Galaxy_%28with_h-alpha%29.jpg/{width}px-Andromeda_Galaxy_%28with_h-alpha%29.jpg"
+            }
+        },
+        {
+            "Id": "photo-international-space-station",
+            "Name": "International Space Station",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-space",
+            "DateCreated": "2026-10-25T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "3319x2116 https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/International_Space_Station_after_undocking_of_STS-132.jpg/{width}px-International_Space_Station_after_undocking_of_STS-132.jpg"
+            }
+        },
+        {
+            "Id": "folder-long-ago",
+            "Name": "Long Ago",
+            "Type": "Folder",
+            "ParentId": "home",
+            "IsFolder": true,
+            "ChildCount": 8,
+            "DateCreated": "2026-10-24T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "6603x4280 https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/First_flight2.jpg/{width}px-First_flight2.jpg"
+            }
+        },
+        {
+            "Id": "photo-first-flight-1903",
+            "Name": "First Flight, 1903",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-long-ago",
+            "DateCreated": "2026-10-24T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "6603x4280 https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/First_flight2.jpg/{width}px-First_flight2.jpg"
+            }
+        },
+        {
+            "Id": "photo-boulevard-du-temple-1838",
+            "Name": "Boulevard du Temple, 1838",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-long-ago",
+            "DateCreated": "2026-10-23T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "3441x2472 https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Boulevard_du_Temple_by_Daguerre.jpg/{width}px-Boulevard_du_Temple_by_Daguerre.jpg"
+            }
+        },
+        {
+            "Id": "photo-the-horse-in-motion-1878",
+            "Name": "The Horse in Motion, 1878",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-long-ago",
+            "DateCreated": "2026-10-22T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "5694x3510 https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/The_Horse_in_Motion_high_res.jpg/{width}px-The_Horse_in_Motion_high_res.jpg"
+            }
+        },
+        {
+            "Id": "photo-montparnasse-1895",
+            "Name": "Montparnasse, 1895",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-long-ago",
+            "DateCreated": "2026-10-21T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "1750x2100 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Train_wreck_at_Montparnasse_1895.jpg/{width}px-Train_wreck_at_Montparnasse_1895.jpg"
+            }
+        },
+        {
+            "Id": "photo-structural-worker-1930",
+            "Name": "Structural Worker, 1930",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-long-ago",
+            "DateCreated": "2026-10-20T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "3000x2401 https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Old_timer_structural_worker2.jpg/{width}px-Old_timer_structural_worker2.jpg"
+            }
+        },
+        {
+            "Id": "photo-titanic-1912",
+            "Name": "Titanic, 1912",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-long-ago",
+            "DateCreated": "2026-10-19T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "5000x3677 https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/RMS_Titanic_3.jpg/{width}px-RMS_Titanic_3.jpg"
+            }
+        },
+        {
+            "Id": "photo-albert-einstein-1921",
+            "Name": "Albert Einstein, 1921",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-long-ago",
+            "DateCreated": "2026-10-18T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "2523x3313 https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Einstein_1921_by_F_Schmutzer_-_restoration.jpg/{width}px-Einstein_1921_by_F_Schmutzer_-_restoration.jpg"
+            }
+        },
+        {
+            "Id": "photo-migrant-mother-1936",
+            "Name": "Migrant Mother, 1936",
+            "Type": "Photo",
+            "MediaType": "Photo",
+            "ParentId": "folder-long-ago",
+            "DateCreated": "2026-10-17T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "6205x8066 https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Lange-MigrantMother02.jpg/{width}px-Lange-MigrantMother02.jpg"
+            }
+        },
+        {
+            "Id": "folder-nature",
+            "Name": "Nature",
+            "Type": "Folder",
+            "ParentId": "home",
+            "IsFolder": true,
+            "ChildCount": 5,
+            "DateCreated": "2026-11-30T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "1920x1080 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Mount_Bromo_HD_Timelapse_Movie_by_Justin_Ng.webm/{width}px-Mount_Bromo_HD_Timelapse_Movie_by_Justin_Ng.webm.jpg"
+            }
+        },
+        {
+            "Id": "video-mount-bromo",
+            "Name": "Mount Bromo",
+            "Type": "Video",
+            "MediaType": "Video",
+            "ParentId": "folder-nature",
+            "DateCreated": "2026-11-30T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "1920x1080 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Mount_Bromo_HD_Timelapse_Movie_by_Justin_Ng.webm/{width}px-Mount_Bromo_HD_Timelapse_Movie_by_Justin_Ng.webm.jpg"
+            },
+            "RunTimeTicks": 2209170000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/aa/Mount_Bromo_HD_Timelapse_Movie_by_Justin_Ng.webm/Mount_Bromo_HD_Timelapse_Movie_by_Justin_Ng.webm.1080p.vp9.webm"
+        },
+        {
+            "Id": "video-v-ringsfossen-from-the-air",
+            "Name": "Vøringsfossen from the Air",
+            "Type": "Video",
+            "MediaType": "Video",
+            "ParentId": "folder-nature",
+            "DateCreated": "2026-11-29T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "2560x1440 https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Diving_V%C3%B8ringsfossen_waterfall_by_drone.webm/{width}px-Diving_V%C3%B8ringsfossen_waterfall_by_drone.webm.jpg"
+            },
+            "RunTimeTicks": 389610000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1c/Diving_V%C3%B8ringsfossen_waterfall_by_drone.webm/Diving_V%C3%B8ringsfossen_waterfall_by_drone.webm.1080p.vp9.webm"
+        },
+        {
+            "Id": "video-bannerfish-on-a-reef",
+            "Name": "Bannerfish on a Reef",
+            "Type": "Video",
+            "MediaType": "Video",
+            "ParentId": "folder-nature",
+            "DateCreated": "2026-11-28T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "1920x1080 https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Tropical_Fish_Banner_Fish_on_Coral_Reef.webm/{width}px-Tropical_Fish_Banner_Fish_on_Coral_Reef.webm.jpg"
+            },
+            "RunTimeTicks": 130400000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/24/Tropical_Fish_Banner_Fish_on_Coral_Reef.webm/Tropical_Fish_Banner_Fish_on_Coral_Reef.webm.1080p.vp9.webm"
+        },
+        {
+            "Id": "video-moray-eel-by-night",
+            "Name": "Moray Eel by Night",
+            "Type": "Video",
+            "MediaType": "Video",
+            "ParentId": "folder-nature",
+            "DateCreated": "2026-11-27T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "1920x1080 https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Gymnothorax_javanicus_%28by_night%29.webm/{width}px-Gymnothorax_javanicus_%28by_night%29.webm.jpg"
+            },
+            "RunTimeTicks": 497330000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d2/Gymnothorax_javanicus_%28by_night%29.webm/Gymnothorax_javanicus_%28by_night%29.webm.1080p.vp9.webm"
+        },
+        {
+            "Id": "video-eyes-of-a-chameleon",
+            "Name": "Eyes of a Chameleon",
+            "Type": "Video",
+            "MediaType": "Video",
+            "ParentId": "folder-nature",
+            "DateCreated": "2026-11-26T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "1920x1080 https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Furcifer_pardalis_moving_eyes.ogv/{width}px-Furcifer_pardalis_moving_eyes.ogv.jpg"
+            },
+            "RunTimeTicks": 150000907,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/90/Furcifer_pardalis_moving_eyes.ogv/Furcifer_pardalis_moving_eyes.ogv.1080p.vp9.webm"
+        },
+        {
+            "Id": "folder-science-and-space",
+            "Name": "Science and Space",
+            "Type": "Folder",
+            "ParentId": "home",
+            "IsFolder": true,
+            "ChildCount": 5,
+            "DateCreated": "2026-11-25T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "1920x1080 https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/STS-132_Liftoff_Space_Shuttle_Atlantis.ogv/{width}px-STS-132_Liftoff_Space_Shuttle_Atlantis.ogv.jpg"
+            }
+        },
+        {
+            "Id": "video-launch-of-atlantis",
+            "Name": "Launch of Atlantis",
+            "Type": "Video",
+            "MediaType": "Video",
+            "ParentId": "folder-science-and-space",
+            "DateCreated": "2026-11-25T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "1920x1080 https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/STS-132_Liftoff_Space_Shuttle_Atlantis.ogv/{width}px-STS-132_Liftoff_Space_Shuttle_Atlantis.ogv.jpg"
+            },
+            "RunTimeTicks": 1570560000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f9/STS-132_Liftoff_Space_Shuttle_Atlantis.ogv/STS-132_Liftoff_Space_Shuttle_Atlantis.ogv.1080p.vp9.webm"
+        },
+        {
+            "Id": "video-seven-minutes-of-terror",
+            "Name": "Seven Minutes of Terror",
+            "Type": "Video",
+            "MediaType": "Video",
+            "ParentId": "folder-science-and-space",
+            "DateCreated": "2026-11-24T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "1280x720 https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Curiosity%27s_Seven_Minutes_of_Terror.ogv/{width}px-Curiosity%27s_Seven_Minutes_of_Terror.ogv.jpg"
+            },
+            "RunTimeTicks": 3064728333,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/96/Curiosity%27s_Seven_Minutes_of_Terror.ogv/Curiosity%27s_Seven_Minutes_of_Terror.ogv.480p.vp9.webm"
+        },
+        {
+            "Id": "video-apollo-11-landing-site",
+            "Name": "Apollo 11 Landing Site",
+            "Type": "Video",
+            "MediaType": "Video",
+            "ParentId": "folder-science-and-space",
+            "DateCreated": "2026-11-23T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "1280x720 https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/A_New_Look_at_the_Apollo_11_Landing_Site.webm/{width}px-A_New_Look_at_the_Apollo_11_Landing_Site.webm.jpg"
+            },
+            "RunTimeTicks": 724000000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5e/A_New_Look_at_the_Apollo_11_Landing_Site.webm/A_New_Look_at_the_Apollo_11_Landing_Site.webm.480p.vp9.webm"
+        },
+        {
+            "Id": "video-zooming-into-ngc-300",
+            "Name": "Zooming into NGC 300",
+            "Type": "Video",
+            "MediaType": "Video",
+            "ParentId": "folder-science-and-space",
+            "DateCreated": "2026-11-22T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "1280x720 https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Zooming_into_the_southern_spiral_NGC_300_%28ESO_1037b%29.webm/{width}px-Zooming_into_the_southern_spiral_NGC_300_%28ESO_1037b%29.webm.jpg"
+            },
+            "RunTimeTicks": 382720000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c7/Zooming_into_the_southern_spiral_NGC_300_%28ESO_1037b%29.webm/Zooming_into_the_southern_spiral_NGC_300_%28ESO_1037b%29.webm.480p.vp9.webm"
+        },
+        {
+            "Id": "video-two-black-holes",
+            "Name": "Two Black Holes",
+            "Type": "Video",
+            "MediaType": "Video",
+            "ParentId": "folder-science-and-space",
+            "DateCreated": "2026-11-21T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "1920x1080 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/BBH_gravitational_lensing_of_gw150914.webm/{width}px-BBH_gravitational_lensing_of_gw150914.webm.jpg"
+            },
+            "RunTimeTicks": 349990000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a4/BBH_gravitational_lensing_of_gw150914.webm/BBH_gravitational_lensing_of_gw150914.webm.3x1080p.vp9.fmp4.m3u8"
+        },
+        {
+            "Id": "folder-travel-and-archive",
+            "Name": "Travel and Archive",
+            "Type": "Folder",
+            "ParentId": "home",
+            "IsFolder": true,
+            "ChildCount": 3,
+            "DateCreated": "2026-11-20T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "3840x2160 https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Landwasserviadukt%2C_aerial_video.webm/{width}px-Landwasserviadukt%2C_aerial_video.webm.jpg"
+            }
+        },
+        {
+            "Id": "video-landwasser-viaduct",
+            "Name": "Landwasser Viaduct",
+            "Type": "Video",
+            "MediaType": "Video",
+            "ParentId": "folder-travel-and-archive",
+            "DateCreated": "2026-11-20T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "3840x2160 https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Landwasserviadukt%2C_aerial_video.webm/{width}px-Landwasserviadukt%2C_aerial_video.webm.jpg"
+            },
+            "RunTimeTicks": 1697520000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/72/Landwasserviadukt%2C_aerial_video.webm/Landwasserviadukt%2C_aerial_video.webm.480p.vp9.webm"
+        },
+        {
+            "Id": "video-a-trip-down-market-street-1906",
+            "Name": "A Trip Down Market Street, 1906",
+            "Type": "Video",
+            "MediaType": "Video",
+            "ParentId": "folder-travel-and-archive",
+            "DateCreated": "2026-11-19T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "654x480 https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/A_Trip_Down_Market_Street_%28High_Res%29.webm/{width}px-A_Trip_Down_Market_Street_%28High_Res%29.webm.jpg"
+            },
+            "RunTimeTicks": 6899230000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/68/A_Trip_Down_Market_Street_%28High_Res%29.webm/A_Trip_Down_Market_Street_%28High_Res%29.webm.480p.vp9.webm"
+        },
+        {
+            "Id": "video-a-trip-to-the-moon-1902",
+            "Name": "A Trip to the Moon, 1902",
+            "Type": "Video",
+            "MediaType": "Video",
+            "ParentId": "folder-travel-and-archive",
+            "DateCreated": "2026-11-18T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "1424x1080 https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Le_Voyage_dans_la_lune_%281902%29.webm/{width}px-Le_Voyage_dans_la_lune_%281902%29.webm.jpg"
+            },
+            "RunTimeTicks": 8421770000,
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/59/Le_Voyage_dans_la_lune_%281902%29.webm/Le_Voyage_dans_la_lune_%281902%29.webm.480p.vp9.webm"
+        },
+        {
+            "Id": "movies",
+            "Name": "Movies",
+            "Type": "CollectionFolder",
+            "CollectionType": "movies",
+            "IsFolder": true
+        },
+        {
+            "Id": "movie-big-buck-bunny",
+            "Name": "Big Buck Bunny",
+            "Type": "Movie",
+            "MediaType": "Video",
+            "ParentId": "movies",
+            "ProductionYear": 2008,
+            "Overview": "A large and gentle rabbit enjoys a fine morning, until three rodents make a sport of spoiling it. He takes his time to think of an answer.",
+            "Genres": ["Animation", "Comedy"],
+            "GenreIds": ["moviegenre-animation", "moviegenre-comedy"],
+            "People": [{ "Name": "Sacha Goedegebure", "Type": "Director" }],
+            "RunTimeTicks": 6345530000,
+            "DateCreated": "2026-12-01T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "1500x2122 https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Big_buck_bunny_poster_big.jpg/{width}px-Big_buck_bunny_poster_big.jpg"
+            },
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c0/Big_Buck_Bunny_4K.webm/Big_Buck_Bunny_4K.webm.3x1080p.vp9.fmp4.m3u8",
+            "Subtitles": [
+                {
+                    "Label": "English",
+                    "Language": "en",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ABig_Buck_Bunny_4K.webm&lang=en&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "German",
+                    "Language": "de",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ABig_Buck_Bunny_4K.webm&lang=de&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "French",
+                    "Language": "fr",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ABig_Buck_Bunny_4K.webm&lang=fr&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Spanish",
+                    "Language": "es",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ABig_Buck_Bunny_4K.webm&lang=es&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Italian",
+                    "Language": "it",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ABig_Buck_Bunny_4K.webm&lang=it&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Portuguese",
+                    "Language": "pt",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ABig_Buck_Bunny_4K.webm&lang=pt&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Dutch",
+                    "Language": "nl",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ABig_Buck_Bunny_4K.webm&lang=nl&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Polish",
+                    "Language": "pl",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ABig_Buck_Bunny_4K.webm&lang=pl&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Romanian",
+                    "Language": "ro",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ABig_Buck_Bunny_4K.webm&lang=ro&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Japanese",
+                    "Language": "ja",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ABig_Buck_Bunny_4K.webm&lang=ja&trackformat=vtt&origin=%2A"
+                }
+            ],
+            "UserData": { "IsFavorite": true }
+        },
+        {
+            "Id": "movie-sintel",
+            "Name": "Sintel",
+            "Type": "Movie",
+            "MediaType": "Video",
+            "ParentId": "movies",
+            "ProductionYear": 2010,
+            "Overview": "A young woman travels through snow and desert in search of a small dragon she once nursed back to health, and lost.",
+            "Genres": ["Animation", "Fantasy"],
+            "GenreIds": ["moviegenre-animation", "moviegenre-fantasy"],
+            "People": [
+                { "Name": "Colin Levy", "Type": "Director" },
+                { "Name": "Halina Reijn", "Type": "Actor", "Role": "Sintel" },
+                { "Name": "Thom Hoffman", "Type": "Actor", "Role": "Shaman" }
+            ],
+            "RunTimeTicks": 8880350000,
+            "DateCreated": "2026-11-30T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "905x1280 https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Sintel_poster.jpg/{width}px-Sintel_poster.jpg"
+            },
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f1/Sintel_movie_4K.webm/Sintel_movie_4K.webm.3x1080p.vp9.fmp4.m3u8",
+            "Subtitles": [
+                {
+                    "Label": "English",
+                    "Language": "en",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ASintel_movie_4K.webm&lang=en&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "German",
+                    "Language": "de",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ASintel_movie_4K.webm&lang=de&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "French",
+                    "Language": "fr",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ASintel_movie_4K.webm&lang=fr&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Spanish",
+                    "Language": "es",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ASintel_movie_4K.webm&lang=es&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Italian",
+                    "Language": "it",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ASintel_movie_4K.webm&lang=it&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Portuguese",
+                    "Language": "pt",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ASintel_movie_4K.webm&lang=pt&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Dutch",
+                    "Language": "nl",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ASintel_movie_4K.webm&lang=nl&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Polish",
+                    "Language": "pl",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ASintel_movie_4K.webm&lang=pl&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Romanian",
+                    "Language": "ro",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ASintel_movie_4K.webm&lang=ro&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Japanese",
+                    "Language": "ja",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ASintel_movie_4K.webm&lang=ja&trackformat=vtt&origin=%2A"
+                }
+            ],
+            "UserData": { "PlaybackPositionTicks": 3552140000, "PlayedPercentage": 40 }
+        },
+        {
+            "Id": "movie-tears-of-steel",
+            "Name": "Tears of Steel",
+            "Type": "Movie",
+            "MediaType": "Video",
+            "ParentId": "movies",
+            "ProductionYear": 2012,
+            "Overview": "In a future Amsterdam, a group of fighters and scientists replays a scene from the past, hoping that a better goodbye can stop the robots.",
+            "Genres": ["Science Fiction"],
+            "GenreIds": ["moviegenre-science-fiction"],
+            "People": [{ "Name": "Ian Hubert", "Type": "Director" }],
+            "RunTimeTicks": 7340550000,
+            "DateCreated": "2026-11-29T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "2700x4000 https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Tos-poster.png/{width}px-Tos-poster.png"
+            },
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/10/Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm/Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm.480p.vp9.webm",
+            "Subtitles": [
+                {
+                    "Label": "English",
+                    "Language": "en",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ATears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm&lang=en&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "German",
+                    "Language": "de",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ATears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm&lang=de&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "French",
+                    "Language": "fr",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ATears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm&lang=fr&trackformat=vtt&origin=%2A"
+                }
+            ]
+        },
+        {
+            "Id": "movie-cosmos-laundromat",
+            "Name": "Cosmos Laundromat",
+            "Type": "Movie",
+            "MediaType": "Video",
+            "ParentId": "movies",
+            "ProductionYear": 2015,
+            "Overview": "On a desolate island, a sheep who has had enough of life meets a salesman, who offers him all the lives he could ever want.",
+            "Genres": ["Animation", "Fantasy"],
+            "GenreIds": ["moviegenre-animation", "moviegenre-fantasy"],
+            "People": [{ "Name": "Mathieu Auvray", "Type": "Director" }],
+            "RunTimeTicks": 7305810000,
+            "DateCreated": "2026-11-28T00:00:00.000Z",
+            "ImageTags": {
+                "Primary": "1535x2172 https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/CosmosLaundromatPoster.jpg/{width}px-CosmosLaundromatPoster.jpg"
+            },
+            "Url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/36/Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm/Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm.3x1080p.vp9.fmp4.m3u8",
+            "Subtitles": [
+                {
+                    "Label": "English",
+                    "Language": "en",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ACosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm&lang=en&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "German",
+                    "Language": "de",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ACosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm&lang=de&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "French",
+                    "Language": "fr",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ACosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm&lang=fr&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Spanish",
+                    "Language": "es",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ACosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm&lang=es&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Italian",
+                    "Language": "it",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ACosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm&lang=it&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Portuguese",
+                    "Language": "pt",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ACosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm&lang=pt&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Dutch",
+                    "Language": "nl",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ACosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm&lang=nl&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Polish",
+                    "Language": "pl",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ACosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm&lang=pl&trackformat=vtt&origin=%2A"
+                },
+                {
+                    "Label": "Japanese",
+                    "Language": "ja",
+                    "Url": "https://commons.wikimedia.org/w/api.php?action=timedtext&title=File%3ACosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm&lang=ja&trackformat=vtt&origin=%2A"
+                }
+            ]
+        },
+        { "Id": "moviegenre-animation", "Name": "Animation", "Type": "Genre", "IsFolder": true },
+        { "Id": "moviegenre-comedy", "Name": "Comedy", "Type": "Genre", "IsFolder": true },
+        { "Id": "moviegenre-fantasy", "Name": "Fantasy", "Type": "Genre", "IsFolder": true },
+        {
+            "Id": "moviegenre-science-fiction",
+            "Name": "Science Fiction",
+            "Type": "Genre",
+            "IsFolder": true
+        }
+    ],
+    "credits": [
+        {
+            "title": "Music",
+            "credits": [
+                {
+                    "title": "Aria (Open Goldberg Variations)",
+                    "author": "JS Bach and Kimiko Ishizaka",
+                    "license": "CC0",
+                    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+                    "page": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_01_Aria.mp3"
+                },
+                {
+                    "title": "Variation 1 (Open Goldberg Variations)",
+                    "author": "JS Bach and Kimiko Ishizaka",
+                    "license": "CC0",
+                    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+                    "page": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_02_Variatio_1_a_1_Clav.mp3"
+                },
+                {
+                    "title": "Variation 2 (Open Goldberg Variations)",
+                    "author": "JS Bach and Kimiko Ishizaka",
+                    "license": "CC0",
+                    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+                    "page": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_03_Variatio_2_a_1_Clav.mp3"
+                },
+                {
+                    "title": "Variation 4 (Open Goldberg Variations)",
+                    "author": "JS Bach and Kimiko Ishizaka",
+                    "license": "CC0",
+                    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+                    "page": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_05_Variatio_4_a_1_Clav.mp3"
+                },
+                {
+                    "title": "Variation 7 (Open Goldberg Variations)",
+                    "author": "JS Bach and Kimiko Ishizaka",
+                    "license": "CC0",
+                    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+                    "page": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_08_Variatio_7_a_1_ovvero_2_Clav.mp3"
+                },
+                {
+                    "title": "Aria da Capo (Open Goldberg Variations)",
+                    "author": "JS Bach and Kimiko Ishizaka",
+                    "license": "CC0",
+                    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+                    "page": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_31_Aria_da_Capo_%C3%A8_Fine.mp3"
+                },
+                {
+                    "title": "Morning Mood (Peer Gynt Suite No. 1)",
+                    "author": "Edvard Grieg",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_I._Morning_Mood_(Musopen_Symphony).flac"
+                },
+                {
+                    "title": "The Death of Åse (Peer Gynt Suite No. 1)",
+                    "author": "Edvard Grieg",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_II._The_Death_of_Aase_(Musopen_Symphony).flac"
+                },
+                {
+                    "title": "Anitra's Dance (Peer Gynt Suite No. 1)",
+                    "author": "Edvard Grieg",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_III._Anitra%27s_Dance_(Musopen_Symphony).flac"
+                },
+                {
+                    "title": "In the Hall of the Mountain King (Peer Gynt Suite No. 1)",
+                    "author": "Edvard Grieg",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_IV._In_the_Hall_of_the_Mountain_King_(Musopen_Symphony).flac"
+                },
+                {
+                    "title": "Gymnopédie No. 1 (Trois Gymnopédies)",
+                    "author": "Mlaucke",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Satie_Gymnopedie_No_1_performed_by_Michael_Laucke.flac"
+                },
+                {
+                    "title": "Gymnopédie No. 2 (Trois Gymnopédies)",
+                    "author": "Mlaucke",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Satie_Gymnopedie_No_2_performed_by_Michael_Laucke.flac"
+                },
+                {
+                    "title": "Gymnopédie No. 3 (Trois Gymnopédies)",
+                    "author": "Mlaucke",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Satie_Gymnopedie_No_3_performed_by_Michael_Laucke.flac"
+                },
+                {
+                    "title": "Take a Step (Complex Numbers)",
+                    "author": "Complex Numbers",
+                    "license": "CC BY-SA 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:02-take-a-step.opus"
+                },
+                {
+                    "title": "Automatization (Complex Numbers)",
+                    "author": "Complex Numbers",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:07-automatization.opus"
+                },
+                {
+                    "title": "Dream (Complex Numbers)",
+                    "author": "Complex Numbers",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:19-dream.opus"
+                },
+                {
+                    "title": "Night (Complex Numbers)",
+                    "author": "Complex Numbers",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:26-night.opus"
+                },
+                {
+                    "title": "Winter (Complex Numbers)",
+                    "author": "Complex Numbers",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:31-winter.opus"
+                },
+                {
+                    "title": "Impromptu No. 1 (Chopin Impromptus)",
+                    "author": "Frédéric Chopin / Frank Lévy",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Impromptu_No._1_in_A-flat_major,_Op._29_(Frank_Levy).flac"
+                },
+                {
+                    "title": "Impromptu No. 2 (Chopin Impromptus)",
+                    "author": "Frédéric Chopin / Frank Lévy",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Impromptu_No._2_in_F-sharp_major,_Op._36_(Frank_Levy).flac"
+                },
+                {
+                    "title": "Impromptu No. 3 (Chopin Impromptus)",
+                    "author": "Frédéric Chopin / Frank Lévy",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Impromptu_No._3_in_G-flat_major,_Op._51_(Frank_Levy).flac"
+                },
+                {
+                    "title": "Fantaisie-Impromptu (Chopin Impromptus)",
+                    "author": "Frédéric Chopin / Frank Lévy",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Impromptu_No._4_in_C-sharp_minor,_Op._66_%27Fantaisie-Impromptu%27_(Frank_Levy).flac"
+                },
+                {
+                    "title": "Calmant (Quiet Hours)",
+                    "author": "Kevin MacLeod",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Calmant.ogg"
+                },
+                {
+                    "title": "Silver Blue Light (Quiet Hours)",
+                    "author": "Kevin MacLeod",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Silver_Blue_Light.ogg"
+                },
+                {
+                    "title": "Soporific (Quiet Hours)",
+                    "author": "Kevin MacLeod",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Soporific.ogg"
+                },
+                {
+                    "title": "Clean Soul (Quiet Hours)",
+                    "author": "Kevin MacLeod",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Clean_Soul.ogg"
+                },
+                {
+                    "title": "On the Passing of Time (Quiet Hours)",
+                    "author": "Kevin MacLeod",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_On_the_Passing_of_Time.ogg"
+                },
+                {
+                    "title": "Scheming Weasel (Comic Relief)",
+                    "author": "Kevin MacLeod",
+                    "license": "CC BY 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Scheming_Weasel_(faster).wav"
+                },
+                {
+                    "title": "Spazzmatica Polka (Comic Relief)",
+                    "author": "Kevin MacLeod",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:SpazzmaticaPolkaKevinMacLeod.wav"
+                },
+                {
+                    "title": "Meatball Parade (Comic Relief)",
+                    "author": "Kevin MacLeod",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Meatball_Parade_(ISRC_USUAN1500014).mp3"
+                },
+                {
+                    "title": "Dirt Rhodes (Comic Relief)",
+                    "author": "Kevin MacLeod",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_07_-_Dirt_Rhodes.ogg"
+                },
+                {
+                    "title": "Home Base Groove (Comic Relief)",
+                    "author": "Kevin MacLeod, USA",
+                    "license": "CC BY 3.0 us",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+                    "page": "https://commons.wikimedia.org/wiki/File:Home_Base_Groove_(Kevin_MacLeod)_Time_4-01_(ISRC_USUAN1100563).oga"
+                },
+                {
+                    "title": "Minstrel Guild (Tales of Old)",
+                    "author": "Kevin MacLeod",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Minstrel_Guild_(ISRC_USUAN1200098).mp3"
+                },
+                {
+                    "title": "Exotic Battle (Tales of Old)",
+                    "author": "Kevin MacLeod",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Exotic_Battle_(ISRC_USUAN1100451).mp3"
+                },
+                {
+                    "title": "Ghost Dance (Tales of Old)",
+                    "author": "Kevin MacLeod",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Ghost_Dance_(ISRC_USUAN1100573).mp3"
+                },
+                {
+                    "title": "Ouroboros (Tales of Old)",
+                    "author": "Kevin MacLeod",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Ouroboros_-_Full_Mix.ogg"
+                },
+                {
+                    "title": "Allegro (Water Music)",
+                    "author": "United States Marine Band",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Handel%27s_Water_Music_-_11._Allegro_-_Chamber_Orchestra_-_United_States_Marine_Band.opus"
+                },
+                {
+                    "title": "Alla Hornpipe (Water Music)",
+                    "author": "United States Marine Band",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Handel%27s_Water_Music_-_12._Alla_hornpipe_-_Chamber_Orchestra_-_United_States_Marine_Band.opus"
+                },
+                {
+                    "title": "Minuet (Water Music)",
+                    "author": "United States Marine Band",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Handel%27s_Water_Music_-_13._Minuet_-_Chamber_Orchestra_-_United_States_Marine_Band.opus"
+                },
+                {
+                    "title": "Lentement (Water Music)",
+                    "author": "United States Marine Band",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Handel%27s_Water_Music_-_14._Lentement_-_Chamber_Orchestra_-_United_States_Marine_Band.opus"
+                },
+                {
+                    "title": "Bourrée (Water Music)",
+                    "author": "United States Marine Band",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Handel%27s_Water_Music_-_15._Bourree_-_Chamber_Orchestra_-_United_States_Marine_Band.opus"
+                },
+                {
+                    "title": "Sarabande (Water Music)",
+                    "author": "United States Marine Band",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Handel%27s_Water_Music_-_16._Sarabande_-_Chamber_Orchestra_-_United_States_Marine_Band.opus"
+                },
+                {
+                    "title": "The Liberty Bell (Sousa Marches)",
+                    "author": "Composition: John Philip Sousa Performance: U.S. Army Field Band",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:The_Liberty_Bell_March_-_U.S._Army_Field_Band.ogg"
+                },
+                {
+                    "title": "The Invincible Eagle (Sousa Marches)",
+                    "author": "Composition: John Philip Sousa Performance: U.S. Army Band",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:The_Invincible_Eagle_-_U.S._Army_Band.ogg"
+                },
+                {
+                    "title": "The Rifle Regiment (Sousa Marches)",
+                    "author": "Composition: John Philip Sousa Performance: U.S. Army Band",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:The_Rifle_Regiment_-_U.S._Army_Band.ogg"
+                },
+                {
+                    "title": "Maple Leaf Rag (Piano Rags)",
+                    "author": "Gnissah",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Scott_Joplin_-_Maple_Leaf_Rag_(1899).ogg"
+                },
+                {
+                    "title": "Original Rags (Piano Rags)",
+                    "author": "Gnissah",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Scott_Joplin_-_Original_Rags_(1899).ogg"
+                },
+                {
+                    "title": "Peacherine Rag (Piano Rags)",
+                    "author": "Gnissah",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Scott_Joplin_-_Peacherine_Rag_(1901).ogg"
+                },
+                {
+                    "title": "Pine Apple Rag (Piano Rags)",
+                    "author": "Gnissah",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Scott_Joplin_-_Pine_Apple_Rag_(1908).ogg"
+                },
+                {
+                    "title": "Magnetic Rag (Piano Rags)",
+                    "author": "Gnissah",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Scott_Joplin_-_Magnetic_Rag_(1914).ogg"
+                },
+                {
+                    "title": "Livery Stable Blues (Livery Stable Blues)",
+                    "author": "Original Dixieland Jass Band (performer); Ray Lopez, Alcide Nunez (composers)",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:ODJB_Livery_Stable_Blues_1917.ogg"
+                },
+                {
+                    "title": "Tiger Rag (Livery Stable Blues)",
+                    "author": "Original Dixieland Jass Band",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Tiger_Rag_ODJB.ogg"
+                },
+                {
+                    "title": "Jazz Me Blues (Livery Stable Blues)",
+                    "author": "Tom Delaney (composer), Original Dixieland Jass Band (performers)",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:OriginalDixielandJassBand-JazzMeBlues.ogg"
+                },
+                {
+                    "title": "Margie (Livery Stable Blues)",
+                    "author": "Original Dixieland Jass Band",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Margie_-_Original_Dixieland_Jazz_Band.flac"
+                },
+                {
+                    "title": "Palesteena (Livery Stable Blues)",
+                    "author": "Original Dixieland Jass Band",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Palesteena_-_Original_Dixieland_Jazz_Band.flac"
+                },
+                {
+                    "title": "I Am a Robot (Neon Dreams)",
+                    "author": "Alexi Action",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Alexi_Action_-_I_Am_a_Robot_(Dark_Synthwave).ogg"
+                },
+                {
+                    "title": "Lifelike (Neon Dreams)",
+                    "author": "Alexi Action",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Alexi_Action_-_Lifelike_(Dark_Glitch_Technology_Background_Music).opus"
+                },
+                {
+                    "title": "Ocean Dreams (Neon Dreams)",
+                    "author": "Alexi Action",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Alexi_Action,_AleXZavesa_-_Ocean_Dreams.opus"
+                }
+            ]
+        },
+        {
+            "title": "Album covers",
+            "credits": [
+                {
+                    "title": "Open Goldberg Variations",
+                    "author": "Kimiko Ishizaka",
+                    "license": "CC0",
+                    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+                    "page": "https://commons.wikimedia.org/wiki/File:Cover_of_the_Open_Goldberg_Variations.jpg"
+                },
+                {
+                    "title": "Peer Gynt Suite No. 1",
+                    "author": "Caspar David Friedrich",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg"
+                },
+                {
+                    "title": "Trois Gymnopédies",
+                    "author": "Georges Seurat",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:A_Sunday_on_La_Grande_Jatte,_Georges_Seurat,_1884.jpg"
+                },
+                {
+                    "title": "Complex Numbers",
+                    "author": "Wassily Kandinsky",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky,_1913_-_Composition_7.jpg"
+                },
+                {
+                    "title": "Chopin Impromptus",
+                    "author": "Eugène Delacroix",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Ferdinand_Victor_Delacroix_043.jpg"
+                },
+                {
+                    "title": "Quiet Hours",
+                    "author": "Claude Monet",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Water_Lilies_-_1906,_Ryerson.jpg"
+                },
+                {
+                    "title": "Comic Relief",
+                    "author": "Franz Marc",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Franz_Marc_005.jpg"
+                },
+                {
+                    "title": "Tales of Old",
+                    "author": "Pieter Bruegel the Elder",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_d._%C3%84._106b.jpg"
+                },
+                {
+                    "title": "Water Music",
+                    "author": "Katsushika Hokusai",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg"
+                },
+                {
+                    "title": "Sousa Marches",
+                    "author": "Martin Falbisoner",
+                    "license": "CC BY-SA 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Fireworks_over_Ponte_Vecchio.JPG"
+                },
+                {
+                    "title": "Piano Rags",
+                    "author": "Henri Rousseau",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau_005.jpg"
+                },
+                {
+                    "title": "Livery Stable Blues",
+                    "author": "Unknown author",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:ODJBcard.JPG"
+                },
+                {
+                    "title": "Neon Dreams",
+                    "author": "Base64, retouched by CarolSpears",
+                    "license": "CC BY-SA 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Night_Skyline.jpg"
+                }
+            ]
+        },
+        {
+            "title": "Pictures",
+            "credits": [
+                {
+                    "title": "Austnesfjorden, Lofoten",
+                    "author": "Ximonic (Simo Räsänen)",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:A_Late_evening_view_to_Austnesfjorden_at_Sildpollnes_Church,_Austv%C3%A5g%C3%B8ya,_Lofoten,_Norway,_2015_April.jpg"
+                },
+                {
+                    "title": "Ahuriri River",
+                    "author": "Michal Klajban",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Ahuriri_River_before_sunrise,_Canterbury,_New_Zealand.jpg"
+                },
+                {
+                    "title": "Rainbow over Washfold",
+                    "author": "Kreuzschnabel",
+                    "license": "CC BY-SA 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:2013_Rainbow_over_Washfold.jpg"
+                },
+                {
+                    "title": "Swaledale",
+                    "author": "Kreuzschnabel",
+                    "license": "CC BY-SA 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:2015_Swaledale_from_Kisdon_Hill.jpg"
+                },
+                {
+                    "title": "Berchtesgaden",
+                    "author": "Dmytro Balkhovitin",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Berchtesgaden_02.jpg"
+                },
+                {
+                    "title": "Wilderness",
+                    "author": "David Marcu davidmarcu",
+                    "license": "CC0",
+                    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+                    "page": "https://commons.wikimedia.org/wiki/File:Alone_in_the_unspoilt_wilderness_(Unsplash).jpg"
+                },
+                {
+                    "title": "Achensee in Winter",
+                    "author": "friedrich",
+                    "license": "CC BY-SA 2.5",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+                    "page": "https://commons.wikimedia.org/wiki/File:AchenseeWinter01.JPG"
+                },
+                {
+                    "title": "Sunrise in the Bieszczady",
+                    "author": "Pudelek",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Bieszczady_-_sunrise_from_Chatka_Puchatka_(2).jpg"
+                },
+                {
+                    "title": "Bridge to Don Khon",
+                    "author": "Basile Morin",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Bridge_to_Don_Khon_seen_from_Don_Det_with_water_reflection_of_stringy_orange_clouds_at_sunrise_in_Laos.jpg"
+                },
+                {
+                    "title": "Hong Kong at Night",
+                    "author": "Base64, retouched by CarolSpears",
+                    "license": "CC BY-SA 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Night_Skyline.jpg"
+                },
+                {
+                    "title": "Eiffel Tower",
+                    "author": "Benh LIEU SONG",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg"
+                },
+                {
+                    "title": "Thames at Sunset",
+                    "author": "Diliff",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:London_Thames_Sunset_panorama_-_Feb_2008.jpg"
+                },
+                {
+                    "title": "Sydney Opera House",
+                    "author": "Roybb95",
+                    "license": "CC BY-SA 3.0",
+                    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+                    "page": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_Sails.jpg"
+                },
+                {
+                    "title": "Rama VIII Bridge, Bangkok",
+                    "author": "Dominic Nelson",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Bangkok_-_Rama_VIII_Bridge_at_sunrise_Jan_2024.jpg"
+                },
+                {
+                    "title": "Dawn over the Dnipro, Kyiv",
+                    "author": "Moahim",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:2017_-_%D0%9A%D0%B8%D1%97%D0%B2_-_%D0%A1%D0%B2%D1%96%D1%82%D0%B0%D0%BD%D0%BE%D0%BA_%D0%BD%D0%B0%D0%B4_%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE%D0%BC.jpg"
+                },
+                {
+                    "title": "Woljeonggyo Bridge, Gyeongju",
+                    "author": "Basile Morin",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Illuminated_Woljeonggyo_Bridge_at_blue_hour_in_Gyeongju_South_Korea.jpg"
+                },
+                {
+                    "title": "Fireworks over Ponte Vecchio",
+                    "author": "Martin Falbisoner",
+                    "license": "CC BY-SA 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Fireworks_over_Ponte_Vecchio.JPG"
+                },
+                {
+                    "title": "Karlstad Stone Bridge",
+                    "author": "LG Nyqvist",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Karlstad_Stonebridge.jpg"
+                },
+                {
+                    "title": "Red Panda",
+                    "author": "Mathias Appel",
+                    "license": "CC0",
+                    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+                    "page": "https://commons.wikimedia.org/wiki/File:Red_Panda_(24986761703).jpg"
+                },
+                {
+                    "title": "Fox",
+                    "author": "Airwolfhound from Hertfordshire, UK",
+                    "license": "CC BY-SA 2.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Fox_-_British_Wildlife_Centre_(17429406401).jpg"
+                },
+                {
+                    "title": "Indian Elephant",
+                    "author": "Tisha Mukherjee",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Indian_elephant_in_Kaziranga_National_Park_March_2025_by_Tisha_Mukherjee_04.jpg"
+                },
+                {
+                    "title": "Lion",
+                    "author": "Kevin Pluck",
+                    "license": "CC BY 2.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Lion_waiting_in_Namibia.jpg"
+                },
+                {
+                    "title": "Lilac-breasted Roller",
+                    "author": "Giles Laurent",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:030_Lilac-breasted_roller_in_flight_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg"
+                },
+                {
+                    "title": "European Bee-eater",
+                    "author": "Giles Laurent",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:019_Stacked_images_of_an_European_Bee-eater_in_flight_Photo_by_Giles_Laurent.jpg"
+                },
+                {
+                    "title": "Greater Flamingo",
+                    "author": "Giles Laurent",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:001_Greater_flamingo_in_flight_in_the_Camargue_Photo_by_Giles_Laurent.jpg"
+                },
+                {
+                    "title": "Dalmatian Pelican",
+                    "author": "Charles J. Sharp",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Dalmatian_pelican_(Pelecanus_crispus)_in_flight_Danube_delta.jpg"
+                },
+                {
+                    "title": "Bald Eagle",
+                    "author": "Michael Gäbler",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Bald_eagle_in_a_nosedive.jpg"
+                },
+                {
+                    "title": "Green Violetear",
+                    "author": "Mdf, Edited by Laitche",
+                    "license": "CC BY-SA 3.0",
+                    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+                    "page": "https://commons.wikimedia.org/wiki/File:Colibri-thalassinus-001-edit.jpg"
+                },
+                {
+                    "title": "Earthrise",
+                    "author": "NASA/Bill Anders",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg"
+                },
+                {
+                    "title": "The Blue Marble",
+                    "author": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble_(remastered).jpg"
+                },
+                {
+                    "title": "Buzz Aldrin on the Moon",
+                    "author": "Neil A. Armstrong",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11.jpg"
+                },
+                {
+                    "title": "Pillars of Creation",
+                    "author": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA)",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg"
+                },
+                {
+                    "title": "Sombrero Galaxy",
+                    "author": "NASA/ESA and The Hubble Heritage Team (STScI/AURA)",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:M104_ngc4594_sombrero_galaxy_hi-res.jpg"
+                },
+                {
+                    "title": "Crab Nebula",
+                    "author": "NASA, ESA, J. Hester and A. Loll (Arizona State University)",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg"
+                },
+                {
+                    "title": "Saturn",
+                    "author": "NASA / JPL / Space Science Institute",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg"
+                },
+                {
+                    "title": "Andromeda Galaxy",
+                    "author": "Adam Evans",
+                    "license": "CC BY 2.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_(with_h-alpha).jpg"
+                },
+                {
+                    "title": "International Space Station",
+                    "author": "NASA/Crew of STS-132",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:International_Space_Station_after_undocking_of_STS-132.jpg"
+                },
+                {
+                    "title": "First Flight, 1903",
+                    "author": "John T. Daniels",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:First_flight2.jpg"
+                },
+                {
+                    "title": "Boulevard du Temple, 1838",
+                    "author": "Louis Daguerre",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Boulevard_du_Temple_by_Daguerre.jpg"
+                },
+                {
+                    "title": "The Horse in Motion, 1878",
+                    "author": "Eadweard Muybridge",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion_high_res.jpg"
+                },
+                {
+                    "title": "Montparnasse, 1895",
+                    "author": "Levy & fils",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Train_wreck_at_Montparnasse_1895.jpg"
+                },
+                {
+                    "title": "Structural Worker, 1930",
+                    "author": "Lewis Hine",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Old_timer_structural_worker2.jpg"
+                },
+                {
+                    "title": "Titanic, 1912",
+                    "author": "Francis Godolphin Osbourne Stuart",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg"
+                },
+                {
+                    "title": "Albert Einstein, 1921",
+                    "author": "Ferdinand Schmutzer / Adam Cuerden",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Einstein_1921_by_F_Schmutzer_-_restoration.jpg"
+                },
+                {
+                    "title": "Migrant Mother, 1936",
+                    "author": "Dorothea Lange",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Lange-MigrantMother02.jpg"
+                }
+            ]
+        },
+        {
+            "title": "Videos",
+            "credits": [
+                {
+                    "title": "Mount Bromo",
+                    "author": "Justin Ng",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Mount_Bromo_HD_Timelapse_Movie_by_Justin_Ng.webm"
+                },
+                {
+                    "title": "Vøringsfossen from the Air",
+                    "author": "Marius Arnesen",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Diving_V%C3%B8ringsfossen_waterfall_by_drone.webm"
+                },
+                {
+                    "title": "Bannerfish on a Reef",
+                    "author": "underwatercam",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Tropical_Fish_Banner_Fish_on_Coral_Reef.webm"
+                },
+                {
+                    "title": "Moray Eel by Night",
+                    "author": "Ericsfr",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Gymnothorax_javanicus_(by_night).webm"
+                },
+                {
+                    "title": "Eyes of a Chameleon",
+                    "author": "MatthiasKabel",
+                    "license": "CC BY-SA 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Furcifer_pardalis_moving_eyes.ogv"
+                },
+                {
+                    "title": "Launch of Atlantis",
+                    "author": "NASA",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:STS-132_Liftoff_Space_Shuttle_Atlantis.ogv"
+                },
+                {
+                    "title": "Seven Minutes of Terror",
+                    "author": "NASA",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Curiosity%27s_Seven_Minutes_of_Terror.ogv"
+                },
+                {
+                    "title": "Apollo 11 Landing Site",
+                    "author": "NASA's Scientific Visualization Studio",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:A_New_Look_at_the_Apollo_11_Landing_Site.webm"
+                },
+                {
+                    "title": "Zooming into NGC 300",
+                    "author": "Video: ESO Music: Zero Project",
+                    "license": "CC BY 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Zooming_into_the_southern_spiral_NGC_300_(ESO_1037b).webm"
+                },
+                {
+                    "title": "Two Black Holes",
+                    "author": "Simulating eXtreme Spacetimes Lensing (SXS)",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:BBH_gravitational_lensing_of_gw150914.webm"
+                },
+                {
+                    "title": "Landwasser Viaduct",
+                    "author": "Video: Capricorn4049 Audio: Kevin MacLeod",
+                    "license": "CC BY-SA 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Landwasserviadukt,_aerial_video.webm"
+                },
+                {
+                    "title": "A Trip Down Market Street, 1906",
+                    "author": "Miles Brothers",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:A_Trip_Down_Market_Street_(High_Res).webm"
+                },
+                {
+                    "title": "A Trip to the Moon, 1902",
+                    "author": "Georges Méliès",
+                    "license": "Public domain",
+                    "page": "https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_lune_(1902).webm"
+                }
+            ]
+        },
+        {
+            "title": "Movies",
+            "credits": [
+                {
+                    "title": "Big Buck Bunny",
+                    "author": "Blender Foundation",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm"
+                },
+                {
+                    "title": "Big Buck Bunny, poster",
+                    "author": "(c) copyright Blender Foundation | peach.blender.org",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Big_buck_bunny_poster_big.jpg"
+                },
+                {
+                    "title": "Sintel",
+                    "author": "Durian Open Movie project, Blender Foundation",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm"
+                },
+                {
+                    "title": "Sintel, poster",
+                    "author": "(c) copyright Blender Foundation | durian.blender.org",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Sintel_poster.jpg"
+                },
+                {
+                    "title": "Tears of Steel",
+                    "author": "Blender Foundation",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm"
+                },
+                {
+                    "title": "Tears of Steel, poster",
+                    "author": "(CC) Blender Foundation | Project Mango",
+                    "license": "CC BY 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Tos-poster.png"
+                },
+                {
+                    "title": "Cosmos Laundromat",
+                    "author": "Blender Foundation",
+                    "license": "CC BY-SA 3.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm"
+                },
+                {
+                    "title": "Cosmos Laundromat, poster",
+                    "author": "Andy Goralczyk and the Blender Foundation",
+                    "license": "CC BY 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+                    "page": "https://commons.wikimedia.org/wiki/File:CosmosLaundromatPoster.jpg"
+                }
+            ]
+        }
+    ]
+}

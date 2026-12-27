@@ -1,6 +1,7 @@
 import { restart } from '../lib/router';
 import { wait } from '../lib/wait';
-import { api, ApiError, request } from './client';
+import { ApiError } from './ApiError';
+import { api, request } from './client';
 import { setSession } from './session';
 import { Session } from './types';
 

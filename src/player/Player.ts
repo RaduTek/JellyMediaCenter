@@ -1,6 +1,7 @@
 import type Hls from 'hls.js';
 import { api } from '../api/client';
 import { TICKS } from '../api/constants';
+import { NOT_PLAYABLE } from '../api/demo/notPlayable';
 import { mediaUrl } from '../api/images';
 import { getSession } from '../api/session';
 import { Item, MediaSource, MediaStream } from '../api/types';
@@ -55,6 +56,8 @@ interface LoadOptions {
     mediaSourceId?: string;
     forceTranscode?: boolean;
 }
+
+const NOT_DELIVERED = 'Playback failed. The server could not deliver this file.';
 
 const isMusic = (i: Item | null | undefined) => i?.MediaType === 'Audio';
 
@@ -377,7 +380,9 @@ class Player {
             if (this.direct) {
                 const kind = item.MediaType === 'Audio' ? 'Audio' : 'Videos';
 
-                this.el.src = mediaUrl(`/${kind}/${item.Id}/stream`, {
+                const path = source.DirectUrl ?? `/${kind}/${item.Id}/stream`;
+
+                this.el.src = mediaUrl(path, {
                     static: 'true',
                     mediaSourceId: source.Id,
                 });
@@ -438,6 +443,8 @@ class Player {
         // The first segment only arrives once ffmpeg has produced it, so be patient.
         const hls = new HlsLib({
             startPosition: start || -1,
+            // Where there are several sizes, as in the demo, it does not begin with the smallest.
+            abrEwmaDefaultEstimate: 12_000_000,
             fragLoadPolicy: {
                 default: {
                     maxTimeToFirstByteMs: 60_000,
@@ -489,7 +496,7 @@ class Player {
         this.set({
             loading: false,
             paused: true,
-            error: 'Playback failed. The server could not deliver this file.',
+            error: getSession()?.demo ? NOT_PLAYABLE : NOT_DELIVERED,
         });
 
         void sound('error');

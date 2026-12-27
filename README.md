@@ -24,9 +24,20 @@ Settings > Pages > Source: **GitHub Actions**. Pages are always served over http
 
 ## First run
 
-While nobody is signed in, the app opens with the welcome page of Windows Media Center, a carousel about what it can do, with the layout and keyframes of the original (`FR.WelcomeScreen.mcml`). "Continue" leads to a choice between connecting to Jellyfin and a demo mode, which is not available yet. Connecting asks for the address of the server and then shows a Quick Connect code; "Sign In Manually" asks for a user name and password instead. Once signed in, the start menu comes in as it does at the end of the intro, and nothing leads back to these pages.
+While nobody is signed in, the app opens with the welcome page of Windows Media Center, a carousel about what it can do, with the layout and keyframes of the original (`FR.WelcomeScreen.mcml`). "Continue" leads to a choice between connecting to Jellyfin and the demo mode. Connecting asks for the address of the server and then shows a Quick Connect code; "Sign In Manually" asks for a user name and password instead. Once signed in, the start menu comes in as it does at the end of the intro, and nothing leads back to these pages.
 Signing out leads back to the welcome page.
 With a mouse or touch, Start is shown in grey on all of these pages except the help, because there is no start menu yet, while Back works wherever there is something to go back to; the full screen button works as everywhere else.
+
+## Demo mode
+
+The demo opens the app on a sample library of music, pictures, videos and a few movies, without a server. All of it is streamed from Wikimedia Commons, so it needs the internet, and a browser that plays VP9 video. Favourites, playlists, watched marks and positions work, but are forgotten when the page is reloaded; the demo itself stays until it is left, under Tasks or in the settings. Help > Demo Media names the authors and licences.
+
+`tools/demo/media.mjs` lists the files. After changing it, build the catalogue again:
+
+    node tools/demo/build.mjs            # writes src/api/demo/catalogue.json
+    node tools/demo/build.mjs --check    # only tells whether the files are still there
+
+It only takes files that are in the public domain or under CC0, CC BY or CC BY-SA. Commons refuses clients that ask too often; the tool then waits as long as it is told to.
 
 ## Connecting to Jellyfin
 
@@ -138,7 +149,7 @@ One component per file, with its stylesheet beside it.
 - `pages/` a folder per screen, with the parts only it uses: `start`, `library` (also folders and continue watching), `search` (a text box with its results in a list), `series`, `photo`, `now-playing` (`Watching` for video, with its `SeekBar` and `Details`, and `Music`, which can show the seek bar too), `welcome` (the carousel of the first run), `setup` (connect or demo), `connect` (the steps of signing in, on `WizardPage`), `settings` (`parts.ts` lists its pages), `help` (`topics.ts` lists its pages; also open to those who are not signed in), `queue` (the song list behind the music player, with its pages to edit and save it)
 - `components/` what several screens share: `gallery` (`fastRun.ts` is its fast scrolling), `slide-deck` (details of albums, playlists, songs and videos), `context-menu`, `dialog` (a question in the bottom right corner, asked with `ask` from `lib/dialog.ts`), `mosaic` (the wall of album covers behind music, which the settings can stop or leave out), `overlay` (the mouse and touch controls), `volume-panel` (the volume in the corner while it changes), `inset` (the preview in the corner), `spinner` (a value with - and + buttons), `check-box` (something on or off), `radio-group` (a choice between a few values), `sections` (the list of pages that settings and help are made of), `list-page` (commands on the left and a list of rows beside them, for the song list and the search), `reading` (text that is scrolled with the arrow keys), `faded-title` (the name of a page in its top left corner), `play-state` (the sign for play, pause, skips and additions on the picture of what is playing), `video-host` (the one video element, and `VideoCopy` for a second picture of it), `clock`
 - `icons/` redrawn SVG artwork, one file each in `svg/`; `index.ts` gives them their names. `defs.svg` holds the gradients they share, so icons that use it look incomplete when opened on their own
-- `api/` Jellyfin requests, session and image addresses
+- `api/` Jellyfin requests, session and image addresses. In `demo/`, `server.ts` answers the same requests from `catalogue.json` while the session is that of the demo
 - `player/` the single media element, queue, HLS and progress reporting; `deviceProfile.ts` what this browser can decode
 - `input/` keyboard or pointer mode, arrow key focus, `shortcuts.ts` (those of Windows Media Center), `gestures.ts` and `glide.ts` (touch, touchpad and wheel with the settling motion), `useTyping.ts` (jumping to an item by its name), `repeat.ts` (the pace of held keys), `controller.ts` (what the buttons of a controller do) and `pad.ts` (reading them), `press.ts` (the light that crosses a common button, class `btn`)
 - `lib/` hash routes, data loading, `libraries.ts` (the libraries with their types, of which `libraryTypes.ts` holds the chosen ones and `hiddenLibraries.ts` those that are left out), `homeLibraries.ts` (what is in the libraries of pictures and videos), `playlists.ts` (which of them are music), formatting, sounds and haptics, `keyframes.ts` (animations with the timing curves of Windows Media Center), `entrance.ts` (pages wait with entering until the intro lets them), `onboarding.ts` (which page is shown while nobody is signed in), `flag.ts` (settings that are on or off), and `unit.ts`: the layout unit `--u`, one pixel of the original at 1366 x 768. `screen.ts` holds the part of the window that is used, which the settings can limit to 16:9 or 4:3; use its `--screen-width` and `--screen-height` instead of `vw` and `vh`

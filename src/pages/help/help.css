@@ -51,3 +51,11 @@
 .key-table dd {
     margin: 0;
 }
+.help .credit {
+    font-size: calc(18 * var(--u));
+    overflow-wrap: anywhere;
+}
+.help .credit a {
+    color: inherit;
+    text-decoration-color: rgb(242 242 242 / 0.4);
+}

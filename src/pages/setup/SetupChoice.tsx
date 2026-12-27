@@ -6,8 +6,7 @@ export function SetupChoice(p: {
     text: string;
     /** Selected when the page opens. */
     first?: boolean;
-    unavailable?: boolean;
-    onChoose: (e: React.MouseEvent) => void;
+    onChoose: () => void;
 }) {
     const title = `setup-${p.id}`;
     const text = `setup-${p.id}-text`;
@@ -20,7 +19,6 @@ export function SetupChoice(p: {
                 autoFocus={p.first}
                 aria-labelledby={title}
                 aria-describedby={text}
-                aria-disabled={p.unavailable}
                 onClick={p.onChoose}
             >
                 <p.Icon aria-hidden />

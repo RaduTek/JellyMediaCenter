@@ -1,17 +1,9 @@
+import { ApiError } from './ApiError';
 import { VERSION } from './constants';
 import { getSession, setSession } from './session';
 import { Query } from './types';
 
 /** Minimal Jellyfin client: plain fetch, so everything goes through ordinary CORS requests. */
-
-export class ApiError extends Error {
-    constructor(
-        public status: number,
-        message: string,
-    ) {
-        super(message);
-    }
-}
 
 function deviceId() {
     let id = localStorage.getItem('jmc.device');
@@ -103,6 +95,12 @@ export async function api<T>(path: string, o?: Options): Promise<T> {
 
     if (!s) {
         throw new ApiError(401, 'Not signed in');
+    }
+
+    if (s.demo) {
+        const { answer } = await import('./demo/server');
+
+        return (await answer(path, o)) as T;
     }
 
     try {

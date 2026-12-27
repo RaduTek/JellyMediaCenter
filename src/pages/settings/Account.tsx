@@ -1,8 +1,13 @@
 import { getSession } from '../../api/session';
 import { askToSignOut } from '../../lib/askToSignOut';
+import { DemoAccount } from './DemoAccount';
 
 export function Account() {
-    const { userName, serverName, server } = getSession()!;
+    const { userName, serverName, server, demo } = getSession()!;
+
+    if (demo) {
+        return <DemoAccount />;
+    }
 
     return (
         <>
