@@ -4,6 +4,9 @@ import { VideoCopy } from '../../components/video-host/VideoCopy';
 import { HelpLarge, PowerLarge, SettingsLarge, StartIcon } from '../../icons';
 import { askToSignOut } from '../../lib/askToSignOut';
 import { toggleFullscreen } from '../../lib/fullscreen';
+import { Part } from '../../lib/homeLibraries';
+import { Library, openLibrary } from '../../lib/libraries';
+import { LibraryType } from '../../lib/libraryTypes';
 import { go } from '../../lib/router';
 import { playFavorites } from '../../player/actions';
 
@@ -26,39 +29,44 @@ export interface Row {
 
 const art = (name: string) => <img src={`./wmc/ql.${name}.webp`} alt="" draggable={false} />;
 
-type Kind = 'extras' | 'pictures' | 'music' | 'movies' | 'tv';
-
-function kindOf(v: Item): Kind | null {
-    switch (v.CollectionType) {
-        case 'movies':
-            return 'movies';
-        case 'tvshows':
-            return 'tv';
-        case 'music':
-        case 'musicvideos':
-            return 'music';
-        case 'homevideos':
-        case 'photos':
-            return 'pictures';
-        case 'livetv':
-            return null;
-        default:
-            return 'extras';
-    }
-}
-
 /** The menu offers things to do per kind of media, in the original's order. */
-export function buildRows(views: Item[], playing: Item | null): Row[] {
-    const of = (k: Kind) => views.filter((v) => kindOf(v) === k);
+export function buildRows(views: Library[], playing: Item | null): Row[] {
+    const of = (type: LibraryType) => views.filter((v) => v.type === type);
 
-    const libraries = (k: Kind, label: string, small: StartIcon, picture: string): Action[] =>
-        of(k).map((v, _i, all) => ({
-            id: v.Id,
-            label: all.length === 1 && k !== 'extras' ? label : v.Name,
-            small,
-            art: art(picture),
-            run: () => go('library', v.Id),
+    const named = (v: Library, small: StartIcon, picture: string): Action => ({
+        id: v.Id,
+        label: v.Name,
+        small,
+        art: art(picture),
+        run: () => openLibrary(v),
+    });
+
+    /** Named after their kind, unless there are several of it. */
+    const libraries = (
+        type: LibraryType,
+        label: string,
+        small: StartIcon,
+        picture: string,
+    ): Action[] => {
+        const actions = of(type).map((v) => named(v, small, picture));
+
+        return actions.length === 1 ? [{ ...actions[0], label }] : actions;
+    };
+
+    /** One that holds both pictures and videos is offered as two. */
+    const homes = (part: Part, label: string): Action[] => {
+        const holding = views.filter((v) => v.parts.includes(part));
+
+        return holding.map((v) => ({
+            id: `${v.Id}.${part}`,
+            label: holding.length === 1 ? label : v.Name,
+            small: part,
+            art: art(part),
+            run: () => openLibrary(v, part),
         }));
+    };
+
+    const empty = of('home').filter((v) => !v.parts.length);
 
     const search = (what: 'movies' | 'music' | 'tv'): Action => ({
         id: `search.${what}`,
@@ -84,19 +92,26 @@ export function buildRows(views: Item[], playing: Item | null): Row[] {
         }
     };
 
-    add('extras', 'Extras', libraries('extras', '', 'extras', 'extras'));
-
     add(
-        'pictures',
-        'Pictures + Videos',
-        libraries('pictures', 'picture library', 'pictures', 'pictures'),
+        'extras',
+        'Extras',
+        of('extras').map((v) => named(v, 'extras', 'extras')),
     );
 
-    const music = of('music')[0];
+    add('pictures', 'Pictures + Videos', [
+        ...homes('pictures', 'picture library'),
+        ...homes('videos', 'video library'),
+        ...empty.map((v) => named(v, 'pictures', 'pictures')),
+    ]);
+
+    // Something else may have been given this type, but only these can hold songs.
+    const music = of('music').find((v) => !v.CollectionType || v.CollectionType === 'music');
+    const musicVideos = of('musicvideos').map((v) => named(v, 'videos', 'videos'));
 
     if (music) {
         add('music', 'Music', [
             ...libraries('music', 'music library', 'music', 'music'),
+            ...musicVideos,
             {
                 id: 'music.favs',
                 label: 'play favourites',
@@ -105,6 +120,11 @@ export function buildRows(views: Item[], playing: Item | null): Row[] {
                 run: () => void playFavorites(music.Id),
             },
             search('music'),
+        ]);
+    } else {
+        add('music', 'Music', [
+            ...libraries('music', 'music library', 'music', 'music'),
+            ...musicVideos,
         ]);
     }
 

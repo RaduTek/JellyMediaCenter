@@ -42,6 +42,22 @@ Opening the app on the start menu plays the intro of Windows Media Center, with 
 Browsers decide whether a page may make sound before it is first used: installed apps and sites that are visited often usually may, otherwise the intro is silent. It is also silent with the menu sounds turned off, and left out when the system asks for less motion.
 When the app opens (`src/lib/autoplay.ts`) it tries to play a moment of silence. If the browser refuses, a dialog asks to allow autoplay for the site, also on the welcome page. "Help" opens the page about it; "Don't show again" can be undone there.
 
+## Libraries
+
+The start menu sorts the libraries of the server by what is in them:
+
+| Library in Jellyfin | On the start menu |
+| --- | --- |
+| Home videos and photos | Pictures + Videos: "picture library", "video library", or both if it holds both. Each then shows only its own part, also inside of folders |
+| Music, music videos | Music |
+| Movies, shows | Movies, TV |
+| Playlists | Those with music are a tab of the music library. Any others, and lists without a single playable entry such as an IPTV `.m3u`, are under Extras > Playlists, which is only there if it is needed |
+| Everything else | Extras |
+
+Several libraries of a kind go by their own names. Under Settings > Media Library each one can be left out, or be given another type than the one that was recognized. That type decides on its place, name and picture; a library Jellyfin has no type for ("mixed", recordings) also gets the tabs of movies, TV or music. Both are kept in this browser only.
+
+A playlist file has no type in Jellyfin; its first entry decides whether it is music.
+
 ## Phones
 
 On phones a full screen notice comes before the intro, and offers to install the app (unless it already runs as one) and to use the full screen. Browsers forget full screen when a page is closed, so it is asked each time the app opens, until "Do not show again" is ticked; the settings can turn it back on (Display, only on phones). Browsers without an install prompt, Safari and Firefox for example, get a hint where to find it in their menu. iPhones only allow full screen for videos, so there the installed app opens without asking anything.
@@ -83,7 +99,7 @@ These are Windows Media Center's own shortcuts:
 | Key | Action |
 | --- | --- |
 | Ctrl+D | Menu of the selected item, details while watching |
-| Ctrl+M, Ctrl+I, Ctrl+E | Music, pictures, videos (movies if there are no home videos) |
+| Ctrl+M, Ctrl+I, Ctrl+E | Music, pictures, videos (movies if there are no videos) |
 | Ctrl+O or Ctrl+Shift+T | TV |
 | Ctrl+P, Ctrl+Shift+P, Ctrl+Shift+S | Play / pause, play, stop. With nothing playing, the first two play the selected music |
 | Ctrl+B, Ctrl+F | Replay, skip (with music: previous, next song) |
@@ -120,12 +136,12 @@ One component per file, with its stylesheet beside it.
 
 - `app/` the shell: which page is shown, keys and pointer behaviour shared by all of them, the moving backdrop, the `Waves` that replace it behind the song list, the `Film` going on behind the start menu, `FullScreenNotice` (what phones are asked before anything else) and the `Opening` (the intro on the start menu, a fade from black on other pages). `Onboarding` takes the place of all pages while nobody is signed in
 - `pages/` a folder per screen, with the parts only it uses: `start`, `library` (also folders and continue watching), `search` (a text box with its results in a list), `series`, `photo`, `now-playing` (`Watching` for video, with its `SeekBar` and `Details`, and `Music`, which can show the seek bar too), `welcome` (the carousel of the first run), `setup` (connect or demo), `connect` (the steps of signing in, on `WizardPage`), `settings` (`parts.ts` lists its pages), `help` (`topics.ts` lists its pages; also open to those who are not signed in), `queue` (the song list behind the music player, with its pages to edit and save it)
-- `components/` what several screens share: `gallery` (`fastRun.ts` is its fast scrolling), `slide-deck` (details of albums, songs and videos), `context-menu`, `dialog` (a question in the bottom right corner, asked with `ask` from `lib/dialog.ts`), `mosaic` (the wall of album covers behind music, which the settings can stop or leave out), `overlay` (the mouse and touch controls), `volume-panel` (the volume in the corner while it changes), `inset` (the preview in the corner), `spinner` (a value with - and + buttons), `check-box` (something on or off), `radio-group` (a choice between a few values), `sections` (the list of pages that settings and help are made of), `list-page` (commands on the left and a list of rows beside them, for the song list and the search), `reading` (text that is scrolled with the arrow keys), `faded-title` (the name of a page in its top left corner), `play-state` (the sign for play, pause, skips and additions on the picture of what is playing), `video-host` (the one video element, and `VideoCopy` for a second picture of it), `clock`
+- `components/` what several screens share: `gallery` (`fastRun.ts` is its fast scrolling), `slide-deck` (details of albums, playlists, songs and videos), `context-menu`, `dialog` (a question in the bottom right corner, asked with `ask` from `lib/dialog.ts`), `mosaic` (the wall of album covers behind music, which the settings can stop or leave out), `overlay` (the mouse and touch controls), `volume-panel` (the volume in the corner while it changes), `inset` (the preview in the corner), `spinner` (a value with - and + buttons), `check-box` (something on or off), `radio-group` (a choice between a few values), `sections` (the list of pages that settings and help are made of), `list-page` (commands on the left and a list of rows beside them, for the song list and the search), `reading` (text that is scrolled with the arrow keys), `faded-title` (the name of a page in its top left corner), `play-state` (the sign for play, pause, skips and additions on the picture of what is playing), `video-host` (the one video element, and `VideoCopy` for a second picture of it), `clock`
 - `icons/` redrawn SVG artwork, one file each in `svg/`; `index.ts` gives them their names. `defs.svg` holds the gradients they share, so icons that use it look incomplete when opened on their own
 - `api/` Jellyfin requests, session and image addresses
 - `player/` the single media element, queue, HLS and progress reporting; `deviceProfile.ts` what this browser can decode
 - `input/` keyboard or pointer mode, arrow key focus, `shortcuts.ts` (those of Windows Media Center), `gestures.ts` and `glide.ts` (touch, touchpad and wheel with the settling motion), `useTyping.ts` (jumping to an item by its name), `repeat.ts` (the pace of held keys), `controller.ts` (what the buttons of a controller do) and `pad.ts` (reading them), `press.ts` (the light that crosses a common button, class `btn`)
-- `lib/` hash routes, data loading, formatting, sounds and haptics, `keyframes.ts` (animations with the timing curves of Windows Media Center), `entrance.ts` (pages wait with entering until the intro lets them), `onboarding.ts` (which page is shown while nobody is signed in), `flag.ts` (settings that are on or off), and `unit.ts`: the layout unit `--u`, one pixel of the original at 1366 x 768. `screen.ts` holds the part of the window that is used, which the settings can limit to 16:9 or 4:3; use its `--screen-width` and `--screen-height` instead of `vw` and `vh`
+- `lib/` hash routes, data loading, `libraries.ts` (the libraries with their types, of which `libraryTypes.ts` holds the chosen ones and `hiddenLibraries.ts` those that are left out), `homeLibraries.ts` (what is in the libraries of pictures and videos), `playlists.ts` (which of them are music), formatting, sounds and haptics, `keyframes.ts` (animations with the timing curves of Windows Media Center), `entrance.ts` (pages wait with entering until the intro lets them), `onboarding.ts` (which page is shown while nobody is signed in), `flag.ts` (settings that are on or off), and `unit.ts`: the layout unit `--u`, one pixel of the original at 1366 x 768. `screen.ts` holds the part of the window that is used, which the settings can limit to 16:9 or 4:3; use its `--screen-width` and `--screen-height` instead of `vw` and `vh`
 - `styles/` shared styles; `index.css` lists every stylesheet of the app. Their order matters, so add new ones there instead of importing them from components
 
 `api`, `player`, `input` and `lib` do not import from `components` or `pages`, and pages do not import from each other.

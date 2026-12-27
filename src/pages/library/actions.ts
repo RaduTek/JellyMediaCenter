@@ -1,5 +1,6 @@
-import { Item, Query } from '../../api/types';
+import { Query } from '../../api/types';
 import { Entry } from '../../components/context-menu/menu';
+import { Part } from '../../lib/homeLibraries';
 import { go } from '../../lib/router';
 import { playAll } from '../../player/actions';
 import { PageAction } from './types';
@@ -17,7 +18,12 @@ const continueWatching = (kind: string): PageAction => ({
 });
 
 /** At most three fit above the tabs. */
-export function actionsFor(view: Item, query?: Query): PageAction[] {
+export function actionsFor(
+    viewId: string,
+    contents?: string,
+    query?: Query,
+    part?: Part,
+): PageAction[] {
     const all = (run: () => Promise<void>): PageAction => ({
         label: 'play all',
         icon: 'play',
@@ -25,10 +31,10 @@ export function actionsFor(view: Item, query?: Query): PageAction[] {
     });
 
     const filter = query as Record<string, string>;
-    const songs = () => playAll(view.Id, 'Audio', filter);
-    const movies = () => playAll(view.Id, 'Movie', filter);
+    const songs = () => playAll(viewId, 'Audio', filter);
+    const movies = () => playAll(viewId, 'Movie', filter);
 
-    switch (view.CollectionType) {
+    switch (contents) {
         case 'music':
             return [all(songs), searchFor('music')];
         case 'movies':
@@ -37,7 +43,7 @@ export function actionsFor(view: Item, query?: Query): PageAction[] {
             return [continueWatching('tv'), searchFor('tv')];
         case 'homevideos':
         case 'photos':
-            return [searchFor('pictures')];
+            return [searchFor(part ?? 'all')];
         default:
             return [searchFor('all')];
     }

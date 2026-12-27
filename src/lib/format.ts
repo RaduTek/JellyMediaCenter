@@ -78,6 +78,8 @@ export function facts(i: Item): [string, string] {
     switch (i.Type) {
         case 'MusicAlbum':
             return [i.AlbumArtist ?? '', join(trackCount(i), length(i), i.ProductionYear)];
+        case 'Playlist':
+            return [join(trackCount(i), length(i)), ''];
         case 'Audio':
             return [i.AlbumArtist ?? '', join(i.Album, length(i), i.ProductionYear)];
         case 'Episode':

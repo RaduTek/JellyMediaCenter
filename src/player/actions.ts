@@ -1,6 +1,7 @@
 import { TICKS } from '../api/constants';
-import { getEpisodes, getItems } from '../api/library';
+import { getEpisodes, getItems, getPlaylistItems } from '../api/library';
 import { Item, ItemList, Query } from '../api/types';
+import { isMusicPlaylist } from '../lib/playlists';
 import { go } from '../lib/router';
 import { getSelection, Selection } from '../lib/selection';
 import { player } from './Player';
@@ -52,6 +53,10 @@ const allSongs = (parentId: string | undefined, query: Query = {}) =>
 
 /** The songs an item of a music library stands for, or null if it is something else. */
 function songsOf({ item, viewId }: Selection): Promise<ItemList> | null {
+    if (isMusicPlaylist(item)) {
+        return getPlaylistItems(item.Id);
+    }
+
     switch (item.Type) {
         case 'Audio':
             return Promise.resolve({ Items: [item], TotalRecordCount: 1 });
@@ -66,8 +71,15 @@ function songsOf({ item, viewId }: Selection): Promise<ItemList> | null {
     }
 }
 
-export const isPlayable = (selection: Selection | null) =>
-    !!selection && /^(Audio|MusicAlbum|MusicArtist|MusicGenre)$/.test(selection.item.Type);
+export function isPlayable(selection: Selection | null) {
+    if (!selection) {
+        return false;
+    }
+
+    const { item } = selection;
+
+    return isMusicPlaylist(item) || /^(Audio|MusicAlbum|MusicArtist|MusicGenre)$/.test(item.Type);
+}
 
 /** The play button: with nothing to pause or resume, it plays the selected music. */
 export async function playOrPause() {

@@ -5,6 +5,7 @@ import { gestures, Handlers } from '../../input/gestures';
 import { Glide, Range } from '../../input/glide';
 import { onModeChange, usingKeys } from '../../input/mode';
 import { useTyping } from '../../input/useTyping';
+import { Part } from '../../lib/homeLibraries';
 import { mod } from '../../lib/math';
 import { memory } from '../../lib/memory';
 import { still } from '../../lib/motion';
@@ -52,6 +53,8 @@ export function Gallery(p: {
     autoFocus?: boolean;
     viewId?: string;
     library?: Entry[];
+    /** Which part of a home library is shown. */
+    part?: Part;
 }) {
     const { items, memoryKey } = p;
     const { rows, w, h, pop, lean, free } = SHAPES[shapeOf(items)];
@@ -647,7 +650,7 @@ export function Gallery(p: {
     };
 
     const onContextMenu = (e: React.MouseEvent<HTMLElement>, item: Item) => {
-        const open = menuFor(item, { viewId: p.viewId, library: p.library });
+        const open = menuFor(item, { viewId: p.viewId, library: p.library, part: p.part });
         asking.current = true;
         open(e);
         asking.current = false;

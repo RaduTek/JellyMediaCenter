@@ -12,7 +12,8 @@ const SEARCH: Record<string, { title: string; types: string }> = {
     movies: { title: 'search: movies', types: 'Movie' },
     tv: { title: 'search: tv', types: 'Series,Episode' },
     music: { title: 'search: music', types: 'MusicAlbum,MusicArtist,Audio' },
-    pictures: { title: 'search: pictures', types: 'Photo,PhotoAlbum,Video' },
+    pictures: { title: 'search: pictures', types: 'Photo,PhotoAlbum' },
+    videos: { title: 'search: videos', types: 'Video' },
     all: { title: 'search', types: 'Movie,Series,Episode,MusicAlbum,MusicArtist,Video' },
 };
 

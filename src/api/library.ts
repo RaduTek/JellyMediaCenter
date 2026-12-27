@@ -28,6 +28,21 @@ export const getNextUp = (seriesId?: string) =>
         query: { userId: user(), limit: 12, seriesId, enableResumable: false },
     });
 
+export const getPlaylists = (query?: Query) =>
+    getItems({
+        recursive: true,
+        includeItemTypes: 'Playlist',
+        sortBy: 'SortName',
+        fields: 'ChildCount',
+        ...query,
+    });
+
+/** In the order of the playlist. */
+export const getPlaylistItems = (id: string, limit?: number) =>
+    api<ItemList>(`/Playlists/${id}/Items`, {
+        query: { userId: user(), imageTypeLimit: 1, limit },
+    });
+
 export const getGenres = (parentId: string, music: boolean) =>
     api<ItemList>(music ? '/MusicGenres' : '/Genres', {
         query: { userId: user(), parentId, sortBy: 'SortName' },

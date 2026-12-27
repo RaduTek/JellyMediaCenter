@@ -1,5 +1,6 @@
 import { Item, ItemList } from '../../api/types';
 import { Gallery } from '../../components/gallery/Gallery';
+import { Part } from '../../lib/homeLibraries';
 import { openItem } from '../../lib/openItem';
 import { useData } from '../../lib/useData';
 import { FlyIn } from './FlyIn';
@@ -10,6 +11,8 @@ export function Contents(p: {
     cacheKey: string;
     load: () => Promise<ItemList>;
     viewId: string;
+    /** Which part of a home library is shown. */
+    part?: Part;
     actions?: PageAction[];
     onOpen?: (i: Item) => void;
 }) {
@@ -33,8 +36,9 @@ export function Contents(p: {
                 key={p.cacheKey}
                 memoryKey={p.cacheKey}
                 items={data.Items}
-                onOpen={p.onOpen ?? ((i) => openItem(i, p.viewId))}
+                onOpen={p.onOpen ?? ((i) => openItem(i, p.viewId, p.part))}
                 viewId={p.viewId}
+                part={p.part}
                 library={p.actions?.map(asEntry)}
             />
         </FlyIn>

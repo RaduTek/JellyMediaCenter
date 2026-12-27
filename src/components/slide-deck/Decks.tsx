@@ -1,9 +1,14 @@
 import { useState } from 'react';
 import { AlbumDeck } from './AlbumDeck';
+import { PlaylistDeck } from './PlaylistDeck';
 import { SongDeck } from './SongDeck';
 import { VideoDeck } from './VideoDeck';
 
-const KINDS: Record<string, typeof AlbumDeck> = { album: AlbumDeck, song: SongDeck };
+const KINDS: Record<string, typeof AlbumDeck> = {
+    album: AlbumDeck,
+    playlist: PlaylistDeck,
+    song: SongDeck,
+};
 
 /**
  * Shows the deck for a route, and lets it leave before it is taken away. One that is replaced by

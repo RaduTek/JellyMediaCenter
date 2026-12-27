@@ -6,7 +6,7 @@ export interface Section {
     /** Part of the address. */
     id: string;
     title: string;
-    Content: React.ComponentType;
+    Content: React.ComponentType<{ detail?: string }>;
 }
 
 interface Props {
@@ -16,10 +16,12 @@ interface Props {
     sections: Section[];
     /** The one that is open. Without it they are listed. */
     open?: string;
+    /** What is open on that page, if it has pages of its own. */
+    detail?: string;
 }
 
 /** A list of pages, or one of them, after Options.Home.xml and the pages it leads to. */
-export function Sections({ page, title, sections, open: id }: Props) {
+export function Sections({ page, title, sections, open: id, detail }: Props) {
     const open = sections.find((section) => section.id === id);
     const classes = ['screen sections', page, open && 'part', cameBack() && 'returned'];
 
@@ -29,7 +31,8 @@ export function Sections({ page, title, sections, open: id }: Props) {
                 <FadedTitle>{title}</FadedTitle>
                 <div className="sections-content">
                     {open && <h2 className="sections-name">{open.title}</h2>}
-                    {open ? <open.Content /> : <SectionList page={page} sections={sections} />}
+                    {open && <open.Content detail={detail} />}
+                    {!open && <SectionList page={page} sections={sections} />}
                 </div>
             </div>
         </main>

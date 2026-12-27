@@ -45,3 +45,30 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+/* Eight whole rows, which end above the controls. */
+.library-list {
+    height: auto;
+    max-height: calc(408 * var(--u));
+    padding: 0;
+}
+.library-list .btn {
+    display: flex;
+    width: 100%;
+}
+.library-list span:first-child {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.library-list span:last-child {
+    flex: none;
+    padding-left: calc(18 * var(--u));
+    color: #97d9ff;
+}
+/* Five whole rows. */
+.setting .library-types {
+    max-height: calc(270 * var(--u));
+}

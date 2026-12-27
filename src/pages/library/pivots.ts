@@ -1,11 +1,28 @@
 import { getAlbumArtists, getGenres, getItems } from '../../api/library';
-import { Item, Query } from '../../api/types';
+import { ItemList, Query } from '../../api/types';
+import { getPart, Part } from '../../lib/homeLibraries';
+import { getMusicPlaylists, getPlaylistsBeside } from '../../lib/playlists';
 import { Pivot } from './types';
 
 const sorted = (types: string, query: Query) => (parentId: string) =>
     getItems({ parentId, recursive: true, includeItemTypes: types, ...query });
 
-export function pivotsFor(view: Item): Pivot[] {
+/** By name and by date, for everything without tabs of its own. */
+const plain = (load: (parentId: string, query: Query) => Promise<ItemList>): Pivot[] => [
+    {
+        id: 'title',
+        label: 'title',
+        load: (parentId) => load(parentId, { sortBy: 'IsFolder,SortName' }),
+    },
+    {
+        id: 'added',
+        label: 'date added',
+        load: (parentId) => load(parentId, { sortBy: 'DateCreated', sortOrder: 'Descending' }),
+    },
+];
+
+/** For a "CollectionType" of Jellyfin. With a part, only that part of a home library. */
+export function pivotsFor(contents?: string, part?: Part): Pivot[] {
     const video = (type: string): Pivot[] => [
         { id: 'title', label: 'title', load: sorted(type, { sortBy: 'SortName' }) },
         {
@@ -39,7 +56,7 @@ export function pivotsFor(view: Item): Pivot[] {
         },
     ];
 
-    switch (view.CollectionType) {
+    switch (contents) {
         case 'movies':
             return video('Movie');
         case 'tvshows':
@@ -71,24 +88,23 @@ export function pivotsFor(view: Item): Pivot[] {
                         sorted('MusicAlbum', { sortBy: 'SortName', genreIds: g })(v),
                 },
                 {
+                    id: 'playlists',
+                    label: 'playlists',
+                    load: () => getMusicPlaylists(),
+                },
+                {
                     id: 'added',
                     label: 'date added',
                     load: sorted('MusicAlbum', { sortBy: 'DateCreated', sortOrder: 'Descending' }),
                 },
             ];
+        case 'playlists':
+            return plain((_parentId, query) => getPlaylistsBeside(query));
         default:
-            return [
-                {
-                    id: 'title',
-                    label: 'title',
-                    load: (parentId) => getItems({ parentId, sortBy: 'IsFolder,SortName' }),
-                },
-                {
-                    id: 'added',
-                    label: 'date added',
-                    load: (parentId) =>
-                        getItems({ parentId, sortBy: 'DateCreated', sortOrder: 'Descending' }),
-                },
-            ];
+            if (part) {
+                return plain((parentId, query) => getPart(parentId, part, query));
+            }
+
+            return plain((parentId, query) => getItems({ parentId, ...query }));
     }
 }

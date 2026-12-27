@@ -1,6 +1,14 @@
-import { getEpisodes, getNextUp, setFavorite, setPlayed } from '../../api/library';
-import { Item } from '../../api/types';
+import {
+    getEpisodes,
+    getNextUp,
+    getPlaylistItems,
+    setFavorite,
+    setPlayed,
+} from '../../api/library';
+import { Item, ItemList } from '../../api/types';
+import { Part } from '../../lib/homeLibraries';
 import { openItem } from '../../lib/openItem';
+import { isMusicPlaylist } from '../../lib/playlists';
 import { go } from '../../lib/router';
 import { player } from '../../player/Player';
 import { albumTracks, playAll, playVideo, resumeSeconds } from '../../player/actions';
@@ -11,6 +19,8 @@ interface Options {
     /** Where the item was found: the library, and what its page offers. */
     viewId?: string;
     library?: Entry[] | null;
+    /** Which part of a home library it was found in. */
+    part?: Part;
     /** What selecting the item does, where that is not the usual thing. */
     open?: () => void;
 }
@@ -33,6 +43,10 @@ function libraryEntries(item: Item): Entry[] {
             ...link('Continue watching', 'continue', 'movies'),
             ...link('Search', 'search', 'movies'),
         ];
+    }
+
+    if (item.Type === 'Video') {
+        return link('Search', 'search', 'videos');
     }
 
     return link('Search', 'search', /^Photo/.test(item.Type) ? 'pictures' : 'all');
@@ -67,7 +81,7 @@ function itemEntries(item: Item, o: Options): Entry[] {
         run: () => saved(setPlayed(item.Id, !Played)),
     };
 
-    const show = (label: string): Entry => ({ label, run: () => openItem(item, o.viewId) });
+    const show = (label: string): Entry => ({ label, run: () => openItem(item, o.viewId, o.part) });
 
     /** Ways to add music to what is playing. */
     const queue = (songs: () => Promise<Item[]>): Entry[] => {
@@ -84,22 +98,30 @@ function itemEntries(item: Item, o: Options): Entry[] {
         return player.state.item?.MediaType === 'Audio' ? [next, last] : [last];
     };
 
+    /** For an album or a playlist. */
+    const collection = (kind: string, load: (id: string) => Promise<ItemList>): Entry[] => {
+        const tracks = async () => {
+            const list = await load(item.Id);
+
+            return list.Items;
+        };
+
+        return [
+            { label: `Play ${kind}`, run: async () => player.play(await tracks()) },
+            { label: `Shuffle ${kind}`, run: async () => player.play(shuffled(await tracks())) },
+            ...queue(tracks),
+            show('View details'),
+            favorite,
+        ];
+    };
+
+    if (isMusicPlaylist(item)) {
+        return collection('playlist', getPlaylistItems);
+    }
+
     switch (item.Type) {
-        case 'MusicAlbum': {
-            const tracks = async () => {
-                const list = await albumTracks(item.Id);
-
-                return list.Items;
-            };
-
-            return [
-                { label: 'Play album', run: async () => player.play(await tracks()) },
-                { label: 'Shuffle album', run: async () => player.play(shuffled(await tracks())) },
-                ...queue(tracks),
-                show('View details'),
-                favorite,
-            ];
-        }
+        case 'MusicAlbum':
+            return collection('album', albumTracks);
         case 'Audio':
             return [
                 { label: 'Play song', run: o.open ?? (() => player.play([item])) },

@@ -1,8 +1,17 @@
 import { Item } from '../api/types';
+import { Part } from './homeLibraries';
+import { isMusicPlaylist } from './playlists';
 import { go } from './router';
 
-/** What Enter does on an item, wherever it is shown. */
-export function openItem(item: Item, viewId = '') {
+/**
+ * What Enter does on an item, wherever it is shown. Folders go on showing only the part of a home
+ * library they were found in.
+ */
+export function openItem(item: Item, viewId = '', part?: Part) {
+    if (isMusicPlaylist(item)) {
+        return go('playlist', item.Id);
+    }
+
     switch (item.Type) {
         case 'Series':
             return go('series', item.Id);
@@ -20,6 +29,10 @@ export function openItem(item: Item, viewId = '') {
         case 'Photo':
             return go('photo', item.Id);
         default:
-            return item.IsFolder ? go('folder', item.Id) : go('item', item.Id);
+            if (!item.IsFolder) {
+                return go('item', item.Id);
+            }
+
+            return part ? go('folder', item.Id, part) : go('folder', item.Id);
     }
 }

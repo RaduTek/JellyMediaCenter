@@ -50,7 +50,7 @@ const BASES = 'jmc.bases';
 const bases = new Map<string, string[]>(JSON.parse(sessionStorage.getItem(BASES) ?? '[]'));
 const deckKey = (r: string[]) => r.slice(0, 2).join('/');
 
-const DECKS = ['album', 'song', 'item'];
+const DECKS = ['album', 'playlist', 'song', 'item'];
 
 export const isDeck = (r: string[]) => DECKS.includes(r[0]);
 

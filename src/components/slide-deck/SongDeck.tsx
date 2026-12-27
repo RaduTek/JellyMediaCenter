@@ -1,6 +1,6 @@
 import { TICKS } from '../../api/constants';
 import { primaryImage } from '../../api/images';
-import { getItem } from '../../api/library';
+import { getItem, getPlaylistItems } from '../../api/library';
 import { Item, ItemList } from '../../api/types';
 import { clock } from '../../lib/format';
 import { back, baseOf, go, useRoute } from '../../lib/router';
@@ -29,13 +29,20 @@ function headingOf(song: Item): [string, string, string] {
 /** After Slide.Song.Details.mcml: a single slide, with the further actions below. */
 export function SongDeck({ id, ...showing }: { id: string } & Showing) {
     const { data: song, error, refresh } = useData(`item.${id}`, () => getItem(id));
-    const albumId = song?.AlbumId;
+    const route = useRoute();
+    const [page] = baseOf(route);
+    // On the way out the route is already that of another page.
+    const playlistId = route[0] === 'song' ? route[2] : undefined;
+    const originId = playlistId ?? song?.AlbumId;
 
-    const { data: album } = useData(`tracks.${albumId ?? ''}`, () =>
-        albumId ? albumTracks(albumId) : Promise.resolve(NONE),
-    );
+    const { data: origin } = useData(`tracks.${originId ?? ''}`, () => {
+        if (!originId) {
+            return Promise.resolve(NONE);
+        }
 
-    const [page] = baseOf(useRoute());
+        return playlistId ? getPlaylistItems(originId) : albumTracks(originId);
+    });
+
     const fromQueue = page === 'queue';
 
     if (!song) {
@@ -51,8 +58,8 @@ export function SongDeck({ id, ...showing }: { id: string } & Showing) {
     }
 
     /**
-     * From the song list it goes on from there. Elsewhere the rest of its album follows, as it does
-     * from the album's own list.
+     * From the song list it goes on from there. Elsewhere the rest of the playlist it was opened
+     * from follows, or of its album, as it does from their own lists.
      */
     const play = () => {
         const { queue } = player.state;
@@ -65,7 +72,7 @@ export function SongDeck({ id, ...showing }: { id: string } & Showing) {
             return;
         }
 
-        const tracks = album?.Items ?? [];
+        const tracks = origin?.Items ?? [];
         const at = tracks.findIndex((t) => t.Id === id);
 
         if (at < 0) {

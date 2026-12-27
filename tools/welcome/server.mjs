@@ -127,6 +127,11 @@ const everything = [...views, ...movies, ...albums, ...songs, ...photos];
 function itemsFor(query) {
     const type = query.get('includeItemTypes');
 
+    // The pictures are all there is beside movies, shows and music.
+    if (type === 'Video' || type === 'Playlist') {
+        return [];
+    }
+
     if (type === 'Audio') {
         return songs;
     }

@@ -1,8 +1,8 @@
-import { getViews } from '../api/library';
 import { getSession } from '../api/session';
 import { isAsking } from '../lib/dialog';
 import { toggleFullscreen } from '../lib/fullscreen';
-import { go } from '../lib/router';
+import { getLibraries, openLibrary } from '../lib/libraries';
+import { LibraryType } from '../lib/libraryTypes';
 import { sound } from '../lib/sound';
 import { player } from '../player/Player';
 import { playOrPause } from '../player/actions';
@@ -26,21 +26,27 @@ export const combo = (e: KeyboardEvent) =>
         .filter(Boolean)
         .join('+');
 
-/** Opens the first library of the first of these kinds there is. */
-async function library(...kinds: string[]) {
+/** Opens the first library of the first of these types there is. */
+async function library(...types: LibraryType[]) {
     if (!getSession() || isAsking()) {
         return;
     }
 
     try {
-        const { Items } = await getViews();
-        const view = kinds.map((k) => Items.find((v) => v.CollectionType === k)).find(Boolean);
+        const libraries = await getLibraries();
 
-        if (view) {
-            go('library', view.Id);
-        } else {
-            void sound('error');
+        for (const type of types) {
+            const found = libraries.find((l) => l.type === type || l.parts.some((p) => p === type));
+
+            if (found) {
+                const part = found.parts.find((p) => p === type);
+                openLibrary(found, part);
+
+                return;
+            }
         }
+
+        void sound('error');
     } catch {
         void sound('error');
     }
@@ -88,10 +94,10 @@ interface Shortcut {
 const SHORTCUTS: Record<string, Shortcut> = {
     'ctrl+d': { run: askForMenu },
     'ctrl+m': { run: () => void library('music') },
-    'ctrl+i': { run: () => void library('photos', 'homevideos') },
-    'ctrl+e': { run: () => void library('homevideos', 'movies') },
-    'ctrl+o': { run: () => void library('tvshows') },
-    'ctrl+shift+t': { run: () => void library('tvshows') },
+    'ctrl+i': { run: () => void library('pictures') },
+    'ctrl+e': { run: () => void library('videos', 'movies') },
+    'ctrl+o': { run: () => void library('tv') },
+    'ctrl+shift+t': { run: () => void library('tv') },
     'ctrl+p': { run: () => void playOrPause() },
     'ctrl+shift+p': { run: resume },
     'ctrl+shift+s': { run: stop },

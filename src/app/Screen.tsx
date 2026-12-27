@@ -10,14 +10,19 @@ import { SeriesScreen } from '../pages/series/SeriesScreen';
 import { Settings } from '../pages/settings/Settings';
 import { Start } from '../pages/start/Start';
 
+const partOf = (name?: string) => (name === 'pictures' || name === 'videos' ? name : undefined);
+
 export function Screen({ route }: { route: string[] }) {
     const [name, a, b, c] = route;
 
     switch (name) {
         case 'library':
             return <LibraryScreen key={a} id={a} pivot={b} filter={c} />;
+        case 'pictures':
+        case 'videos':
+            return <LibraryScreen key={a} id={a} part={name} pivot={b} filter={c} />;
         case 'folder':
-            return <FolderScreen key={a} id={a} />;
+            return <FolderScreen key={a} id={a} part={partOf(b)} />;
         case 'series':
             return <SeriesScreen key={a} id={a} seasonId={b} />;
         case 'photo':
@@ -27,7 +32,7 @@ export function Screen({ route }: { route: string[] }) {
         case 'continue':
             return <ContinueScreen key={a} kind={a} />;
         case 'settings':
-            return <Settings key={a} part={a} />;
+            return <Settings key={`${a}.${b}`} part={a} detail={b} />;
         case 'help':
             return <Help key={a} topic={a} />;
         case 'queue':
