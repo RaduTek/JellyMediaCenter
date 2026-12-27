@@ -60,7 +60,7 @@ export const CONTROLLER: { title: string; keys: Key[] }[] = [
         title: 'Playing music',
         keys: [
             ['LB, RB', 'Previous, next song'],
-            ['LT, RT', 'Rewind, fast forward; faster the further they are pressed'],
+            ['LT, RT or right stick', 'Rewind, fast forward; faster the further they go'],
             ['Left, right', 'Back 10 s, forward 30 s'],
             ['Up, down', 'Move through the commands'],
             ['Y', 'Song list, and back'],
@@ -71,7 +71,7 @@ export const CONTROLLER: { title: string; keys: Key[] }[] = [
         keys: [
             ['A', 'Play / pause'],
             ['LB, RB', 'Back 10 s, forward 30 s'],
-            ['LT, RT', 'Rewind, fast forward; faster the further they are pressed'],
+            ['LT, RT or right stick', 'Rewind, fast forward; faster the further they go'],
             ['Left, right', 'Back 10 s, forward 30 s'],
             ['Up, down or Menu', 'Details, with audio and subtitles'],
         ],

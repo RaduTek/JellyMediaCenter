@@ -68,6 +68,7 @@
         <text class="right" x="600" y="254">Play / pause</text>
         <text class="right" x="600" y="292">Volume</text>
         <text class="right more" x="600" y="310">Press: mute</text>
+        <text class="right more" x="600" y="328">Player: sideways to seek</text>
         <text class="left" x="372" y="20">Start menu</text>
         <text x="428" y="20">Menu of the item</text>
     </g>

@@ -6,7 +6,7 @@ import { backBy, go, home } from '../lib/router';
 import { sound } from '../lib/sound';
 import { stepTabs } from '../lib/tabSteps';
 import { player } from '../player/Player';
-import { Button, connectedPads, pressedOn, triggersOf } from './pad';
+import { Button, connectedPads, pressedOn, seekingOf } from './pad';
 
 /**
  * Game controllers. Most buttons stand for a key, so that every screen treats them as it treats the
@@ -18,7 +18,7 @@ const WAIT = 400;
 const STEP = 210;
 const VOLUME_STEP = 80;
 
-/** Triggers that are hardly touched do nothing. */
+/** Triggers and a right stick that are hardly touched do nothing. */
 const SLACK = 0.1;
 /** Seconds in which a trigger that is pressed all the way crosses the whole film or song. */
 const CROSSING = 20;
@@ -144,8 +144,8 @@ let frame = 0;
 let last = 0;
 /** The page was not in use: what is down now was not meant for it. */
 let away = false;
-/** The triggers have to be let go first. */
-let triggersMuted = false;
+/** The triggers and the right stick have to be let go first. */
+let seekingMuted = false;
 /** The controller was used last, not the keyboard or a pointer. */
 let inUse = false;
 
@@ -186,14 +186,14 @@ function updateButtons(pressed: ReadonlySet<Button>, now: number) {
     }
 }
 
-function updateTriggers(value: number, seconds: number) {
+function updateSeeking(value: number, seconds: number) {
     const force = Math.max(0, Math.abs(value) - SLACK) / (1 - SLACK);
 
     if (!force) {
-        triggersMuted = false;
+        seekingMuted = false;
     }
 
-    if (!force || triggersMuted || !scrubs() || isAsking()) {
+    if (!force || seekingMuted || !scrubs() || isAsking()) {
         player.endScrub();
 
         return;
@@ -232,13 +232,13 @@ function read(now: number) {
 
     if (away) {
         away = false;
-        triggersMuted = true;
+        seekingMuted = true;
     } else {
         updateButtons(pressed, now);
     }
 
     before = pressed;
-    updateTriggers(triggersOf(pads), seconds);
+    updateSeeking(seekingOf(pads), seconds);
 }
 
 /** A light click of the motors. Tells whether the controller is what is being used. */

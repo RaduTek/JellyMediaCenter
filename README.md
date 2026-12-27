@@ -107,6 +107,7 @@ Game controllers work in browsers that know their layout, over https or on local
 | LB, RB | Previous, next tab, or picture of the welcome page. In the player previous, next song, or back 10 s / forward 30 s while watching |
 | LT, RT | A page of covers or list items. In the player they move the position, faster the further they are pressed; playback follows once they are let go |
 | Right stick up, down, pressed | Volume, mute |
+| Right stick left, right | In the player it moves the position, like LT and RT |
 | Left stick pressed | Full screen, where the browser allows it from a controller |
 
 The haptics in the settings (Interface) also work with the motors of a controller, once it is connected. Text still needs a keyboard.

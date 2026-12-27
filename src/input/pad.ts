@@ -66,12 +66,37 @@ function leaning(x: number, y: number): Button {
     return y < 0 ? 'up' : 'down';
 }
 
+/** How far the right stick has to lean before it is clear which way it goes, and to be let go. */
+const LEANING = 0.3;
+const UPRIGHT = 0.2;
+
+/** Which way the right stick of each controller goes, until it is let go. By their number. */
+const ways = new Map<number, 'sideways' | 'upright'>();
+
+/** The right stick seeks sideways and changes the volume upright, but never both at once. */
+function rightStick({ index, axes }: Gamepad) {
+    const [, , x = 0, y = 0] = axes;
+    const lean = Math.max(Math.abs(x), Math.abs(y));
+
+    if (lean < UPRIGHT) {
+        ways.delete(index);
+    } else if (lean > LEANING && !ways.has(index)) {
+        ways.set(index, Math.abs(x) > Math.abs(y) ? 'sideways' : 'upright');
+    }
+
+    const way = ways.get(index);
+
+    return { x: way === 'sideways' ? x : 0, y: way === 'upright' ? y : 0 };
+}
+
 /** Everything that is pressed, on any of them. "before" is what was pressed the last time. */
 export function pressedOn(pads: Gamepad[], before: ReadonlySet<Button>) {
     const pressed = new Set<Button>();
     const limit = (button: Button) => (before.has(button) ? RELEASED : PRESSED);
 
-    for (const { buttons, axes } of pads) {
+    for (const pad of pads) {
+        const { buttons, axes } = pad;
+
         for (const [button, place] of PLACES) {
             const state = buttons[place];
             const analog = TRIGGERS.includes(button);
@@ -82,13 +107,14 @@ export function pressedOn(pads: Gamepad[], before: ReadonlySet<Button>) {
             }
         }
 
-        const [x = 0, y = 0, , volume = 0] = axes;
+        const [x = 0, y = 0] = axes;
         const way = leaning(x, y);
 
         if (Math.max(Math.abs(x), Math.abs(y)) > limit(way)) {
             pressed.add(way);
         }
 
+        const volume = rightStick(pad).y;
         const turn = volume < 0 ? 'louder' : 'quieter';
 
         if (Math.abs(volume) > limit(turn)) {
@@ -99,9 +125,20 @@ export function pressedOn(pads: Gamepad[], before: ReadonlySet<Button>) {
     return pressed;
 }
 
-/** How far the right trigger is pressed beyond the left one, from -1 to 1. */
-export function triggersOf(pads: Gamepad[]) {
-    const sums = pads.map(({ buttons }) => (buttons[7]?.value ?? 0) - (buttons[6]?.value ?? 0));
+/** How far and which way the triggers or the right stick seek, from -1 to 1. */
+function seekingOn(pad: Gamepad) {
+    const back = pad.buttons[6]?.value ?? 0;
+    const ahead = pad.buttons[7]?.value ?? 0;
+    const triggers = ahead - back;
+    const { x } = rightStick(pad);
+    const stick = (Math.sign(x) * Math.max(0, Math.abs(x) - UPRIGHT)) / (1 - UPRIGHT);
 
-    return sums.reduce((most, now) => (Math.abs(now) > Math.abs(most) ? now : most), 0);
+    return Math.abs(stick) > Math.abs(triggers) ? stick : triggers;
+}
+
+/** The same on whichever controller seeks the fastest. */
+export function seekingOf(pads: Gamepad[]) {
+    return pads
+        .map(seekingOn)
+        .reduce((most, now) => (Math.abs(now) > Math.abs(most) ? now : most), 0);
 }
