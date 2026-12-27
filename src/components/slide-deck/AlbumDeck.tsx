@@ -4,7 +4,7 @@ import { getItem } from '../../api/library';
 import { clock, facts } from '../../lib/format';
 import { useData } from '../../lib/useData';
 import { player } from '../../player/Player';
-import { albumTracks } from '../../player/actions';
+import { albumTracks, playMusic } from '../../player/actions';
 import { shuffled } from '../../player/shuffled';
 import { usePlayer } from '../../player/usePlayer';
 import { Line, Lines } from './Lines';
@@ -23,12 +23,12 @@ export function AlbumDeck({ id, ...showing }: { id: string } & Showing) {
         text: t.Name,
         end: clock((t.RunTimeTicks ?? 0) / TICKS),
         current: t.Id === playing?.Id,
-        run: () => void player.play(tracks, i),
+        run: () => playMusic(tracks, i),
         item: t,
     }));
 
     const actions: Line[] = [
-        { id: 'shuffle', text: 'shuffle album', run: () => void player.play(shuffled(tracks)) },
+        { id: 'shuffle', text: 'shuffle album', run: () => playMusic(shuffled(tracks)) },
         { id: 'next', text: 'play next', run: () => void player.enqueue(tracks, true) },
         ...(album ? [favorite(album, refresh)] : []),
     ];
@@ -49,7 +49,7 @@ export function AlbumDeck({ id, ...showing }: { id: string } & Showing) {
                     id: 'play',
                     label: 'play album',
                     icon: 'play',
-                    run: () => void player.play(tracks),
+                    run: () => playMusic(tracks),
                 },
             ]}
             slides={[

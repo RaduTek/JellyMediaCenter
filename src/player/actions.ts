@@ -1,7 +1,8 @@
 import { TICKS } from '../api/constants';
 import { getEpisodes, getItems } from '../api/library';
-import { Item } from '../api/types';
+import { Item, ItemList, Query } from '../api/types';
 import { go } from '../lib/router';
+import { getSelection, Selection } from '../lib/selection';
 import { player } from './Player';
 
 export const resumeSeconds = (i: Item) => (i.UserData?.PlaybackPositionTicks ?? 0) / TICKS;
@@ -30,6 +31,71 @@ export const albumTracks = (id: string) =>
         includeItemTypes: 'Audio',
         sortBy: 'ParentIndexNumber,IndexNumber,SortName',
     });
+
+/** Opens the player with these songs. */
+export function playMusic(songs: Item[], index = 0) {
+    if (songs[index]) {
+        go('playing');
+        void player.play(songs, index);
+    }
+}
+
+const allSongs = (parentId: string | undefined, query: Query = {}) =>
+    getItems({
+        parentId: parentId || undefined,
+        recursive: true,
+        includeItemTypes: 'Audio',
+        sortBy: 'Album,ParentIndexNumber,IndexNumber,SortName',
+        limit: 1000,
+        ...query,
+    });
+
+/** The songs an item of a music library stands for, or null if it is something else. */
+function songsOf({ item, viewId }: Selection): Promise<ItemList> | null {
+    switch (item.Type) {
+        case 'Audio':
+            return Promise.resolve({ Items: [item], TotalRecordCount: 1 });
+        case 'MusicAlbum':
+            return albumTracks(item.Id);
+        case 'MusicArtist':
+            return allSongs(viewId, { albumArtistIds: item.Id });
+        case 'MusicGenre':
+            return allSongs(viewId, { genreIds: item.Id });
+        default:
+            return null;
+    }
+}
+
+export const isPlayable = (selection: Selection | null) =>
+    !!selection && /^(Audio|MusicAlbum|MusicArtist|MusicGenre)$/.test(selection.item.Type);
+
+/** The play button: with nothing to pause or resume, it plays the selected music. */
+export async function playOrPause() {
+    if (player.state.item) {
+        player.toggle();
+
+        return;
+    }
+
+    const selection = getSelection();
+    const songs = selection && (await songsOf(selection));
+
+    if (songs?.Items.length) {
+        await player.play(songs.Items);
+    }
+}
+
+/** Plays all songs of a library or a part of it, beginning with what is selected there. */
+export async function playAllSongs(parentId: string, query: Query = {}) {
+    const selection = getSelection();
+    const selected = selection && songsOf(selection);
+    const [first, all] = await Promise.all([selected, allSongs(parentId, query)]);
+    const start = first?.Items ?? [];
+    const taken = new Set(start.map((s) => s.Id));
+    const rest = all.Items.filter((s) => !taken.has(s.Id));
+
+    await player.play([...start, ...rest]);
+}
 
 /** Shuffles favourite songs, or the whole library when nothing is marked yet. */
 export async function playFavorites(musicId: string) {

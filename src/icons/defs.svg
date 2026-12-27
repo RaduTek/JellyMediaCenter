@@ -90,5 +90,14 @@
             <stop offset=".45" stop-color="#a31c1c" />
             <stop offset="1" stop-color="#6d0808" />
         </linearGradient>
+        <radialGradient id="stateBall" cx=".5" cy="1" r=".95">
+            <stop offset="0" stop-color="#cfd0d2" />
+            <stop offset=".45" stop-color="#77787a" />
+            <stop offset="1" stop-color="#4b4a4a" />
+        </radialGradient>
+        <linearGradient id="stateShine" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".7" />
+            <stop offset="1" stop-color="#fff" stop-opacity=".12" />
+        </linearGradient>
     </defs>
 </svg>

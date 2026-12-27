@@ -1,7 +1,7 @@
 import { Item, Query } from '../../api/types';
 import { Entry } from '../../components/context-menu/menu';
 import { go } from '../../lib/router';
-import { playAll } from '../../player/actions';
+import { playAll, playAllSongs } from '../../player/actions';
 import { PageAction } from './types';
 
 const searchFor = (kind: string): PageAction => ({
@@ -18,17 +18,20 @@ const continueWatching = (kind: string): PageAction => ({
 
 /** At most three fit above the tabs. */
 export function actionsFor(view: Item, query?: Query): PageAction[] {
-    const all = (type: 'Audio' | 'Movie'): PageAction => ({
+    const all = (run: () => Promise<void>): PageAction => ({
         label: 'play all',
         icon: 'play',
-        run: () => void playAll(view.Id, type, query as Record<string, string>),
+        run: () => void run(),
     });
+
+    const songs = () => playAllSongs(view.Id, query);
+    const movies = () => playAll(view.Id, 'Movie', query as Record<string, string>);
 
     switch (view.CollectionType) {
         case 'music':
-            return [all('Audio'), searchFor('music')];
+            return [all(songs), searchFor('music')];
         case 'movies':
-            return [all('Movie'), continueWatching('movies'), searchFor('movies')];
+            return [all(movies), continueWatching('movies'), searchFor('movies')];
         case 'tvshows':
             return [continueWatching('tv'), searchFor('tv')];
         case 'homevideos':

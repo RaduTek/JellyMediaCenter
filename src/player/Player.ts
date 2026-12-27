@@ -8,6 +8,9 @@ import { sound } from '../lib/sound';
 import { deviceProfile } from './deviceProfile';
 import { shuffled } from './shuffled';
 
+/** Ways to go on elsewhere: within what is playing, or in the queue. */
+export type Skip = 'rewind' | 'forward' | 'previous' | 'next';
+
 export interface PlayerState {
     queue: Item[];
     index: number;
@@ -25,6 +28,9 @@ export interface PlayerState {
     shuffle: boolean;
     repeat: boolean;
     error: string | null;
+    /** The last skip that was asked for, and how many there have been. */
+    skipped: Skip | null;
+    skips: number;
     /** Bumped when watched state changed on the server, so screens refetch. */
     dataVersion: number;
 }
@@ -65,6 +71,8 @@ class Player {
         shuffle: false,
         repeat: false,
         error: null,
+        skipped: null,
+        skips: 0,
         dataVersion: 0,
     };
 
@@ -124,7 +132,7 @@ class Player {
 
         el.addEventListener('ended', () => {
             if (this.hasNext()) {
-                void this.next();
+                void this.advance();
             } else {
                 void this.stop();
             }
@@ -538,7 +546,16 @@ class Player {
         this.set({ time: t });
     }
 
-    skip = (delta: number) => this.seek(this.el.currentTime + delta);
+    skip = (delta: number) => {
+        if (this.state.source) {
+            this.tell(delta < 0 ? 'rewind' : 'forward');
+            this.seek(this.el.currentTime + delta);
+        }
+    };
+
+    private tell(skipped: Skip) {
+        this.set({ skipped, skips: this.state.skips + 1 });
+    }
 
     hasNext = () =>
         this.state.index < this.state.queue.length - 1 ||
@@ -550,14 +567,24 @@ class Player {
         await this.load(this.state.queue[index], 0);
     }
 
+    /** On to the next one, also by itself when something ends. */
+    private advance = () => this.jump((this.state.index + 1) % this.state.queue.length);
+
     async next() {
         if (this.hasNext()) {
-            await this.jump((this.state.index + 1) % this.state.queue.length);
+            this.tell('next');
+            await this.advance();
         }
     }
 
     async prev() {
-        const { index } = this.state;
+        const { index, item } = this.state;
+
+        if (!item) {
+            return;
+        }
+
+        this.tell('previous');
 
         if (this.el.currentTime > 5 || index === 0) {
             this.seek(0);

@@ -4,6 +4,7 @@ import { toggleFullscreen } from '../lib/fullscreen';
 import { go } from '../lib/router';
 import { sound } from '../lib/sound';
 import { player } from '../player/Player';
+import { playOrPause } from '../player/actions';
 import { askForMenu } from './askForMenu';
 
 /**
@@ -51,7 +52,7 @@ const ahead = () => player.skip(30);
 
 function resume() {
     if (player.state.paused) {
-        player.toggle();
+        void playOrPause();
     }
 }
 
@@ -91,7 +92,7 @@ const SHORTCUTS: Record<string, Shortcut> = {
     'ctrl+e': { run: () => void library('homevideos', 'movies') },
     'ctrl+o': { run: () => void library('tvshows') },
     'ctrl+shift+t': { run: () => void library('tvshows') },
-    'ctrl+p': { run: () => player.toggle() },
+    'ctrl+p': { run: () => void playOrPause() },
     'ctrl+shift+p': { run: resume },
     'ctrl+shift+s': { run: stop },
     'ctrl+b': { run: replay },

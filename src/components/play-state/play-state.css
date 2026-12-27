@@ -1,0 +1,27 @@
+/* Times are those of PlayStateView.mcml. */
+.play-state {
+    position: absolute;
+    right: calc(5 * var(--u));
+    bottom: calc(5 * var(--u));
+    width: calc(41 * var(--u));
+    height: calc(41 * var(--u));
+    filter: drop-shadow(0 0 calc(3 * var(--u)) rgb(0 0 0 / 0.8));
+    opacity: 0;
+    transition: opacity 0.75s linear;
+}
+.play-state.on {
+    opacity: 1;
+    transition-duration: 0.1s;
+}
+.play-state svg {
+    width: 100%;
+    height: 100%;
+}
+.play-state.on svg {
+    animation: play-state-pop 0.2s;
+}
+@keyframes play-state-pop {
+    50% {
+        scale: 1.1;
+    }
+}

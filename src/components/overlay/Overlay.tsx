@@ -2,7 +2,9 @@ import { useEffect, useRef } from 'react';
 import { BackBall, Orb, PauseBall, PlayBall, TRANSPORT } from '../../icons';
 import { watchControls } from '../../lib/controls';
 import { back, home } from '../../lib/router';
+import { useSelection } from '../../lib/selection';
 import { player } from '../../player/Player';
+import { isPlayable, playOrPause } from '../../player/actions';
 import { usePlayer } from '../../player/usePlayer';
 
 /** Clicking a control must not take the selection away from the screen underneath. */
@@ -14,6 +16,7 @@ const keepFocus = (e: React.MouseEvent) => e.preventDefault();
  */
 export function Overlay() {
     const s = usePlayer();
+    const selection = useSelection();
     const active = !!s.item;
     const playing = active && !s.paused;
     const bar = useRef<HTMLDivElement>(null);
@@ -77,8 +80,8 @@ export function Overlay() {
                         className="ball"
                         aria-label={playing ? 'Pause' : 'Play'}
                         tabIndex={-1}
-                        disabled={!active}
-                        onClick={() => player.toggle()}
+                        disabled={!active && !isPlayable(selection)}
+                        onClick={() => void playOrPause()}
                     >
                         {playing ? <PauseBall /> : <PlayBall />}
                     </button>

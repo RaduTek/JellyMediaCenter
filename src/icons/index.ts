@@ -24,7 +24,6 @@ import PlayerCheck from './svg/player/check.svg?react';
 import PlayerLevels from './svg/player/levels.svg?react';
 import PlayerNote from './svg/player/note.svg?react';
 import PlayerPause from './svg/player/pause.svg?react';
-import PlayerPaused from './svg/player/paused.svg?react';
 import PlayerPlay from './svg/player/play.svg?react';
 import SpinnerMinus from './svg/spinner/minus.svg?react';
 import SpinnerPlus from './svg/spinner/plus.svg?react';
@@ -44,6 +43,12 @@ import StartStar from './svg/start/star.svg?react';
 import StartTileGlass from './svg/start/tile-glass.svg?react';
 import StartTv from './svg/start/tv.svg?react';
 import StartVideos from './svg/start/videos.svg?react';
+import StateForward from './svg/state/forward.svg?react';
+import StateNext from './svg/state/next.svg?react';
+import StatePause from './svg/state/pause.svg?react';
+import StatePlay from './svg/state/play.svg?react';
+import StatePrevious from './svg/state/previous.svg?react';
+import StateRewind from './svg/state/rewind.svg?react';
 import TransportForward from './svg/transport/forward.svg?react';
 import TransportGuide from './svg/transport/guide.svg?react';
 import TransportMinus from './svg/transport/minus.svg?react';
@@ -66,10 +71,19 @@ export {
     PlayerCheck as Check,
     PlayerLevels as Levels,
     PlayerNote as Note,
-    PlayerPaused as PausedDisc,
     PlayerPause as SeekPause,
     PlayerPlay as SeekPlay,
 };
+
+/** What playback is doing, in the corner of its picture. */
+export const STATE = {
+    forward: StateForward,
+    next: StateNext,
+    pause: StatePause,
+    play: StatePlay,
+    previous: StatePrevious,
+    rewind: StateRewind,
+} as const;
 
 /** Transport glyphs on the original 38 x 31 grid, centred on 19,15.5. */
 export const TRANSPORT = {

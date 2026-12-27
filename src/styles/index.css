@@ -23,6 +23,7 @@
 @import '../pages/series/series.css';
 @import '../pages/photo/photo.css';
 @import '../components/video-host/video-host.css';
+@import '../components/play-state/play-state.css';
 @import '../components/inset/inset.css';
 @import '../pages/now-playing/now-playing.css';
 @import '../components/mosaic/mosaic.css';

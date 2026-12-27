@@ -137,18 +137,11 @@
     stroke: rgb(225 238 250 / 0.8);
     stroke-width: 3;
 }
-.np-paused {
-    position: absolute;
+.np-cover .play-state {
     right: calc(20 * var(--u));
     bottom: calc(20 * var(--u));
     width: calc(54 * var(--u));
     height: calc(54 * var(--u));
-    filter: drop-shadow(0 0 calc(3 * var(--u)) rgb(0 0 0 / 0.8));
-    opacity: 0;
-    transition: opacity 0.3s;
-}
-.np-paused.on {
-    opacity: 1;
 }
 .np-text {
     position: absolute;

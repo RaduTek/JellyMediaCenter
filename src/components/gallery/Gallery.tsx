@@ -8,6 +8,7 @@ import { useTyping } from '../../input/useTyping';
 import { mod } from '../../lib/math';
 import { memory } from '../../lib/memory';
 import { still } from '../../lib/motion';
+import { select } from '../../lib/selection';
 import { sound } from '../../lib/sound';
 import { u, unit } from '../../lib/unit';
 import { Entry, getMenu, useMenu } from '../context-menu/menu';
@@ -568,6 +569,10 @@ export function Gallery(p: {
     }
 
     const selected = Math.min(items.length - 1, mod(sel.c, cols) * rows + sel.r);
+    const chosen = items[selected];
+
+    useEffect(() => select({ item: chosen, viewId: p.viewId }), [chosen, p.viewId]);
+
     const index = shownRun ? shownRun.index : selected;
 
     /** Which column of the library stands at a place on the wall. */

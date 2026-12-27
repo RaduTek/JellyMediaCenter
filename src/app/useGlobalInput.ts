@@ -8,6 +8,7 @@ import { toggleFullscreen } from '../lib/fullscreen';
 import { back, home } from '../lib/router';
 import { sound } from '../lib/sound';
 import { player } from '../player/Player';
+import { playOrPause } from '../player/actions';
 
 /** Keys and pointer behaviour shared by every screen. Screens may preventDefault to take over. */
 export function useGlobalInput() {
@@ -66,7 +67,7 @@ export function useGlobalInput() {
             }
 
             const media: Record<string, () => void> = {
-                MediaPlayPause: () => player.toggle(),
+                MediaPlayPause: () => void playOrPause(),
                 MediaStop: () => void player.stop(),
                 MediaTrackNext: () => void player.next(),
                 MediaTrackPrevious: () => void player.prev(),

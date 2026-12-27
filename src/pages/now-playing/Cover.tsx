@@ -1,17 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { primaryImage } from '../../api/images';
 import { Item } from '../../api/types';
+import { PlayState } from '../../components/play-state/PlayState';
 import { Note } from '../../icons';
 import { still } from '../../lib/motion';
-import { usePlayer } from '../../player/usePlayer';
-import { PausedBadge } from './PausedBadge';
 import { Place } from './place';
 
 export function Cover({ item, resting }: { item: Item; resting: Place | null }) {
     const art = primaryImage(item, 720);
     const box = useRef<HTMLDivElement>(null);
     const [shown, setShown] = useState(art);
-    const { paused } = usePlayer();
 
     useEffect(() => {
         if (art === shown) {
@@ -48,7 +46,7 @@ export function Cover({ item, resting }: { item: Item; resting: Place | null }) 
                 ) : (
                     <Note className="np-note" aria-hidden />
                 )}
-                <PausedBadge on={paused} />
+                <PlayState />
             </div>
         </div>
     );

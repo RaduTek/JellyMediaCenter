@@ -61,7 +61,7 @@ These are Windows Media Center's own shortcuts:
 | Ctrl+D | Menu of the selected item |
 | Ctrl+M, Ctrl+I, Ctrl+E | Music, pictures, videos (movies if there are no home videos) |
 | Ctrl+O or Ctrl+Shift+T | TV |
-| Ctrl+P, Ctrl+Shift+P, Ctrl+Shift+S | Play / pause, play, stop |
+| Ctrl+P, Ctrl+Shift+P, Ctrl+Shift+S | Play / pause, play, stop. With nothing playing, the first two play the selected music |
 | Ctrl+B, Ctrl+F | Replay, skip (with music: previous, next song) |
 | Ctrl+Shift+B, Ctrl+Shift+F | Rewind 10 s, fast forward 30 s; hold to keep going |
 | Ctrl+Shift+A, Ctrl+U | Audio and subtitle menus while watching |
@@ -76,7 +76,7 @@ One component per file, with its stylesheet beside it.
 
 - `app/` the shell: which page is shown, keys and pointer behaviour shared by all of them, the moving backdrop and the `Waves` that replace it behind the song list
 - `pages/` a folder per screen, with the parts only it uses: `start`, `library` (also folders, search and continue watching), `series`, `photo`, `now-playing` (`Watching` for video, `Music`), `login`, `settings`, `queue` (the song list behind the music player, with its pages to edit and save it)
-- `components/` what several screens share: `gallery` (`fastRun.ts` is its fast scrolling), `slide-deck` (details of albums and videos), `context-menu`, `mosaic` (the wall of album covers behind music), `overlay` (the mouse and touch controls), `inset` (the preview in the corner), `spinner` (a value with - and + buttons), `video-host`, `clock`
+- `components/` what several screens share: `gallery` (`fastRun.ts` is its fast scrolling), `slide-deck` (details of albums and videos), `context-menu`, `mosaic` (the wall of album covers behind music), `overlay` (the mouse and touch controls), `inset` (the preview in the corner), `spinner` (a value with - and + buttons), `play-state` (the sign for play, pause and skips on the picture of what is playing), `video-host`, `clock`
 - `icons/` redrawn SVG artwork, one file each in `svg/`; `index.ts` gives them their names. `defs.svg` holds the gradients they share, so icons that use it look incomplete when opened on their own
 - `api/` Jellyfin requests, session and image addresses
 - `player/` the single media element, queue, HLS and progress reporting; `deviceProfile.ts` what this browser can decode

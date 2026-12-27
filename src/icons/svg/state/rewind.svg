@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 54">
+    <circle cx="27" cy="27" r="24.500" fill="url(#stateBall)" stroke="#a9abae" stroke-width="1.500" />
+    <ellipse cx="27" cy="14.500" rx="17" ry="11" fill="url(#stateShine)" />
+    <path d="M40.500 16.500L25.500 27l15 10.500zM25.500 16.500L10 27l15.500 10.500z" fill="#f1f1f1" />
+</svg>
