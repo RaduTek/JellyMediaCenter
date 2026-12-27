@@ -85,18 +85,6 @@ export async function playOrPause() {
     }
 }
 
-/** Plays all songs of a library or a part of it, beginning with what is selected there. */
-export async function playAllSongs(parentId: string, query: Query = {}) {
-    const selection = getSelection();
-    const selected = selection && songsOf(selection);
-    const [first, all] = await Promise.all([selected, allSongs(parentId, query)]);
-    const start = first?.Items ?? [];
-    const taken = new Set(start.map((s) => s.Id));
-    const rest = all.Items.filter((s) => !taken.has(s.Id));
-
-    await player.play([...start, ...rest]);
-}
-
 /** Shuffles favourite songs, or the whole library when nothing is marked yet. */
 export async function playFavorites(musicId: string) {
     const songs = (isFavorite?: boolean) =>
@@ -120,7 +108,7 @@ export async function playFavorites(musicId: string) {
     }
 }
 
-/** Plays everything of one type in a library, or in a part of it such as a genre. */
+/** Opens the player with everything of one type in a library, or in a part such as a genre. */
 export async function playAll(
     parentId: string | undefined,
     type: 'Audio' | 'Movie',
@@ -141,9 +129,6 @@ export async function playAll(
         return;
     }
 
-    if (type === 'Movie') {
-        go('playing');
-    }
-
+    go('playing');
     await player.play(list.Items);
 }

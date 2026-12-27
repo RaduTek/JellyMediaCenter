@@ -1,7 +1,7 @@
 import { Item, Query } from '../../api/types';
 import { Entry } from '../../components/context-menu/menu';
 import { go } from '../../lib/router';
-import { playAll, playAllSongs } from '../../player/actions';
+import { playAll } from '../../player/actions';
 import { PageAction } from './types';
 
 const searchFor = (kind: string): PageAction => ({
@@ -24,8 +24,9 @@ export function actionsFor(view: Item, query?: Query): PageAction[] {
         run: () => void run(),
     });
 
-    const songs = () => playAllSongs(view.Id, query);
-    const movies = () => playAll(view.Id, 'Movie', query as Record<string, string>);
+    const filter = query as Record<string, string>;
+    const songs = () => playAll(view.Id, 'Audio', filter);
+    const movies = () => playAll(view.Id, 'Movie', filter);
 
     switch (view.CollectionType) {
         case 'music':
