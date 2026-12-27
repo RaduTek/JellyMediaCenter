@@ -1,9 +1,9 @@
 import { memo, useLayoutEffect, useRef } from 'react';
 import { Item } from '../../api/types';
+import { ScrollArrows } from '../../components/list-page/ScrollArrows';
 import { player } from '../../player/Player';
 import { EditSong } from './EditSong';
 import { keysOf } from './keysOf';
-import { ScrollArrows } from './ScrollArrows';
 
 export const EditSongs = memo(function EditSongs({ queue }: { queue: Item[] }) {
     const list = useRef<HTMLDivElement>(null);
@@ -34,7 +34,7 @@ export const EditSongs = memo(function EditSongs({ queue }: { queue: Item[] }) {
 
     return (
         <>
-            <div className="list songs" ref={list}>
+            <div className="list rows" ref={list}>
                 {queue.map((song, i) => (
                     <EditSong
                         key={keys[i]}

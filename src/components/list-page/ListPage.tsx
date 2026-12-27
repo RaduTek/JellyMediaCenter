@@ -1,8 +1,8 @@
 import { FocusEvent, KeyboardEvent, ReactNode, useRef } from 'react';
 import { sound } from '../../lib/sound';
 
-/** Commands on the left and what they are about next to them. */
-export function QueuePage(p: { title: string; commands: ReactNode; children: ReactNode }) {
+/** Commands on the left and a list, or whatever else they are about, next to them. */
+export function ListPage(p: { title: string; commands: ReactNode; children: ReactNode }) {
     const used = useRef<HTMLElement | null>(null);
 
     const remember = (e: FocusEvent<HTMLElement>) => {
@@ -26,13 +26,13 @@ export function QueuePage(p: { title: string; commands: ReactNode; children: Rea
     };
 
     return (
-        <main className="screen queue">
-            <div className="queue-area">
+        <main className="screen list-page">
+            <div className="list-page-area">
                 <h1>{p.title}</h1>
-                <div className="queue-commands" onFocus={remember}>
+                <div className="list-page-commands" onFocus={remember}>
                     {p.commands}
                 </div>
-                <div className="queue-content" onKeyDown={leave}>
+                <div className="list-page-content" onKeyDown={leave}>
                     {p.children}
                 </div>
             </div>

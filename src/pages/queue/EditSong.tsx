@@ -20,7 +20,7 @@ export function EditSong({ song, first, last, onMove, onRemove }: Props) {
     };
 
     return (
-        <div className="song edit">
+        <div className="list-row">
             <div className="song-name">
                 <span>{song.Name}</span>
                 <time>{clock((song.RunTimeTicks ?? 0) / TICKS)}</time>

@@ -1,7 +1,7 @@
 import { memo, useLayoutEffect, useRef } from 'react';
 import { Item } from '../../api/types';
+import { ScrollArrows } from '../../components/list-page/ScrollArrows';
 import { keysOf } from './keysOf';
-import { ScrollArrows } from './ScrollArrows';
 import { Song } from './Song';
 
 interface Props {
@@ -26,7 +26,7 @@ export const Songs = memo(function Songs({ queue, index, paused }: Props) {
 
     return (
         <>
-            <div className="list songs" ref={list} data-group>
+            <div className="list rows" ref={list} data-group>
                 {queue.map((song, i) => (
                     <Song
                         key={keys[i]}

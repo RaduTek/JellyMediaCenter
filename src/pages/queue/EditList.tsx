@@ -1,7 +1,7 @@
+import { ListPage } from '../../components/list-page/ListPage';
 import { back } from '../../lib/router';
 import { usePlayer } from '../../player/usePlayer';
 import { EditSongs } from './EditSongs';
-import { QueuePage } from './QueuePage';
 
 /** After Audio.EditPlaylist.xml. Changes apply at once, so there is only one way out. */
 export function EditList() {
@@ -14,8 +14,8 @@ export function EditList() {
     );
 
     return (
-        <QueuePage title="edit list" commands={done}>
+        <ListPage title="edit list" commands={done}>
             <EditSongs queue={queue} />
-        </QueuePage>
+        </ListPage>
     );
 }

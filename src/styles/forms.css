@@ -14,6 +14,21 @@ button:focus,
 input:focus {
     outline: none;
 }
+/* FIND.EDITBOX */
+.edit-box,
+.wizard-content input {
+    border: 0;
+    border-radius: calc(3 * var(--u));
+    background: rgb(200 215 232 / 0.5);
+    box-shadow: inset 0 calc(1.5 * var(--u)) calc(3 * var(--u)) rgb(0 0 0 / 0.45);
+    color: #0a1a30;
+    user-select: text;
+}
+.edit-box:focus,
+.wizard-content input:focus {
+    background: #f1f1f1;
+    color: #000;
+}
 button:disabled {
     opacity: 0.35;
     cursor: default;

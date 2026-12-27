@@ -28,7 +28,7 @@ export const Song = memo(function Song({ song, at, playing, moving }: Props) {
     };
 
     return (
-        <div className="song">
+        <div className="list-row">
             <button
                 className="btn wide"
                 data-nav

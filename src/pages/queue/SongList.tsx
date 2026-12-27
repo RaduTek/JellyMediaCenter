@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react';
+import { ListPage } from '../../components/list-page/ListPage';
 import { Check } from '../../icons';
 import { memory } from '../../lib/memory';
 import { cameBack, go } from '../../lib/router';
 import { player } from '../../player/Player';
 import { usePlayer } from '../../player/usePlayer';
-import { QueuePage } from './QueuePage';
 import { Songs } from './Songs';
 
 /** Which command was used last, to return to it. */
@@ -37,7 +37,7 @@ export function SongList() {
     );
 
     return (
-        <QueuePage
+        <ListPage
             title="now playing"
             commands={
                 <>
@@ -50,6 +50,6 @@ export function SongList() {
             }
         >
             <Songs queue={s.queue} index={s.index} paused={s.paused} />
-        </QueuePage>
+        </ListPage>
     );
 }

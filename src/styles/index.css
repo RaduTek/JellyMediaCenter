@@ -43,7 +43,9 @@
 @import '../pages/now-playing/seek-bar.css';
 @import '../pages/now-playing/details.css';
 @import '../pages/now-playing/watching.css';
+@import '../components/list-page/list-page.css';
 @import '../pages/queue/queue.css';
+@import '../pages/search/search.css';
 @import '../app/onboarding.css';
 @import '../pages/welcome/welcome.css';
 @import '../pages/setup/setup.css';

@@ -1,9 +1,9 @@
 import { FormEvent, useState } from 'react';
 import { createPlaylist } from '../../api/library';
+import { ListPage } from '../../components/list-page/ListPage';
 import { back } from '../../lib/router';
 import { sound } from '../../lib/sound';
 import { player } from '../../player/Player';
-import { QueuePage } from './QueuePage';
 
 const FORM = 'save-playlist';
 
@@ -60,11 +60,12 @@ export function SavePlaylist() {
     );
 
     return (
-        <QueuePage title="save as playlist" commands={commands}>
+        <ListPage title="save as playlist" commands={commands}>
             <form id={FORM} className="queue-name" onSubmit={(e) => void save(e)}>
                 <label htmlFor="playlist-name">Type a name for the playlist.</label>
                 <input
                     id="playlist-name"
+                    className="edit-box"
                     data-nav
                     data-autofocus
                     autoFocus
@@ -75,6 +76,6 @@ export function SavePlaylist() {
                 />
                 <p role="status">{saving ? 'Saving...' : error}</p>
             </form>
-        </QueuePage>
+        </ListPage>
     );
 }

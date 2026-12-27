@@ -1,0 +1,100 @@
+/* The original's 1024 wide layout, centred. Its background and preview use the whole screen. */
+.list-page-area {
+    position: absolute;
+    top: 0;
+    left: calc(50% - 512 * var(--u));
+    width: calc(1024 * var(--u));
+}
+/* Every part arrives by itself. */
+.screen.list-page {
+    animation: none;
+}
+.list-page-area > * {
+    position: absolute;
+    animation: list-page-in 0.4s cubic-bezier(0.1, 0.8, 0.3, 1);
+}
+@keyframes list-page-in {
+    from {
+        translate: var(--from);
+        scale: 0.9;
+        opacity: 0;
+    }
+}
+.list-page h1 {
+    --from: calc(15 * var(--u)) calc(5 * var(--u));
+    left: calc(23 * var(--u));
+    top: calc(41 * var(--u));
+    font-size: calc(39 * var(--u));
+    line-height: calc(56 * var(--u));
+    color: #97d9ff;
+    white-space: nowrap;
+}
+.list-page-commands {
+    --from: calc(51 * var(--u)) calc(22 * var(--u));
+    left: calc(55 * var(--u));
+    top: calc(161 * var(--u));
+    display: grid;
+    gap: calc(3 * var(--u));
+}
+.list-page-commands .btn {
+    width: calc(250 * var(--u));
+    color: #f2f2f2;
+}
+.list-page-content {
+    --from: calc(18 * var(--u)) calc(25 * var(--u));
+    left: calc(337 * var(--u));
+    top: calc(161 * var(--u));
+    width: calc(662 * var(--u));
+}
+/* Nine rows, and never a part of one. */
+.list.rows {
+    position: relative;
+    height: calc(483 * var(--u));
+    padding: 0;
+    scroll-snap-type: y mandatory;
+}
+.list-row {
+    position: relative;
+    display: flex;
+    height: calc(51 * var(--u));
+    margin-bottom: calc(3 * var(--u));
+    scroll-snap-align: start;
+}
+.list-row:last-child {
+    margin-bottom: 0;
+}
+.list-row .btn {
+    display: flex;
+    align-items: center;
+    width: calc(602 * var(--u));
+}
+.list-row span:first-child {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.list-row .btn {
+    padding-left: calc(21 * var(--u));
+}
+.list-row time {
+    flex: none;
+    padding-left: calc(18 * var(--u));
+    font-size: calc(24 * var(--u));
+}
+.scroll-arrows {
+    position: absolute;
+    top: calc(492 * var(--u));
+    left: calc(544 * var(--u));
+    display: flex;
+    gap: calc(4 * var(--u));
+}
+.scroll-arrows button {
+    width: calc(27 * var(--u));
+    height: calc(27 * var(--u));
+    color: rgb(255 255 255 / 0.7);
+}
+.scroll-arrows button:hover:not(:disabled) {
+    color: #fff;
+}

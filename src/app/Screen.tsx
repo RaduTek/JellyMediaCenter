@@ -2,10 +2,10 @@ import { Help } from '../pages/help/Help';
 import { ContinueScreen } from '../pages/library/ContinueScreen';
 import { FolderScreen } from '../pages/library/FolderScreen';
 import { LibraryScreen } from '../pages/library/LibraryScreen';
-import { SearchScreen } from '../pages/library/SearchScreen';
 import { NowPlaying } from '../pages/now-playing/NowPlaying';
 import { PhotoScreen } from '../pages/photo/PhotoScreen';
 import { Queue } from '../pages/queue/Queue';
+import { Search } from '../pages/search/Search';
 import { SeriesScreen } from '../pages/series/SeriesScreen';
 import { Settings } from '../pages/settings/Settings';
 import { Start } from '../pages/start/Start';
@@ -23,7 +23,7 @@ export function Screen({ route }: { route: string[] }) {
         case 'photo':
             return <PhotoScreen key={a} id={a} />;
         case 'search':
-            return <SearchScreen key={a} kind={a} />;
+            return <Search key={a} kind={a} />;
         case 'continue':
             return <ContinueScreen key={a} kind={a} />;
         case 'settings':
