@@ -40,6 +40,7 @@ export function GalleryCover(p: {
             className={classes.filter(Boolean).join(' ')}
             data-nav
             data-current={selected || undefined}
+            data-loose={lettered || undefined}
             tabIndex={selected ? 0 : -1}
             aria-label={item.Name}
             style={p.style}

@@ -9,6 +9,7 @@ import { screenSize } from '../../lib/screen';
 import { unit } from '../../lib/unit';
 import { BUTTON_HIDE, PANEL_HIDE } from '../dialog/tracks';
 import { copyOf } from './copyOf';
+import { endOf } from './endOf';
 import { closeMenu, Entry, getMenu, OpenMenu } from './menu';
 import { ITEM_SHOW, PANEL_SHOW } from './tracks';
 
@@ -29,6 +30,8 @@ export function Panel({ shown: { el, sections, at, closing } }: { shown: OpenMen
         const scale = pop * (w > 400 * u ? 1.02 : 1.09);
         const x = now.left - screen.left + now.width / 2;
         const y = now.top - screen.top + now.height / 2;
+        // From the middle to where it ends, at its own size.
+        const reach = ((endOf(el) - now.left - now.width / 2) * w) / now.width;
         const front = item.current!;
         front.replaceChildren(copyOf(el));
         front.style.left = `${x - w / 2}px`;
@@ -43,7 +46,7 @@ export function Panel({ shown: { el, sections, at, closing } }: { shown: OpenMen
         const box = panel.current!;
         const gap = 16 * u;
         const edge = 36 * u;
-        const right = x + (w * scale) / 2 + gap;
+        const right = x + reach * scale + gap;
         const left = x - (w * scale) / 2 - gap - box.offsetWidth;
         const far = screenSize.width - edge - box.offsetWidth;
         let place = far;
