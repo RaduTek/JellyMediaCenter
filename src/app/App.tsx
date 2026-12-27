@@ -7,6 +7,7 @@ import { Overlay } from '../components/overlay/Overlay';
 import { Decks } from '../components/slide-deck/Decks';
 import { VolumePanel } from '../components/volume-panel/VolumePanel';
 import { Defs } from '../icons';
+import { musicBackground } from '../lib/musicBackground';
 import { baseOf, isDeck, useRoute } from '../lib/router';
 import { useSession } from '../lib/useSession';
 import { Login } from '../pages/login/Login';
@@ -60,7 +61,7 @@ export function App() {
 
     /** The wall of covers belongs to music, on the player and on the start menu. */
     const mosaic = () => {
-        if (!audio || deck) {
+        if (!audio || deck || musicBackground() === 'none') {
             return null;
         }
 

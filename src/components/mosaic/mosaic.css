@@ -24,6 +24,8 @@
 .mosaic-wall {
     position: absolute;
     inset: 0;
+    /* The covers have an order among themselves, which must not lift them above the page. */
+    isolation: isolate;
     /* 4 of the original's pixels every 2 seconds; a lap is one row. */
     animation: drift 62s linear infinite;
 }
@@ -43,7 +45,13 @@
 }
 .mosaic-wall img.fallen {
     visibility: visible;
-    animation: fall 1.5s linear backwards;
+    animation: fall 1.5s var(--delay) linear backwards;
+}
+.mosaic-wall.static {
+    animation: none;
+}
+.mosaic-wall.static img.fallen {
+    animation: appear 0.5s;
 }
 @keyframes fall {
     0% {

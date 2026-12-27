@@ -20,6 +20,14 @@ export function Tile({ x, y, deal }: { x: number; y: number; deal: () => Item })
 
     const [loaded, setLoaded] = useState(false);
 
+    const style = {
+        left: `calc(${x} * var(--u))`,
+        top: `calc(${y} * var(--u))`,
+        // Whatever falls later lands on top of its neighbours.
+        zIndex: delay,
+        '--delay': `${delay}ms`,
+    };
+
     return (
         <img
             className={loaded ? 'fallen' : ''}
@@ -27,13 +35,7 @@ export function Tile({ x, y, deal }: { x: number; y: number; deal: () => Item })
             alt=""
             draggable={false}
             onLoad={() => setLoaded(true)}
-            // Whatever falls later lands on top of its neighbours.
-            style={{
-                left: `calc(${x} * var(--u))`,
-                top: `calc(${y} * var(--u))`,
-                zIndex: delay,
-                animationDelay: `${delay}ms`,
-            }}
+            style={style}
         />
     );
 }

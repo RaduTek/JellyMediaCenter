@@ -49,6 +49,7 @@ export function Display() {
                     label="Aspect ratio"
                     value={shape}
                     choices={SHAPES}
+                    first={!canFullscreen}
                     onChange={reshape}
                 />
             </Setting>

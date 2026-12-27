@@ -10,6 +10,8 @@ export function RadioGroup<T extends string>(p: {
     label: string;
     value: T;
     choices: Choice<T>[];
+    /** Its choice is selected when the page opens. */
+    first?: boolean;
     onChange: (value: T) => void;
 }) {
     return (
@@ -19,6 +21,7 @@ export function RadioGroup<T extends string>(p: {
                     key={value}
                     label={label}
                     chosen={value === p.value}
+                    first={p.first && value === p.value}
                     onChoose={() => p.onChange(value)}
                 />
             ))}

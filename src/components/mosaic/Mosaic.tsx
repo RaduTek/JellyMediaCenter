@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { musicBackground } from '../../lib/musicBackground';
 import { Wall } from './Wall';
 
 /**
  * The wall of album covers behind music, after AlbumArtBackground.xml. Covers fall into place one
- * by one, then the whole wall drifts down, and new rows come in at the top. Measures are the
+ * by one, then the whole wall drifts down, and new rows come in at the top. It can also be
+ * set to stand still, and then the covers only fade in. Measures are the
  * original's, in "u".
  */
 
@@ -31,7 +33,7 @@ export function Mosaic({ on }: { on: 'start' | 'playing' | null }) {
 
     return (
         <div className={`mosaic ${on ? '' : 'leaving'}`} aria-hidden>
-            <Wall />
+            <Wall moving={musicBackground() === 'moving'} />
             <i className={shown === 'start' ? 'shown' : ''} />
         </div>
     );

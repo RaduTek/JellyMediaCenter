@@ -18,7 +18,7 @@ const measure = () => ({
     rows: Math.ceil(screenSize.height / unit() / TILE) + 1,
 });
 
-export function Wall() {
+export function Wall({ moving }: { moving: boolean }) {
     const [covers, setCovers] = useState<Item[]>([]);
     const [size, setSize] = useState(measure);
     /**
@@ -68,7 +68,7 @@ export function Wall() {
     };
 
     return (
-        <div className="mosaic-wall" onAnimationIteration={onLap}>
+        <div className={moving ? 'mosaic-wall' : 'mosaic-wall static'} onAnimationIteration={onLap}>
             {/* Flat, because React only recognises a moved tile among its direct siblings. */}
             {Array.from({ length: size.rows }, (_, r) =>
                 Array.from({ length: size.columns }, (_, c) => (
