@@ -48,7 +48,7 @@ On phones a full screen notice comes before the intro, and offers to install the
 ## Mouse and touch
 
 Moving the mouse or touching the screen shows Back, Start and the transport controls; any key hides them again, and so does leaving the mouse alone for 8 seconds. In the player, a tap or click beside the buttons hides them too.
-The start menu and galleries follow swipes and two-finger touchpad scrolling. A swipe from the middle of a gallery stops with its first or last column selected; one that begins with that column on the screen goes on round. A tap stops a gallery that is still gliding.
+The start menu and galleries follow swipes and two-finger touchpad scrolling. In a gallery only sideways scrolling counts on a touchpad, and a flick lets it glide on, as with a finger; a mouse wheel still moves it column by column. A swipe from the middle of a gallery stops with its first or last column selected; one that begins with that column on the screen goes on round. A tap stops a gallery that is still gliding.
 In a gallery, pointing at a cover selects it and a click opens it; with touch, the first tap selects and the second opens. Covers at the edge of the screen scroll into view when selected.
 In the music player, a swipe over the cover slides to the next or the previous song. If the controls and commands were away, they come back once the cover has come to rest.
 On the seek bar, two fingers on a touchpad move the position sideways; playback follows once they stop.

@@ -14,6 +14,47 @@ export interface Handlers {
     notch(axis: Axis, dir: 1 | -1): void;
 }
 
+interface Options {
+    /**
+     * Ignores fingers that move up or down. A touchpad and a wheel still count in both directions.
+     */
+    sideways?: boolean;
+    /**
+     * Two fingers on a touchpad count like one on the screen: also only sideways if that is set,
+     * and a flick has a velocity when it ends.
+     */
+    touchpadFlicks?: boolean;
+}
+
+/** Where the gesture was at a time, in milliseconds and CSS pixels. */
+type Trail = { t: number; p: number }[];
+
+/** Adds to a trail, which only keeps what is recent enough to tell the speed. */
+function record(trail: Trail, t: number, p: number) {
+    trail.push({ t, p });
+
+    while (trail.length > 2 && t - trail[0].t > 90) {
+        trail.shift();
+    }
+}
+
+/** In CSS pixels per second. */
+function speedOf(trail: Trail) {
+    const a = trail[0];
+    const b = trail[trail.length - 1];
+
+    return b && b.t > a.t ? ((b.p - a.p) / (b.t - a.t)) * 1000 : 0;
+}
+
+/** How far two fingers move on a touchpad before it is clear which way they go. */
+const CLEAR = 8;
+/** Without news for this many milliseconds the fingers have left the touchpad, or have stopped. */
+const QUIET = 110;
+/** A flick is recognised sooner, so that what it moves does not stop in between. */
+const FLICK_QUIET = 45;
+/** The least speed of a flick on a touchpad, in CSS pixels per second. */
+const FLICK = 250;
+
 /** A clicky mouse wheel, as opposed to a touchpad that reports many small distances. */
 export function isNotch(e: WheelEvent) {
     // Read deltaMode before the deltas: Firefox only then reports wheel lines as lines.
@@ -27,17 +68,18 @@ export function isNotch(e: WheelEvent) {
 }
 
 /**
- * Turns touch drags and touchpad scrolling into one axis-locked gesture. "sideways" ignores fingers
- * that move up or down; a touchpad and a wheel still count in both directions.
+ * Turns touch drags and touchpad scrolling into one axis-locked gesture.
  */
-export function gestures(el: HTMLElement, h: Handlers, sideways = false) {
+export function gestures(el: HTMLElement, h: Handlers, options: Options = {}) {
+    const { sideways = false, touchpadFlicks = false } = options;
+
     let touch: {
         id: number;
         x: number;
         y: number;
         axis?: Axis;
         braked: boolean;
-        trail: { t: number; p: number }[];
+        trail: Trail;
     } | null = null;
 
     let suppressClick = false;
@@ -85,12 +127,7 @@ export function gestures(el: HTMLElement, h: Handlers, sideways = false) {
         }
 
         const p = touch.axis === 'x' ? dx : dy;
-        touch.trail.push({ t: e.timeStamp, p });
-
-        while (touch.trail.length > 2 && e.timeStamp - touch.trail[0].t > 90) {
-            touch.trail.shift();
-        }
-
+        record(touch.trail, e.timeStamp, p);
         h.move(touch.axis, p);
     };
 
@@ -120,18 +157,9 @@ export function gestures(el: HTMLElement, h: Handlers, sideways = false) {
             return;
         }
 
-        const a = trail[0];
-        const b = trail[trail.length - 1];
-        const fresh = b && e.timeStamp - b.t < 60;
-
-        if (!fresh || b.t <= a.t) {
-            h.end(axis, 0);
-
-            return;
-        }
-
-        const perSecond = ((b.p - a.p) / (b.t - a.t)) * 1000;
-        h.end(axis, perSecond);
+        const latest = trail[trail.length - 1];
+        const fresh = latest && e.timeStamp - latest.t < 60;
+        h.end(axis, fresh ? speedOf(trail) : 0);
     };
 
     const click = (e: MouseEvent) => {
@@ -159,8 +187,67 @@ export function gestures(el: HTMLElement, h: Handlers, sideways = false) {
         }
     };
 
-    let wheel: { axis: Axis; sum: number; timer: number } | null = null;
+    let wheel: {
+        axis?: Axis;
+        x: number;
+        y: number;
+        trail: Trail;
+        timer: number;
+    } | null = null;
+
     let lastNotch = 0;
+
+    const scrolls = (axis?: Axis) => !!axis && (follows(axis) || !touchpadFlicks);
+
+    const endScroll = (velocity: number) => {
+        const axis = wheel?.axis;
+        wheel = null;
+
+        if (axis && scrolls(axis)) {
+            h.end(axis, velocity);
+        }
+    };
+
+    /**
+     * Some systems let a flick run out by themselves and report that as more scrolling. It is slow
+     * by the time that ends, so it does not go on twice.
+     */
+    const onQuiet = () => {
+        const velocity = speedOf(wheel!.trail);
+
+        if (Math.abs(velocity) > FLICK) {
+            endScroll(velocity);
+        } else {
+            wheel!.timer = window.setTimeout(() => endScroll(0), QUIET - FLICK_QUIET);
+        }
+    };
+
+    const scroll = (e: WheelEvent) => {
+        wheel ??= { x: 0, y: 0, trail: [], timer: 0 };
+        wheel.x += e.deltaX;
+        wheel.y += e.deltaY;
+
+        if (!wheel.axis) {
+            // The first movement alone may point the wrong way.
+            if (touchpadFlicks && Math.hypot(wheel.x, wheel.y) < CLEAR) {
+                return;
+            }
+
+            wheel.axis = Math.abs(wheel.x) > Math.abs(wheel.y) ? 'x' : 'y';
+
+            if (scrolls(wheel.axis)) {
+                h.begin(wheel.axis);
+            }
+        }
+
+        if (!scrolls(wheel.axis)) {
+            return;
+        }
+
+        const travelled = wheel[wheel.axis];
+        record(wheel.trail, e.timeStamp, travelled);
+        h.move(wheel.axis, travelled);
+    };
 
     const onWheel = (e: WheelEvent) => {
         // Pinch zoom.
@@ -187,26 +274,16 @@ export function gestures(el: HTMLElement, h: Handlers, sideways = false) {
             return;
         }
 
-        if (!wheel) {
-            if (!e.deltaX && !e.deltaY) {
-                return;
-            }
-
-            const axis = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? 'x' : 'y';
-            wheel = { axis, sum: 0, timer: 0 };
-            h.begin(wheel.axis);
+        if (!wheel && !e.deltaX && !e.deltaY) {
+            return;
         }
 
-        wheel.sum += wheel.axis === 'x' ? e.deltaX : e.deltaY;
-        h.move(wheel.axis, wheel.sum);
-        clearTimeout(wheel.timer);
+        scroll(e);
+        clearTimeout(wheel!.timer);
 
-        // The touchpad supplies its own momentum, so just settle when it goes quiet.
-        wheel.timer = window.setTimeout(() => {
-            const axis = wheel!.axis;
-            wheel = null;
-            h.end(axis, 0);
-        }, 110);
+        wheel!.timer = touchpadFlicks
+            ? window.setTimeout(onQuiet, FLICK_QUIET)
+            : window.setTimeout(() => endScroll(0), QUIET);
     };
 
     el.addEventListener('pointerdown', down);

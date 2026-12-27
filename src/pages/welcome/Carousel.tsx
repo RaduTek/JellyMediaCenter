@@ -76,7 +76,7 @@ export function Carousel({
             notch: (_axis: 'x' | 'y', dir: 1 | -1) => live.current(dir),
         };
 
-        return gestures(el, handlers, true);
+        return gestures(el, handlers, { sideways: true });
     }, []);
 
     const onKeyDown = (e: React.KeyboardEvent) => {

@@ -127,7 +127,7 @@ export function useSwipe(options: Swipe) {
                 },
                 notch: () => {},
             },
-            true,
+            { sideways: true },
         );
 
         return () => {

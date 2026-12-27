@@ -540,7 +540,10 @@ export function Gallery(p: {
             notch: (_axis, dir) => live.current.along(dir, true),
         };
 
-        const stop = gestures(box.current!, handlers, true);
+        const stop = gestures(box.current!, handlers, {
+            sideways: true,
+            touchpadFlicks: true,
+        });
 
         return () => {
             stop();
