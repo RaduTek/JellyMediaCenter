@@ -1,0 +1,60 @@
+# Jelly Media Center
+
+A Jellyfin web client that looks and moves like Windows 7 Media Center. It is a static React app:
+the browser talks to Jellyfin directly, with no backend of its own.
+
+## Run it
+
+    npm install
+    npm run dev      # development
+    npm run build    # static site in dist/
+
+Copy `dist/` to any web server, in any folder. Routes live in the URL hash, so no rewrite rules are needed.
+Edit `config.json` next to `index.html` to prefill the server address:
+
+    { "server": "http://192.168.1.10:8096" }
+
+## Connecting to Jellyfin
+
+- **CORS**: Jellyfin allows every origin by default. If you restricted "CORS hosts" under
+  Dashboard > Networking, add this site's origin. A reverse proxy must pass `OPTIONS` requests
+  and the `Authorization` header through.
+- **HTTPS**: a page served over https cannot call an http Jellyfin server. Use https for both, or http for both.
+- The access token is kept in `localStorage`, and appears in media URLs because video elements cannot send headers.
+
+## Mouse and touch
+
+Moving the mouse or touching the screen shows Back, Start and the transport controls; any key hides them again.
+The start menu and galleries follow swipes and two-finger touchpad scrolling.
+
+## Keys
+
+| Key | Action |
+| --- | --- |
+| Arrows, Enter | Move, select |
+| Esc or Backspace | Back (playback continues in the corner). In a text field, Backspace goes back once it is empty |
+| Home | Start menu |
+| Space (while watching), P or the media keys | Play / pause |
+| Left / Right while watching | Back 10 s / forward 30 s |
+| Enter while watching | Play / pause |
+| Down while watching | Audio and subtitle menus |
+| F, M, + and - | Full screen, mute, volume |
+
+## Code
+
+- `api.ts` Jellyfin requests and session; `profile.ts` what this browser can decode
+- `player.ts` the single media element, queue, HLS and progress reporting
+- `nav.ts` hash routes and arrow key focus
+- `input.ts` keyboard or pointer mode, and the layout unit `--u` (one pixel of the original at 1366 x 768)
+- `glide.ts` touch, touchpad and wheel gestures with the settling motion
+- `Icons.tsx` redrawn SVG artwork; `Overlay.tsx` the mouse and touch controls
+- `Start`, `Library` + `Gallery`, `SlideDeck` (albums and videos), `Details` (series, photos), `NowPlaying`, `Login`, `Settings`: the screens
+
+## Artwork and sounds
+
+`public/wmc/` holds Windows Media Center artwork upscaled with waifu2x. Rebuild it from `ehres/PNG` with
+`tools/upscale-art.sh /path/to/waifu2x-ncnn-vulkan`. `public/wmc/sounds/` holds the
+original interface sounds, copied by `tools/copy-sounds.sh`. All of it belongs to Microsoft: leave out `ehres/` and
+`public/wmc/` if you publish this project. Segoe Media Center fonts are used when installed, otherwise Selawik.
+
+Not affiliated with Microsoft or Jellyfin.

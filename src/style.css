@@ -1,0 +1,1832 @@
+/* Everything is sized in rem and 1rem follows the window, so the layout scales like a TV interface. */
+:root {
+  font-size: max(9px, min(calc(100vh / 45), calc(100vw / 62)));
+  --glow: #8fd0ff;
+  --text: #eef6ff;
+  --dim: #a9c4e6;
+  --edge: 5rem;
+  /* One pixel of the original at 1366 x 768. Everything traced from it is sized in this. */
+  --u: 1px; /* kept up to date by input.ts */
+}
+/* Use the real Media Center face when it is installed; Selawik shares Segoe's metrics. */
+@font-face {
+  font-family: 'WMC';
+  font-weight: 300;
+  src: local('Segoe Media Center Light'), local('SegoeMediaCenter-Light'), local('Segoe UI Light');
+}
+@font-face {
+  font-family: 'WMC';
+  font-weight: 400;
+  src: local('Segoe Media Center'), local('Segoe Media Center Regular'), local('Segoe UI');
+}
+@font-face {
+  font-family: 'WMC';
+  font-weight: 600;
+  src: local('Segoe Media Center Semibold'), local('Segoe UI Semibold');
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+body {
+  color: var(--text);
+  font:
+    400 1.25rem/1.4 'WMC',
+    'Selawik',
+    'Segoe UI',
+    sans-serif;
+  background: #04164a;
+  user-select: none;
+}
+html[data-input='keys'],
+html[data-input='keys'] * {
+  cursor: none !important;
+}
+/* The original backdrop: a still base with sheets of light that slowly come and go. */
+.app {
+  position: absolute;
+  inset: 0;
+  background: url('/wmc/bg.base.webp') center / 100% 100%;
+  overflow: clip;
+}
+.backdrop-anim,
+.backdrop-anim i {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.backdrop-anim i {
+  background: center / 100% 100%;
+  opacity: 0.3;
+  animation: light 26s ease-in-out infinite alternate;
+}
+.backdrop-anim i:nth-child(1) {
+  background-image: url('/wmc/bg.layer4.webp');
+}
+.backdrop-anim i:nth-child(2) {
+  background-image: url('/wmc/bg.layer5.webp');
+  animation-duration: 34s;
+  animation-delay: -13s;
+}
+.backdrop-anim i:nth-child(3) {
+  background-image: url('/wmc/bg.layer6.webp');
+  animation-duration: 21s;
+  animation-delay: -8s;
+}
+.backdrop-anim b {
+  position: absolute;
+  background: center / 100% 100%;
+  animation: shard 19s ease-in-out infinite;
+}
+.backdrop-anim b:nth-of-type(1) {
+  background-image: url('/wmc/bg.shard1.webp');
+  left: 21.5%;
+  top: 13%;
+  width: 29%;
+  height: 83%;
+}
+.backdrop-anim b:nth-of-type(2) {
+  background-image: url('/wmc/bg.shard2.webp');
+  left: 86%;
+  top: 18%;
+  width: 14.6%;
+  height: 64%;
+  animation-duration: 25s;
+  animation-delay: -9s;
+}
+@keyframes shard {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateX(-4%);
+  }
+  50% {
+    opacity: 0.34;
+    transform: translateX(6%);
+  }
+}
+@keyframes light {
+  from {
+    opacity: 0.06;
+    transform: translateX(-1.5%) scaleX(1.03);
+  }
+  to {
+    opacity: 0.5;
+    transform: translateX(1.5%) scaleX(1.03);
+  }
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+button:focus,
+input:focus {
+  outline: none;
+}
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+h1,
+h2,
+p {
+  margin: 0;
+  font-weight: 300;
+}
+svg {
+  fill: currentColor;
+  display: block;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  animation: arrive 0.28s ease-out;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+.screen > h1 {
+  position: absolute;
+  top: 2.6rem;
+  left: 13rem;
+  right: 11rem;
+  font-size: 3.4rem;
+  line-height: 1.2;
+  color: #cfe5ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.loading,
+.notice {
+  position: absolute;
+  top: 45%;
+  left: var(--edge);
+  right: var(--edge);
+  font-size: 1.7rem;
+  color: var(--dim);
+}
+.loading {
+  animation: pulse 1.4s 0.4s infinite alternate both;
+}
+.centre {
+  text-align: center;
+}
+@keyframes pulse {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- mouse and touch overlay ---- */
+.overlay {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+}
+html[data-input='keys'] .overlay,
+html[data-idle] .video .overlay {
+  opacity: 0;
+  visibility: hidden;
+}
+.overlay.top {
+  left: calc(15 * var(--u));
+  top: calc(9 * var(--u));
+  gap: calc(15 * var(--u));
+  height: calc(40 * var(--u));
+}
+.overlay.bottom {
+  right: calc(10 * var(--u));
+  bottom: calc(10 * var(--u));
+  height: calc(42 * var(--u));
+  gap: calc(4 * var(--u));
+}
+.video .overlay::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.video .overlay.top::before {
+  inset: calc(-9 * var(--u)) calc(-90 * var(--u)) calc(-40 * var(--u)) calc(-15 * var(--u));
+  background: radial-gradient(farthest-side at 0 0, rgb(8 44 110 / 0.9), transparent);
+}
+.video .overlay.bottom::before {
+  inset: calc(-26 * var(--u)) calc(-10 * var(--u)) calc(-10 * var(--u)) calc(-70 * var(--u));
+  background: linear-gradient(to right, transparent, rgb(4 26 80 / 0.75) 30%, rgb(10 66 150 / 0.9));
+  mask-image: linear-gradient(transparent, #000 55%);
+}
+.ball {
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  border-radius: 50%;
+  flex: none;
+  transition: filter 0.15s;
+}
+.overlay.bottom i:first-of-type {
+  margin-right: calc(-3 * var(--u));
+}
+.overlay.bottom i:last-of-type {
+  margin-left: var(--u);
+}
+.overlay.bottom .ball {
+  margin: 0 var(--u);
+}
+.ball.small {
+  width: calc(29 * var(--u));
+  height: calc(29 * var(--u));
+  margin-left: calc(4 * var(--u));
+}
+.ball svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ball:hover {
+  filter: brightness(1.22) drop-shadow(0 0 calc(5 * var(--u)) rgb(140 215 255 / 0.7));
+}
+.ball:active {
+  filter: brightness(0.7);
+}
+.ball:disabled {
+  opacity: 1;
+  filter: none;
+}
+.tkey {
+  position: relative;
+  width: calc(38 * var(--u));
+  height: calc(31 * var(--u));
+  border-radius: calc(4 * var(--u));
+}
+.tkey svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.tkey:disabled {
+  opacity: 0.5;
+}
+.tkey:not(:disabled):hover::before,
+.tkey:not(:disabled):active::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: calc(1.5 * var(--u)) solid rgb(214 228 245 / 0.8);
+  background: linear-gradient(rgb(255 255 255 / 0.38), rgb(255 255 255 / 0.1) 48%, transparent 52%);
+}
+.tkey:not(:disabled):active::before {
+  border-color: transparent;
+}
+.overlay.bottom i {
+  width: calc(2 * var(--u));
+  height: calc(20 * var(--u));
+  margin: 0 calc(-1 * var(--u));
+  background: linear-gradient(to right, #8f9dbd, #46598a);
+}
+/* Fingers need more room than the original's mouse targets had. */
+@media (pointer: coarse) {
+  .tkey::after,
+  .ball::after {
+    content: '';
+    position: absolute;
+    inset: calc(-9 * var(--u)) calc(-2 * var(--u));
+  }
+  .ball {
+    position: relative;
+  }
+}
+
+/* ---- the shared "selected" look ---- */
+.art,
+.cover {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #3f86cf, #164a8f 55%, #0d2f66);
+}
+.art img,
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.art em,
+.cover em {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0.7rem;
+  font-style: normal;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  text-align: center;
+  overflow: hidden;
+}
+.progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 0.35rem;
+  background: #7ed957;
+  box-shadow: 0 0 0.5rem #7ed957;
+}
+
+/* ---- start menu ---- */
+.start {
+  touch-action: none;
+  overflow: hidden;
+  /* No zoom of the whole screen here: the frame never moves. */
+  animation-name: appear;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+/* Fixed to the screen: whatever moves inside, contents fade out towards the top and bottom edges. */
+.sm-fade {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(
+    transparent calc(88 * var(--u)),
+    #000 calc(168 * var(--u)),
+    #000 calc(100% - 78 * var(--u)),
+    transparent calc(100% - 20 * var(--u))
+  );
+}
+/* The original's 768 high layout, centred when the screen is taller than that. */
+.sm-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 384 * var(--u));
+  height: calc(768 * var(--u));
+}
+.sm-titles {
+  position: absolute;
+  inset: 0;
+  transform-origin: calc(229 * var(--u)) calc(464.5 * var(--u));
+}
+/* Titles, then icons, then the frame. Positions within these layers are written by Start.tsx. */
+.sm-title {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: calc(58.5 * var(--u));
+  line-height: 1.2;
+  font-weight: 300;
+  white-space: nowrap;
+  cursor: pointer;
+  will-change: transform;
+}
+/* A gap as wide as the frame: small icons vanish at its sides instead of showing behind the large artwork. */
+.sm-icons {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: polygon(
+    evenodd,
+    0 -100vh,
+    100% -100vh,
+    100% 200vh,
+    0 200vh,
+    0 -100vh,
+    calc(229 * var(--u)) -100vh,
+    calc(485 * var(--u)) -100vh,
+    calc(485 * var(--u)) 200vh,
+    calc(229 * var(--u)) 200vh,
+    calc(229 * var(--u)) -100vh
+  );
+}
+.sm-icons > div {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: calc(229 * var(--u)) calc(464.5 * var(--u));
+  will-change: transform;
+}
+.sm-action {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+.sm-action > * {
+  position: absolute;
+}
+.sm-small {
+  left: calc(-81 * var(--u));
+  top: calc(-45.5 * var(--u));
+  width: calc(162 * var(--u));
+  height: calc(91 * var(--u));
+  opacity: 0.3;
+}
+.sm-small svg {
+  width: 100%;
+  height: 100%;
+}
+.sm-name {
+  top: calc(46 * var(--u));
+  left: calc(-100 * var(--u));
+  width: calc(200 * var(--u));
+  text-align: center;
+  white-space: nowrap;
+  font-size: calc(21 * var(--u));
+  line-height: 1.3;
+  color: #97c0ea;
+  opacity: 0.68;
+}
+.sm-frame {
+  position: absolute;
+  left: calc(229 * var(--u));
+  top: calc(464.5 * var(--u));
+  width: calc(256 * var(--u));
+  height: calc(141 * var(--u));
+  border-radius: calc(3 * var(--u));
+  box-shadow: calc(10 * var(--u)) calc(12 * var(--u)) calc(22 * var(--u)) rgb(0 8 40 / 0.5);
+}
+.sm-window {
+  position: absolute;
+  inset: calc(2 * var(--u));
+  /* Cut off left and right only. */
+  clip-path: inset(-100vh 0);
+}
+.sm-window > div {
+  position: absolute;
+  inset: 0;
+  transform-origin: calc(-2 * var(--u)) calc(-2 * var(--u));
+}
+.sm-art,
+.sm-art > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sm-art img {
+  object-fit: fill;
+}
+.sm-art .cover-art {
+  object-fit: contain;
+}
+.sm-frame .glass {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The focus loop: one faint light circling the frame, seen as a halo outside it, a hotspot on the rim and a sheen on
+   the glass. It only surfaces around the top right and bottom left corners. */
+.sm-halo,
+.sm-rim,
+.sm-sheen {
+  position: absolute;
+  pointer-events: none;
+}
+.sm-halo i,
+.sm-rim i,
+.sm-sheen i {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation:
+    loop 15s linear infinite,
+    corners 15s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+/* Everything but the inside of the frame. */
+.sm-halo {
+  inset: calc(-80 * var(--u));
+  padding: calc(80 * var(--u));
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.sm-halo i {
+  left: 0;
+  top: 0;
+  width: calc(160 * var(--u));
+  height: calc(160 * var(--u));
+  background: radial-gradient(
+    closest-side,
+    rgb(214 236 255 / 0.2),
+    rgb(160 212 255 / 0.1) 36%,
+    rgb(110 185 255 / 0.03) 68%,
+    transparent
+  );
+}
+/* Only the rim itself. */
+.sm-rim {
+  inset: 0;
+  padding: calc(2.2 * var(--u));
+  border-radius: calc(3 * var(--u));
+  overflow: hidden;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.sm-rim i {
+  left: calc(-36 * var(--u));
+  top: calc(-36 * var(--u));
+  width: calc(72 * var(--u));
+  height: calc(72 * var(--u));
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.6), rgb(190 238 255 / 0.3) 50%, transparent);
+}
+/* Only the upper, glossy part of the glass, along its curve. */
+.sm-sheen {
+  inset: calc(2 * var(--u));
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 19%, 80% 19.5%, 60% 23%, 40% 29%, 20% 37.5%, 0 46.5%);
+}
+.sm-sheen i {
+  left: calc(-88 * var(--u));
+  top: calc(-88 * var(--u));
+  width: calc(176 * var(--u));
+  height: calc(176 * var(--u));
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.04) 50%, transparent);
+}
+/* Constant speed: each side takes its share of the perimeter. */
+@keyframes loop {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  32.240% {
+    transform: translate(calc(256 * var(--u)), 0);
+  }
+  50% {
+    transform: translate(calc(256 * var(--u)), calc(141 * var(--u)));
+  }
+  82.240% {
+    transform: translate(0, calc(141 * var(--u)));
+  }
+}
+
+/* Same clock as the loop: zero at the middle of each side, brightest on the two corners. */
+@keyframes corners {
+  0%,
+  16.120% {
+    opacity: 0;
+  }
+  32.240% {
+    opacity: 1;
+  }
+  41.120%,
+  66.120% {
+    opacity: 0;
+  }
+  82.240% {
+    opacity: 1;
+  }
+  91.120%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.sm-labels {
+  position: absolute;
+  left: calc(230 * var(--u));
+  top: calc(612 * var(--u));
+  width: calc(244 * var(--u));
+  pointer-events: none;
+}
+.sm-labels > div {
+  position: absolute;
+  inset: 0;
+  transform-origin: calc(-1 * var(--u)) calc(-147.5 * var(--u));
+}
+.sm-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  color: #dbdee4;
+}
+.sm-label b {
+  display: block;
+  font-weight: 400;
+  font-size: calc(30 * var(--u));
+  line-height: 1.24;
+}
+.sm-label em {
+  display: block;
+  font-style: normal;
+  font-size: calc(21 * var(--u));
+  line-height: 1.25;
+  color: #97d9ff;
+}
+.sm-label.left b {
+  text-align: left;
+}
+.sm-clock {
+  position: absolute;
+  right: calc(50 * var(--u));
+  top: calc(28 * var(--u));
+  height: calc(36 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  opacity: 0.68;
+  transition: opacity 0.25s;
+}
+.sm-clock .clock {
+  font-size: calc(22 * var(--u));
+}
+.sm-clock svg {
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+}
+html[data-input='pointer'] .sm-clock {
+  opacity: 0;
+}
+.clock {
+  font-weight: 600;
+  font-size: calc(23 * var(--u));
+  color: #f2f2f2;
+}
+.notice.low {
+  top: auto;
+  bottom: 1.5rem;
+}
+
+/* ---- pivots and gallery ---- */
+.pivots {
+  position: absolute;
+  top: 7.4rem;
+  left: 13rem;
+  right: var(--edge);
+  height: 2.6rem;
+  display: flex;
+  gap: 2.2rem;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.pivots button {
+  flex: none;
+  font-size: 1.4rem;
+  color: var(--dim);
+  opacity: 0.75;
+}
+.pivots button.active {
+  color: #fff;
+  opacity: 1;
+}
+.pivots button:focus {
+  opacity: 1;
+  color: #fff;
+  text-shadow:
+    0 0 0.9rem var(--glow),
+    0 0 0.3rem var(--glow);
+}
+/* ---- library: title, actions, tabs and the wall of covers ---- */
+/* 0 while the gallery is in use, 1 when it has stepped back behind the controls. */
+@property --back {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+.lib {
+  --back: 0;
+  transition: --back 0.28s cubic-bezier(0.2, 0.6, 0.3, 1);
+}
+.lib:has(.lib-head :focus),
+.lib:has(~ .inset:focus) {
+  --back: 1;
+}
+/* The original's 768 high layout, centred when the screen is taller than that. */
+.lib-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 384 * var(--u));
+  height: calc(768 * var(--u));
+}
+.lib-layer {
+  position: absolute;
+  inset: 0;
+}
+.lib-head h1 {
+  position: absolute;
+  right: calc(57 * var(--u));
+  top: calc(34 * var(--u));
+  max-width: calc(100% - 540 * var(--u));
+  margin: 0;
+  font-size: calc(62 * var(--u));
+  font-weight: 300;
+  line-height: calc(84 * var(--u));
+  color: #1583b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: calc(0.75 - 0.35 * var(--back));
+  mask-image: linear-gradient(165deg, #000 35%, rgb(0 0 0 / 0.35) 80%);
+}
+.lib-actions {
+  position: absolute;
+  left: calc(178 * var(--u));
+  top: calc(29.5 * var(--u));
+  height: calc(105 * var(--u));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.lib-actions button {
+  position: relative;
+  height: calc(35 * var(--u));
+  padding-left: calc(47 * var(--u));
+  font-size: calc(24 * var(--u));
+  line-height: calc(35 * var(--u));
+  text-align: left;
+  white-space: nowrap;
+  color: #129fd3;
+}
+.lib-actions svg {
+  position: absolute;
+  left: calc(13 * var(--u));
+  top: calc(7.5 * var(--u));
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  color: #fff;
+  border-radius: calc(4 * var(--u));
+}
+.lib-actions:focus-within button {
+  color: #9bd3f7;
+  padding-left: calc(42 * var(--u));
+}
+.lib-actions button:focus {
+  color: #fff;
+  font-weight: 600;
+}
+.lib-actions button:focus svg {
+  left: 0;
+  top: calc(4.5 * var(--u));
+  width: calc(31 * var(--u));
+  height: calc(26 * var(--u));
+  padding: calc(3 * var(--u));
+  background: linear-gradient(#6f9fd0, #2c62a4 48%, #123f80 52%, #2f78bd);
+  box-shadow:
+    inset 0 0 0 calc(1.5 * var(--u)) #dcebfa,
+    0 0 calc(12 * var(--u)) rgb(150 210 255 / 0.55);
+}
+.lib-tabs {
+  position: absolute;
+  left: calc(225 * var(--u));
+  right: 0;
+  top: calc(140 * var(--u));
+  height: calc(38 * var(--u));
+  font-size: calc(24 * var(--u));
+  /* Grows out from the selected tab, which keeps its place. */
+  transform-origin: 0 50%;
+  transition: transform 0.2s;
+  touch-action: none;
+}
+.lib-tabs:focus-within {
+  transform: scale(1.067);
+}
+.lib-strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  gap: calc(65 * var(--u));
+}
+.lib-tabs button {
+  position: relative;
+  flex: none;
+  font-size: 1em;
+  line-height: calc(38 * var(--u));
+  white-space: nowrap;
+  color: #129fd3;
+  transform-origin: 0 50%;
+  transition: color 0.3s;
+}
+.lib-tabs .active {
+  font-size: 1.18em;
+  font-weight: 600;
+  color: #a5dcfa;
+}
+.lib-tabs:focus-within button {
+  color: #8fcdf5;
+}
+.lib-tabs:focus-within .active,
+.lib-tabs button:hover {
+  color: #fff;
+}
+.lib:has(.lib-actions :focus) .lib-tabs .active {
+  color: #35b3e4;
+}
+/* The arrows go when the tabs move, and fade in once the new one is in place. */
+@keyframes in-place {
+  from {
+    opacity: 0;
+  }
+}
+.lib-tabs[data-moved] .active::before,
+.lib-tabs[data-moved] .active::after {
+  animation: in-place 0.25s 0.6s both;
+}
+.lib-tabs .active::before,
+.lib-tabs .active::after {
+  content: '';
+  position: absolute;
+  top: calc(14.5 * var(--u));
+  width: calc(9 * var(--u));
+  height: calc(9 * var(--u));
+  border: solid currentColor;
+  border-width: calc(3 * var(--u)) calc(3 * var(--u)) 0 0;
+}
+.lib-tabs .active::before {
+  left: calc(-19 * var(--u));
+  transform: rotate(-135deg);
+}
+.lib-tabs .active::after {
+  right: calc(-20 * var(--u));
+  transform: rotate(45deg);
+}
+.lib-input {
+  position: absolute;
+  left: calc(224 * var(--u));
+  top: calc(140 * var(--u));
+  width: calc(494 * var(--u));
+  height: calc(40 * var(--u));
+  padding: 0 calc(12 * var(--u));
+  border: calc(1.5 * var(--u)) solid rgb(255 255 255 / 0.4);
+  border-radius: calc(3 * var(--u));
+  background: rgb(4 16 43 / 0.6);
+  color: #fff;
+  font-size: calc(24 * var(--u));
+}
+.lib-input:focus {
+  border-color: #dcebfa;
+  box-shadow: 0 0 calc(12 * var(--u)) rgb(150 210 255 / 0.5);
+}
+.lib .notice,
+.lib .loading {
+  top: calc(330 * var(--u));
+  left: calc(225 * var(--u));
+  font-size: calc(26 * var(--u));
+}
+
+/* Steps back as a whole: a little smaller, fading into the background towards the top.
+   Reaches past both sides of the screen, so that more covers come into view when it does. */
+.gallery {
+  position: absolute;
+  inset: 0 calc(-150 * var(--u));
+  touch-action: none;
+  transform-origin: calc(945 * var(--u)) calc(410 * var(--u));
+  transform: scale(calc(1 - 0.049 * var(--back)));
+  mask-image: linear-gradient(
+    rgb(0 0 0 / calc(1 - 0.92 * var(--back))) calc(215 * var(--u)),
+    rgb(0 0 0 / calc(1 - 0.62 * var(--back))) calc(330 * var(--u)),
+    rgb(0 0 0 / calc(1 - 0.25 * var(--back))) calc(560 * var(--u))
+  );
+}
+.gallery-track {
+  position: absolute;
+  left: calc(374 * var(--u));
+  top: calc(204 * var(--u));
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+.cover {
+  position: absolute;
+  overflow: visible;
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.7, 0.3, 1),
+    box-shadow 0.2s,
+    z-index 0.2s;
+}
+/* The selected cover comes off the wall towards the viewer. */
+.lib:not(:has(.lib-head :focus)):not(:has(~ .inset:focus)) .cover.selected {
+  z-index: 2;
+  transform: translateY(var(--lean)) scale(var(--pop));
+  box-shadow: 0 calc(8 * var(--u)) calc(20 * var(--u)) calc(2 * var(--u)) rgb(0 6 30 / 0.65);
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: calc(-2.4 * var(--u));
+  border: calc(2.4 * var(--u)) solid #c9d9ea;
+  border-radius: calc(3 * var(--u));
+  background: linear-gradient(155deg, rgb(255 255 255 / 0.22), transparent 45%);
+  box-shadow: 0 0 calc(5 * var(--u)) rgb(190 225 255 / 0.6);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.lib:not(:has(.lib-head :focus)):not(:has(~ .inset:focus)) .cover.selected::after {
+  opacity: 1;
+}
+.cover em {
+  font-size: calc(17 * var(--u));
+  padding: calc(8 * var(--u));
+}
+.gallery.text .cover {
+  background: linear-gradient(rgb(90 160 235 / 0.35), rgb(20 70 140 / 0.35));
+}
+.gallery.text .cover em {
+  font-size: calc(20 * var(--u));
+}
+.gallery-info,
+.gallery-count {
+  position: absolute;
+  margin: 0;
+  white-space: nowrap;
+  font-size: calc(24 * var(--u));
+  line-height: calc(31 * var(--u));
+  color: #97d0f8;
+  pointer-events: none;
+}
+.gallery-info {
+  left: calc(225 * var(--u));
+  right: calc(270 * var(--u));
+  top: calc(594 * var(--u));
+  opacity: calc(1 - var(--back));
+}
+.gallery-info > * {
+  display: block;
+  height: calc(31 * var(--u));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+.gallery-info strong {
+  font-weight: 400;
+  font-size: calc(26 * var(--u));
+  color: #e6f3ff;
+}
+.gallery-count {
+  right: calc(112 * var(--u));
+  top: calc(665.5 * var(--u));
+  opacity: calc(1 - 0.35 * var(--back));
+}
+.gallery-count b {
+  font-weight: 600;
+  color: #fff;
+}
+.gallery-count i {
+  display: inline-block;
+  width: calc(2 * var(--u));
+  height: calc(27 * var(--u));
+  margin: 0 calc(7 * var(--u));
+  vertical-align: middle;
+  background: #97d0f8;
+}
+/* Here the preview of what is playing stands clear of the lines about the selection. */
+.lib ~ .inset {
+  left: calc(36 * var(--u));
+  bottom: calc(32 * var(--u));
+  width: calc(177 * var(--u));
+  height: calc(100 * var(--u));
+}
+.lib ~ .inset.audio {
+  width: calc(118 * var(--u));
+  height: calc(118 * var(--u));
+}
+.lib ~ .inset .caption {
+  display: none;
+}
+
+.watched {
+  position: absolute;
+  right: 0.4rem;
+  top: 0.4rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: #3f9b2c;
+  box-shadow: 0 0 0 0.1rem #fff;
+}
+.watched::after {
+  content: '';
+  position: absolute;
+  left: 0.47rem;
+  top: 0.22rem;
+  width: 0.32rem;
+  height: 0.62rem;
+  border: solid #fff;
+  border-width: 0 0.15rem 0.15rem 0;
+  transform: rotate(45deg);
+}
+.login input {
+  width: 32rem;
+  max-width: 100%;
+  padding: 0.3rem 0.9rem;
+  border: 0.1rem solid rgb(255 255 255 / 0.4);
+  border-radius: 0.2rem;
+  background: rgb(4 16 43 / 0.6);
+  user-select: text;
+}
+.login input:focus {
+  border-color: #fff;
+  box-shadow: 0 0 1rem rgb(110 195 255 / 0.7);
+}
+::placeholder {
+  color: var(--dim);
+  opacity: 0.7;
+}
+
+/* ---- slide deck: details on a card in front of the page they were opened from ---- */
+.base {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 0.38s cubic-bezier(0.15, 0.7, 0.2, 1),
+    opacity 0.38s;
+}
+.base.behind {
+  transform: scale(0.951);
+  opacity: 0.5;
+}
+.deck,
+.deck-away {
+  position: absolute;
+  inset: 0;
+}
+.deck {
+  z-index: 10;
+}
+.deck-card {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 403 * var(--u));
+  width: calc(806 * var(--u));
+  touch-action: pan-y;
+}
+/* The card itself reaches past the top and bottom of the screen, so that no gap shows there while it is tilted. */
+.deck-sheet {
+  position: absolute;
+  inset: calc(-100 * var(--u)) 0 -20%;
+  background:
+    url('/wmc/deck.stripe.webp') 0 0 / 100% calc(362 * var(--u)) no-repeat,
+    url('/wmc/deck.glow.webp') 0 calc(361 * var(--u)) / 100% calc(345 * var(--u)) no-repeat,
+    url('/wmc/deck.body.webp') 0 calc(361 * var(--u)) / 100% calc(100% - 361 * var(--u)) no-repeat;
+}
+/* Shadows it throws to either side. */
+.deck-sheet::before,
+.deck-sheet::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(81 * var(--u));
+  background: linear-gradient(to left, rgb(0 0 8 / 0.72), rgb(0 0 8 / 0.42) 30%, rgb(0 0 8 / 0.12) 68%, transparent);
+  pointer-events: none;
+}
+.deck-sheet::before {
+  right: 100%;
+}
+.deck-sheet::after {
+  left: 100%;
+  transform: scaleX(-1);
+}
+.deck-titles {
+  position: absolute;
+  left: calc(71 * var(--u));
+  right: calc(140 * var(--u));
+  top: calc(15 * var(--u));
+  height: calc(90 * var(--u));
+  padding-left: calc(14 * var(--u));
+  overflow: clip;
+  mask-image:
+    linear-gradient(#000 45%, rgb(0 0 0 / 0.3) 88%),
+    linear-gradient(to right, transparent, #000 calc(12 * var(--u)), #000 calc(100% - 50 * var(--u)), transparent);
+  mask-composite: intersect;
+}
+.deck-titles > div {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  width: max-content;
+}
+.deck-titles button {
+  margin-right: calc(42 * var(--u));
+  font-size: calc(40 * var(--u));
+  line-height: calc(90 * var(--u));
+  font-weight: 300;
+  color: #eeeeef;
+  opacity: 0.75;
+}
+.deck-titles .active {
+  font-size: calc(64 * var(--u));
+  opacity: 1;
+}
+.deck-titles button:hover {
+  opacity: 1;
+}
+.deck-turn {
+  position: absolute;
+  top: calc(59 * var(--u));
+  right: calc(27 * var(--u));
+  display: flex;
+  gap: calc(17 * var(--u));
+}
+.deck-turn button {
+  width: calc(22 * var(--u));
+  height: calc(27 * var(--u));
+}
+.deck-turn svg {
+  width: 100%;
+  height: 100%;
+  fill: #c9d6e6;
+}
+.deck-turn button:hover svg {
+  fill: #fff;
+}
+.deck-heading {
+  position: absolute;
+  left: calc(85 * var(--u));
+  top: calc(77 * var(--u));
+  height: calc(186 * var(--u));
+  width: calc(620 * var(--u));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #eeeeef;
+}
+.deck-heading > * {
+  flex: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+.deck-heading strong {
+  font-size: calc(26.7 * var(--u));
+  line-height: calc(33 * var(--u));
+  font-weight: 600;
+}
+.deck-heading span {
+  font-size: calc(24 * var(--u));
+  line-height: calc(32 * var(--u));
+}
+.deck-heading small {
+  margin-top: calc(7 * var(--u));
+  font-size: calc(18.7 * var(--u));
+  line-height: calc(25 * var(--u));
+}
+.deck-commands {
+  position: absolute;
+  left: calc(41 * var(--u));
+  top: calc(275.5 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.deck-commands button {
+  display: flex;
+  align-items: center;
+  height: calc(35 * var(--u));
+  font-size: calc(24 * var(--u));
+  white-space: nowrap;
+  color: rgb(238 238 239 / 0.6);
+}
+.deck-commands svg {
+  flex: none;
+  width: calc(38 * var(--u));
+  height: calc(30 * var(--u));
+  margin-right: calc(10 * var(--u));
+  border-radius: calc(5 * var(--u));
+  fill: #f2f2f2;
+}
+.deck-commands path {
+  transform: scale(0.8);
+  transform-origin: 50% 50%;
+}
+.deck-commands small {
+  margin-left: calc(12 * var(--u));
+  font-size: calc(18.7 * var(--u));
+  font-weight: 400;
+}
+.deck-commands button:focus {
+  color: #fff;
+  font-weight: 600;
+}
+.deck-commands button:focus svg {
+  background: linear-gradient(165deg, #8c9ba8, #3b566b 42%, #12324a 44%, #0b2a41);
+  box-shadow:
+    inset 0 0 0 calc(2.5 * var(--u)) #aab6c4,
+    inset 0 0 0 calc(4 * var(--u)) #0b2a41;
+}
+.deck-commands button:focus path {
+  transform: none;
+}
+.deck-picture {
+  position: absolute;
+  right: calc(27 * var(--u));
+  top: calc(210 * var(--u));
+  background: linear-gradient(160deg, #3f86cf, #164a8f 55%, #0d2f66);
+  box-shadow: 0 calc(2 * var(--u)) calc(11 * var(--u)) calc(2 * var(--u)) rgb(0 0 0 / 0.6);
+}
+.deck-picture.square {
+  width: calc(144 * var(--u));
+  height: calc(144 * var(--u));
+}
+.deck-picture.tall {
+  width: calc(125 * var(--u));
+  height: calc(184 * var(--u));
+}
+.deck-picture.wide {
+  width: calc(194 * var(--u));
+  height: calc(109 * var(--u));
+}
+.deck-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.deck-picture em {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  padding: calc(8 * var(--u));
+  text-align: center;
+  font-style: normal;
+  font-size: calc(18.7 * var(--u));
+}
+/* As wide as the card: slides on their way in or out fade away at its sides. */
+.deck-window {
+  position: absolute;
+  inset: calc(388 * var(--u)) 0 calc(20 * var(--u));
+  overflow: clip;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 calc(30 * var(--u)),
+    #000 calc(100% - 30 * var(--u)),
+    transparent
+  );
+}
+.deck-body {
+  position: absolute;
+  inset: 0 calc(27 * var(--u)) 0 calc(74 * var(--u));
+  font-size: calc(24 * var(--u));
+  color: #eeeeef;
+}
+.deck-body > div {
+  height: 100%;
+}
+/* Lines fade where they leave the panel. */
+.deck-scroll {
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: calc(8 * var(--u)) 0 calc(36 * var(--u)) calc(11 * var(--u));
+  scroll-padding: calc(20 * var(--u)) 0 calc(36 * var(--u));
+  mask-image: linear-gradient(transparent, #000 calc(14 * var(--u)), #000 calc(100% - 30 * var(--u)), transparent);
+}
+.deck-line {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(20 * var(--u));
+  width: calc(666 * var(--u));
+  line-height: calc(40 * var(--u));
+  text-align: left;
+  opacity: 0.7;
+  transform-origin: 0 50%;
+  transition: transform 0.15s cubic-bezier(0.1, 0.7, 0.3, 1);
+}
+.deck-line > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.deck-line > span + span {
+  flex: none;
+  max-width: 50%;
+}
+.deck-line.current {
+  color: #a8ecff;
+}
+.deck-line:focus {
+  opacity: 1;
+  font-weight: 600;
+  transform: scale(1.02);
+}
+.deck-scroll h3 {
+  margin: calc(8 * var(--u)) 0 0;
+  font-size: calc(18.7 * var(--u));
+  font-weight: 600;
+  color: rgb(0 0 0 / 0.7);
+}
+.deck-text {
+  padding-right: calc(18 * var(--u));
+  font-size: calc(26.7 * var(--u));
+  line-height: 1.32;
+  white-space: pre-line;
+  opacity: 0.85;
+}
+.deck-text:focus {
+  outline: none;
+  opacity: 1;
+}
+
+/* ---- details ---- */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: center / cover;
+  opacity: 0.3;
+  mask-image: linear-gradient(to left, #000 20%, transparent 85%);
+}
+.sub {
+  position: absolute;
+  top: 7.2rem;
+  left: 13rem;
+  font-size: 1.4rem;
+  color: var(--dim);
+}
+.facts {
+  color: var(--dim);
+  font-size: 1.15rem;
+}
+.overview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 10;
+  overflow: hidden;
+}
+.actions {
+  flex: none;
+  display: grid;
+  gap: 0.5rem;
+  width: 17rem;
+  align-content: start;
+}
+.actions.inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  width: auto;
+}
+.actions button,
+.popup button {
+  padding: 0.55rem 1.1rem;
+  border: 0.1rem solid rgb(255 255 255 / 0.22);
+  border-radius: 0.25rem;
+  background: linear-gradient(rgb(120 180 245 / 0.3), rgb(20 70 140 / 0.3) 50%, rgb(10 45 100 / 0.4));
+}
+.actions button:focus,
+.popup button:focus,
+.row:focus {
+  border-color: #fff;
+  background: linear-gradient(#7cc0f7, #2b7fd0 50%, #1c66b3);
+  box-shadow: 0 0 1.2rem rgb(110 195 255 / 0.7);
+}
+.actions small {
+  float: right;
+  color: var(--dim);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+.actions button:focus small {
+  color: #fff;
+}
+.settings .actions {
+  position: absolute;
+  top: 12rem;
+  left: 13rem;
+  width: 24rem;
+}
+.settings .facts {
+  position: absolute;
+  top: 27rem;
+  left: 13rem;
+}
+
+/* ---- lists ---- */
+.split {
+  position: absolute;
+  top: 11rem;
+  bottom: 3rem;
+  left: var(--edge);
+  right: var(--edge);
+  display: flex;
+  gap: 2.6rem;
+}
+.list {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 0.3rem 0.6rem;
+}
+.row {
+  display: flex;
+  gap: 1.2rem;
+  width: 100%;
+  padding: 0.55rem 1rem;
+  border: 0.1rem solid transparent;
+  border-bottom-color: rgb(255 255 255 / 0.12);
+  border-radius: 0.2rem;
+}
+.row .num {
+  width: 2rem;
+  text-align: right;
+  color: var(--dim);
+}
+.row .name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.row .when {
+  color: var(--dim);
+}
+.row.played .name {
+  opacity: 0.6;
+}
+.row.current .name {
+  color: #b6f29a;
+}
+.row:focus span {
+  color: #fff;
+  opacity: 1;
+}
+aside {
+  flex: none;
+  width: 21rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+aside .art {
+  flex: none;
+  height: 11.8rem;
+  border: 0.1rem solid rgb(255 255 255 / 0.35);
+}
+aside strong {
+  font-weight: 400;
+}
+aside .overview {
+  font-size: 1.1rem;
+  -webkit-line-clamp: 7;
+}
+
+/* ---- photo ---- */
+.photo {
+  background: #000;
+  z-index: 1;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---- playback ---- */
+video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+video::cue {
+  background: rgb(0 0 0 / 0.45);
+}
+.inset {
+  position: absolute;
+  left: 2rem;
+  bottom: 1rem;
+  width: 14.4rem;
+  height: 8.1rem;
+  z-index: 3;
+  overflow: hidden;
+  background: #000;
+  border: 0.1rem solid rgb(255 255 255 / 0.5);
+  border-radius: 0.2rem;
+}
+.inset .video-host {
+  position: absolute;
+  inset: 0;
+}
+.inset img,
+.inset .disc {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.inset .caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.8rem 0.6rem 0.3rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.8));
+}
+.inset .caption > * {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.inset b {
+  font-weight: 400;
+}
+.inset.audio {
+  width: 19rem;
+  height: 6.4rem;
+  background: linear-gradient(#174a8c, #0a2a5e);
+}
+.inset.audio .caption {
+  left: 6.4rem;
+  top: 0;
+  background: none;
+  padding-top: 0.6rem;
+}
+.disc {
+  background: repeating-radial-gradient(circle, #0c2448 0 0.3rem, #14386e 0.35rem 0.6rem);
+  display: block;
+}
+/* The preview takes the bottom left corner, so content makes room for it. */
+.has-inset .split {
+  bottom: 10rem;
+}
+
+.playing {
+  background: #000;
+  animation: none;
+}
+.stage,
+.stage .video-host {
+  position: absolute;
+  inset: 0;
+}
+.playing.audio {
+  background: none;
+}
+.playing.audio .stage {
+  visibility: hidden;
+}
+.playing:not(.shown) {
+  cursor: none;
+}
+.music {
+  position: absolute;
+  top: 9rem;
+  left: 9rem;
+  right: 6rem;
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+}
+.music .art {
+  flex: none;
+  width: 21rem;
+  height: 21rem;
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.5);
+}
+.music .disc {
+  width: 100%;
+  height: 100%;
+}
+.music h1 {
+  font-size: 3.2rem;
+  line-height: 1.2;
+}
+.music p {
+  font-size: 1.6rem;
+  color: var(--dim);
+}
+.music .dim {
+  margin-top: 1.4rem;
+  font-size: 1.1rem;
+}
+.osd {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+}
+.shown .osd {
+  opacity: 1;
+  visibility: visible;
+}
+.osd::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 38%;
+  pointer-events: none;
+  background: linear-gradient(transparent, rgb(0 6 24 / 0.7));
+}
+.audio .osd::before {
+  display: none;
+}
+.osd .clock {
+  position: absolute;
+  right: calc(147 * var(--u));
+  top: calc(57 * var(--u));
+  transform: translate(50%, -50%);
+  padding: calc(16 * var(--u)) calc(44 * var(--u));
+  background: radial-gradient(closest-side, rgb(74 118 170 / 0.75), rgb(40 80 140 / 0.4) 55%, transparent);
+}
+.osd .title {
+  position: absolute;
+  left: calc(267 * var(--u));
+  right: calc(262 * var(--u));
+  bottom: calc(158 * var(--u));
+  font-size: calc(28 * var(--u));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.seek {
+  position: absolute;
+  left: calc(267 * var(--u));
+  right: calc(262 * var(--u));
+  bottom: calc(80 * var(--u));
+  height: calc(24 * var(--u));
+  cursor: pointer;
+  touch-action: none;
+}
+.seek::before,
+.seek > i {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(10 * var(--u));
+  height: calc(5 * var(--u));
+  border-radius: calc(3 * var(--u));
+}
+.seek::before {
+  right: 0;
+  background: linear-gradient(#5b5f6b, #a5a9b4);
+  opacity: 0.75;
+}
+.seek > i {
+  background: linear-gradient(#fff, #cfe0f4);
+}
+.seek > i::after {
+  content: '';
+  position: absolute;
+  right: calc(-6 * var(--u));
+  top: 50%;
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  margin-top: calc(-6 * var(--u));
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 calc(8 * var(--u)) #cfe6ff;
+}
+.bubble {
+  position: absolute;
+  bottom: calc(28 * var(--u));
+  transform: translateX(-50%);
+  min-width: calc(140 * var(--u));
+  height: calc(31 * var(--u));
+  padding: 0 calc(14 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(12 * var(--u));
+  border-radius: calc(4 * var(--u));
+  background: linear-gradient(#c9ced9, #aab0c0);
+  color: #4c5160;
+  font-weight: 600;
+  font-size: calc(20 * var(--u));
+}
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-left: calc(-7 * var(--u));
+  border: calc(7 * var(--u)) solid transparent;
+  border-top-color: #aab0c0;
+  border-bottom: 0;
+}
+.bubble svg {
+  width: calc(11 * var(--u));
+}
+.total {
+  position: absolute;
+  left: calc(100% + 12 * var(--u));
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 600;
+  font-size: calc(20 * var(--u));
+}
+.words {
+  position: absolute;
+  right: calc(262 * var(--u));
+  bottom: calc(116 * var(--u));
+  display: flex;
+  gap: calc(12 * var(--u));
+}
+.words button {
+  padding: calc(3 * var(--u)) calc(12 * var(--u));
+  border: 1px solid transparent;
+  border-radius: calc(3 * var(--u));
+  color: #97d9ff;
+}
+.words button:focus {
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.7);
+  background: linear-gradient(rgb(255 255 255 / 0.3), transparent);
+}
+.popup {
+  position: absolute;
+  right: 3rem;
+  bottom: 10rem;
+  width: 28rem;
+  max-height: 28rem;
+  overflow-y: auto;
+  padding: 1.4rem;
+  display: grid;
+  gap: 0.5rem;
+  background: rgb(6 28 68 / 0.95);
+  border: 0.1rem solid rgb(255 255 255 / 0.35);
+  border-radius: 0.3rem;
+}
+.popup .active::before {
+  content: '✓ ';
+}
+
+/* ---- sign in ---- */
+.login > h1 {
+  left: 13rem;
+  top: 8rem;
+}
+.login form,
+.login .code {
+  position: absolute;
+  top: 15rem;
+  left: 13rem;
+  width: 34rem;
+  display: grid;
+  gap: 1.3rem;
+}
+.login label {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--dim);
+}
+.login input {
+  color: var(--text);
+  width: 100%;
+}
+.login output {
+  font-size: 5rem;
+  letter-spacing: 0.6rem;
+}
+.login .error {
+  position: absolute;
+  top: 33rem;
+  left: 13rem;
+  max-width: 40rem;
+  color: #ffd0a8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,363 @@
+import { sound } from './sound';
+import type Hls from 'hls.js';
+import { api, getSession, Item, MediaSource, MediaStream, mediaUrl, TICKS } from './api';
+import { deviceProfile } from './profile';
+
+export interface PlayerState {
+  queue: Item[];
+  index: number;
+  item: Item | null;
+  source: MediaSource | null;
+  audio?: number;
+  subtitle: number;
+  loading: boolean;
+  paused: boolean;
+  time: number;
+  duration: number;
+  volume: number;
+  muted: boolean;
+  error: string | null;
+  /** Bumped when watched state changed on the server, so screens refetch. */
+  dataVersion: number;
+}
+
+interface PlaybackInfo {
+  PlaySessionId: string;
+  ErrorCode?: string;
+  MediaSources: MediaSource[];
+}
+
+interface LoadOptions {
+  audio?: number;
+  subtitle?: number;
+  mediaSourceId?: string;
+  forceTranscode?: boolean;
+}
+
+/**
+ * One media element for the whole app. It lives outside React so playback carries on
+ * while you browse, which is what makes the corner preview possible.
+ */
+class Player {
+  readonly el = document.createElement('video');
+  state: PlayerState = {
+    queue: [],
+    index: 0,
+    item: null,
+    source: null,
+    subtitle: -1,
+    loading: false,
+    paused: true,
+    time: 0,
+    duration: 0,
+    volume: Number(localStorage.getItem('jmc.volume') ?? 1),
+    muted: false,
+    error: null,
+    dataVersion: 0,
+  };
+  private listeners = new Set<() => void>();
+  private hls: Hls | null = null;
+  private loadId = 0;
+  private playSessionId = '';
+  private direct = false;
+  private reporting = false;
+  private lastReport = 0;
+
+  constructor() {
+    const el = this.el;
+    el.crossOrigin = 'anonymous';
+    el.playsInline = true;
+    el.volume = this.state.volume;
+    el.addEventListener('timeupdate', () => {
+      this.set({ time: el.currentTime });
+      if (Date.now() - this.lastReport > 10_000) this.report('/Progress');
+    });
+    el.addEventListener('durationchange', () => {
+      if (Number.isFinite(el.duration)) this.set({ duration: el.duration });
+    });
+    el.addEventListener('playing', () => this.set({ loading: false, paused: false }));
+    el.addEventListener('waiting', () => this.set({ loading: true }));
+    el.addEventListener('canplay', () => this.set({ loading: false }));
+    el.addEventListener('pause', () => {
+      this.set({ paused: true });
+      if (!el.ended) this.report('/Progress');
+    });
+    el.addEventListener('play', () => {
+      this.set({ paused: false });
+      this.report('/Progress');
+    });
+    el.addEventListener('seeked', () => this.report('/Progress'));
+    el.addEventListener('volumechange', () => {
+      localStorage.setItem('jmc.volume', String(el.volume));
+      this.set({ volume: el.volume, muted: el.muted });
+    });
+    el.addEventListener('ended', () => {
+      if (this.state.index < this.state.queue.length - 1) void this.next();
+      else void this.stop();
+    });
+    el.addEventListener('error', () => {
+      if (!el.getAttribute('src') || this.hls) return;
+      this.failed();
+    });
+    window.addEventListener('pagehide', () => this.report('/Stopped'));
+  }
+
+  subscribe = (l: () => void) => {
+    this.listeners.add(l);
+    return () => void this.listeners.delete(l);
+  };
+  snapshot = () => this.state;
+  private set(p: Partial<PlayerState>) {
+    this.state = { ...this.state, ...p };
+    this.listeners.forEach((l) => l());
+  }
+
+  play(queue: Item[], index = 0, startSeconds = 0) {
+    if (!queue[index]) return;
+    this.set({ queue, index });
+    return this.load(queue[index], startSeconds);
+  }
+
+  /** Adds to what is playing, at the end or right after the current item. */
+  enqueue(items: Item[], next = false) {
+    const { item, queue, index } = this.state;
+    if (!item) return this.play(items);
+    const at = next ? index + 1 : queue.length;
+    this.set({ queue: [...queue.slice(0, at), ...items, ...queue.slice(at)] });
+  }
+
+  private async load(item: Item, start: number, o: LoadOptions = {}) {
+    const stopped = this.report('/Stopped');
+    this.teardown();
+    const id = ++this.loadId;
+    this.set({
+      item,
+      source: null,
+      error: null,
+      loading: true,
+      time: start,
+      duration: (item.RunTimeTicks ?? 0) / TICKS,
+      audio: o.audio,
+      subtitle: o.subtitle ?? -1,
+    });
+    try {
+      await stopped;
+      const info = await api<PlaybackInfo>(`/Items/${item.Id}/PlaybackInfo`, {
+        method: 'POST',
+        query: { userId: getSession()!.userId },
+        body: {
+          DeviceProfile: deviceProfile(),
+          MediaSourceId: o.mediaSourceId,
+          AudioStreamIndex: o.audio,
+          SubtitleStreamIndex: o.subtitle,
+          EnableDirectPlay: !o.forceTranscode,
+          AutoOpenLiveStream: true,
+        },
+      });
+      if (id !== this.loadId) return;
+      const source = info.MediaSources?.[0];
+      if (info.ErrorCode || !source) throw new Error('The server has no playable version of this item.');
+
+      this.playSessionId = info.PlaySessionId;
+      this.direct = source.SupportsDirectPlay && !o.forceTranscode;
+      const audio = o.audio ?? source.DefaultAudioStreamIndex;
+      const subtitle = o.subtitle ?? source.DefaultSubtitleStreamIndex ?? -1;
+      this.set({ source, audio, subtitle });
+
+      if (this.direct) {
+        const kind = item.MediaType === 'Audio' ? 'Audio' : 'Videos';
+        this.el.src = mediaUrl(`/${kind}/${item.Id}/stream`, { static: 'true', mediaSourceId: source.Id });
+        if (start) this.el.currentTime = start;
+      } else if (source.TranscodingUrl) {
+        await this.attachHls(mediaUrl(source.TranscodingUrl), start, id);
+        if (id !== this.loadId) return;
+      } else {
+        throw new Error('This browser cannot play the file and the server is not allowed to convert it.');
+      }
+      this.showTextTrack(this.stream(subtitle));
+      this.reporting = true;
+      void this.report('');
+      await this.el.play().catch((e: DOMException) => {
+        // Autoplay was refused: leave it paused, the play button still works.
+        if (e.name === 'NotAllowedError') this.set({ paused: true, loading: false });
+      });
+    } catch (e) {
+      if (id !== this.loadId) return;
+      this.set({ loading: false, error: e instanceof Error ? e.message : String(e) });
+      void sound('error');
+    }
+  }
+
+  private async attachHls(url: string, start: number, id: number) {
+    const { default: HlsLib } = await import('hls.js');
+    if (id !== this.loadId) return;
+    if (!HlsLib.isSupported()) {
+      this.el.src = url;
+      if (start) this.el.currentTime = start;
+      return;
+    }
+    // The first segment only arrives once ffmpeg has produced it, so be patient.
+    const hls = new HlsLib({
+      startPosition: start || -1,
+      fragLoadPolicy: {
+        default: {
+          maxTimeToFirstByteMs: 60_000,
+          maxLoadTimeMs: 120_000,
+          timeoutRetry: { maxNumRetry: 2, retryDelayMs: 0, maxRetryDelayMs: 0 },
+          errorRetry: { maxNumRetry: 5, retryDelayMs: 1000, maxRetryDelayMs: 8000 },
+        },
+      },
+    });
+    let recovered = false;
+    hls.on(HlsLib.Events.ERROR, (_e, data) => {
+      if (!data.fatal) return;
+      if (data.type === HlsLib.ErrorTypes.MEDIA_ERROR && !recovered) {
+        recovered = true;
+        hls.recoverMediaError();
+      } else this.failed();
+    });
+    hls.loadSource(url);
+    hls.attachMedia(this.el);
+    this.hls = hls;
+  }
+
+  private failed() {
+    const { item, time, audio, subtitle, source } = this.state;
+    if (item && this.direct) {
+      // The browser overestimated itself; let the server convert instead.
+      void this.load(item, time, { audio, subtitle, mediaSourceId: source?.Id, forceTranscode: true });
+      return;
+    }
+    void this.report('/Stopped');
+    this.teardown();
+    this.set({ loading: false, paused: true, error: 'Playback failed. The server could not deliver this file.' });
+    void sound('error');
+  }
+
+  private teardown() {
+    this.hls?.destroy();
+    this.hls = null;
+    this.showTextTrack(undefined);
+    this.el.pause();
+    this.el.removeAttribute('src');
+    this.el.load();
+  }
+
+  private stream = (index?: number): MediaStream | undefined => this.state.source?.MediaStreams?.find((s) => s.Index === index);
+
+  private showTextTrack(s: MediaStream | undefined) {
+    this.el.querySelectorAll('track').forEach((t) => t.remove());
+    if (s?.DeliveryMethod !== 'External' || !s.DeliveryUrl) return;
+    const track = document.createElement('track');
+    track.kind = 'subtitles';
+    track.label = s.DisplayTitle ?? 'Subtitles';
+    track.src = mediaUrl(s.DeliveryUrl);
+    track.addEventListener('load', () => this.placeCues());
+    this.el.append(track);
+    track.track.mode = 'showing';
+  }
+
+  private cuesRaised = false;
+  /** Lift subtitles above the transport bar while it is on screen. */
+  raiseSubtitles(on: boolean) {
+    this.cuesRaised = on;
+    this.placeCues();
+  }
+  private placeCues() {
+    for (const cue of this.el.textTracks[0]?.cues ?? []) (cue as VTTCue).line = this.cuesRaised ? -6 : 'auto';
+  }
+
+  setSubtitle(index: number) {
+    const burned = (i: number) => i >= 0 && this.stream(i)?.DeliveryMethod !== 'External';
+    const { item, audio, subtitle, source } = this.state;
+    if (!item || index === subtitle) return;
+    if (burned(index) || burned(subtitle)) {
+      void this.load(item, this.el.currentTime, { audio, subtitle: index, mediaSourceId: source?.Id });
+    } else {
+      this.set({ subtitle: index });
+      this.showTextTrack(this.stream(index));
+      void this.report('/Progress');
+    }
+  }
+
+  setAudio(index: number) {
+    const { item, subtitle, source, audio } = this.state;
+    if (!item || index === audio) return;
+    // Browsers cannot switch tracks inside a file, so the server has to remux it.
+    void this.load(item, this.el.currentTime, {
+      audio: index,
+      subtitle,
+      mediaSourceId: source?.Id,
+      forceTranscode: index !== source?.DefaultAudioStreamIndex,
+    });
+  }
+
+  toggle() {
+    if (!this.state.item) return;
+    if (this.el.paused) void this.el.play().catch(() => {});
+    else this.el.pause();
+  }
+  seek(seconds: number) {
+    if (!this.state.source) return;
+    const t = Math.max(0, Math.min(seconds, (this.state.duration || Infinity) - 1));
+    this.el.currentTime = t;
+    this.set({ time: t });
+  }
+  skip = (delta: number) => this.seek(this.el.currentTime + delta);
+
+  async next() {
+    const { queue, index } = this.state;
+    if (index < queue.length - 1) await this.play(queue, index + 1);
+  }
+  async prev() {
+    const { queue, index } = this.state;
+    if (this.el.currentTime > 5 || index === 0) this.seek(0);
+    else await this.play(queue, index - 1);
+  }
+  setVolume(v: number) {
+    this.el.muted = false;
+    this.el.volume = Math.max(0, Math.min(1, v));
+  }
+  toggleMute() {
+    this.el.muted = !this.el.muted;
+  }
+
+  async stop() {
+    this.loadId++;
+    const stopped = this.report('/Stopped');
+    this.teardown();
+    this.set({ item: null, source: null, queue: [], index: 0, loading: false, paused: true, time: 0, duration: 0, error: null });
+    await stopped;
+  }
+
+  private async report(event: '' | '/Progress' | '/Stopped') {
+    const { item, source, audio, subtitle } = this.state;
+    if (!this.reporting || !item || !source || !getSession()) return;
+    this.lastReport = Date.now();
+    if (event === '/Stopped') this.reporting = false;
+    try {
+      await api(`/Sessions/Playing${event}`, {
+        method: 'POST',
+        keepalive: true,
+        body: {
+          ItemId: item.Id,
+          MediaSourceId: source.Id,
+          PlaySessionId: this.playSessionId,
+          PositionTicks: Math.round((this.el.currentTime || this.state.time) * TICKS),
+          IsPaused: this.el.paused,
+          IsMuted: this.el.muted,
+          VolumeLevel: Math.round(this.el.volume * 100),
+          CanSeek: true,
+          PlayMethod: this.direct ? 'DirectPlay' : 'Transcode',
+          AudioStreamIndex: audio,
+          SubtitleStreamIndex: subtitle,
+        },
+      });
+    } catch {
+      // Losing a progress report must never interrupt playback.
+    }
+    if (event === '/Stopped') this.set({ dataVersion: this.state.dataVersion + 1 });
+  }
+}
+
+export const player = new Player();

@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Rebuilds public/wmc from the resources extracted out of ehres.dll (ehres/PNG).
+# Usage: tools/upscale-art.sh /path/to/waifu2x-ncnn-vulkan   (also needs ImageMagick)
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+bin=$(realpath "$1")
+src=$root/ehres/PNG
+out=$root/public/wmc
+tmp=$(mktemp -d)
+trap 'rm -r "$tmp"' EXIT
+mkdir -p "$tmp/in" "$tmp/x4" "$out"
+for n in MUSIC MUSIC.PLAYFAVS MOVIES MOVIES.GUIDE PLAYDVD RECORDEDTV PICTURES PICTURES.PLAYFAVS VIDEOS EXTRAS SEARCH.MOVIES SEARCH.MUSIC SEARCH.TV MEDIAONLY; do
+  cp "$src/STARTMENU.QUICKLINK.$n.FOCUS.png" "$tmp/in/ql.${n,,}.png"
+done
+cp "$src/COMMON.ANIMATED.BACKGROUND.png" "$tmp/in/bg.base.png"
+for l in 4 5 6; do cp "$src/COMMON.BACKGROUND.LAYER$l.png" "$tmp/in/bg.layer$l.png"; done
+cp "$src/COMMON.BACKGROUND.LITESHARD.png" "$tmp/in/bg.shard1.png"
+cp "$src/COMMON.BACKGROUND.GOODSHARD.png" "$tmp/in/bg.shard2.png"
+cp "$src/SLIDE.BACKGROUND.STRIPE.png" "$tmp/in/deck.stripe.png"
+cp "$src/DETAILS.BODY.PANE.png" "$tmp/in/deck.body.png"
+cp "$src/DETAILS.COMMAND.BUTTON.GRADIENT.png" "$tmp/in/deck.glow.png"
+(cd "$(dirname "$bin")" && "$bin" -i "$tmp/in" -o "$tmp/x4" -n 1 -s 4)
+for f in "$tmp"/x4/*.png; do
+  magick "$f" -quality 90 -define webp:alpha-quality=95 "$out/$(basename "${f%.png}").webp"
+done
