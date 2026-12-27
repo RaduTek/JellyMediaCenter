@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { Item } from '../../api/types';
+import { Check } from '../../icons';
 import { memory } from '../../lib/memory';
 import { cameBack } from '../../lib/router';
 import { menuFor } from '../context-menu/menuFor';
@@ -10,6 +11,8 @@ export interface Line {
     end?: string;
     section?: string;
     current?: boolean;
+    /** Shows a tick mark before the text, in the gutter to the left. */
+    checked?: boolean;
     run?: () => void;
     /** What playing it from its menu does, if that is not what selecting it does. */
     play?: () => void;
@@ -57,6 +60,7 @@ export function Lines({ lines, memoryKey }: { lines: Line[]; memoryKey?: string 
                         onClick={() => choose(l, i)}
                         onContextMenu={l.item && menuFor(l.item, { open: l.play ?? l.run })}
                     >
+                        {l.checked && <Check className="deck-check" aria-hidden />}
                         <span>{l.text}</span>
                         {l.end && <span>{l.end}</span>}
                     </button>

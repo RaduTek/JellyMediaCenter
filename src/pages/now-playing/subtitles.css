@@ -1,0 +1,42 @@
+/*
+ * Sits between the video and the seek bar, at a fixed place near the bottom of the screen so the
+ * text does not jump when the controls appear or hide.
+ */
+.subtitles {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: calc(8 * var(--u));
+    padding: 0 calc(80 * var(--u)) calc(48 * var(--u));
+    pointer-events: none;
+    text-align: center;
+}
+.subtitle-line {
+    margin: 0;
+    max-width: calc(1120 * var(--u));
+    font-size: calc(34 * var(--u) * var(--subtitle-size, 1));
+    line-height: 1.3;
+    color: #fff;
+    white-space: pre-line;
+}
+.subtitles.bold .subtitle-line {
+    font-weight: 600;
+}
+.subtitles.shadow .subtitle-line {
+    text-shadow:
+        0 0 calc(4 * var(--u)) rgb(0 0 0 / 0.9),
+        0 calc(2 * var(--u)) calc(6 * var(--u)) rgb(0 0 0 / 0.95),
+        calc(1 * var(--u)) calc(1 * var(--u)) calc(2 * var(--u)) #000,
+        calc(-1 * var(--u)) calc(-1 * var(--u)) calc(2 * var(--u)) #000;
+}
+.subtitles.background .subtitle-line span {
+    display: inline;
+    padding: calc(2 * var(--u)) calc(12 * var(--u));
+    border-radius: calc(4 * var(--u));
+    background: rgb(0 0 0 / var(--subtitle-opacity, 0.7));
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}

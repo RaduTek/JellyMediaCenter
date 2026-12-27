@@ -36,6 +36,7 @@
     pointer-events: none;
 }
 .seek::before,
+.seek-buffer,
 .seek > i {
     content: '';
     position: absolute;
@@ -51,6 +52,11 @@
     box-shadow:
         0 0 calc(4 * var(--u)) rgb(0 0 0 / 0.8),
         0 0 calc(16 * var(--u)) calc(3 * var(--u)) rgb(0 0 0 / 0.45);
+}
+.seek-buffer {
+    background: linear-gradient(rgb(138 190 238 / 0.55), rgb(176 218 255 / 0.7));
+    pointer-events: none;
+    transition: width 0.25s linear;
 }
 .seek > i {
     background: linear-gradient(#fff, #cfe0f4);

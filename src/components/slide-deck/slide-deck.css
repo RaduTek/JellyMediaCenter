@@ -263,7 +263,9 @@
     overflow: hidden auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
-    padding: calc(8 * var(--u)) 0 calc(36 * var(--u)) calc(11 * var(--u));
+    /* Extra room on the left for a tick mark, while keeping the text on the same baseline. */
+    margin-left: calc(-36 * var(--u));
+    padding: calc(8 * var(--u)) 0 calc(36 * var(--u)) calc(47 * var(--u));
     scroll-padding: calc(20 * var(--u)) 0 calc(36 * var(--u));
     mask-image: linear-gradient(
         transparent,
@@ -273,6 +275,7 @@
     );
 }
 .deck-line {
+    position: relative;
     display: flex;
     justify-content: space-between;
     gap: calc(20 * var(--u));
@@ -282,6 +285,17 @@
     opacity: 0.7;
     transform-origin: 0 50%;
     transition: transform 0.15s cubic-bezier(0.1, 0.7, 0.3, 1);
+}
+.deck-check {
+    position: absolute;
+    left: calc(-32 * var(--u));
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(22 * var(--u));
+    height: calc(21 * var(--u));
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3.6;
 }
 .deck-line > span {
     overflow: hidden;

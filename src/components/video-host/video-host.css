@@ -9,6 +9,3 @@ video {
     background: #000;
     object-fit: contain;
 }
-video::cue {
-    background: rgb(0 0 0 / 0.45);
-}

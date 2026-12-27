@@ -12,6 +12,7 @@ import { player } from '../../player/Player';
 import { usePlayer } from '../../player/usePlayer';
 import { Details } from './Details';
 import { SeekBar } from './SeekBar';
+import { Subtitles } from './Subtitles';
 import { streamsOf, Tab } from './tabs';
 import { useTapToHide } from './useTapToHide';
 
@@ -19,10 +20,6 @@ const TAB_KEYS: Record<string, 'audio' | 'subtitles' | undefined> = {
     'ctrl+shift+a': 'audio',
     'ctrl+u': 'subtitles',
 };
-
-/** How many lines subtitles move up to stay clear of the seek bar, and of the details. */
-const ABOVE_BAR = 6;
-const ABOVE_DETAILS = 9;
 
 /** Milliseconds in which a second click makes it full screen instead of hiding the controls. */
 const DOUBLE_CLICK = 250;
@@ -79,16 +76,6 @@ export function Watching() {
     // Stays for a while after a controller has moved the position.
     const scrubbing = s.scrub !== null;
     useEffect(wake, [scrubbing]);
-
-    useEffect(() => {
-        if (open) {
-            player.raiseSubtitles(ABOVE_DETAILS);
-        } else {
-            player.raiseSubtitles(visible ? ABOVE_BAR : 0);
-        }
-
-        return () => player.raiseSubtitles(0);
-    }, [visible, open]);
 
     useEffect(() => {
         if (!open) {
@@ -220,6 +207,7 @@ export function Watching() {
             <div className="stage" onPointerDown={onStage} onDoubleClick={onDoubleClick}>
                 <VideoHost />
             </div>
+            <Subtitles />
             {s.error ? (
                 <p className="notice centre">{s.error}</p>
             ) : (
@@ -228,7 +216,7 @@ export function Watching() {
             <div className="osd">
                 <Clock />
                 <div className="osd-bar">
-                    <SeekBar onHold={onHold} />
+                    <SeekBar onHold={onHold} showBuffer />
                 </div>
             </div>
             {s.item && (

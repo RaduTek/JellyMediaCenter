@@ -7,6 +7,7 @@ import { getSession } from '../api/session';
 import { Item, MediaSource, MediaStream } from '../api/types';
 import { clamp } from '../lib/math';
 import { sound } from '../lib/sound';
+import { subtitlesEnabled } from '../lib/subtitles';
 import { deviceProfile } from './deviceProfile';
 import { shuffled } from './shuffled';
 import { builtInVolume, keepVolume, keptVolume, levelOf, LOUDEST } from './volume';
@@ -21,11 +22,15 @@ export interface PlayerState {
     source: MediaSource | null;
     audio?: number;
     subtitle: number;
+    /** Active cues of the current external text track, rendered on their own layer. */
+    cues: VTTCue[];
     loading: boolean;
     paused: boolean;
     /** All the music was played. The queue stays, and playing goes on with what is added to it. */
     ended: boolean;
     time: number;
+    /** End of the buffered range around the current position, in seconds. */
+    buffered: number;
     /** Where a controller moves the position to, before playback follows. */
     scrub: number | null;
     duration: number;
@@ -73,10 +78,12 @@ class Player {
         item: null,
         source: null,
         subtitle: -1,
+        cues: [],
         loading: false,
         paused: true,
         ended: false,
         time: 0,
+        buffered: 0,
         scrub: null,
         duration: 0,
         volume: keptVolume(),
@@ -106,13 +113,23 @@ class Player {
         el.playsInline = true;
         el.volume = this.state.volume;
 
+        const syncBuffered = () => {
+            const buffered = this.bufferedEnd();
+
+            if (buffered !== this.state.buffered) {
+                this.set({ buffered });
+            }
+        };
+
         el.addEventListener('timeupdate', () => {
-            this.set({ time: el.currentTime });
+            this.set({ time: el.currentTime, buffered: this.bufferedEnd() });
 
             if (Date.now() - this.lastReport > 10_000) {
                 this.report('/Progress');
             }
         });
+
+        el.addEventListener('progress', syncBuffered);
 
         el.addEventListener('durationchange', () => {
             if (Number.isFinite(el.duration)) {
@@ -122,7 +139,10 @@ class Player {
 
         el.addEventListener('playing', () => this.set({ loading: false, paused: false }));
         el.addEventListener('waiting', () => this.set({ loading: true }));
-        el.addEventListener('canplay', () => this.set({ loading: false }));
+
+        el.addEventListener('canplay', () =>
+            this.set({ loading: false, buffered: this.bufferedEnd() }),
+        );
 
         el.addEventListener('pause', () => {
             this.set({ paused: true });
@@ -137,7 +157,10 @@ class Player {
             this.report('/Progress');
         });
 
-        el.addEventListener('seeked', () => this.report('/Progress'));
+        el.addEventListener('seeked', () => {
+            syncBuffered();
+            this.report('/Progress');
+        });
 
         builtInVolume.subscribe(() => {
             el.muted = false;
@@ -339,6 +362,7 @@ class Player {
             loading: true,
             ended: false,
             time: start,
+            buffered: 0,
             scrub: null,
             duration: (item.RunTimeTicks ?? 0) / TICKS,
             audio: o.audio,
@@ -348,6 +372,8 @@ class Player {
         try {
             await stopped;
 
+            const requestedSubtitle = o.subtitle ?? (subtitlesEnabled.get() ? undefined : -1);
+
             const info = await api<PlaybackInfo>(`/Items/${item.Id}/PlaybackInfo`, {
                 method: 'POST',
                 query: { userId: getSession()!.userId },
@@ -355,7 +381,7 @@ class Player {
                     DeviceProfile: deviceProfile(),
                     MediaSourceId: o.mediaSourceId,
                     AudioStreamIndex: o.audio,
-                    SubtitleStreamIndex: o.subtitle,
+                    SubtitleStreamIndex: requestedSubtitle,
                     EnableDirectPlay: !o.forceTranscode,
                     AutoOpenLiveStream: true,
                 },
@@ -374,7 +400,13 @@ class Player {
             this.playSessionId = info.PlaySessionId;
             this.direct = source.SupportsDirectPlay && !o.forceTranscode;
             const audio = o.audio ?? source.DefaultAudioStreamIndex;
-            const subtitle = o.subtitle ?? source.DefaultSubtitleStreamIndex ?? -1;
+            const firstSubtitle = source.MediaStreams?.find((s) => s.Type === 'Subtitle')?.Index;
+
+            const preferred = subtitlesEnabled.get()
+                ? (source.DefaultSubtitleStreamIndex ?? firstSubtitle ?? -1)
+                : -1;
+
+            const subtitle = o.subtitle ?? preferred;
             this.set({ source, audio, subtitle });
 
             if (this.direct) {
@@ -502,6 +534,18 @@ class Player {
         void sound('error');
     }
 
+    private bufferedEnd(): number {
+        const { buffered, currentTime } = this.el;
+
+        for (let i = 0; i < buffered.length; i++) {
+            if (buffered.start(i) <= currentTime + 0.5 && buffered.end(i) >= currentTime) {
+                return buffered.end(i);
+            }
+        }
+
+        return 0;
+    }
+
     private teardown() {
         this.hls?.destroy();
         this.hls = null;
@@ -517,6 +561,10 @@ class Player {
     private showTextTrack(s: MediaStream | undefined) {
         this.el.querySelectorAll('track').forEach((t) => t.remove());
 
+        if (this.state.cues.length > 0) {
+            this.set({ cues: [] });
+        }
+
         if (s?.DeliveryMethod !== 'External' || !s.DeliveryUrl) {
             return;
         }
@@ -525,22 +573,17 @@ class Player {
         track.kind = 'subtitles';
         track.label = s.DisplayTitle ?? 'Subtitles';
         track.src = mediaUrl(s.DeliveryUrl);
-        track.addEventListener('load', () => this.placeCues());
+
+        const read = () => {
+            const active = Array.from(track.track.activeCues ?? []) as VTTCue[];
+
+            this.set({ cues: active });
+        };
+
+        track.addEventListener('load', read);
         this.el.append(track);
-        track.track.mode = 'showing';
-    }
-
-    private cueLines = 0;
-    /** Lift subtitles by this many lines, above what is on screen there. */
-    raiseSubtitles(lines: number) {
-        this.cueLines = lines;
-        this.placeCues();
-    }
-
-    private placeCues() {
-        for (const cue of this.el.textTracks[0]?.cues ?? []) {
-            (cue as VTTCue).line = this.cueLines ? -this.cueLines : 'auto';
-        }
+        track.track.mode = 'hidden';
+        track.track.addEventListener('cuechange', read);
     }
 
     setSubtitle(index: number) {

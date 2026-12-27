@@ -17,7 +17,13 @@ const REACH = 24;
  * dragged, or moved with two fingers on a touchpad. Playback only follows once it is let go,
  * because every jump may have to be converted first.
  */
-export function SeekBar({ onHold }: { onHold?: (held: boolean) => void }) {
+export function SeekBar({
+    onHold,
+    showBuffer,
+}: {
+    onHold?: (held: boolean) => void;
+    showBuffer?: boolean;
+}) {
     const s = usePlayer();
     const bar = useRef<HTMLDivElement>(null);
     /** Where it is being dragged to, from 0 to 1. */
@@ -28,6 +34,7 @@ export function SeekBar({ onHold }: { onHold?: (held: boolean) => void }) {
     const pressed = useRef(false);
 
     const now = s.duration ? clamp(s.time / s.duration, 0, 1) : 0;
+    const buffered = s.duration ? clamp(s.buffered / s.duration, 0, 1) : 0;
     const scrubbed = s.scrub !== null && s.duration ? s.scrub / s.duration : null;
     const target = aim ?? scrubbed;
     const at = target ?? now;
@@ -139,6 +146,9 @@ export function SeekBar({ onHold }: { onHold?: (held: boolean) => void }) {
             onContextMenu={onContextMenu}
         >
             <span className="seek-glow" />
+            {showBuffer && buffered > 0 && (
+                <span className="seek-buffer" style={{ width: `${buffered * 100}%` }} />
+            )}
             <i style={{ width: place }} />
             <span className="bubble" style={{ left: place }}>
                 {clock(time)}

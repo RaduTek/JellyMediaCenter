@@ -39,6 +39,7 @@
 @import '../components/play-state/play-state.css';
 @import '../components/inset/inset.css';
 @import '../pages/now-playing/now-playing.css';
+@import '../pages/now-playing/subtitles.css';
 @import '../components/mosaic/mosaic.css';
 @import '../pages/now-playing/music.css';
 @import '../pages/now-playing/seek-bar.css';

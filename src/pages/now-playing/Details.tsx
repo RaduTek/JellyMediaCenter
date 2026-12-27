@@ -24,7 +24,7 @@ const tracks = (streams: MediaStream[], used: number | undefined, use: (index: n
     streams.map((stream): Line => ({
         id: `${stream.Index}`,
         text: nameOf(stream),
-        end: stream.Index === used ? 'on' : undefined,
+        checked: stream.Index === used,
         current: stream.Index === used,
         run: () => use(stream.Index),
     }));
