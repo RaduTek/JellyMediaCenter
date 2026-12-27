@@ -29,6 +29,10 @@ export function Music({ item }: { item: Item }) {
     const live = useRef(place);
     live.current = place;
     const rested = useRef(false);
+    /** A finger came down on the cover while the commands were away. They wait until it is done. */
+    const held = useRef(false);
+    const swiping = useRef(false);
+    const wakeNow = useRef(() => {});
 
     if (place !== 'menu') {
         rested.current = true;
@@ -38,6 +42,7 @@ export function Music({ item }: { item: Item }) {
         let timer = 0;
 
         const wake = () => {
+            held.current = false;
             setPlace('menu');
             clearTimeout(timer);
             timer = window.setTimeout(() => setPlace('right'), REST);
@@ -79,23 +84,45 @@ export function Music({ item }: { item: Item }) {
 
         // Browsers also report moves when things slide under a still pointer.
         const onMove = (e: PointerEvent) => {
-            if (e.movementX || e.movementY) {
+            if (!held.current && (e.movementX || e.movementY)) {
                 wake();
             }
         };
 
+        const onDown = (e: PointerEvent) => {
+            const onCover = !!(e.target as Element).closest('[data-swipe]');
+
+            if (live.current !== 'menu' && onCover && e.pointerType !== 'mouse') {
+                held.current = true;
+            } else {
+                wake();
+            }
+        };
+
+        // After a swipe the covers still have to come to rest, see onSwipe.
+        const onUp = () => {
+            if (held.current && !swiping.current) {
+                wake();
+            }
+        };
+
+        wakeNow.current = wake;
         wake();
         window.addEventListener('keydown', onKey, true);
         window.addEventListener('keyup', onKeyUp, true);
         window.addEventListener('pointermove', onMove);
-        window.addEventListener('pointerdown', wake);
+        window.addEventListener('pointerdown', onDown);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
 
         return () => {
             clearTimeout(timer);
             window.removeEventListener('keydown', onKey, true);
             window.removeEventListener('keyup', onKeyUp, true);
             window.removeEventListener('pointermove', onMove);
-            window.removeEventListener('pointerdown', wake);
+            window.removeEventListener('pointerdown', onDown);
+            window.removeEventListener('pointerup', onUp);
+            window.removeEventListener('pointercancel', onUp);
         };
     }, []);
 
@@ -116,6 +143,14 @@ export function Music({ item }: { item: Item }) {
             command?.focus({ preventScroll: true });
         }
     }, [place]);
+
+    const onSwipe = (active: boolean) => {
+        swiping.current = active;
+
+        if (!active) {
+            wakeNow.current();
+        }
+    };
 
     const command = (label: string, run: () => void, on?: boolean) => (
         <button
@@ -148,7 +183,7 @@ export function Music({ item }: { item: Item }) {
                     <time>{clock(s.time)}</time>
                     {s.error ? <p className="np-error">{s.error}</p> : <Facts item={item} />}
                 </div>
-                <Cover item={item} resting={place === 'menu' ? null : place} />
+                <Cover item={item} resting={place === 'menu' ? null : place} onSwipe={onSwipe} />
                 <div className="np-menu" ref={menu} inert={place !== 'menu'}>
                     {command('View Song List', () => go('queue'))}
                     {command('Shuffle', () => player.toggleShuffle(), s.shuffle)}

@@ -602,11 +602,20 @@ class Player {
             return;
         }
 
-        this.tell('previous');
-
         if (this.el.currentTime > 5 || index === 0) {
+            this.tell('previous');
             this.seek(0);
         } else {
+            await this.previous();
+        }
+    }
+
+    /** Always to the one before, however much of this one has been played. */
+    async previous() {
+        const { index } = this.state;
+
+        if (index > 0) {
+            this.tell('previous');
             await this.jump(index - 1);
         }
     }

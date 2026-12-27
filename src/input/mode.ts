@@ -127,17 +127,34 @@ export function watchInput() {
         touch = e.pointerType === 'touch';
     };
 
+    /**
+     * A finger is on something that can be swiped ("data-swipe"). It should not bring up the
+     * overlay before it is lifted.
+     */
+    let putOff = false;
+
     const down = (e: PointerEvent) => {
         kind(e);
         shownAtPress = overlayShown();
         pressAt = { x: e.screenX, y: e.screenY };
         pressed = true;
-        set('pointer');
-        awake();
+
+        const swipes = e.pointerType !== 'mouse' && !!(e.target as Element).closest('[data-swipe]');
+        putOff = swipes && !shownAtPress;
+
+        if (!putOff) {
+            showOverlay();
+        }
     };
 
     const up = () => {
         pressed = false;
+
+        if (putOff) {
+            putOff = false;
+            showOverlay();
+        }
+
         stay();
     };
 

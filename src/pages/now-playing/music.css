@@ -113,6 +113,7 @@
     position: absolute;
     inset: 0;
     cursor: pointer;
+    touch-action: none;
     box-shadow: 0 0 calc(60 * var(--u)) rgb(20 20 20 / 0.9);
     animation: cover-in 2.6s;
 }
@@ -128,6 +129,24 @@
         opacity: 1;
         animation-timing-function: cubic-bezier(0.2, 0.5, 0.4, 1);
     }
+}
+/* The covers of the songs before and after slide through it. */
+.np-frame {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #04102b;
+}
+.np-strip,
+.np-art {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+/* Seen until a picture has loaded. */
+.np-art {
+    background: #0d2f66;
 }
 .np-cover img,
 .np-note {
