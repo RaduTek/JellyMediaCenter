@@ -48,6 +48,38 @@ export const getGenres = (parentId: string, music: boolean) =>
         query: { userId: user(), parentId, sortBy: 'SortName' },
     });
 
+/** Years are no items of the server, so they go by their number. */
+const yearItem = (year: string, music: boolean): Item => ({
+    Id: year,
+    Name: year,
+    Type: music ? 'MusicYear' : 'Year',
+    IsFolder: true,
+});
+
+/** The years in which something of a type came out, the latest first. */
+export async function getYears(parentId: string, type: string): Promise<ItemList> {
+    const { Items } = await getItems({
+        parentId,
+        recursive: true,
+        includeItemTypes: type,
+        enableImages: false,
+        enableUserData: false,
+    });
+
+    const years = new Set<number>();
+
+    for (const { ProductionYear } of Items) {
+        if (ProductionYear) {
+            years.add(ProductionYear);
+        }
+    }
+
+    const latestFirst = [...years].sort((a, b) => b - a);
+    const list = latestFirst.map((year) => yearItem(String(year), type === 'MusicAlbum'));
+
+    return { Items: list, TotalRecordCount: list.length };
+}
+
 export const getAlbumArtists = (parentId: string) =>
     api<ItemList>('/Artists/AlbumArtists', {
         query: { userId: user(), parentId, sortBy: 'SortName' },

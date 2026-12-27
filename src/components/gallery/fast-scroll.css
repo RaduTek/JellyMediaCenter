@@ -46,7 +46,7 @@
     width: calc(288 * var(--u));
     height: calc(216 * var(--u));
 }
-.fast-scroll.text .art {
+.fast-scroll:is(.text, .year) .art {
     display: none;
 }
 .fast-item .art em {
@@ -63,7 +63,7 @@
     color: #e6f3ff;
     text-shadow: calc(2 * var(--u)) calc(2 * var(--u)) calc(12 * var(--u)) rgb(0 6 30 / 0.8);
 }
-.fast-scroll.text b {
+.fast-scroll:is(.text, .year) b {
     text-align: center;
 }
 /* TurboScroll.PositionIndicator: how far through the library it is. */

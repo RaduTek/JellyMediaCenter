@@ -135,6 +135,11 @@ function itemEntries(item: Item, o: Options): Entry[] {
                 { label: 'Play all', run: () => playAll(o.viewId, 'Audio', { genreIds: item.Id }) },
                 show('View albums'),
             ];
+        case 'MusicYear':
+            return [
+                { label: 'Play all', run: () => playAll(o.viewId, 'Audio', { years: item.Id }) },
+                show('View albums'),
+            ];
         case 'Series':
             return [
                 { label: 'Play next episode', run: () => playNextEpisode(item.Id) },

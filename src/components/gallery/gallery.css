@@ -136,6 +136,11 @@
     white-space: nowrap;
     mask-image: linear-gradient(to left, transparent calc(52 * var(--u)), #000 calc(96 * var(--u)));
 }
+/* All of them are equally short. */
+.cover.year em {
+    padding: 0;
+    mask-image: none;
+}
 .cover.text::after {
     display: none;
 }

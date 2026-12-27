@@ -81,6 +81,8 @@ function songsOf({ item, viewId }: Selection): Promise<ItemList> | null {
             return allSongs(viewId, { albumArtistIds: item.Id });
         case 'MusicGenre':
             return allSongs(viewId, { genreIds: item.Id });
+        case 'MusicYear':
+            return allSongs(viewId, { years: item.Id });
         default:
             return null;
     }
@@ -93,7 +95,9 @@ export function isPlayable(selection: Selection | null) {
 
     const { item } = selection;
 
-    return isMusicPlaylist(item) || /^(Audio|MusicAlbum|MusicArtist|MusicGenre)$/.test(item.Type);
+    const music = /^(Audio|MusicAlbum|MusicArtist|MusicGenre|MusicYear)$/;
+
+    return isMusicPlaylist(item) || music.test(item.Type);
 }
 
 /** The play button: with nothing to pause or resume, it plays the selected music. */

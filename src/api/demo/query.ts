@@ -80,6 +80,7 @@ export function find(byId: Map<string, DemoItem>, query: Query) {
     const types = text('includeItemTypes')?.split(',');
     const genre = text('genreIds');
     const artist = text('albumArtistIds');
+    const years = text('years')?.split(',');
     const term = text('searchTerm');
     const { recursive, isPlayed, isFavorite } = query;
     const tests: ((item: DemoItem) => boolean)[] = [];
@@ -96,6 +97,10 @@ export function find(byId: Map<string, DemoItem>, query: Query) {
 
     if (genre) {
         tests.push((item) => !!item.GenreIds?.includes(genre));
+    }
+
+    if (years) {
+        tests.push((item) => years.includes(String(item.ProductionYear)));
     }
 
     if (artist) {

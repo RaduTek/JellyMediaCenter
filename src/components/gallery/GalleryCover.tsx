@@ -8,7 +8,7 @@ import { Shape } from './shapes';
 /** One cover on the wall. Where it stands and what it does is up to the gallery. */
 export function GalleryCover(p: {
     item: Item;
-    /** As "text" it shows the name only, without a picture, as "named" or "episode" both. */
+    /** As "text" or "year" it shows only the name, as "named" or "episode" a picture too. */
     shape: Shape;
     selected: boolean;
     style: React.CSSProperties;
@@ -17,18 +17,20 @@ export function GalleryCover(p: {
     onContextMenu: (e: React.MouseEvent<HTMLElement>) => void;
 }) {
     const { item, shape, selected } = p;
-    const image = shape === 'text' ? undefined : primaryImage(item);
+    const plain = shape === 'text' || shape === 'year';
+    const image = plain ? undefined : primaryImage(item);
     const watched = item.UserData?.Played;
     const progress = item.UserData?.PlayedPercentage;
 
     const numbered = shape === 'episode';
     const named = shape === 'named' || numbered;
     const folder = shape === 'video' && item.Type === 'Folder';
-    const lettered = shape === 'text' || named;
+    const lettered = plain || named;
 
     const classes = [
         'cover',
-        shape === 'text' && 'text',
+        plain && 'text',
+        shape === 'year' && 'year',
         named && 'named',
         numbered && 'numbered',
         folder && 'folder',

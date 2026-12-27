@@ -3,6 +3,7 @@ import { ContinueScreen } from '../pages/library/ContinueScreen';
 import { FolderScreen } from '../pages/library/FolderScreen';
 import { LibraryScreen } from '../pages/library/LibraryScreen';
 import { SeriesScreen } from '../pages/library/SeriesScreen';
+import { YearScreen } from '../pages/library/YearScreen';
 import { NowPlaying } from '../pages/now-playing/NowPlaying';
 import { PhotoScreen } from '../pages/photo/PhotoScreen';
 import { Queue } from '../pages/queue/Queue';
@@ -25,6 +26,8 @@ export function Screen({ route }: { route: string[] }) {
             return <FolderScreen key={a} id={a} part={partOf(b)} />;
         case 'series':
             return <SeriesScreen key={a} id={a} seasonId={b} />;
+        case 'year':
+            return <YearScreen key={a} id={a} year={b} />;
         case 'photo':
             return <PhotoScreen key={a} id={a} />;
         case 'search':

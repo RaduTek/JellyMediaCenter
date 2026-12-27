@@ -732,7 +732,7 @@ export function Gallery(p: {
         );
     };
 
-    const classes = ['gallery', shape === 'text' && 'text', shownRun && 'fast'];
+    const classes = ['gallery', shownRun && 'fast'];
 
     return (
         <>

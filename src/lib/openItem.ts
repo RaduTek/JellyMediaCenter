@@ -24,6 +24,9 @@ export function openItem(item: Item, viewId = '', part?: Part) {
         case 'MusicGenre':
         case 'Genre':
             return go('library', viewId, 'genres', item.Id);
+        case 'MusicYear':
+        case 'Year':
+            return go('year', viewId, item.Id);
         case 'Audio':
             return go('song', item.Id);
         case 'Photo':
