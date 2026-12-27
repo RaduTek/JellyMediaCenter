@@ -1,8 +1,8 @@
-import { signOut } from '../../api/auth';
 import { primaryImage } from '../../api/images';
 import { Item } from '../../api/types';
 import { VideoCopy } from '../../components/video-host/VideoCopy';
 import { PowerLarge, SettingsLarge, StartIcon } from '../../icons';
+import { askToSignOut } from '../../lib/askToSignOut';
 import { toggleFullscreen } from '../../lib/fullscreen';
 import { go } from '../../lib/router';
 import { playFavorites } from '../../player/actions';
@@ -163,7 +163,7 @@ export function buildRows(views: Item[], playing: Item | null): Row[] {
                 label: 'sign out',
                 small: 'power',
                 art: <PowerLarge />,
-                run: () => void signOut(),
+                run: askToSignOut,
             },
             {
                 id: 'settings',

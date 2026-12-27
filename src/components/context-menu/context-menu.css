@@ -1,19 +1,3 @@
-/* The page steps back quickly and dims to half. */
-.with-menu .base,
-.with-menu .deck {
-    transition:
-        transform 0.2s cubic-bezier(0.1, 0.7, 0.2, 1),
-        opacity 0.3s;
-}
-.receded .base,
-.receded .deck {
-    transform: scale(0.951);
-    opacity: 0.5;
-}
-/* Behind a card that is itself see-through now, the page would only be in the way. */
-.receded .base.behind {
-    opacity: 0.1;
-}
 /* Only what the menu belongs to stands out. */
 .receded .base .cover.selected {
     transform: none !important;

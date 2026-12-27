@@ -16,9 +16,10 @@ import { VolumeKey } from './VolumeKey';
 /**
  * The mouse and touch controls, identical on every screen: back and Start in the top left, full
  * screen in the top right, where the original has its window controls, and transport in the bottom
- * right. CSS hides them while a keyboard or remote is in use.
+ * right. CSS hides them while a keyboard or remote is in use. While a dialog asks something, back
+ * and Start are grey and the transport controls are gone.
  */
-export function Overlay() {
+export function Overlay({ asking }: { asking: boolean }) {
     const s = usePlayer();
     const selection = useSelection();
     const info = useInfo();
@@ -48,7 +49,7 @@ export function Overlay() {
 
     return (
         <>
-            <TopBalls />
+            <TopBalls disabled={asking} />
             <FullScreenKey />
             <div className="overlay bottom" ref={bar} onMouseDown={keepFocus}>
                 {/* Stands where the original has recording and channels, which need live TV. */}

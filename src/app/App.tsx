@@ -1,12 +1,14 @@
 import { useEffect } from 'react';
 import { ContextMenu } from '../components/context-menu/ContextMenu';
 import { useMenu } from '../components/context-menu/menu';
+import { Dialog } from '../components/dialog/Dialog';
 import { Inset } from '../components/inset/Inset';
 import { Mosaic } from '../components/mosaic/Mosaic';
 import { Overlay } from '../components/overlay/Overlay';
 import { Decks } from '../components/slide-deck/Decks';
 import { VolumePanel } from '../components/volume-panel/VolumePanel';
 import { Defs } from '../icons';
+import { useDialog } from '../lib/dialog';
 import { musicBackground } from '../lib/musicBackground';
 import { isOnboarding, welcomed } from '../lib/onboarding';
 import { baseOf, isDeck, restart, useRoute } from '../lib/router';
@@ -26,6 +28,7 @@ export function App() {
     const route = useRoute();
     const { item } = usePlayer();
     const menu = useMenu();
+    const dialog = useDialog();
     useGlobalInput();
     useReturnFocus(!!session && isDeck(route));
 
@@ -51,7 +54,9 @@ export function App() {
     }
 
     const deck = isDeck(route);
-    const receded = !!menu && !menu.closing;
+    const asking = !!dialog && !dialog.closing;
+    const inMenu = !!menu && !menu.closing;
+    const receded = asking || inMenu;
     const page = deck ? baseOf(route) : route;
     const start = page.length === 0;
     const full = route[0] === 'playing';
@@ -67,8 +72,9 @@ export function App() {
         'app',
         inset && 'has-inset',
         video && 'video',
-        menu && 'with-menu',
+        (menu || dialog) && 'with-front',
         receded && 'receded',
+        asking && 'asking',
     ];
 
     /** The wall of covers belongs to music, on the player and on the start menu. */
@@ -99,7 +105,8 @@ export function App() {
                 <Decks route={deck ? route : null} instantly={full} />
             </div>
             <ContextMenu />
-            <Overlay />
+            <Dialog />
+            <Overlay asking={asking} />
             <VolumePanel />
         </div>
     );

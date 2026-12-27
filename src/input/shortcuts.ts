@@ -1,5 +1,6 @@
 import { getViews } from '../api/library';
 import { getSession } from '../api/session';
+import { isAsking } from '../lib/dialog';
 import { toggleFullscreen } from '../lib/fullscreen';
 import { go } from '../lib/router';
 import { sound } from '../lib/sound';
@@ -27,7 +28,7 @@ export const combo = (e: KeyboardEvent) =>
 
 /** Opens the first library of the first of these kinds there is. */
 async function library(...kinds: string[]) {
-    if (!getSession()) {
+    if (!getSession() || isAsking()) {
         return;
     }
 

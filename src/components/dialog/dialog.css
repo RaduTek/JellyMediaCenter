@@ -1,0 +1,94 @@
+/* Covers the whole page, which cannot be used until there is an answer. */
+.dialog-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+}
+/* A dialog leaves nothing for the transport controls to do. */
+.asking .overlay.bottom {
+    opacity: 0;
+    visibility: hidden;
+}
+/* Overlays.Outline: a pale film that is brighter in the top left, with a bright edge. */
+.dialog {
+    position: absolute;
+    right: calc(58 * var(--u));
+    bottom: calc(58 * var(--u));
+    width: calc(539 * var(--u));
+    padding: calc(5 * var(--u));
+    border-radius: calc(4.5 * var(--u));
+    background: linear-gradient(
+        160deg,
+        rgb(255 255 255 / 0.27) 35%,
+        rgb(255 255 255 / 0.15) 65%,
+        rgb(255 255 255 / 0.15)
+    );
+    box-shadow:
+        inset 0 0 0 calc(1 * var(--u)) rgb(255 255 255 / 0.14),
+        inset 0 0 0 calc(2 * var(--u)) rgb(255 255 255 / 0.13);
+}
+/* Overlays.Background.Medium. The text is placed as measured from the original. */
+.dialog-face {
+    padding: calc(10 * var(--u)) calc(10 * var(--u)) calc(10 * var(--u));
+    border-radius: calc(3.5 * var(--u));
+    background: linear-gradient(
+        to right,
+        rgb(69 128 169 / 0.945),
+        rgb(62 119 161 / 0.94) 20%,
+        rgb(50 105 149 / 0.93) 40%,
+        rgb(36 89 134 / 0.92) 60%,
+        rgb(22 73 120 / 0.91) 80%,
+        rgb(13 62 111 / 0.9)
+    );
+}
+.dialog h2 {
+    margin-bottom: calc(2.5 * var(--u));
+    font-size: calc(29.33 * var(--u));
+    font-weight: 600;
+    line-height: calc(40 * var(--u));
+    text-transform: uppercase;
+    color: #05215c;
+}
+.dialog p {
+    margin-bottom: calc(11.5 * var(--u));
+    font-size: calc(24 * var(--u));
+    font-weight: 600;
+    line-height: calc(28 * var(--u));
+    white-space: pre-line;
+    color: #f2f2f2;
+}
+.dialog-buttons {
+    display: flex;
+    gap: calc(9 * var(--u));
+    padding-top: calc(3 * var(--u));
+}
+.dialog .btn {
+    flex: 1;
+    /* Brings Segoe UI to the middle, where browsers cannot do it for any font as below. */
+    padding-block: 0 calc(2 * var(--u));
+    font-size: calc(26.67 * var(--u));
+    font-weight: 600;
+    text-align: center;
+}
+/* The fonts sit at different heights in their lines, so the capitals themselves are centred. */
+@supports (text-box: trim-both cap alphabetic) {
+    .dialog .btn {
+        padding-block: 0;
+        text-box: trim-both cap alphabetic;
+    }
+}
+.dialog .btn:not(:focus) {
+    color: rgb(242 242 242 / 0.5);
+}
+/* Overlays.Button.NoFocus: a line that is soft on both sides. */
+.dialog .btn:not(:focus)::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: calc(1 * var(--u));
+    border: calc(1 * var(--u)) solid rgb(255 255 255 / 0.21);
+    border-radius: calc(3 * var(--u));
+    box-shadow:
+        0 0 0 calc(1 * var(--u)) rgb(255 255 255 / 0.11),
+        inset 0 0 0 calc(1 * var(--u)) rgb(255 255 255 / 0.1);
+}

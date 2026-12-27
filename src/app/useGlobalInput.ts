@@ -4,12 +4,20 @@ import { DIRS, moveFocus, pageFocus } from '../input/focus';
 import { byTouch, pointerMoved, showOverlay, watchInput } from '../input/mode';
 import { swoosh } from '../input/press';
 import { runShortcut } from '../input/shortcuts';
+import { isAsking } from '../lib/dialog';
 import { toggleFullscreen } from '../lib/fullscreen';
 import { tick } from '../lib/haptics';
 import { back, home } from '../lib/router';
 import { sound } from '../lib/sound';
 import { player } from '../player/Player';
 import { playOrPause } from '../player/actions';
+
+/** Like the Start button, the key does nothing until a dialog is answered. */
+function goHome() {
+    if (!isAsking()) {
+        home();
+    }
+}
 
 /** Keys and pointer behaviour shared by every screen. Screens may preventDefault to take over. */
 export function useGlobalInput() {
@@ -77,7 +85,7 @@ export function useGlobalInput() {
                 f: toggleFullscreen,
                 '+': () => player.changeVolume(1),
                 '-': () => player.changeVolume(-1),
-                Home: home,
+                Home: goHome,
             };
 
             const action = media[e.key];

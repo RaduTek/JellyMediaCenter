@@ -1,5 +1,5 @@
-import { signOut } from '../../api/auth';
 import { getSession } from '../../api/session';
+import { askToSignOut } from '../../lib/askToSignOut';
 
 export function Account() {
     const { userName, serverName, server } = getSession()!;
@@ -14,13 +14,7 @@ export function Account() {
                 <dt>Address</dt>
                 <dd>{server}</dd>
             </dl>
-            <button
-                className="btn wide"
-                data-nav
-                data-autofocus
-                autoFocus
-                onClick={() => void signOut()}
-            >
+            <button className="btn wide" data-nav data-autofocus autoFocus onClick={askToSignOut}>
                 Sign Out
             </button>
         </>
