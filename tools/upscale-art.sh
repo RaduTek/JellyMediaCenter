@@ -23,3 +23,13 @@ cp "$src/DETAILS.COMMAND.BUTTON.GRADIENT.png" "$tmp/in/deck.glow.png"
 for f in "$tmp"/x4/*.png; do
   magick "$f" -quality 90 -define webp:alpha-quality=95 "$out/$(basename "${f%.png}").webp"
 done
+# Soft glows and gradients: these only need a smooth enlargement.
+glow() { magick "$src/$1.png" -filter Mitchell -resize 300% -quality 90 -define webp:alpha-quality=95 "$out/$2.webp"; }
+glow STARTMASK.OVERLAY mask.start
+glow NOWPLAYING.MUSIC.LEFTMENU.GRADIENT glow.menu
+glow NOWPLAYING.MUSIC.META.GRADIENT glow.cover
+glow COMMON.BUTTON.LEFT.FOCUS button.focus
+glow COMMON.BUTTON.LEFT.FOCUSOVERLAY button.pulse
+glow COMMON.BUTTON.RIGHT.FOCUS button.wide.focus
+glow COMMON.BUTTON.RIGHT.FOCUSOVERLAY button.wide.pulse
+glow COMMON.BUTTON.PRESSEDHIGHLIGHT button.swoosh

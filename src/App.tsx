@@ -1,10 +1,13 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
+import { ContextMenu, useMenu, watchContextMenu } from './ContextMenu';
 import { IconDefs } from './Icons';
 import { pointerMoved, showOverlay, watchInput } from './input';
+import { Mosaic } from './Mosaic';
 import { Overlay } from './Overlay';
 import { back, baseOf, DIRS, home, isDeck, moveFocus, toggleFullscreen, useRoute } from './nav';
 import { player } from './player';
 import { Inset, NowPlaying } from './NowPlaying';
+import { swoosh } from './press';
 import { sound } from './sound';
 import { PhotoScreen, SeriesScreen } from './Details';
 import { ContinueScreen, FolderScreen, LibraryScreen, SearchScreen } from './Library';
@@ -42,6 +45,7 @@ function Screen({ route }: { route: string[] }) {
 function useGlobalInput() {
   useEffect(() => {
     const unwatch = watchInput();
+    const unwatchMenu = watchContextMenu();
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
       const typing = e.target instanceof HTMLInputElement;
@@ -89,13 +93,16 @@ function useGlobalInput() {
       }
     };
     const onClick = (e: MouseEvent) => {
-      if ((e.target as Element).closest?.('[data-nav]')) void sound('select');
+      const el = (e.target as Element).closest?.<HTMLElement>('[data-nav]');
+      if (el) void sound('select');
+      if (el?.matches('.btn')) swoosh(el);
     };
     window.addEventListener('keydown', onKey);
     window.addEventListener('mousemove', onMove);
     window.addEventListener('click', onClick);
     return () => {
       unwatch();
+      unwatchMenu();
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('click', onClick);
@@ -125,6 +132,7 @@ export function App() {
   const session = useSession();
   const route = useRoute();
   const { item } = usePlayer();
+  const menu = useMenu();
   useGlobalInput();
   useReturnFocus(!!session && isDeck(route));
 
@@ -134,14 +142,16 @@ export function App() {
 
   if (!session) return <Login />;
   const deck = isDeck(route);
+  const receded = !!menu && !menu.closing;
   const page = deck ? baseOf(route) : route;
   const start = page.length === 0;
   const full = route[0] === 'playing';
-  const video = full && item?.MediaType !== 'Audio';
+  const audio = item?.MediaType === 'Audio';
+  const video = full && !audio;
   // The start menu has its own Now Playing row, and the player shows the real thing.
   const inset = item && !full && !start;
   return (
-    <div className={`app ${inset ? 'has-inset' : ''} ${video ? 'video' : ''}`}>
+    <div className={`app ${inset ? 'has-inset' : ''} ${video ? 'video' : ''} ${menu ? 'with-menu' : ''} ${receded ? 'receded' : ''}`}>
       <IconDefs />
       <div className="backdrop-anim" aria-hidden>
         <i />
@@ -150,11 +160,15 @@ export function App() {
         <b />
         <b />
       </div>
-      <div className={deck ? 'base behind' : 'base'} inert={deck}>
+      <Mosaic on={!audio || deck ? null : full ? 'playing' : start ? 'start' : null} />
+      <div className={deck ? 'base behind' : 'base'} inert={deck || receded}>
         <Screen route={page} />
         {inset && <Inset />}
       </div>
-      <Decks route={deck ? route : null} instantly={full} />
+      <div inert={receded}>
+        <Decks route={deck ? route : null} instantly={full} />
+      </div>
+      <ContextMenu />
       <Overlay />
     </div>
   );

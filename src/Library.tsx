@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { getAlbumArtists, getGenres, getItem, getItems, getNextUp, getResume, getViews, Item, ItemList } from './api';
+import { Entry } from './ContextMenu';
 import { Gallery } from './Gallery';
 import { gestures } from './glide';
 import { unit } from './input';
@@ -316,7 +317,10 @@ function Page(p: { title?: string; actions?: PageAction[]; header?: React.ReactN
   );
 }
 
-function Contents(p: { cacheKey: string; load: () => Promise<ItemList>; viewId: string; onOpen?: (i: Item) => void }) {
+/** The page's actions as they are written on the context menu. */
+const asEntry = (a: PageAction): Entry => ({ label: a.label[0].toUpperCase() + a.label.slice(1), run: a.run });
+
+function Contents(p: { cacheKey: string; load: () => Promise<ItemList>; viewId: string; actions?: PageAction[]; onOpen?: (i: Item) => void }) {
   const { data, error } = useData(p.cacheKey, p.load);
   if (!data) return error ? <p className="notice">{error}</p> : <p className="loading">Loading</p>;
   if (!data.Items.length)
@@ -327,7 +331,14 @@ function Contents(p: { cacheKey: string; load: () => Promise<ItemList>; viewId: 
     );
   return (
     <FlyIn>
-      <Gallery key={p.cacheKey} memoryKey={p.cacheKey} items={data.Items} onOpen={p.onOpen ?? ((i) => open(i, p.viewId))} />
+      <Gallery
+        key={p.cacheKey}
+        memoryKey={p.cacheKey}
+        items={data.Items}
+        onOpen={p.onOpen ?? ((i) => open(i, p.viewId))}
+        viewId={p.viewId}
+        library={p.actions?.map(asEntry)}
+      />
     </FlyIn>
   );
 }
@@ -345,10 +356,11 @@ export function LibraryScreen({ id, pivot, filter }: { id: string; pivot?: strin
   const grouped = filter && active.loadGroup;
   const alone = views?.Items.filter((v) => v.CollectionType === view.CollectionType).length === 1;
   const title = grouped ? group?.Name : (alone && TITLES[view.CollectionType ?? '']) || view.Name;
+  const actions = actionsFor(view, grouped ? { [active.groupBy!]: filter } : active.only);
   return (
     <Page
       title={title}
-      actions={actionsFor(view, grouped ? { [active.groupBy!]: filter } : active.only)}
+      actions={actions}
       header={!grouped && <Tabs tabs={pivots} active={active} onPick={(to) => swap('library', id, to)} />}
     >
       <TabContents id={`${active.id}.${filter ?? ''}`} at={pivots.indexOf(active)}>
@@ -357,6 +369,7 @@ export function LibraryScreen({ id, pivot, filter }: { id: string; pivot?: strin
           cacheKey={`library.${id}.${active.id}.${filter ?? ''}`}
           load={() => (grouped ? active.loadGroup!(id, filter) : active.load(id))}
           viewId={id}
+          actions={actions}
         />
       </TabContents>
     </Page>

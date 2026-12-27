@@ -42,7 +42,12 @@ export function go(...segments: string[]) {
 export function swap(...segments: string[]) {
   location.replace('#/' + segments.map(encodeURIComponent).join('/'));
 }
+/** Something in front of the page that "back" closes first. */
+let inFront: (() => void) | null = null;
+export const interceptBack = (close: (() => void) | null) => void (inFront = close);
+
 export function back() {
+  if (inFront) return inFront();
   if (depth > 0) {
     depth--;
     history.back();

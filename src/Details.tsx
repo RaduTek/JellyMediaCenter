@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { backdropImage, getEpisodes, getItem, getNextUp, getSeasons, Item, primaryImage, setPlayed } from './api';
+import { menuFor } from './ContextMenu';
+import { afterSwoosh } from './press';
 import { back, memory, swap } from './nav';
 import { airDate, episodeCode, minutes, playVideo, useData } from './util';
 
@@ -60,12 +62,13 @@ function Episodes({ seriesId, seasonId, preferred }: { seriesId: string; seasonI
           <button
             key={e.Id}
             data-nav
-            className={e.UserData?.Played ? 'row played' : 'row'}
+            className={e.UserData?.Played ? 'btn wide row played' : 'btn wide row'}
             onFocus={() => {
               memory.set(key, i);
               setPicked(i);
             }}
-            onClick={() => void playVideo(e)}
+            onClick={() => afterSwoosh(() => void playVideo(e))}
+            onContextMenu={menuFor(e)}
           >
             <span className="num">{e.IndexNumber ?? ''}</span>
             <span className="name">{e.Name}</span>
@@ -83,8 +86,8 @@ function Episodes({ seriesId, seasonId, preferred }: { seriesId: string; seasonI
           <p className="facts">{[episodeCode(ep), minutes(ep), ep.UserData?.Played && 'watched'].filter(Boolean).join('  |  ')}</p>
           <p className="overview">{ep.Overview}</p>
           <div className="actions inline">
-            <button data-nav onClick={() => void setPlayed(ep.Id, !ep.UserData?.Played).then(refresh)}>
-              {ep.UserData?.Played ? 'mark as unwatched' : 'mark as watched'}
+            <button className="btn" data-nav onClick={() => void setPlayed(ep.Id, !ep.UserData?.Played).then(refresh)}>
+              {ep.UserData?.Played ? 'Mark as Unwatched' : 'Mark as Watched'}
             </button>
           </div>
         </aside>

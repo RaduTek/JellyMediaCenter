@@ -42,7 +42,7 @@ export function Overlay() {
         <button className="ball" aria-label={active && !s.paused ? 'Pause' : 'Play'} tabIndex={-1} disabled={!active} onClick={() => player.toggle()}>
           {active && !s.paused ? <PauseBall /> : <PlayBall />}
         </button>
-        {key('Next', 'next', () => void player.next(), active && s.index < s.queue.length - 1)}
+        {key('Next', 'next', () => void player.next(), active && player.hasNext())}
         {key('Fast forward', 'forward', () => player.skip(30))}
         <i />
         {key(s.muted ? 'Unmute' : 'Mute', s.muted ? 'muted' : 'sound', () => player.toggleMute(), true)}

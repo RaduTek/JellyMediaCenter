@@ -33,10 +33,11 @@ The start menu and galleries follow swipes and two-finger touchpad scrolling.
 | --- | --- |
 | Arrows, Enter | Move, select |
 | Esc or Backspace | Back (playback continues in the corner). In a text field, Backspace goes back once it is empty |
+| Menu key or Shift+F10 | Menu of the selected item (also: right mouse button, long press) |
 | Home | Start menu |
-| Space (while watching), P or the media keys | Play / pause |
-| Left / Right while watching | Back 10 s / forward 30 s |
-| Enter while watching | Play / pause |
+| Space (in the player), P or the media keys | Play / pause |
+| Left / Right in the player | Back 10 s / forward 30 s |
+| Enter while watching | Play / pause (with music: the selected command) |
 | Down while watching | Audio and subtitle menus |
 | F, M, + and - | Full screen, mute, volume |
 
@@ -47,14 +48,17 @@ The start menu and galleries follow swipes and two-finger touchpad scrolling.
 - `nav.ts` hash routes and arrow key focus
 - `input.ts` keyboard or pointer mode, and the layout unit `--u` (one pixel of the original at 1366 x 768)
 - `glide.ts` touch, touchpad and wheel gestures with the settling motion
+- `Mosaic.tsx` the wall of album covers behind music, on the player and the start menu
+- `ContextMenu.tsx` the menu of an item and its library
+- `press.ts` the light that crosses a common button (class `btn`) when it is used
 - `Icons.tsx` redrawn SVG artwork; `Overlay.tsx` the mouse and touch controls
-- `Start`, `Library` + `Gallery`, `SlideDeck` (albums and videos), `Details` (series, photos), `NowPlaying`, `Login`, `Settings`: the screens
+- `Start`, `Library` + `Gallery`, `SlideDeck` (albums and videos), `Details` (series, photos), `NowPlaying` (video) and `Music`, `Login`, `Settings`: the screens
 
 ## Artwork and sounds
 
 `public/wmc/` holds Windows Media Center artwork upscaled with waifu2x. Rebuild it from `ehres/PNG` with
 `tools/upscale-art.sh /path/to/waifu2x-ncnn-vulkan`. `public/wmc/sounds/` holds the
 original interface sounds, copied by `tools/copy-sounds.sh`. All of it belongs to Microsoft: leave out `ehres/` and
-`public/wmc/` if you publish this project. Segoe Media Center fonts are used when installed, otherwise Selawik.
+`public/wmc/` if you publish this project. Segoe Media Center fonts are used when installed, otherwise Segoe UI, which is loaded from Microsoft's server, or Selawik when that cannot be reached.
 
 Not affiliated with Microsoft or Jellyfin.

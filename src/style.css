@@ -8,7 +8,7 @@
   /* One pixel of the original at 1366 x 768. Everything traced from it is sized in this. */
   --u: 1px; /* kept up to date by input.ts */
 }
-/* Use the real Media Center face when it is installed; Selawik shares Segoe's metrics. */
+/* Use the real Media Center face when it is installed, then Segoe UI (fonts.css); Selawik shares its metrics. */
 @font-face {
   font-family: 'WMC';
   font-weight: 300;
@@ -38,11 +38,12 @@ body {
   color: var(--text);
   font:
     400 1.25rem/1.4 'WMC',
+    'SegoeUI',
     'Selawik',
-    'Segoe UI',
     sans-serif;
   background: #04164a;
   user-select: none;
+  -webkit-touch-callout: none;
 }
 html[data-input='keys'],
 html[data-input='keys'] * {
@@ -223,20 +224,29 @@ html[data-idle] .video .overlay {
   height: calc(42 * var(--u));
   gap: calc(4 * var(--u));
 }
-.video .overlay::before {
+/* Over a picture or the wall of covers the controls need a glow to stand out. */
+.app:is(.video, :has(> .mosaic)) .overlay::before {
   content: '';
   position: absolute;
   z-index: -1;
   pointer-events: none;
 }
-.video .overlay.top::before {
+.app:is(.video, :has(> .mosaic)) .overlay.top::before {
   inset: calc(-9 * var(--u)) calc(-90 * var(--u)) calc(-40 * var(--u)) calc(-15 * var(--u));
   background: radial-gradient(farthest-side at 0 0, rgb(8 44 110 / 0.9), transparent);
 }
-.video .overlay.bottom::before {
+.app:is(.video, :has(> .mosaic)) .overlay.bottom::before {
   inset: calc(-26 * var(--u)) calc(-10 * var(--u)) calc(-10 * var(--u)) calc(-70 * var(--u));
   background: linear-gradient(to right, transparent, rgb(4 26 80 / 0.75) 30%, rgb(10 66 150 / 0.9));
   mask-image: linear-gradient(transparent, #000 55%);
+}
+/* Covers are brighter than most films: a wider and denser glow. */
+.app:has(> .mosaic) .overlay.top::before {
+  inset: calc(-9 * var(--u)) calc(-130 * var(--u)) calc(-65 * var(--u)) calc(-15 * var(--u));
+  background: radial-gradient(farthest-side at 0 0, rgb(8 44 110 / 0.95), rgb(8 44 110 / 0.8) 45%, transparent);
+}
+.app:has(> .mosaic) .overlay.bottom::before {
+  inset: calc(-45 * var(--u)) calc(-10 * var(--u)) calc(-10 * var(--u)) calc(-200 * var(--u));
 }
 .ball {
   width: calc(40 * var(--u));
@@ -317,6 +327,82 @@ html[data-idle] .video .overlay {
   .ball {
     position: relative;
   }
+}
+
+/* ---- the common button ----
+   Made of the original's COMMON.BUTTON pictures: nothing but text until it is selected, then a glass face
+   on which a faint light swells and fades. When activated a streak of light crosses it, see press.ts. */
+.btn {
+  position: relative;
+  isolation: isolate;
+  height: calc(51 * var(--u));
+  padding: 0 calc(17 * var(--u));
+  font-size: calc(28 * var(--u));
+  line-height: calc(48 * var(--u));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #97d9ff;
+}
+.btn:focus {
+  color: #f2f2f2;
+}
+.btn:focus::before,
+.btn:focus::after,
+.ctx-item .btn::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: calc(8 * var(--u)) solid transparent;
+  border-image: url('/wmc/button.focus.webp') 24 fill;
+}
+.btn:focus::after {
+  border-image-source: url('/wmc/button.pulse.webp');
+  animation: btn-pulse 3s ease-in-out infinite;
+}
+.btn.wide:focus::before,
+.ctx-item .btn.wide::before {
+  border-image-source: url('/wmc/button.wide.focus.webp');
+}
+.btn.wide:focus::after {
+  border-image-source: url('/wmc/button.wide.pulse.webp');
+}
+@keyframes btn-pulse {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.63;
+  }
+}
+/* On the face, behind the text; it comes and goes softly at both ends. */
+.btn > .swoosh {
+  position: absolute;
+  z-index: -1;
+  inset: calc(4 * var(--u));
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 calc(12 * var(--u)), #000 calc(100% - 12 * var(--u)), transparent);
+}
+.btn > .swoosh > i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  aspect-ratio: 443 / 56;
+  background: url('/wmc/button.swoosh.webp') center / 100% 100%;
+  opacity: 0.75;
+}
+.btn > .check {
+  position: absolute;
+  right: calc(14 * var(--u));
+  top: calc(12.5 * var(--u));
+  width: calc(27 * var(--u));
+  height: calc(26 * var(--u));
+  fill: none;
+  stroke: #e8eaee;
+  stroke-width: 3.6;
 }
 
 /* ---- the shared "selected" look ---- */
@@ -1060,6 +1146,132 @@ html[data-input='pointer'] .sm-clock {
   opacity: 0.7;
 }
 
+/* ---- context menu ---- */
+/* The page steps back quickly and dims to half. */
+.with-menu .base,
+.with-menu .deck {
+  transition:
+    transform 0.2s cubic-bezier(0.1, 0.7, 0.2, 1),
+    opacity 0.3s;
+}
+.receded .base,
+.receded .deck {
+  transform: scale(0.951);
+  opacity: 0.5;
+}
+/* Behind a card that is itself see-through now, the page would only be in the way. */
+.receded .base.behind {
+  opacity: 0.1;
+}
+/* Only what the menu belongs to stands out. */
+.receded .base .cover.selected {
+  transform: none !important;
+  box-shadow: none !important;
+}
+.receded .base .cover.selected::after {
+  opacity: 0 !important;
+}
+.ctx {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+}
+.ctx-item {
+  position: absolute;
+  scale: var(--to);
+  filter: drop-shadow(0 calc(10 * var(--u)) calc(14 * var(--u)) rgb(0 6 30 / 0.7));
+  animation: ctx-pop 0.2s cubic-bezier(0.2, 0.7, 0.3, 1);
+  transition: scale 0.2s;
+  pointer-events: none;
+}
+@keyframes ctx-pop {
+  from {
+    scale: var(--from);
+  }
+}
+.ctx-item .cover::after {
+  opacity: 1;
+}
+.ctx-panel {
+  position: absolute;
+  width: calc(280 * var(--u));
+  /* The frame: a pale film with a brighter outer edge. */
+  border: calc(4.3 * var(--u)) solid rgb(255 255 255 / 0.27);
+  border-radius: calc(4.5 * var(--u));
+  animation: appear 0.2s;
+  transition: opacity 0.1s;
+}
+.ctx-panel::before {
+  content: '';
+  position: absolute;
+  inset: calc(-4.3 * var(--u));
+  border: calc(1 * var(--u)) solid rgb(255 255 255 / 0.28);
+  border-radius: calc(4.5 * var(--u));
+  pointer-events: none;
+}
+.ctx.closing .ctx-item {
+  scale: var(--from);
+}
+.ctx.closing .ctx-panel {
+  opacity: 0;
+}
+/* What concerns the item, and in a darker shade below it what concerns the library. */
+.ctx-panel > div {
+  padding: calc(8 * var(--u)) calc(11.4 * var(--u)) calc(9 * var(--u)) calc(7.8 * var(--u));
+  background: linear-gradient(
+    to right,
+    rgb(71 129 169 / 0.95),
+    rgb(63 119 161 / 0.95) 23%,
+    rgb(47 100 143 / 0.95) 49%,
+    rgb(27 79 126 / 0.95) 75%,
+    rgb(17 66 115 / 0.95)
+  );
+}
+.ctx-panel > div + div {
+  background: linear-gradient(
+    to right,
+    rgb(64 117 155 / 0.95),
+    rgb(56 107 149 / 0.95) 13%,
+    rgb(33 78 120 / 0.95) 49%,
+    rgb(19 58 102 / 0.95) 83%,
+    rgb(15 53 97 / 0.95)
+  );
+}
+.ctx-panel > div:first-child {
+  border-radius: calc(3 * var(--u)) calc(3 * var(--u)) 0 0;
+}
+.ctx-panel > div:last-child {
+  border-radius: 0 0 calc(3 * var(--u)) calc(3 * var(--u));
+}
+.ctx-panel > div:only-child {
+  border-radius: calc(3 * var(--u));
+}
+.ctx-panel .btn {
+  display: block;
+  width: 100%;
+  height: calc(41 * var(--u));
+  padding: 0 calc(9 * var(--u));
+  padding-left: calc(6.6 * var(--u));
+  font-size: calc(21 * var(--u));
+  line-height: calc(37.5 * var(--u));
+  /* Between the regular and the semibold face, at the width of the regular one. */
+  -webkit-text-stroke: calc(0.45 * var(--u)) currentColor;
+  color: #fff;
+}
+/* Items are kept apart by the faintest of lines, gone before it reaches the other side. */
+.ctx-panel hr {
+  height: calc(1.5 * var(--u));
+  margin: 0;
+  border: 0;
+  background: linear-gradient(to right, rgb(20 60 110 / 0.24), transparent 67%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ctx * {
+    animation: none;
+    transition: none;
+  }
+}
+
 /* ---- slide deck: details on a card in front of the page they were opened from ---- */
 .base {
   position: absolute;
@@ -1389,34 +1601,18 @@ html[data-input='pointer'] .sm-clock {
   width: 17rem;
   align-content: start;
 }
+/* May be wider than the text above it. */
 .actions.inline {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
+  gap: calc(6 * var(--u));
   width: auto;
 }
-.actions button,
-.popup button {
-  padding: 0.55rem 1.1rem;
-  border: 0.1rem solid rgb(255 255 255 / 0.22);
-  border-radius: 0.25rem;
-  background: linear-gradient(rgb(120 180 245 / 0.3), rgb(20 70 140 / 0.3) 50%, rgb(10 45 100 / 0.4));
-}
-.actions button:focus,
-.popup button:focus,
-.row:focus {
-  border-color: #fff;
-  background: linear-gradient(#7cc0f7, #2b7fd0 50%, #1c66b3);
-  box-shadow: 0 0 1.2rem rgb(110 195 255 / 0.7);
+.actions .btn {
+  min-width: calc(170 * var(--u));
 }
 .actions small {
   float: right;
-  color: var(--dim);
-  font-size: 1.1rem;
-  line-height: 1.6;
-}
-.actions button:focus small {
-  color: #fff;
+  font-size: calc(24 * var(--u));
 }
 .settings .actions {
   position: absolute;
@@ -1452,10 +1648,7 @@ html[data-input='pointer'] .sm-clock {
   display: flex;
   gap: 1.2rem;
   width: 100%;
-  padding: 0.55rem 1rem;
-  border: 0.1rem solid transparent;
-  border-bottom-color: rgb(255 255 255 / 0.12);
-  border-radius: 0.2rem;
+  font-size: calc(24 * var(--u));
 }
 .row .num {
   width: 2rem;
@@ -1472,14 +1665,14 @@ html[data-input='pointer'] .sm-clock {
 .row .when {
   color: var(--dim);
 }
-.row.played .name {
+.row.played:not(:focus) .name {
   opacity: 0.6;
 }
 .row.current .name {
   color: #b6f29a;
 }
-.row:focus span {
-  color: #fff;
+.row:focus > span {
+  color: inherit;
   opacity: 1;
 }
 aside {
@@ -1605,37 +1798,344 @@ video::cue {
 .playing:not(.shown) {
   cursor: none;
 }
-.music {
+/* ---- now playing: music ---- */
+.mosaic,
+.mosaic > i {
   position: absolute;
-  top: 9rem;
-  left: 9rem;
-  right: 6rem;
-  display: flex;
-  gap: 3rem;
-  align-items: center;
+  inset: 0;
+  pointer-events: none;
 }
-.music .art {
-  flex: none;
-  width: 21rem;
-  height: 21rem;
-  box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.5);
+.mosaic {
+  overflow: hidden;
+  transition: opacity 0.5s;
 }
-.music .disc {
+.mosaic.leaving {
+  opacity: 0;
+}
+/* The glow behind the strip of the start menu. */
+.mosaic > i {
+  background: url('/wmc/mask.start.webp') center / 100% 100%;
+  opacity: 0;
+  transition: opacity 0.5s;
+  animation: appear 0.5s;
+}
+.mosaic > i.shown {
+  opacity: 1;
+}
+.mosaic-wall {
+  position: absolute;
+  inset: 0;
+  /* 4 of the original's pixels every 2 seconds; a lap is one row. */
+  animation: drift 62s linear infinite;
+}
+@keyframes drift {
+  to {
+    transform: translateY(calc(124 * var(--u)));
+  }
+}
+.mosaic-wall img {
+  position: absolute;
+  /* A hair too large, so no gaps show where the unit is not a whole pixel. */
+  width: calc(124 * var(--u) + 0.5px);
+  height: calc(124 * var(--u) + 0.5px);
+  object-fit: cover;
+  box-shadow: 0 0 calc(19 * var(--u)) rgb(40 40 40);
+  visibility: hidden;
+}
+.mosaic-wall img.fallen {
+  visibility: visible;
+  animation: fall 1.5s linear backwards;
+}
+@keyframes fall {
+  0% {
+    opacity: 0;
+    scale: 1.2;
+  }
+  33.3% {
+    opacity: 1;
+  }
+}
+.np {
+  --slide: cubic-bezier(0.45, 0, 0.25, 1);
+  position: absolute;
+  inset: 0;
+}
+/* The original's 768 high layout, centred when the screen is taller than that. */
+.np-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 384 * var(--u));
+  height: calc(768 * var(--u));
+}
+.np-menu,
+.np-menu-glow {
+  transition:
+    transform 1s var(--slide),
+    opacity 1s;
+  animation: from-left 1s var(--slide);
+}
+.np:not(.menu) .np-menu,
+.np:not(.menu) .np-menu-glow {
+  transform: translateX(calc(-600 * var(--u)));
+  opacity: 0;
+  transition-duration: 1.5s, 1s;
+}
+@keyframes from-left {
+  from {
+    transform: translateX(calc(-600 * var(--u)));
+    opacity: 0;
+  }
+}
+.np-menu-glow {
+  position: absolute;
+  left: calc(-120 * var(--u));
+  width: calc(530 * var(--u));
+  top: calc(-120 * var(--u));
+  bottom: calc(-120 * var(--u));
+  background: url('/wmc/glow.menu.webp') center / 100% 100%;
+}
+.np-menu {
+  position: absolute;
+  left: calc(43 * var(--u));
+  top: calc(200 * var(--u));
+  display: grid;
+  gap: calc(4 * var(--u));
+}
+.np-menu .btn {
+  width: calc(251 * var(--u));
+  text-shadow: 0 calc(1 * var(--u)) calc(3 * var(--u)) rgb(0 10 40 / 0.6);
+}
+/* From the middle of the cover out over the text, and beyond the edge of the screen. */
+.np-glow {
+  position: absolute;
+  top: calc(50 * var(--u));
+  height: calc(646 * var(--u));
+  left: calc(513 * var(--u));
+  right: calc(-150 * var(--u));
+  transition:
+    left 1.5s var(--slide),
+    right 1.5s var(--slide);
+}
+.np.right .np-glow {
+  left: calc(-150 * var(--u));
+  right: calc(399 * var(--u));
+}
+.np.left .np-glow {
+  left: calc(399 * var(--u));
+}
+.np-glow i {
+  position: absolute;
+  inset: 0;
+  background: url('/wmc/glow.cover.webp') center / 100% 100%;
+  transform-origin: 0 30%;
+  animation:
+    glow-grow 0.4s linear,
+    glow-in 1s var(--slide);
+}
+@keyframes glow-grow {
+  from {
+    scale: 0;
+  }
+}
+@keyframes glow-in {
+  0% {
+    translate: calc(-200 * var(--u));
+    opacity: 0;
+  }
+  30% {
+    opacity: 0;
+  }
+}
+.np-cover {
+  position: absolute;
+  left: 0;
+  top: calc(174 * var(--u));
+  width: calc(398 * var(--u));
+  height: calc(398 * var(--u));
+  transform: translateX(calc(314 * var(--u))) scale(0.76);
+  transition: transform 1.5s var(--slide);
+}
+.np.right .np-cover {
+  transform: translateX(calc(100vw - 598 * var(--u))) scale(1);
+}
+.np.left .np-cover {
+  transform: translateX(calc(200 * var(--u))) scale(1);
+}
+.np-cover > div {
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 0 calc(60 * var(--u)) rgb(20 20 20 / 0.9);
+  animation: cover-in 2.6s;
+}
+/* Flies in from its centre, then settles slowly. */
+@keyframes cover-in {
+  0% {
+    scale: 0;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.3, 0.5, 0.6, 0.93);
+  }
+  27% {
+    scale: 0.92;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.2, 0.5, 0.4, 1);
+  }
+}
+.np-cover img,
+.np-note {
+  display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
-.music h1 {
-  font-size: 3.2rem;
-  line-height: 1.2;
+.np-note {
+  background: linear-gradient(160deg, #3f86cf, #164a8f 55%, #0d2f66);
+  fill: rgb(190 212 236 / 0.55);
+  stroke: rgb(225 238 250 / 0.8);
+  stroke-width: 3;
 }
-.music p {
-  font-size: 1.6rem;
-  color: var(--dim);
+.np-paused {
+  position: absolute;
+  right: calc(20 * var(--u));
+  bottom: calc(20 * var(--u));
+  width: calc(54 * var(--u));
+  height: calc(54 * var(--u));
+  filter: drop-shadow(0 0 calc(3 * var(--u)) rgb(0 0 0 / 0.8));
+  opacity: 0;
+  transition: opacity 0.3s;
 }
-.music .dim {
-  margin-top: 1.4rem;
-  font-size: 1.1rem;
+.np-paused.on {
+  opacity: 1;
 }
+.np-text {
+  position: absolute;
+  top: calc(377 * var(--u));
+  left: calc(689 * var(--u));
+  right: calc(20 * var(--u));
+  max-width: calc(480 * var(--u));
+  /* "translate" is left to the entrance. */
+  transform: translateY(-50%);
+  display: grid;
+  gap: calc(8 * var(--u));
+  font-size: calc(24 * var(--u));
+  line-height: 1.27;
+  color: #eeeeef;
+  text-shadow: 0 calc(1 * var(--u)) calc(3 * var(--u)) rgb(0 10 40 / 0.6);
+  transform-origin: 0 100%;
+  animation: text-move 1.5s;
+}
+.np.entering .np-text {
+  animation: text-in 2.6s;
+}
+.np:not(.menu) .np-text {
+  font-size: calc(32 * var(--u));
+}
+.np.right .np-text {
+  left: auto;
+  right: calc(645 * var(--u));
+  text-align: right;
+}
+.np.left .np-text {
+  left: calc(645 * var(--u));
+}
+@keyframes text-in {
+  0% {
+    translate: calc(-200 * var(--u));
+    scale: 0.97;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.35, 1);
+  }
+  11.5% {
+    opacity: 0;
+  }
+  38.5% {
+    translate: calc(-10 * var(--u));
+    scale: 0.97;
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+}
+@keyframes text-move {
+  0%,
+  53% {
+    opacity: 0;
+  }
+  80% {
+    opacity: 0.2;
+  }
+}
+.np-text h1,
+.np-text p {
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.np-text p:empty {
+  display: none;
+}
+.np-text h1,
+.np-text time {
+  font-size: calc(28 * var(--u));
+}
+.np:not(.menu) .np-text :is(h1, time) {
+  font-size: calc(37 * var(--u));
+}
+.np-text time,
+.np-facts {
+  color: #97d9ff;
+}
+.np-text .np-error {
+  font-size: calc(21 * var(--u));
+  -webkit-line-clamp: 4;
+}
+.np-facts {
+  position: relative;
+  height: calc(36 * var(--u));
+  overflow: hidden;
+  font-size: calc(24 * var(--u));
+  line-height: calc(36 * var(--u));
+}
+.np-facts span {
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.np-facts .come {
+  animation: fact-in 1s var(--slide);
+}
+.np-facts .gone {
+  animation: fact-out 1s var(--slide) forwards;
+}
+@keyframes fact-in {
+  from {
+    transform: translateY(-100%);
+  }
+}
+@keyframes fact-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+.app:has(.np:not(.menu)) .overlay {
+  opacity: 0;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mosaic-wall,
+  .mosaic-wall img.fallen,
+  .np *,
+  .np .np-text {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---- playback controls ---- */
 .osd {
   opacity: 0;
   visibility: hidden;
@@ -1654,9 +2154,6 @@ video::cue {
   height: 38%;
   pointer-events: none;
   background: linear-gradient(transparent, rgb(0 6 24 / 0.7));
-}
-.audio .osd::before {
-  display: none;
 }
 .osd .clock {
   position: absolute;
@@ -1759,16 +2256,11 @@ video::cue {
   display: flex;
   gap: calc(12 * var(--u));
 }
-.words button {
-  padding: calc(3 * var(--u)) calc(12 * var(--u));
-  border: 1px solid transparent;
-  border-radius: calc(3 * var(--u));
-  color: #97d9ff;
-}
-.words button:focus {
-  color: #fff;
-  border-color: rgb(255 255 255 / 0.7);
-  background: linear-gradient(rgb(255 255 255 / 0.3), transparent);
+.words .btn {
+  height: calc(40 * var(--u));
+  padding: 0 calc(14 * var(--u));
+  font-size: calc(22 * var(--u));
+  line-height: calc(37 * var(--u));
 }
 .popup {
   position: absolute;
@@ -1784,8 +2276,8 @@ video::cue {
   border: 0.1rem solid rgb(255 255 255 / 0.35);
   border-radius: 0.3rem;
 }
-.popup .active::before {
-  content: '✓ ';
+.popup .btn {
+  padding-right: calc(48 * var(--u));
 }
 
 /* ---- sign in ---- */
@@ -1825,7 +2317,8 @@ video::cue {
 
 @media (prefers-reduced-motion: reduce) {
   *,
-  *::before {
+  *::before,
+  *::after {
     animation: none !important;
     transition: none !important;
   }

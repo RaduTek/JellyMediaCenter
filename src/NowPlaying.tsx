@@ -1,7 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { MediaStream, primaryImage } from './api';
+import { menuFor } from './ContextMenu';
 import { Clock } from './Clock';
+import { Check, Music } from './Music';
 import { back, DIRS, go, toggleFullscreen } from './nav';
+import { afterSwoosh } from './press';
 import { player } from './player';
 import { clock, episodeCode, usePlayer } from './util';
 
@@ -21,7 +24,7 @@ export function Inset() {
   const audio = s.item?.MediaType === 'Audio';
   const art = audio ? primaryImage(s.item!, 300) : undefined;
   return (
-    <button className={`inset ${audio ? 'audio' : ''}`} data-nav onClick={() => go('playing')} aria-label={`Now playing: ${s.item?.Name}`}>
+    <button className={`inset ${audio ? 'audio' : ''}`} data-nav onClick={() => go('playing')} onContextMenu={s.item ? menuFor(s.item, { open: () => go('playing') }) : undefined} aria-label={`Now playing: ${s.item?.Name}`}>
       <VideoHost />
       {audio && (art ? <img src={art} alt="" /> : <span className="disc" />)}
       <span className="caption">
@@ -37,14 +40,39 @@ export function Inset() {
 }
 
 export function NowPlaying() {
+  const { item } = usePlayer();
+  // Kept after playback ends, so the screen does not change while it is being left.
+  const last = useRef(item);
+  if (item) last.current = item;
+
+  // Leave when playback ends, but not while the first item is still being fetched.
+  useEffect(() => {
+    if (item) return;
+    if (last.current) back();
+    else {
+      const t = setTimeout(() => !player.state.item && back(), 4000);
+      return () => clearTimeout(t);
+    }
+  }, [item]);
+
+  if (last.current?.MediaType !== 'Audio') return <Watching />;
+  return (
+    <main className="screen playing audio">
+      <div className="stage">
+        <VideoHost />
+      </div>
+      <Music item={last.current} />
+    </main>
+  );
+}
+
+function Watching() {
   const s = usePlayer();
-  const audio = s.item?.MediaType === 'Audio';
   const [shown, setShown] = useState(true);
   const [menu, setMenu] = useState<'audio' | 'subtitles' | null>(null);
   const timer = useRef(0);
   const words = useRef<HTMLDivElement>(null);
-  const visible = shown || audio || !!menu || s.paused || !!s.error;
-  const hadItem = useRef(!!s.item);
+  const visible = shown || !!menu || s.paused || !!s.error;
 
   const wake = () => {
     setShown(true);
@@ -60,16 +88,6 @@ export function NowPlaying() {
     player.raiseSubtitles(visible);
     return () => player.raiseSubtitles(false);
   }, [visible]);
-
-  // Leave when playback ends, but not while the first item is still being fetched.
-  useEffect(() => {
-    if (s.item) hadItem.current = true;
-    else if (hadItem.current) back();
-    else {
-      const t = setTimeout(() => !player.state.item && back(), 4000);
-      return () => clearTimeout(t);
-    }
-  }, [s.item]);
 
   useEffect(() => {
     if (menu) document.querySelector<HTMLElement>('[data-modal] .active, [data-modal] [data-nav]')?.focus();
@@ -107,39 +125,23 @@ export function NowPlaying() {
   const streams = (type: string) => s.source?.MediaStreams?.filter((m) => m.Type === type) ?? [];
   const audios = streams('Audio');
   const subs = streams('Subtitle');
-  const art = audio && s.item ? primaryImage(s.item, 720) : undefined;
   const pick = (kind: 'audio' | 'subtitles', index: number) => {
     setMenu(null);
     if (kind === 'audio') player.setAudio(index);
     else player.setSubtitle(index);
   };
+  const isOn = (m: MediaStream) => m.Index === (menu === 'audio' ? s.audio : s.subtitle);
   const done = s.duration ? Math.min(1, s.time / s.duration) : 0;
 
   return (
-    <main className={`screen playing ${visible ? 'shown' : ''} ${audio ? 'audio' : ''}`} onMouseMove={wake} onPointerDown={wake}>
-      <div className="stage" onClick={() => !audio && player.toggle()} onDoubleClick={toggleFullscreen}>
+    <main className={`screen playing ${visible ? 'shown' : ''}`} onMouseMove={wake} onPointerDown={wake}>
+      <div className="stage" onClick={() => player.toggle()} onDoubleClick={toggleFullscreen}>
         <VideoHost />
       </div>
-      {audio && s.item && (
-        <div className="music">
-          <div className="art square">{art ? <img src={art} alt="" /> : <span className="disc" />}</div>
-          <div>
-            <h1>{s.item.Name}</h1>
-            <p>{s.item.AlbumArtist}</p>
-            <p>{s.item.Album}</p>
-            {s.queue.length > 1 && (
-              <p className="dim">
-                {s.index + 1} of {s.queue.length}
-                {s.queue[s.index + 1] && `  |  next: ${s.queue[s.index + 1].Name}`}
-              </p>
-            )}
-          </div>
-        </div>
-      )}
       {s.error ? <p className="notice centre">{s.error}</p> : s.loading && <p className="loading centre">Loading</p>}
       <div className="osd">
-        {!audio && <Clock />}
-        {!audio && s.item && (
+        <Clock />
+        {s.item && (
           <p className="title">
             {s.item.Type === 'Episode' && `${s.item.SeriesName} ${episodeCode(s.item)}: `}
             {s.item.Name}
@@ -147,12 +149,12 @@ export function NowPlaying() {
         )}
         <div className="words" ref={words}>
           {audios.length > 1 && (
-            <button data-nav onClick={() => setMenu('audio')}>
+            <button className="btn" data-nav onClick={() => setMenu('audio')}>
               audio
             </button>
           )}
           {subs.length > 0 && (
-            <button data-nav onClick={() => setMenu('subtitles')}>
+            <button className="btn" data-nav onClick={() => setMenu('subtitles')}>
               subtitles
             </button>
           )}
@@ -182,10 +184,11 @@ export function NowPlaying() {
             <button
               key={m.Index}
               data-nav
-              className={m.Index === (menu === 'audio' ? s.audio : s.subtitle) ? 'active' : ''}
-              onClick={() => pick(menu, m.Index)}
+              className={isOn(m) ? 'btn active' : 'btn'}
+              onClick={() => afterSwoosh(() => pick(menu, m.Index))}
             >
-              {m.DisplayTitle ?? m.Language ?? `Track ${m.Index}`}
+              <span>{m.DisplayTitle ?? m.Language ?? `Track ${m.Index}`}</span>
+              {isOn(m) && <Check />}
             </button>
           ))}
         </div>

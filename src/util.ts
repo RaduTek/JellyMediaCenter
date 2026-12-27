@@ -119,9 +119,9 @@ export async function playFavorites(musicId: string) {
 }
 
 /** Plays everything of one type in a library, or in a part of it such as a genre. */
-export async function playAll(parentId: string, type: 'Audio' | 'Movie', query: Record<string, string | boolean | undefined> = {}) {
+export async function playAll(parentId: string | undefined, type: 'Audio' | 'Movie', query: Record<string, string | boolean | undefined> = {}) {
   const sortBy = type === 'Audio' ? 'Album,ParentIndexNumber,IndexNumber,SortName' : 'SortName';
-  const list = await getItems({ parentId, recursive: true, includeItemTypes: type, sortBy, limit: 1000, ...query });
+  const list = await getItems({ parentId: parentId || undefined, recursive: true, includeItemTypes: type, sortBy, limit: 1000, ...query });
   if (!list.Items.length) return;
   if (type === 'Movie') go('playing');
   await player.play(list.Items);

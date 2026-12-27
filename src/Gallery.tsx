@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { getItem, Item, primaryImage } from './api';
+import { Entry, menuFor } from './ContextMenu';
 import { gestures, Glide } from './glide';
 import { unit } from './input';
 import { DIRS, memory } from './nav';
@@ -41,7 +42,7 @@ function shapeOf(items: Item[]): Shape {
  * only those near the screen are in the DOM, so libraries with thousands of titles stay smooth.
  * A wall short enough to be seen whole stands still and the selection moves across it instead.
  */
-export function Gallery(p: { items: Item[]; memoryKey: string; onOpen: (i: Item) => void; autoFocus?: boolean }) {
+export function Gallery(p: { items: Item[]; memoryKey: string; onOpen: (i: Item) => void; autoFocus?: boolean; viewId?: string; library?: Entry[] }) {
   const { items, memoryKey } = p;
   const { rows, w, h, pop, lean } = SHAPES[shapeOf(items)];
   const text = shapeOf(items) === 'text';
@@ -241,6 +242,7 @@ export function Gallery(p: { items: Item[]; memoryKey: string; onOpen: (i: Item)
                   }
                   onFocus={() => onFocus(c, r)}
                   onClick={() => p.onOpen(item)}
+                  onContextMenu={menuFor(item, { viewId: p.viewId, library: p.library })}
                 >
                   {image ? <img src={image} alt="" loading="lazy" draggable={false} /> : <em>{item.Name}</em>}
                   {item.UserData?.Played && <i className="watched" aria-label="Watched" />}

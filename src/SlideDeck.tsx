@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { getItem, Item, primaryImage, setFavorite, setPlayed, TICKS } from './api';
+import { menuFor } from './ContextMenu';
 import { unit } from './input';
 import { back, DIRS, memory } from './nav';
-import { player } from './player';
+import { player, shuffled } from './player';
 import { sound } from './sound';
 import { airDate, albumTracks, clock, episodeCode, facts, minutes, playVideo, resumeSeconds, useData, usePlayer } from './util';
 
@@ -235,6 +236,8 @@ interface Line {
   section?: string;
   current?: boolean;
   run?: () => void;
+  /** What the line stands for, if it has a menu. */
+  item?: Item;
 }
 /** Selectable lines, optionally under small headings. */
 function Lines({ lines }: { lines: Line[] }) {
@@ -243,7 +246,7 @@ function Lines({ lines }: { lines: Line[] }) {
       {lines.map((l) => (
         <div key={l.id}>
           {l.section && <h3>{l.section}</h3>}
-          <button data-nav className={l.current ? 'deck-line current' : 'deck-line'} onClick={l.run}>
+          <button data-nav className={l.current ? 'deck-line current' : 'deck-line'} onClick={l.run} onContextMenu={l.item && menuFor(l.item, { open: l.run })}>
             <span>{l.text}</span>
             {l.end && <span>{l.end}</span>}
           </button>
@@ -287,15 +290,6 @@ const favorite = (item: Item, refresh: () => void): Line => ({
   run: () => void setFavorite(item.Id, !item.UserData?.IsFavorite).then(refresh),
 });
 
-function shuffled<T>(list: T[]) {
-  const a = [...list];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
 function AlbumDeck({ id, ...showing }: { id: string } & Showing) {
   const { data: album, error, refresh } = useData(`item.${id}`, () => getItem(id));
   const { data } = useData(`tracks.${id}`, () => albumTracks(id));
@@ -307,6 +301,7 @@ function AlbumDeck({ id, ...showing }: { id: string } & Showing) {
     end: clock((t.RunTimeTicks ?? 0) / TICKS),
     current: t.Id === playing?.Id,
     run: () => void player.play(tracks, i),
+    item: t,
   }));
   const actions: Line[] = [
     { id: 'shuffle', text: 'shuffle album', run: () => void player.play(shuffled(tracks)) },

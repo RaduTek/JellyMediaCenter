@@ -11,6 +11,7 @@ export function Settings() {
       <h1>settings</h1>
       <div className="actions">
         <button
+          className="btn"
           data-nav
           data-autofocus
           autoFocus
@@ -19,13 +20,13 @@ export function Settings() {
             set(!sounds);
           }}
         >
-          menu sounds <small>{sounds ? 'on' : 'off'}</small>
+          Menu Sounds <small>{sounds ? 'on' : 'off'}</small>
         </button>
-        <button data-nav onClick={toggleFullscreen}>
-          full screen
+        <button className="btn" data-nav onClick={toggleFullscreen}>
+          Full Screen
         </button>
-        <button data-nav onClick={() => void signOut()}>
-          sign out
+        <button className="btn" data-nav onClick={() => void signOut()}>
+          Sign Out
         </button>
       </div>
       <p className="facts">

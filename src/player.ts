@@ -16,6 +16,9 @@ export interface PlayerState {
   duration: number;
   volume: number;
   muted: boolean;
+  /** Both only apply to music. */
+  shuffle: boolean;
+  repeat: boolean;
   error: string | null;
   /** Bumped when watched state changed on the server, so screens refetch. */
   dataVersion: number;
@@ -33,6 +36,16 @@ interface LoadOptions {
   mediaSourceId?: string;
   forceTranscode?: boolean;
 }
+
+export function shuffled<T>(list: T[]) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const isMusic = (i: Item | null | undefined) => i?.MediaType === 'Audio';
 
 /**
  * One media element for the whole app. It lives outside React so playback carries on
@@ -52,9 +65,13 @@ class Player {
     duration: 0,
     volume: Number(localStorage.getItem('jmc.volume') ?? 1),
     muted: false,
+    shuffle: false,
+    repeat: false,
     error: null,
     dataVersion: 0,
   };
+  /** The queue as it was put together, to return to when shuffle is turned off. */
+  private order: Item[] = [];
   private listeners = new Set<() => void>();
   private hls: Hls | null = null;
   private loadId = 0;
@@ -92,7 +109,7 @@ class Player {
       this.set({ volume: el.volume, muted: el.muted });
     });
     el.addEventListener('ended', () => {
-      if (this.state.index < this.state.queue.length - 1) void this.next();
+      if (this.hasNext()) void this.next();
       else void this.stop();
     });
     el.addEventListener('error', () => {
@@ -113,9 +130,26 @@ class Player {
   }
 
   play(queue: Item[], index = 0, startSeconds = 0) {
-    if (!queue[index]) return;
+    const item = queue[index];
+    if (!item) return;
+    this.order = queue;
+    if (this.state.shuffle && isMusic(item)) [queue, index] = [this.mix(queue, index), 0];
     this.set({ queue, index });
-    return this.load(queue[index], startSeconds);
+    return this.load(item, startSeconds);
+  }
+
+  /** The current item first, then everything else in random order. */
+  private mix = (queue: Item[], index: number) => [queue[index], ...shuffled(queue.filter((_, i) => i !== index))];
+
+  toggleShuffle() {
+    const { shuffle, item, queue, index } = this.state;
+    this.set({ shuffle: !shuffle });
+    if (!item || !isMusic(item)) return;
+    if (shuffle) this.set({ queue: this.order, index: Math.max(0, this.order.indexOf(item)) });
+    else this.set({ queue: this.mix(queue, index), index: 0 });
+  }
+  toggleRepeat() {
+    this.set({ repeat: !this.state.repeat });
   }
 
   /** Adds to what is playing, at the end or right after the current item. */
@@ -123,6 +157,8 @@ class Player {
     const { item, queue, index } = this.state;
     if (!item) return this.play(items);
     const at = next ? index + 1 : queue.length;
+    const place = next ? this.order.indexOf(item) + 1 : this.order.length;
+    this.order = [...this.order.slice(0, place), ...items, ...this.order.slice(place)];
     this.set({ queue: [...queue.slice(0, at), ...items, ...queue.slice(at)] });
   }
 
@@ -305,14 +341,18 @@ class Player {
   }
   skip = (delta: number) => this.seek(this.el.currentTime + delta);
 
+  hasNext = () => this.state.index < this.state.queue.length - 1 || (this.state.repeat && isMusic(this.state.item));
+  private async jump(index: number) {
+    this.set({ index });
+    await this.load(this.state.queue[index], 0);
+  }
   async next() {
-    const { queue, index } = this.state;
-    if (index < queue.length - 1) await this.play(queue, index + 1);
+    if (this.hasNext()) await this.jump((this.state.index + 1) % this.state.queue.length);
   }
   async prev() {
-    const { queue, index } = this.state;
+    const { index } = this.state;
     if (this.el.currentTime > 5 || index === 0) this.seek(0);
-    else await this.play(queue, index - 1);
+    else await this.jump(index - 1);
   }
   setVolume(v: number) {
     this.el.muted = false;
@@ -320,6 +360,11 @@ class Player {
   }
   toggleMute() {
     this.el.muted = !this.el.muted;
+  }
+
+  /** Something about an item was changed on the server. */
+  changed() {
+    this.set({ dataVersion: this.state.dataVersion + 1 });
   }
 
   async stop() {
@@ -356,7 +401,7 @@ class Player {
     } catch {
       // Losing a progress report must never interrupt playback.
     }
-    if (event === '/Stopped') this.set({ dataVersion: this.state.dataVersion + 1 });
+    if (event === '/Stopped') this.changed();
   }
 }
 

@@ -79,8 +79,8 @@ export function Login() {
             />
           </label>
           <div className="actions inline">
-            <button data-nav disabled={busy}>
-              {busy ? 'connecting' : 'connect'}
+            <button className="btn" data-nav disabled={busy}>
+              {busy ? 'Connecting' : 'Connect'}
             </button>
           </div>
         </form>
@@ -89,8 +89,8 @@ export function Login() {
           <p>In Jellyfin on another device, open Quick Connect and enter this code:</p>
           <output>{code}</output>
           <div className="actions inline">
-            <button data-nav data-autofocus onClick={() => polling.current?.abort()}>
-              cancel
+            <button className="btn" data-nav data-autofocus onClick={() => polling.current?.abort()}>
+              Cancel
             </button>
           </div>
         </div>
@@ -122,14 +122,14 @@ export function Login() {
             <input data-nav type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
           </label>
           <div className="actions inline">
-            <button data-nav disabled={busy}>
-              sign in
+            <button className="btn" data-nav disabled={busy}>
+              Sign In
             </button>
-            <button data-nav type="button" disabled={busy} onClick={useCode}>
-              use quick connect
+            <button className="btn" data-nav type="button" disabled={busy} onClick={useCode}>
+              Use Quick Connect
             </button>
-            <button data-nav type="button" onClick={() => setFound(null)}>
-              change server
+            <button className="btn" data-nav type="button" onClick={() => setFound(null)}>
+              Change Server
             </button>
           </div>
         </form>
