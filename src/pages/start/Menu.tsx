@@ -20,6 +20,7 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
     const root = useRef<HTMLElement>(null);
     const frame = useRef<HTMLButtonElement>(null);
     const leaving = useRef(false);
+    const launching = useRef<{ row: number; strip: Animation[] }>(null);
     const held = useEntranceHeld();
     const live = useRef(rows);
     live.current = rows;
@@ -62,6 +63,12 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
 
         if (!el) {
             return;
+        }
+
+        // The strip that is still coming in would not fade with its row.
+        if (launching.current && glide.rows.pos !== launching.current.row) {
+            launching.current.strip.forEach((a) => a.finish());
+            launching.current = null;
         }
 
         type Paint = (e: HTMLElement, d: number, row: Row) => void;
@@ -261,9 +268,14 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
         }
 
         if (isLaunching()) {
-            const parts = launchMenu(root.current!, glide.rows.stop);
+            const row = glide.rows.stop;
+            const { strip, rest } = launchMenu(root.current!, row);
+            launching.current = { row, strip };
 
-            return () => parts.forEach((a) => a.cancel());
+            return () => {
+                launching.current = null;
+                [...strip, ...rest].forEach((a) => a.cancel());
+            };
         }
 
         const enter = (selector: string, delay: number) =>

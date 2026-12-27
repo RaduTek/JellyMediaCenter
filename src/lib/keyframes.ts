@@ -91,8 +91,11 @@ function valueAt(stops: Stop<number | Pair>[], time: number): Pair {
 /** Close enough together for the straight lines between them not to show. */
 const STEP = 1 / 30;
 
-/** Runs on "translate", "rotate" and "scale", which leave the element's own transform alone. */
-export function playTracks(element: Element, tracks: Tracks, delay = 0) {
+/**
+ * Runs on "translate", "rotate" and "scale", which leave the element's own transform alone. With a
+ * "fill" of "both" the last values stay; with "backwards" the element's own styles return.
+ */
+export function playTracks(element: Element, tracks: Tracks, delay = 0, fill: FillMode = 'both') {
     const all = Object.values(tracks) as Stop<number | Pair>[][];
     const length = Math.max(...all.map((stops) => stops[stops.length - 1][0]));
     const count = Math.ceil(length / STEP);
@@ -125,6 +128,6 @@ export function playTracks(element: Element, tracks: Tracks, delay = 0) {
     return element.animate(frames, {
         duration: length * 1000,
         delay: delay * 1000,
-        fill: 'both',
+        fill,
     });
 }
