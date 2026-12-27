@@ -112,6 +112,7 @@
 .np-cover > div {
     position: absolute;
     inset: 0;
+    cursor: pointer;
     box-shadow: 0 0 calc(60 * var(--u)) rgb(20 20 20 / 0.9);
     animation: cover-in 2.6s;
 }

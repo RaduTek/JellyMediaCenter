@@ -4,8 +4,13 @@ import { Item } from '../../api/types';
 import { PlayState } from '../../components/play-state/PlayState';
 import { Note } from '../../icons';
 import { still } from '../../lib/motion';
+import { player } from '../../player/Player';
 import { Place } from './place';
 
+/** Clicking the cover must not take the selection away from the commands. */
+const keepFocus = (e: React.MouseEvent) => e.preventDefault();
+
+/** The picture of the album. A click pauses and resumes, as it does on a film. */
 export function Cover({ item, resting }: { item: Item; resting: Place | null }) {
     const art = primaryImage(item, 720);
     const box = useRef<HTMLDivElement>(null);
@@ -40,7 +45,7 @@ export function Cover({ item, resting }: { item: Item; resting: Place | null }) 
 
     return (
         <div className="np-cover">
-            <div ref={box}>
+            <div ref={box} onMouseDown={keepFocus} onClick={() => player.toggle()}>
                 {shown ? (
                     <img src={shown} alt="" draggable={false} />
                 ) : (
