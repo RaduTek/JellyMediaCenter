@@ -184,3 +184,7 @@ html[data-aspect='full'] .overlay {
         position: relative;
     }
 }
+/* A finger may move a little while it holds the button down. */
+.tkey.held {
+    touch-action: none;
+}

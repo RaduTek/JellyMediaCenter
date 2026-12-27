@@ -14,6 +14,8 @@ import { useSelection } from '../../lib/selection';
 import { player } from '../../player/Player';
 import { isPlayable, playOrPause } from '../../player/actions';
 import { usePlayer } from '../../player/usePlayer';
+import { builtInVolume } from '../../player/volume';
+import { VolumeKey } from './VolumeKey';
 
 /** Clicking a control must not take the selection away from the screen underneath. */
 const keepFocus = (e: React.MouseEvent) => e.preventDefault();
@@ -28,6 +30,7 @@ export function Overlay() {
     const selection = useSelection();
     const info = useInfo();
     const fullscreen = useFullscreen();
+    const volume = useFlag(builtInVolume);
     const hideButton = useFlag(hideFullscreenButton);
     const hasWindowKey = canFullscreen && !(fullscreen && hideButton);
     const active = !!s.item;
@@ -106,17 +109,21 @@ export function Overlay() {
                     {key('Next', 'next', () => void player.next(), active && player.hasNext())}
                     {key('Fast forward', 'forward', () => player.skip(30))}
                 </div>
-                <i />
-                <div>
-                    {key(
-                        s.muted ? 'Unmute' : 'Mute',
-                        s.muted ? 'muted' : 'sound',
-                        () => player.toggleMute(),
-                        true,
-                    )}
-                    {key('Volume down', 'minus', () => player.setVolume(s.volume - 0.05), true)}
-                    {key('Volume up', 'plus', () => player.setVolume(s.volume + 0.05), true)}
-                </div>
+                {volume && (
+                    <>
+                        <i />
+                        <div>
+                            {key(
+                                s.muted ? 'Unmute' : 'Mute',
+                                s.muted ? 'muted' : 'sound',
+                                () => player.toggleMute(),
+                                true,
+                            )}
+                            <VolumeKey label="Volume down" by={-1} />
+                            <VolumeKey label="Volume up" by={1} />
+                        </div>
+                    </>
+                )}
             </div>
         </>
     );

@@ -46,7 +46,6 @@ async function library(...kinds: string[]) {
 }
 
 const music = () => player.state.item?.MediaType === 'Audio';
-const volume = (by: number) => player.setVolume(player.state.volume + by);
 const back = () => player.skip(-10);
 const ahead = () => player.skip(30);
 
@@ -100,8 +99,8 @@ const SHORTCUTS: Record<string, Shortcut> = {
     'ctrl+shift+b': { run: back, repeats: true },
     'ctrl+shift+f': { run: ahead, repeats: true },
     f8: { run: () => player.toggleMute() },
-    f9: { run: () => volume(-0.05), repeats: true },
-    f10: { run: () => volume(0.05), repeats: true },
+    f9: { run: () => player.changeVolume(-1), repeats: true },
+    f10: { run: () => player.changeVolume(1), repeats: true },
     'alt+enter': { run: toggleFullscreen },
     // Only means something in the player, but should not open the page source elsewhere.
     'ctrl+u': { run: () => {} },

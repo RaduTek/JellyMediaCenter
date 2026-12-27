@@ -5,6 +5,7 @@ import { Inset } from '../components/inset/Inset';
 import { Mosaic } from '../components/mosaic/Mosaic';
 import { Overlay } from '../components/overlay/Overlay';
 import { Decks } from '../components/slide-deck/Decks';
+import { VolumePanel } from '../components/volume-panel/VolumePanel';
 import { Defs } from '../icons';
 import { baseOf, isDeck, useRoute } from '../lib/router';
 import { useSession } from '../lib/useSession';
@@ -86,6 +87,7 @@ export function App() {
             </div>
             <ContextMenu />
             <Overlay />
+            <VolumePanel />
         </div>
     );
 }

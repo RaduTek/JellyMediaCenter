@@ -4,9 +4,11 @@ import { TICKS } from '../api/constants';
 import { mediaUrl } from '../api/images';
 import { getSession } from '../api/session';
 import { Item, MediaSource, MediaStream } from '../api/types';
+import { clamp } from '../lib/math';
 import { sound } from '../lib/sound';
 import { deviceProfile } from './deviceProfile';
 import { shuffled } from './shuffled';
+import { builtInVolume, keepVolume, keptVolume, levelOf, LOUDEST } from './volume';
 
 /** What is done to playback besides pausing it: skipping, in time or in the queue, and adding. */
 export type Act = 'rewind' | 'forward' | 'previous' | 'next' | 'add';
@@ -24,6 +26,8 @@ export interface PlayerState {
     duration: number;
     volume: number;
     muted: boolean;
+    /** Counts how often the volume was asked to change, also when it could not. */
+    volumeActs: number;
     /** Both only apply to music. */
     shuffle: boolean;
     repeat: boolean;
@@ -66,8 +70,9 @@ class Player {
         paused: true,
         time: 0,
         duration: 0,
-        volume: Number(localStorage.getItem('jmc.volume') ?? 1),
+        volume: keptVolume(),
         muted: false,
+        volumeActs: 0,
         shuffle: false,
         repeat: false,
         error: null,
@@ -125,8 +130,13 @@ class Player {
 
         el.addEventListener('seeked', () => this.report('/Progress'));
 
+        builtInVolume.subscribe(() => {
+            el.muted = false;
+            el.volume = keptVolume();
+        });
+
         el.addEventListener('volumechange', () => {
-            localStorage.setItem('jmc.volume', String(el.volume));
+            keepVolume(el.volume);
             this.set({ volume: el.volume, muted: el.muted });
         });
 
@@ -601,13 +611,28 @@ class Player {
         }
     }
 
-    setVolume(v: number) {
+    /** Louder or quieter by steps on the original's scale. Tells whether there was room for it. */
+    changeVolume(steps: number) {
+        if (!builtInVolume.get()) {
+            return false;
+        }
+
+        const before = levelOf(this.el.volume);
+        const level = clamp(before + steps, 0, LOUDEST);
         this.el.muted = false;
-        this.el.volume = Math.max(0, Math.min(1, v));
+        this.el.volume = level / LOUDEST;
+        this.set({ volumeActs: this.state.volumeActs + 1 });
+
+        return level !== before;
     }
 
     toggleMute() {
+        if (!builtInVolume.get()) {
+            return;
+        }
+
         this.el.muted = !this.el.muted;
+        this.set({ volumeActs: this.state.volumeActs + 1 });
     }
 
     /** Something about an item was changed on the server. */

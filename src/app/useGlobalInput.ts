@@ -75,8 +75,8 @@ export function useGlobalInput() {
                 p: () => player.toggle(),
                 m: () => player.toggleMute(),
                 f: toggleFullscreen,
-                '+': () => player.setVolume(player.state.volume + 0.05),
-                '-': () => player.setVolume(player.state.volume - 0.05),
+                '+': () => player.changeVolume(1),
+                '-': () => player.changeVolume(-1),
                 Home: home,
             };
 

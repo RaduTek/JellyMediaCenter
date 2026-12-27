@@ -35,8 +35,8 @@ Settings > Pages > Source: **GitHub Actions**. Pages are always served over http
 Moving the mouse or touching the screen shows Back, Start and the transport controls; any key hides them again, and so does leaving the mouse alone for 8 seconds.
 The start menu and galleries follow swipes and two-finger touchpad scrolling. A swipe from the middle of a gallery stops with its first or last column selected; one that begins with that column on the screen goes on round. A tap stops a gallery that is still gliding.
 In a gallery, pointing at a cover selects it and a click opens it; with touch, the first tap selects and the second opens. Covers at the edge of the screen scroll into view when selected.
-The arrows below the song list turn a page.
-The settings can enlarge the controls up to twice their size (Interface), and hide the full screen button while full screen is on (Display).
+The arrows below the song list turn a page. The volume buttons repeat while they are held down.
+The settings can enlarge the controls up to twice their size (Interface), and hide the full screen button while full screen is on (Display). Without the built-in volume control (Interface), media always plays at full volume and the volume buttons are gone.
 On phones and tablets that let web pages vibrate (Android, not iPhones), Interface also offers a light click whenever the selection moves or a tap does something, in five strengths.
 
 ## Keys
@@ -67,7 +67,7 @@ These are Windows Media Center's own shortcuts:
 | Ctrl+B, Ctrl+F | Replay, skip (with music: previous, next song) |
 | Ctrl+Shift+B, Ctrl+Shift+F | Rewind 10 s, fast forward 30 s; hold to keep going |
 | Ctrl+Shift+A, Ctrl+U | Audio and subtitles in the details while watching |
-| F8, F9, F10 | Mute, volume down, volume up |
+| F8, F9, F10 | Mute, volume down, volume up (unless the built-in volume control is turned off) |
 | Alt+Enter | Full screen |
 
 A browser may keep some of these to itself in a normal tab, Ctrl+Shift+T above all.
@@ -78,7 +78,7 @@ One component per file, with its stylesheet beside it.
 
 - `app/` the shell: which page is shown, keys and pointer behaviour shared by all of them, the moving backdrop, the `Waves` that replace it behind the song list and the `Film` going on behind the start menu
 - `pages/` a folder per screen, with the parts only it uses: `start`, `library` (also folders, search and continue watching), `series`, `photo`, `now-playing` (`Watching` for video, with its `SeekBar` and `Details`, and `Music`), `login`, `settings` (`parts.ts` lists its pages), `queue` (the song list behind the music player, with its pages to edit and save it)
-- `components/` what several screens share: `gallery` (`fastRun.ts` is its fast scrolling), `slide-deck` (details of albums, songs and videos), `context-menu`, `mosaic` (the wall of album covers behind music), `overlay` (the mouse and touch controls), `inset` (the preview in the corner), `spinner` (a value with - and + buttons), `check-box` (something on or off), `radio-group` (a choice between a few values), `faded-title` (the name of a page in its top left corner), `play-state` (the sign for play, pause, skips and additions on the picture of what is playing), `video-host` (the one video element, and `VideoCopy` for a second picture of it), `clock`
+- `components/` what several screens share: `gallery` (`fastRun.ts` is its fast scrolling), `slide-deck` (details of albums, songs and videos), `context-menu`, `mosaic` (the wall of album covers behind music), `overlay` (the mouse and touch controls), `volume-panel` (the volume in the corner while it changes), `inset` (the preview in the corner), `spinner` (a value with - and + buttons), `check-box` (something on or off), `radio-group` (a choice between a few values), `faded-title` (the name of a page in its top left corner), `play-state` (the sign for play, pause, skips and additions on the picture of what is playing), `video-host` (the one video element, and `VideoCopy` for a second picture of it), `clock`
 - `icons/` redrawn SVG artwork, one file each in `svg/`; `index.ts` gives them their names. `defs.svg` holds the gradients they share, so icons that use it look incomplete when opened on their own
 - `api/` Jellyfin requests, session and image addresses
 - `player/` the single media element, queue, HLS and progress reporting; `deviceProfile.ts` what this browser can decode

@@ -22,6 +22,7 @@ import ListRemove from './svg/list/remove.svg?react';
 import ListUp from './svg/list/up.svg?react';
 import PlayerCheck from './svg/player/check.svg?react';
 import PlayerLevels from './svg/player/levels.svg?react';
+import PlayerMuted from './svg/player/muted.svg?react';
 import PlayerNote from './svg/player/note.svg?react';
 import PlayerPause from './svg/player/pause.svg?react';
 import PlayerPlay from './svg/player/play.svg?react';
@@ -72,6 +73,7 @@ export { BallsBack as BackBall, BallsOrb as Orb, BallsPause as PauseBall, BallsP
 export {
     PlayerCheck as Check,
     PlayerLevels as Levels,
+    PlayerMuted as Muted,
     PlayerNote as Note,
     PlayerPause as SeekPause,
     PlayerPlay as SeekPlay,

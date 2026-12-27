@@ -12,6 +12,7 @@ import {
     tick,
 } from '../../lib/haptics';
 import { menuSounds } from '../../lib/sound';
+import { builtInVolume } from '../../player/volume';
 import { Setting } from './Setting';
 
 const SIZE = 'Size of mouse and touch controls';
@@ -20,6 +21,7 @@ const HAPTICS = 'Strength of menu haptics';
 export function Interface() {
     const sounds = useFlag(menuSounds);
     const haptics = useFlag(menuHaptics);
+    const volume = useFlag(builtInVolume);
     const [strength, setStrength] = useState(hapticsStrength);
     const [size, setSize] = useState(controlsSize);
 
@@ -41,6 +43,11 @@ export function Interface() {
             {canVibrate && (
                 <CheckBox label="Menu haptics" on={haptics} onChange={menuHaptics.set} />
             )}
+            <CheckBox
+                label="Use built-in volume control"
+                on={volume}
+                onChange={builtInVolume.set}
+            />
             {canVibrate && haptics && (
                 <Setting title={HAPTICS}>
                     <Spinner label={HAPTICS} value={strength} {...STRENGTH} onChange={strengthen} />

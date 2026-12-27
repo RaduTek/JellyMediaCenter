@@ -28,6 +28,7 @@ glow() { magick "$src/$1.png" -filter Mitchell -resize 300% -quality 90 -define 
 glow STARTMASK.OVERLAY mask.start
 glow NOWPLAYING.LEFT.FOG fog.left
 glow NOWPLAYING.RIGHT.FOG fog.right
+glow OVERLAYS.VOLUME.BAR.ON volume.bar
 glow NOWPLAYING.MUSIC.LEFTMENU.GRADIENT glow.menu
 glow NOWPLAYING.MUSIC.META.GRADIENT glow.cover
 glow COMMON.BUTTON.LEFT.FOCUS button.focus
