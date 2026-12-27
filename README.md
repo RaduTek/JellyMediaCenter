@@ -33,24 +33,44 @@ The start menu and galleries follow swipes and two-finger touchpad scrolling.
 | --- | --- |
 | Arrows, Enter | Move, select |
 | Esc or Backspace | Back (playback continues in the corner). In a text field, Backspace goes back once it is empty |
-| Menu key or Shift+F10 | Menu of the selected item (also: right mouse button, long press) |
+| Letters and digits in a gallery | Jump to the item with that name; keep typing to narrow it down, Backspace takes a letter back |
+| Page Up, Page Down | A page of covers or list items |
+| Ctrl+D, Menu key or Shift+F10 | Menu of the selected item (also: right mouse button, long press) |
 | Home | Start menu |
 | Space (in the player), P or the media keys | Play / pause |
 | Left / Right in the player | Back 10 s / forward 30 s |
 | Enter while watching | Play / pause (with music: the selected command) |
 | Down while watching | Audio and subtitle menus |
-| F, M, + and - | Full screen, mute, volume |
+| F, M, + and - | Full screen, mute, volume (F, M and P not in a gallery, where letters jump) |
+
+These are Windows Media Center's own shortcuts:
+
+| Key | Action |
+| --- | --- |
+| Ctrl+D | Menu of the selected item |
+| Ctrl+M, Ctrl+I, Ctrl+E | Music, pictures, videos (movies if there are no home videos) |
+| Ctrl+O or Ctrl+Shift+T | TV |
+| Ctrl+P, Ctrl+Shift+P, Ctrl+Shift+S | Play / pause, play, stop |
+| Ctrl+B, Ctrl+F | Replay, skip (with music: previous, next song) |
+| Ctrl+Shift+B, Ctrl+Shift+F | Rewind 10 s, fast forward 30 s; hold to keep going |
+| Ctrl+Shift+A, Ctrl+U | Audio and subtitle menus while watching |
+| F8, F9, F10 | Mute, volume down, volume up |
+| Alt+Enter | Full screen |
+
+A browser may keep some of these to itself in a normal tab, Ctrl+Shift+T above all.
 
 ## Code
 
 - `api.ts` Jellyfin requests and session; `profile.ts` what this browser can decode
 - `player.ts` the single media element, queue, HLS and progress reporting
 - `nav.ts` hash routes and arrow key focus
+- `keys.ts` the shortcuts of Windows Media Center
 - `input.ts` keyboard or pointer mode, and the layout unit `--u` (one pixel of the original at 1366 x 768)
 - `glide.ts` touch, touchpad and wheel gestures with the settling motion
 - `Mosaic.tsx` the wall of album covers behind music, on the player and the start menu
 - `ContextMenu.tsx` the menu of an item and its library
 - `press.ts` the light that crosses a common button (class `btn`) when it is used
+- `typing.ts` jumping to an item by typing its name
 - `Icons.tsx` redrawn SVG artwork; `Overlay.tsx` the mouse and touch controls
 - `Start`, `Library` + `Gallery`, `SlideDeck` (albums and videos), `Details` (series, photos), `NowPlaying` (video) and `Music`, `Login`, `Settings`: the screens
 

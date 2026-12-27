@@ -5,6 +5,7 @@ import { gestures, Glide } from './glide';
 import { unit } from './input';
 import { DIRS, memory } from './nav';
 import { sound } from './sound';
+import { useTyping } from './typing';
 import { facts, useData } from './util';
 
 // ---- layout, in pixels of the original at 1366 x 768 ("u") --------------------
@@ -24,6 +25,8 @@ const LEFT = 224;
 const FREE = 3;
 /** Extra space between the last column and the first, where the gallery starts over. */
 const SEAM = 70;
+/** A jump to a far column only travels this many of them, the rest is skipped. */
+const RUN_UP = 10;
 
 const u = (n: number) => `calc(${n.toFixed(2)} * var(--u))`;
 const mod = (a: number, n: number) => ((a % n) + n) % n;
@@ -112,6 +115,21 @@ export function Gallery(p: { items: Item[]; memoryKey: string; onOpen: (i: Item)
     wantFocus.current = true;
     pick(c, row.current, together ? Math.round(glide.target) + by : toShow(c));
   };
+
+  /** Straight to an item, the short way round. Its column comes first unless it is already within reach. */
+  const jump = (index: number) => {
+    const r = index % rows;
+    const front = Math.round(glide.target);
+    let c = Math.floor(index / rows);
+    if (loops) c += Math.round((front - c) / cols) * cols;
+    row.current = r;
+    wantFocus.current = true;
+    if (c !== sel.c || r !== sel.r) void sound('move');
+    const wall = c >= front && c < front + FREE ? front : c;
+    if (loops && Math.abs(wall - glide.pos) > RUN_UP) glide.jump(wall - Math.sign(wall - glide.pos) * RUN_UP);
+    pick(c, r, wall);
+  };
+  const typed = useTyping(box, items, jump);
 
   // Listeners and the animation loop outlive a render; they always go through the latest one.
   const live = useRef({ paint, pick, along, run, slot, sel, loops, pitch });
@@ -253,6 +271,11 @@ export function Gallery(p: { items: Item[]; memoryKey: string; onOpen: (i: Item)
           )}
         </div>
       </div>
+      {typed && (
+        <p className="gallery-jump" role="status">
+          <span>{typed}</span>
+        </p>
+      )}
       {items[index] && <Info item={items[index]} />}
       <p className="gallery-count">
         <b>{index + 1}</b>

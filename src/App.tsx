@@ -4,7 +4,8 @@ import { IconDefs } from './Icons';
 import { pointerMoved, showOverlay, watchInput } from './input';
 import { Mosaic } from './Mosaic';
 import { Overlay } from './Overlay';
-import { back, baseOf, DIRS, home, isDeck, moveFocus, toggleFullscreen, useRoute } from './nav';
+import { runShortcut } from './keys';
+import { back, baseOf, DIRS, home, isDeck, moveFocus, pageFocus, toggleFullscreen, useRoute } from './nav';
 import { player } from './player';
 import { Inset, NowPlaying } from './NowPlaying';
 import { swoosh } from './press';
@@ -47,7 +48,7 @@ function useGlobalInput() {
     const unwatch = watchInput();
     const unwatchMenu = watchContextMenu();
     const onKey = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.defaultPrevented || runShortcut(e) || e.ctrlKey || e.metaKey || e.altKey) return;
       const typing = e.target instanceof HTMLInputElement;
       const dir = DIRS[e.key];
       if (dir) {
@@ -65,6 +66,7 @@ function useGlobalInput() {
         return;
       }
       if (typing) return;
+      if ((e.key === 'PageDown' || e.key === 'PageUp') && pageFocus(e.key === 'PageDown' ? 1 : -1)) return e.preventDefault();
       const media: Record<string, () => void> = {
         MediaPlayPause: () => player.toggle(),
         MediaStop: () => void player.stop(),

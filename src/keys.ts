@@ -1,0 +1,69 @@
+import { getSession, getViews } from './api';
+import { askForMenu } from './ContextMenu';
+import { go, toggleFullscreen } from './nav';
+import { player } from './player';
+import { sound } from './sound';
+
+/**
+ * The keyboard shortcuts of Windows Media Center, as listed in its SDK ("Keyboard Shortcuts", bb189249).
+ * The player adds Ctrl+Shift+A and Ctrl+U for its audio and subtitle menus.
+ * Left out: channels, guide and recording, which need live TV, and the DVD menu.
+ */
+
+/** Written like "ctrl+shift+p". */
+export const combo = (e: KeyboardEvent) =>
+  [e.ctrlKey && 'ctrl', e.altKey && 'alt', e.shiftKey && 'shift', e.metaKey && 'meta', e.key.toLowerCase()].filter(Boolean).join('+');
+
+/** Opens the first library of the first of these kinds there is. */
+async function library(...kinds: string[]) {
+  if (!getSession()) return;
+  try {
+    const { Items } = await getViews();
+    const view = kinds.map((k) => Items.find((v) => v.CollectionType === k)).find(Boolean);
+    if (view) go('library', view.Id);
+    else void sound('error');
+  } catch {
+    void sound('error');
+  }
+}
+
+const music = () => player.state.item?.MediaType === 'Audio';
+const back = () => player.skip(-10);
+const ahead = () => player.skip(30);
+
+interface Shortcut {
+  run: () => void;
+  /** Goes on while the key is held. */
+  repeats?: boolean;
+}
+const SHORTCUTS: Record<string, Shortcut> = {
+  'ctrl+d': { run: askForMenu },
+  'ctrl+m': { run: () => void library('music') },
+  'ctrl+i': { run: () => void library('photos', 'homevideos') },
+  'ctrl+e': { run: () => void library('homevideos', 'movies') },
+  'ctrl+o': { run: () => void library('tvshows') },
+  'ctrl+shift+t': { run: () => void library('tvshows') },
+  'ctrl+p': { run: () => player.toggle() },
+  'ctrl+shift+p': { run: () => player.state.paused && player.toggle() },
+  'ctrl+shift+s': { run: () => void (player.state.item && player.stop()) },
+  // With music these change the song, otherwise they jump.
+  'ctrl+b': { run: () => (music() ? void player.prev() : back()) },
+  'ctrl+f': { run: () => (music() ? void player.next() : ahead()) },
+  'ctrl+shift+b': { run: back, repeats: true },
+  'ctrl+shift+f': { run: ahead, repeats: true },
+  f8: { run: () => player.toggleMute() },
+  f9: { run: () => player.setVolume(player.state.volume - 0.05), repeats: true },
+  f10: { run: () => player.setVolume(player.state.volume + 0.05), repeats: true },
+  'alt+enter': { run: toggleFullscreen },
+  // Only means something in the player, but should not open the page source elsewhere.
+  'ctrl+u': { run: () => {} },
+};
+
+/** Handles the key if it is one of these, and keeps the browser from using it. */
+export function runShortcut(e: KeyboardEvent) {
+  const shortcut = SHORTCUTS[combo(e)];
+  if (!shortcut) return false;
+  e.preventDefault();
+  if (!e.repeat || shortcut.repeats) shortcut.run();
+  return true;
+}

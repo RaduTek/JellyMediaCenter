@@ -4,6 +4,7 @@ import { menuFor } from './ContextMenu';
 import { Clock } from './Clock';
 import { Check, Music } from './Music';
 import { back, DIRS, go, toggleFullscreen } from './nav';
+import { combo } from './keys';
 import { afterSwoosh } from './press';
 import { player } from './player';
 import { clock, episodeCode, usePlayer } from './util';
@@ -97,6 +98,13 @@ function Watching() {
   // There are no on-screen buttons for the keyboard: the keys drive playback directly.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      const wanted = ({ 'ctrl+shift+a': 'audio', 'ctrl+u': 'subtitles' } as const)[combo(e)];
+      if (wanted) {
+        e.preventDefault();
+        if (!e.repeat && (wanted === 'audio' ? audios.length > 1 : subs.length > 0)) setMenu(menu === wanted ? null : wanted);
+        return wake();
+      }
+      if (e.ctrlKey && !['Control', 'Shift'].includes(e.key)) wake(); // shows what a shortcut did
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const dir = DIRS[e.key];
       if (menu) {

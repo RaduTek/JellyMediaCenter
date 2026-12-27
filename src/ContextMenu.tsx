@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import { getEpisodes, getNextUp, Item, setFavorite, setPlayed } from './api';
 import { unit } from './input';
 import { go, interceptBack, useRoute } from './nav';
@@ -198,8 +198,8 @@ function Panel({ shown: { el, sections, at, closing } }: { shown: Menu }) {
     const right = x + (w * scale) / 2 + gap;
     const left = x - (w * scale) / 2 - gap - box.offsetWidth;
     const far = innerWidth - edge - box.offsetWidth;
-    // Clear of the transport controls at the bottom.
-    const top = Math.max(edge, Math.min(y - (h * scale) / 2, innerHeight - 62 * u - box.offsetHeight));
+    // Level with the middle of the item, but clear of the transport controls at the bottom.
+    const top = Math.max(edge, Math.min(y - box.offsetHeight / 2, innerHeight - 62 * u - box.offsetHeight));
     box.style.left = `${right <= far ? right : left >= edge ? left : far}px`;
     box.style.top = `${top}px`;
     box.querySelector('button')?.focus({ preventScroll: true });
@@ -242,13 +242,10 @@ function Panel({ shown: { el, sections, at, closing } }: { shown: Menu }) {
       <div className="ctx-panel" ref={panel} data-modal role="menu">
         {sections.map((entries, i) => (
           <div key={i} role="group">
-            {entries.map((entry, k) => (
-              <Fragment key={entry.label}>
-                {k > 0 && <hr />}
-                <button className="btn" data-nav role="menuitem" onClick={() => choose(entry)}>
-                  {entry.label}
-                </button>
-              </Fragment>
+            {entries.map((entry) => (
+              <button key={entry.label} className="btn" data-nav role="menuitem" onClick={() => choose(entry)}>
+                {entry.label}
+              </button>
             ))}
           </div>
         ))}
@@ -258,6 +255,9 @@ function Panel({ shown: { el, sections, at, closing } }: { shown: Menu }) {
 }
 
 // ---- how it is asked for -----------------------------------------------------------
+
+/** Asks for the menu of whatever is selected. */
+export const askForMenu = () => void document.activeElement?.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
 
 /** Keeps the browser's own menu away everywhere, and makes a long press count as asking for ours. */
 export function watchContextMenu() {
@@ -299,7 +299,7 @@ export function watchContextMenu() {
   const key = (e: KeyboardEvent) => {
     if (e.key !== 'ContextMenu' && !(e.key === 'F10' && e.shiftKey)) return;
     e.preventDefault();
-    if (!e.repeat) document.activeElement?.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
+    if (!e.repeat) askForMenu();
   };
   window.addEventListener('keydown', key);
   window.addEventListener('contextmenu', block);

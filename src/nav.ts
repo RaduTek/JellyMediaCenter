@@ -102,3 +102,19 @@ export function moveFocus(dir: Dir) {
     void sound('move');
   }
 }
+
+/** Move a page up or down in the list that holds the focus. Tells whether there was one. */
+export function pageFocus(by: 1 | -1) {
+  const from = document.activeElement as HTMLElement | null;
+  const list = from?.parentElement?.closest<HTMLElement>('.list, .deck-scroll');
+  if (!from || !list) return false;
+  const all = [...list.querySelectorAll<HTMLElement>('[data-nav]')];
+  const at = all.indexOf(from);
+  const page = Math.max(1, Math.floor(list.clientHeight / from.offsetHeight) - 1);
+  const to = all[Math.max(0, Math.min(all.length - 1, at + by * page))];
+  if (to === from) return true;
+  to.focus({ preventScroll: true });
+  to.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  void sound('move');
+  return true;
+}
