@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { BackBall, Orb, PauseBall, PlayBall, TRANSPORT } from '../../icons';
 import { watchControls } from '../../lib/controls';
+import { useInfo } from '../../lib/info';
 import { back, home } from '../../lib/router';
 import { useSelection } from '../../lib/selection';
 import { player } from '../../player/Player';
@@ -17,6 +18,7 @@ const keepFocus = (e: React.MouseEvent) => e.preventDefault();
 export function Overlay() {
     const s = usePlayer();
     const selection = useSelection();
+    const info = useInfo();
     const active = !!s.item;
     const playing = active && !s.paused;
     const bar = useRef<HTMLDivElement>(null);
@@ -63,13 +65,8 @@ export function Overlay() {
                 </button>
             </div>
             <div className="overlay bottom" ref={bar} onMouseDown={keepFocus}>
-                {/* Recording and channels belong to live TV, which is not there yet. */}
-                <div>
-                    {key('Record', 'record')}
-                    {key('Guide', 'guide')}
-                    {key('Channel down', 'minus')}
-                    {key('Channel up', 'plus')}
-                </div>
+                {/* Stands where the original has recording and channels, which need live TV. */}
+                <div>{key('Details', 'info', info ?? undefined)}</div>
                 <i />
                 <div>{key('Stop', 'stop', () => void player.stop())}</div>
                 <i />

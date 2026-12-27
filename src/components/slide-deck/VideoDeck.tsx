@@ -1,13 +1,15 @@
 import { primaryImage } from '../../api/images';
-import { getItem, setPlayed } from '../../api/library';
-import { airDate, clock, episodeCode, minutes } from '../../lib/format';
+import { getItem } from '../../api/library';
+import { clock } from '../../lib/format';
 import { useData } from '../../lib/useData';
 import { playVideo, resumeSeconds } from '../../player/actions';
-import { Line, Lines } from './Lines';
+import { Lines } from './Lines';
 import { Reading } from './Reading';
 import { SlideDeck } from './SlideDeck';
 import { favorite } from './favorite';
 import { Command, Showing, Slide } from './types';
+import { castOf, headingOf } from './video';
+import { watched } from './watched';
 
 export function VideoDeck({ id, ...showing }: { id: string } & Showing) {
     const { data: item, error, refresh } = useData(`item.${id}`, () => getItem(id));
@@ -25,35 +27,8 @@ export function VideoDeck({ id, ...showing }: { id: string } & Showing) {
     }
 
     const resume = resumeSeconds(item);
-    const played = item.UserData?.Played;
-    const episode = item.Type === 'Episode';
 
-    const people = (type: string, section: string): Line[] =>
-        (item.People ?? [])
-            .filter((p) => p.Type === type)
-            .map((p, i) => ({
-                id: `${type}.${i}`,
-                text: p.Name,
-                end: p.Role,
-                section: i ? undefined : section,
-            }));
-
-    const cast = [
-        ...people('Actor', 'cast'),
-        ...people('Director', 'director'),
-        ...people('Writer', 'writer'),
-    ];
-
-    const about = episode
-        ? [item.SeriesName, episodeCode(item)].filter(Boolean).join('   ')
-        : (item.Genres?.slice(0, 3).join(', ') ?? '');
-
-    const line = [
-        episode ? airDate(item) : item.ProductionYear,
-        item.OfficialRating,
-        minutes(item),
-        item.CommunityRating && `★ ${item.CommunityRating.toFixed(1)}`,
-    ];
+    const cast = castOf(item);
 
     const continueCommand: Command = {
         id: 'resume',
@@ -70,15 +45,7 @@ export function VideoDeck({ id, ...showing }: { id: string } & Showing) {
         run: () => void playVideo(item, true),
     };
 
-    const actions: Line[] = [
-        {
-            id: 'played',
-            text: played ? 'mark as unwatched' : 'mark as watched',
-            run: () => void setPlayed(id, !played).then(refresh),
-        },
-        favorite(item, refresh),
-    ];
-
+    const actions = [watched(item, refresh), favorite(item, refresh)];
     const synopsis = item.Overview ?? 'No description is available.';
     const slides: Slide[] = [{ title: 'synopsis', content: <Reading text={synopsis} /> }];
 
@@ -91,7 +58,7 @@ export function VideoDeck({ id, ...showing }: { id: string } & Showing) {
     return (
         <SlideDeck
             id={id}
-            heading={[item.Name, about, line.filter(Boolean).join('   ')]}
+            heading={headingOf(item)}
             picture={{ src: primaryImage(item), shape: item.Type === 'Movie' ? 'tall' : 'wide' }}
             commands={resume > 0 ? [continueCommand, playCommand] : [playCommand]}
             slides={slides}

@@ -51,13 +51,12 @@ import StatePlay from './svg/state/play.svg?react';
 import StatePrevious from './svg/state/previous.svg?react';
 import StateRewind from './svg/state/rewind.svg?react';
 import TransportForward from './svg/transport/forward.svg?react';
-import TransportGuide from './svg/transport/guide.svg?react';
+import TransportInfo from './svg/transport/info.svg?react';
 import TransportMinus from './svg/transport/minus.svg?react';
 import TransportMuted from './svg/transport/muted.svg?react';
 import TransportNext from './svg/transport/next.svg?react';
 import TransportPlus from './svg/transport/plus.svg?react';
 import TransportPrevious from './svg/transport/previous.svg?react';
-import TransportRecord from './svg/transport/record.svg?react';
 import TransportRewind from './svg/transport/rewind.svg?react';
 import TransportSound from './svg/transport/sound.svg?react';
 import TransportStop from './svg/transport/stop.svg?react';
@@ -90,13 +89,12 @@ export const STATE = {
 /** Transport glyphs on the original 38 x 31 grid, centred on 19,15.5. */
 export const TRANSPORT = {
     forward: TransportForward,
-    guide: TransportGuide,
+    info: TransportInfo,
     minus: TransportMinus,
     muted: TransportMuted,
     next: TransportNext,
     plus: TransportPlus,
     previous: TransportPrevious,
-    record: TransportRecord,
     rewind: TransportRewind,
     sound: TransportSound,
     stop: TransportStop,

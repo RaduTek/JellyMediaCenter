@@ -482,16 +482,16 @@ class Player {
         track.track.mode = 'showing';
     }
 
-    private cuesRaised = false;
-    /** Lift subtitles above the transport bar while it is on screen. */
-    raiseSubtitles(on: boolean) {
-        this.cuesRaised = on;
+    private cueLines = 0;
+    /** Lift subtitles by this many lines, above what is on screen there. */
+    raiseSubtitles(lines: number) {
+        this.cueLines = lines;
         this.placeCues();
     }
 
     private placeCues() {
         for (const cue of this.el.textTracks[0]?.cues ?? []) {
-            (cue as VTTCue).line = this.cuesRaised ? -6 : 'auto';
+            (cue as VTTCue).line = this.cueLines ? -this.cueLines : 'auto';
         }
     }
 

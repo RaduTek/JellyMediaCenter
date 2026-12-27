@@ -31,6 +31,7 @@
 @import '../pages/now-playing/now-playing.css';
 @import '../components/mosaic/mosaic.css';
 @import '../pages/now-playing/music.css';
+@import '../pages/now-playing/details.css';
 @import '../pages/now-playing/watching.css';
 @import '../pages/queue/queue.css';
 @import '../pages/login/login.css';

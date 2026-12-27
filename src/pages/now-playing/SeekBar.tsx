@@ -1,0 +1,104 @@
+import { useRef, useState } from 'react';
+import { SeekPause, SeekPlay } from '../../icons';
+import { clamp } from '../../lib/math';
+import { clock } from '../../lib/format';
+import { unit } from '../../lib/unit';
+import { player } from '../../player/Player';
+import { usePlayer } from '../../player/usePlayer';
+
+/** A press this close to the thumb takes hold of it, in pixels of the original. */
+const REACH = 24;
+
+/**
+ * Where the film is. A press on the bar goes there; the thumb and the time above it can be dragged.
+ * The film only follows once it is let go, because every jump may have to be converted first.
+ */
+export function SeekBar({ onHold }: { onHold: (held: boolean) => void }) {
+    const s = usePlayer();
+    const bar = useRef<HTMLDivElement>(null);
+    /** Where it is being dragged to, from 0 to 1. */
+    const [aim, setAim] = useState<number | null>(null);
+    /** How far beside the middle of the thumb it was taken hold of. */
+    const grip = useRef(0);
+
+    const now = s.duration ? clamp(s.time / s.duration, 0, 1) : 0;
+    const at = aim ?? now;
+    const time = aim === null ? s.time : aim * s.duration;
+
+    const aimAt = (x: number) => {
+        const { left, width } = bar.current!.getBoundingClientRect();
+
+        return clamp((x - left) / width, 0, 1);
+    };
+
+    const onPointerDown = (e: React.PointerEvent) => {
+        if (e.button !== 0 || !e.isPrimary || !s.duration) {
+            return;
+        }
+
+        const { left, width } = bar.current!.getBoundingClientRect();
+        const beside = e.clientX - (left + now * width);
+        const onBubble = !!(e.target as Element).closest('.bubble');
+        const holds = onBubble || Math.abs(beside) < REACH * unit();
+
+        grip.current = holds ? beside : 0;
+        bar.current!.setPointerCapture(e.pointerId);
+        setAim(aimAt(e.clientX - grip.current));
+        onHold(true);
+    };
+
+    const onPointerMove = (e: React.PointerEvent) => {
+        if (aim !== null) {
+            setAim(aimAt(e.clientX - grip.current));
+        }
+    };
+
+    const letGo = () => {
+        setAim(null);
+        onHold(false);
+    };
+
+    const onPointerUp = () => {
+        if (aim === null) {
+            return;
+        }
+
+        // Taking hold of the thumb without moving it changes nothing.
+        if (aim !== now) {
+            player.seek(aim * s.duration);
+        }
+
+        letGo();
+    };
+
+    // A finger that rests on the thumb is not asking for the details.
+    const onContextMenu = (e: React.MouseEvent) => {
+        e.preventDefault();
+        e.stopPropagation();
+    };
+
+    return (
+        <div
+            className="seek"
+            ref={bar}
+            role="slider"
+            aria-label="Position"
+            aria-valuemin={0}
+            aria-valuenow={Math.round(time)}
+            aria-valuemax={Math.round(s.duration)}
+            aria-valuetext={clock(time)}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={letGo}
+            onContextMenu={onContextMenu}
+        >
+            <i style={{ width: `${at * 100}%` }} />
+            <span className="bubble" style={{ left: `${at * 100}%` }}>
+                {clock(time)}
+                {s.paused ? <SeekPause /> : <SeekPlay />}
+            </span>
+            <span className="total">{clock(s.duration)}</span>
+        </div>
+    );
+}

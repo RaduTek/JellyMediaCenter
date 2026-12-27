@@ -11,7 +11,7 @@ function movesSelection(e: KeyboardEvent) {
     const watching = location.hash.startsWith('#/playing');
     const menu = document.querySelector('[data-modal]');
 
-    // In the player they jump through what is playing, unless one of its menus is open.
+    // In the player they jump through what is playing, unless its details are open.
     return !typing && (!watching || !!menu);
 }
 

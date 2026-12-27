@@ -9,14 +9,6 @@
     opacity: 1;
     visibility: visible;
 }
-.osd::before {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    height: 38%;
-    pointer-events: none;
-    background: linear-gradient(transparent, rgb(0 6 24 / 0.7));
-}
 .osd .clock {
     position: absolute;
     right: calc(147 * var(--u));
@@ -30,16 +22,6 @@
         transparent
     );
 }
-.osd .title {
-    position: absolute;
-    left: calc(267 * var(--u));
-    right: calc(262 * var(--u));
-    bottom: calc(158 * var(--u));
-    font-size: calc(28 * var(--u));
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
 .seek {
     position: absolute;
     left: calc(267 * var(--u));
@@ -48,6 +30,12 @@
     height: calc(24 * var(--u));
     cursor: pointer;
     touch-action: none;
+}
+/* What can be pressed: a good deal more than what is seen. */
+.seek::after {
+    content: '';
+    position: absolute;
+    inset: calc(-16 * var(--u)) calc(-24 * var(--u));
 }
 .seek::before,
 .seek > i {
@@ -60,8 +48,11 @@
 }
 .seek::before {
     right: 0;
-    background: linear-gradient(#5b5f6b, #a5a9b4);
-    opacity: 0.75;
+    background: linear-gradient(rgb(91 95 107 / 0.75), rgb(165 169 180 / 0.75));
+    /* The original's shadows are close to the bar too, only fainter. */
+    box-shadow:
+        0 0 calc(4 * var(--u)) rgb(0 0 0 / 0.8),
+        0 0 calc(16 * var(--u)) calc(3 * var(--u)) rgb(0 0 0 / 0.45);
 }
 .seek > i {
     background: linear-gradient(#fff, #cfe0f4);
@@ -94,6 +85,13 @@
     color: #4c5160;
     font-weight: 600;
     font-size: calc(20 * var(--u));
+    box-shadow: 0 0 calc(12 * var(--u)) rgb(0 0 0 / 0.55);
+}
+/* Covers the way down to the bar as well, and some space around it. */
+.bubble::before {
+    content: '';
+    position: absolute;
+    inset: calc(-12 * var(--u)) calc(-10 * var(--u));
 }
 .bubble::after {
     content: '';
@@ -115,37 +113,19 @@
     transform: translateY(-50%);
     font-weight: 600;
     font-size: calc(20 * var(--u));
+    text-shadow:
+        0 0 calc(4 * var(--u)) #000,
+        0 0 calc(10 * var(--u)) rgb(0 0 0 / 0.7);
 }
-.words {
-    position: absolute;
-    right: calc(262 * var(--u));
-    bottom: calc(116 * var(--u));
-    display: flex;
-    gap: calc(12 * var(--u));
+/* The details take the place of the bar. */
+.osd-bar {
+    transition: opacity 0.25s;
 }
-.words .btn {
-    height: calc(40 * var(--u));
-    padding-inline: calc(14 * var(--u));
-    font-size: calc(22 * var(--u));
-}
-.popup {
-    position: absolute;
-    right: 3rem;
-    bottom: 10rem;
-    width: 28rem;
-    max-height: 28rem;
-    overflow-y: auto;
-    padding: 1.4rem;
-    display: grid;
-    gap: 0.5rem;
-    background: rgb(6 28 68 / 0.95);
-    border: 0.1rem solid rgb(255 255 255 / 0.35);
-    border-radius: 0.3rem;
-}
-.popup .btn {
-    padding-right: calc(48 * var(--u));
+.detailed .osd-bar {
+    opacity: 0;
+    pointer-events: none;
 }
 /* An enlarged bar of controls pushes up what stands above it. */
-html[data-input='pointer'] :is(.osd .title, .seek, .words, .popup) {
+html[data-input='pointer'] :is(.seek, .details) {
     margin-bottom: var(--controls-lift, 0);
 }

@@ -1,37 +1,56 @@
 import { useEffect, useRef, useState } from 'react';
-import { MediaStream } from '../../api/types';
 import { Clock } from '../../components/clock/Clock';
 import { VideoHost } from '../../components/video-host/VideoHost';
-import { Check, SeekPause, SeekPlay } from '../../icons';
 import { DIRS } from '../../input/focus';
-import { afterSwoosh } from '../../input/press';
 import { combo } from '../../input/shortcuts';
-import { clock, episodeCode } from '../../lib/format';
 import { toggleFullscreen } from '../../lib/fullscreen';
+import { answerInfo } from '../../lib/info';
+import { interceptBack } from '../../lib/router';
 import { player } from '../../player/Player';
 import { usePlayer } from '../../player/usePlayer';
+import { Details } from './Details';
+import { SeekBar } from './SeekBar';
+import { streamsOf, Tab } from './tabs';
 
-type Kind = 'audio' | 'subtitles';
-
-const MENU_KEYS: Record<string, Kind | undefined> = {
+const TAB_KEYS: Record<string, 'audio' | 'subtitles' | undefined> = {
     'ctrl+shift+a': 'audio',
     'ctrl+u': 'subtitles',
 };
 
-const OFF = { Index: -1, DisplayTitle: 'off' } as MediaStream;
+/** How many lines subtitles move up to stay clear of the seek bar, and of the details. */
+const ABOVE_BAR = 6;
+const ABOVE_DETAILS = 9;
 
 export function Watching() {
     const s = usePlayer();
     const [shown, setShown] = useState(true);
-    const [menu, setMenu] = useState<Kind | null>(null);
+    const [held, setHeld] = useState(false);
+    const [open, setOpen] = useState(false);
+    /** Stays the same while the details fade. */
+    const [tab, setTab] = useState<Tab>('program information');
     const timer = useRef(0);
-    const words = useRef<HTMLDivElement>(null);
-    const visible = shown || !!menu || s.paused || !!s.error;
+    const inUse = shown || held || open;
+    const visible = inUse || s.paused || !!s.error;
 
     const wake = () => {
         setShown(true);
         clearTimeout(timer.current);
         timer.current = window.setTimeout(() => setShown(false), 4000);
+    };
+
+    const show = (next: Tab) => {
+        setTab(next);
+        setOpen(true);
+    };
+
+    const close = () => {
+        setOpen(false);
+        wake();
+    };
+
+    const onHold = (now: boolean) => {
+        setHeld(now);
+        wake();
     };
 
     useEffect(() => {
@@ -41,34 +60,56 @@ export function Watching() {
     }, []);
 
     useEffect(() => {
-        player.raiseSubtitles(visible);
+        if (open) {
+            player.raiseSubtitles(ABOVE_DETAILS);
+        } else {
+            player.raiseSubtitles(visible ? ABOVE_BAR : 0);
+        }
 
-        return () => player.raiseSubtitles(false);
-    }, [visible]);
+        return () => player.raiseSubtitles(0);
+    }, [visible, open]);
 
     useEffect(() => {
-        if (menu) {
-            const chosen = '[data-modal] .active, [data-modal] [data-nav]';
-            document.querySelector<HTMLElement>(chosen)?.focus();
-        } else if (!visible) {
-            (document.activeElement as HTMLElement | null)?.blur();
+        if (!open) {
+            return;
         }
-    }, [visible, menu]);
+
+        interceptBack(close);
+
+        return () => interceptBack(null);
+    }, [open]);
+
+    // The info button opens the details, and closes them again.
+    useEffect(() => {
+        answerInfo(open ? close : () => show('program information'));
+
+        return () => answerInfo(null);
+    }, [open]);
 
     // There are no on-screen buttons for the keyboard: the keys drive playback directly.
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
-            const wanted = MENU_KEYS[combo(e)];
+            const wanted = TAB_KEYS[combo(e)];
 
             if (wanted) {
                 e.preventDefault();
-                const available = wanted === 'audio' ? audios.length > 1 : subs.length > 0;
 
-                if (!e.repeat && available) {
-                    setMenu(menu === wanted ? null : wanted);
+                const available =
+                    wanted === 'audio'
+                        ? streamsOf(s.source, 'Audio').length > 1
+                        : streamsOf(s.source, 'Subtitle').length > 0;
+
+                if (e.repeat || !available) {
+                    return wake();
                 }
 
-                return wake();
+                if (open && tab === wanted) {
+                    close();
+                } else {
+                    show(wanted);
+                }
+
+                return;
             }
 
             // Shows what a shortcut did.
@@ -76,26 +117,12 @@ export function Watching() {
                 wake();
             }
 
-            if (e.ctrlKey || e.metaKey || e.altKey) {
+            // The details take care of their own keys.
+            if (open || e.ctrlKey || e.metaKey || e.altKey) {
                 return;
             }
 
             const dir = DIRS[e.key];
-
-            if (menu) {
-                if (e.key === 'Escape' || e.key === 'Backspace') {
-                    e.preventDefault();
-                    setMenu(null);
-                }
-
-                return;
-            }
-
-            const onWords = !!words.current?.contains(document.activeElement);
-
-            if (onWords && (dir === 'left' || dir === 'right' || e.key === 'Enter')) {
-                return wake();
-            }
 
             if (!dir && e.key !== ' ' && e.key !== 'Enter') {
                 return;
@@ -107,10 +134,8 @@ export function Watching() {
                 player.skip(-10);
             } else if (dir === 'right') {
                 player.skip(30);
-            } else if (dir === 'down') {
-                words.current?.querySelector<HTMLElement>('button')?.focus();
-            } else if (dir === 'up') {
-                (document.activeElement as HTMLElement | null)?.blur();
+            } else if (dir) {
+                show('program information');
             } else {
                 player.toggle();
             }
@@ -118,42 +143,35 @@ export function Watching() {
             wake();
         };
 
+        // The right mouse button, a long press and the menu key ask for the details.
+        const onMenu = () => {
+            if (!open) {
+                show('program information');
+            }
+        };
+
         // Capture, so these win over the shared handler and over button activation.
         window.addEventListener('keydown', onKey, true);
+        window.addEventListener('contextmenu', onMenu);
 
-        return () => window.removeEventListener('keydown', onKey, true);
+        return () => {
+            window.removeEventListener('keydown', onKey, true);
+            window.removeEventListener('contextmenu', onMenu);
+        };
     });
 
-    const streams = (type: string) => s.source?.MediaStreams?.filter((m) => m.Type === type) ?? [];
-    const audios = streams('Audio');
-    const subs = streams('Subtitle');
-
-    const pick = (kind: Kind, index: number) => {
-        setMenu(null);
-
-        if (kind === 'audio') {
-            player.setAudio(index);
-        } else {
-            player.setSubtitle(index);
+    // Not with the right button, which asks for the details.
+    const onStage = (e: React.PointerEvent) => {
+        if (open && e.button === 0) {
+            close();
         }
     };
 
-    const isOn = (m: MediaStream) => m.Index === (menu === 'audio' ? s.audio : s.subtitle);
-    const choices = menu === 'audio' ? audios : [OFF, ...subs];
-    const done = s.duration ? Math.min(1, s.time / s.duration) : 0;
-
-    const onSeek = (e: React.MouseEvent) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        player.seek(((e.clientX - r.left) / r.width) * s.duration);
-    };
+    const classes = ['screen playing', visible && 'shown', open && 'detailed'];
 
     return (
-        <main
-            className={`screen playing ${visible ? 'shown' : ''}`}
-            onMouseMove={wake}
-            onPointerDown={wake}
-        >
-            <div className="stage" onClick={() => player.toggle()} onDoubleClick={toggleFullscreen}>
+        <main className={classes.filter(Boolean).join(' ')} onMouseMove={wake} onPointerDown={wake}>
+            <div className="stage" onPointerDown={onStage} onDoubleClick={toggleFullscreen}>
                 <VideoHost />
             </div>
             {s.error ? (
@@ -163,55 +181,12 @@ export function Watching() {
             )}
             <div className="osd">
                 <Clock />
-                {s.item && (
-                    <p className="title">
-                        {s.item.Type === 'Episode' &&
-                            `${s.item.SeriesName} ${episodeCode(s.item)}: `}
-                        {s.item.Name}
-                    </p>
-                )}
-                <div className="words" ref={words}>
-                    {audios.length > 1 && (
-                        <button className="btn" data-nav onClick={() => setMenu('audio')}>
-                            audio
-                        </button>
-                    )}
-                    {subs.length > 0 && (
-                        <button className="btn" data-nav onClick={() => setMenu('subtitles')}>
-                            subtitles
-                        </button>
-                    )}
-                </div>
-                <div
-                    className="seek"
-                    role="progressbar"
-                    aria-valuenow={Math.round(s.time)}
-                    aria-valuemax={Math.round(s.duration)}
-                    onClick={onSeek}
-                >
-                    <i style={{ width: `${done * 100}%` }} />
-                    <span className="bubble" style={{ left: `${done * 100}%` }}>
-                        {clock(s.time)}
-                        {s.paused ? <SeekPause /> : <SeekPlay />}
-                    </span>
-                    <span className="total">{clock(s.duration)}</span>
+                <div className="osd-bar">
+                    <SeekBar onHold={onHold} />
                 </div>
             </div>
-            {menu && (
-                <div className="popup" data-modal>
-                    <h2>{menu}</h2>
-                    {choices.map((m) => (
-                        <button
-                            key={m.Index}
-                            data-nav
-                            className={isOn(m) ? 'btn active' : 'btn'}
-                            onClick={() => afterSwoosh(() => pick(menu, m.Index))}
-                        >
-                            <span>{m.DisplayTitle ?? m.Language ?? `Track ${m.Index}`}</span>
-                            {isOn(m) && <Check className="check" aria-hidden />}
-                        </button>
-                    ))}
-                </div>
+            {s.item && (
+                <Details key={s.item.Id} item={s.item} open={open} tab={tab} onTab={setTab} />
             )}
         </main>
     );

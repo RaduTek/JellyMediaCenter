@@ -1,0 +1,99 @@
+/*
+ * A panel across the whole screen with the titles above it, standing over the controls at the
+ * bottom. The slides themselves look as they do on a deck.
+ */
+.details {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(72 * var(--u));
+    height: calc(324 * var(--u));
+    outline: none;
+    /* Sideways swipes turn the slides. */
+    touch-action: pan-y;
+    opacity: 0;
+    translate: 0 calc(24 * var(--u));
+    pointer-events: none;
+    transition:
+        opacity 0.25s,
+        translate 0.35s cubic-bezier(0.1, 0.7, 0.3, 1);
+}
+.details.open {
+    opacity: 1;
+    translate: 0;
+}
+.details.open > :not(.details-fog) {
+    pointer-events: auto;
+}
+/* A mist that makes the titles stand out, thicker on the left. */
+.details-fog {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(219 * var(--u));
+    height: calc(262 * var(--u));
+    background:
+        url('/wmc/fog.left.webp') 0 100% / calc(982 * var(--u)) calc(262 * var(--u)) no-repeat,
+        url('/wmc/fog.right.webp') 100% 100% / calc(451 * var(--u)) calc(227 * var(--u)) no-repeat;
+}
+/* NowPlaying.Slide.Bottom.Background */
+.details-panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(219 * var(--u));
+    overflow: clip;
+    background: linear-gradient(
+        rgb(57 107 156 / 0.96) 30%,
+        rgb(45 89 135 / 0.97) 50%,
+        rgb(31 68 112 / 0.98) 66%,
+        rgb(19 51 92 / 0.99) 83%,
+        rgb(17 47 87 / 0.99)
+    );
+}
+.details-body {
+    position: absolute;
+    inset: calc(14 * var(--u)) calc(120 * var(--u)) 0 calc(182 * var(--u));
+    font-size: calc(24 * var(--u));
+    color: #eeeeef;
+}
+.details-body > div {
+    height: 100%;
+}
+.details .deck-titles {
+    left: 0;
+    right: calc(130 * var(--u));
+    /* Tails of letters end above the panel. */
+    top: calc(15 * var(--u));
+    padding-left: calc(190 * var(--u));
+}
+.details .deck-turn {
+    top: calc(58 * var(--u));
+    right: calc(50 * var(--u));
+}
+.details .deck-line {
+    width: 100%;
+    max-width: calc(820 * var(--u));
+}
+.details .deck-scroll h3 {
+    color: #97d9ff;
+}
+.details-about {
+    display: grid;
+    align-content: start;
+    padding: calc(9 * var(--u)) 0 0 calc(11 * var(--u));
+    line-height: calc(34 * var(--u));
+    color: #97d9ff;
+}
+.details-about > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: pre;
+}
+.details-about strong {
+    font-size: calc(28 * var(--u));
+    line-height: calc(40 * var(--u));
+    font-weight: 600;
+    color: #eeeeef;
+}

@@ -257,6 +257,8 @@
 /* Lines fade where they leave the panel. */
 .deck-scroll {
     height: 100%;
+    /* Has to be repeated on what scrolls by itself. */
+    touch-action: pan-y;
     overflow: hidden auto;
     overscroll-behavior: contain;
     scrollbar-width: none;

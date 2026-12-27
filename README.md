@@ -52,20 +52,20 @@ The settings can enlarge the controls up to twice their size.
 | Space (in the player), P or the media keys | Play / pause |
 | Left / Right in the player | Back 10 s / forward 30 s |
 | Enter while watching | Play / pause (with music: the selected command) |
-| Down while watching | Audio and subtitle menus |
+| Up or Down while watching | Details, with audio and subtitles (also: the i button, right mouse button, long press) |
 | F, M, + and - | Full screen, mute, volume (F, M and P not in a gallery, where letters jump) |
 
 These are Windows Media Center's own shortcuts:
 
 | Key | Action |
 | --- | --- |
-| Ctrl+D | Menu of the selected item |
+| Ctrl+D | Menu of the selected item, details while watching |
 | Ctrl+M, Ctrl+I, Ctrl+E | Music, pictures, videos (movies if there are no home videos) |
 | Ctrl+O or Ctrl+Shift+T | TV |
 | Ctrl+P, Ctrl+Shift+P, Ctrl+Shift+S | Play / pause, play, stop. With nothing playing, the first two play the selected music |
 | Ctrl+B, Ctrl+F | Replay, skip (with music: previous, next song) |
 | Ctrl+Shift+B, Ctrl+Shift+F | Rewind 10 s, fast forward 30 s; hold to keep going |
-| Ctrl+Shift+A, Ctrl+U | Audio and subtitle menus while watching |
+| Ctrl+Shift+A, Ctrl+U | Audio and subtitles in the details while watching |
 | F8, F9, F10 | Mute, volume down, volume up |
 | Alt+Enter | Full screen |
 
@@ -76,7 +76,7 @@ A browser may keep some of these to itself in a normal tab, Ctrl+Shift+T above a
 One component per file, with its stylesheet beside it.
 
 - `app/` the shell: which page is shown, keys and pointer behaviour shared by all of them, the moving backdrop, the `Waves` that replace it behind the song list and the `Film` going on behind the start menu
-- `pages/` a folder per screen, with the parts only it uses: `start`, `library` (also folders, search and continue watching), `series`, `photo`, `now-playing` (`Watching` for video, `Music`), `login`, `settings`, `queue` (the song list behind the music player, with its pages to edit and save it)
+- `pages/` a folder per screen, with the parts only it uses: `start`, `library` (also folders, search and continue watching), `series`, `photo`, `now-playing` (`Watching` for video, with its `SeekBar` and `Details`, and `Music`), `login`, `settings`, `queue` (the song list behind the music player, with its pages to edit and save it)
 - `components/` what several screens share: `gallery` (`fastRun.ts` is its fast scrolling), `slide-deck` (details of albums, songs and videos), `context-menu`, `mosaic` (the wall of album covers behind music), `overlay` (the mouse and touch controls), `inset` (the preview in the corner), `spinner` (a value with - and + buttons), `radio-group` (a choice between a few values), `faded-title` (the name of a page in its top left corner), `play-state` (the sign for play, pause, skips and additions on the picture of what is playing), `video-host` (the one video element, and `VideoCopy` for a second picture of it), `clock`
 - `icons/` redrawn SVG artwork, one file each in `svg/`; `index.ts` gives them their names. `defs.svg` holds the gradients they share, so icons that use it look incomplete when opened on their own
 - `api/` Jellyfin requests, session and image addresses
