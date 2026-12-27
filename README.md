@@ -33,7 +33,7 @@ Settings > Pages > Source: **GitHub Actions**. Pages are always served over http
 ## Mouse and touch
 
 Moving the mouse or touching the screen shows Back, Start and the transport controls; any key hides them again, and so does leaving the mouse alone for 8 seconds.
-The start menu and galleries follow swipes and two-finger touchpad scrolling.
+The start menu and galleries follow swipes and two-finger touchpad scrolling. A swipe from the middle of a gallery stops with its first or last column selected; one that begins with that column on the screen goes on round. A tap stops a gallery that is still gliding.
 In a gallery, pointing at a cover selects it and a click opens it; with touch, the first tap selects and the second opens. Covers at the edge of the screen scroll into view when selected.
 The arrows below the song list turn a page.
 The settings can enlarge the controls up to twice their size (Interface), and hide the full screen button while full screen is on (Display).

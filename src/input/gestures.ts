@@ -1,10 +1,15 @@
 type Axis = 'x' | 'y';
 
-interface Handlers {
+export interface Handlers {
     /** Movement in CSS pixels since the gesture began, positive towards later stops. */
     begin(axis: Axis): void;
     move(axis: Axis, travelled: number): void;
     end(axis: Axis, velocity: number): void;
+    /**
+     * A finger comes down. Tells whether that stopped something that was gliding on, in which case
+     * the touch does nothing else, and "end" follows even if the finger does not move.
+     */
+    brake?(): boolean;
     /** One notch of a mouse wheel. */
     notch(axis: Axis, dir: 1 | -1): void;
 }
@@ -21,25 +26,31 @@ export function isNotch(e: WheelEvent) {
     return e.deltaX === 0 && Math.abs(e.deltaY) >= 50 && raw !== 0 && raw % 120 === 0;
 }
 
-/** Turns touch drags and touchpad scrolling into one axis-locked gesture. */
-export function gestures(el: HTMLElement, h: Handlers) {
+/**
+ * Turns touch drags and touchpad scrolling into one axis-locked gesture. "sideways" ignores fingers
+ * that move up or down; a touchpad and a wheel still count in both directions.
+ */
+export function gestures(el: HTMLElement, h: Handlers, sideways = false) {
     let touch: {
         id: number;
         x: number;
         y: number;
         axis?: Axis;
+        braked: boolean;
         trail: { t: number; p: number }[];
     } | null = null;
 
     let suppressClick = false;
+    const follows = (axis: Axis) => axis === 'x' || !sideways;
 
     const down = (e: PointerEvent) => {
         if (e.pointerType === 'mouse' || touch) {
             return;
         }
 
-        suppressClick = false;
-        touch = { id: e.pointerId, x: e.clientX, y: e.clientY, trail: [] };
+        const braked = h.brake?.() ?? false;
+        suppressClick = braked;
+        touch = { id: e.pointerId, x: e.clientX, y: e.clientY, braked, trail: [] };
     };
 
     const move = (e: PointerEvent) => {
@@ -61,8 +72,15 @@ export function gestures(el: HTMLElement, h: Handlers) {
             touch.y = e.clientY;
             suppressClick = true;
             el.setPointerCapture(e.pointerId);
-            h.begin(touch.axis);
 
+            if (follows(touch.axis)) {
+                h.begin(touch.axis);
+            }
+
+            return;
+        }
+
+        if (!follows(touch.axis)) {
             return;
         }
 
@@ -81,10 +99,10 @@ export function gestures(el: HTMLElement, h: Handlers) {
             return;
         }
 
-        const { axis, trail } = touch;
+        const { axis, braked, trail } = touch;
         touch = null;
 
-        if (!axis) {
+        if (!axis && !braked) {
             return;
         }
 
@@ -93,6 +111,14 @@ export function gestures(el: HTMLElement, h: Handlers) {
         setTimeout(() => {
             suppressClick = false;
         }, 60);
+
+        if (!axis || !follows(axis)) {
+            if (braked) {
+                h.end('x', 0);
+            }
+
+            return;
+        }
 
         const a = trail[0];
         const b = trail[trail.length - 1];
@@ -118,6 +144,21 @@ export function gestures(el: HTMLElement, h: Handlers) {
         e.stopPropagation();
     };
 
+    // A tap would move the focus even without its click.
+    const mouseDown = (e: MouseEvent) => {
+        if (suppressClick) {
+            e.preventDefault();
+        }
+    };
+
+    // A finger that rests on what it stopped is not asking for a menu.
+    const contextMenu = (e: MouseEvent) => {
+        if (touch?.braked) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    };
+
     let wheel: { axis: Axis; sum: number; timer: number } | null = null;
     let lastNotch = 0;
 
@@ -135,9 +176,9 @@ export function gestures(el: HTMLElement, h: Handlers) {
             }
 
             lastNotch = e.timeStamp;
-            const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-            const x = e.shiftKey || sideways;
-            const d = sideways ? e.deltaX : e.deltaY;
+            const flat = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+            const x = e.shiftKey || flat;
+            const d = flat ? e.deltaX : e.deltaY;
 
             if (d) {
                 h.notch(x ? 'x' : 'y', d > 0 ? 1 : -1);
@@ -172,6 +213,8 @@ export function gestures(el: HTMLElement, h: Handlers) {
     el.addEventListener('pointermove', move);
     el.addEventListener('pointerup', up);
     el.addEventListener('pointercancel', up);
+    el.addEventListener('mousedown', mouseDown, true);
+    el.addEventListener('contextmenu', contextMenu, true);
     el.addEventListener('click', click, true);
     el.addEventListener('wheel', onWheel, { passive: false });
 
@@ -181,6 +224,8 @@ export function gestures(el: HTMLElement, h: Handlers) {
         el.removeEventListener('pointermove', move);
         el.removeEventListener('pointerup', up);
         el.removeEventListener('pointercancel', up);
+        el.removeEventListener('mousedown', mouseDown, true);
+        el.removeEventListener('contextmenu', contextMenu, true);
         el.removeEventListener('click', click, true);
         el.removeEventListener('wheel', onWheel);
     };

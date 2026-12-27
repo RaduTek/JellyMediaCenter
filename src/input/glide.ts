@@ -1,3 +1,14 @@
+import { clamp } from '../lib/math';
+
+/** The stops one gesture can reach. */
+export interface Range {
+    low: number;
+    high: number;
+}
+
+/** The firmest a glide is drawn to an end that cuts it short. */
+const FIRMEST = 25;
+
 /**
  * Position along a row of stops (menu rows, actions). Fingers and touchpads move it freely,
  * keys and mouse wheels move it by whole stops, and it always settles on a stop.
@@ -46,18 +57,23 @@ export class Glide {
         this.v = 0;
     }
 
+    private get everything(): Range {
+        if (this.loop) {
+            return { low: -Infinity, high: Infinity };
+        }
+
+        return { low: 0, high: this.count - 1 };
+    }
+
     /** Follow a finger. Past either end it gives, but only a little. */
-    drag(pos: number) {
-        const max = this.count - 1;
+    drag(pos: number, { low, high } = this.everything) {
         const give = (over: number) => 0.35 * (1 - Math.exp(-over / 0.5));
         this.held = true;
 
-        if (this.loop) {
-            this.pos = pos;
-        } else if (pos < 0) {
-            this.pos = -give(-pos);
-        } else if (pos > max) {
-            this.pos = max + give(pos - max);
+        if (pos < low) {
+            this.pos = low - give(low - pos);
+        } else if (pos > high) {
+            this.pos = high + give(pos - high);
         } else {
             this.pos = pos;
         }
@@ -71,6 +87,23 @@ export class Glide {
         this.held = false;
         this.v = velocity;
         this.to(Math.round(this.pos + velocity * reach));
+    }
+
+    /** Let go within a range. An end that comes too early slows it down in time. */
+    releaseWithin({ low, high }: Range, velocity: number, reach: number) {
+        this.release(velocity, reach);
+        const stop = clamp(this.target, low, high);
+
+        if (stop === this.target) {
+            return;
+        }
+
+        this.to(stop);
+        const left = Math.abs(stop - this.pos);
+        const evenly = Math.abs(velocity) / Math.max(left, 0.01);
+        this.stiffness = clamp(evenly, this.stiffness, FIRMEST);
+        const fastest = this.stiffness * left;
+        this.v = clamp(velocity, -fastest, fastest);
     }
 
     /** Move on at a steady pace (stops per second), without a target. */

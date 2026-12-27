@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Item } from '../../api/types';
 import { DIRS } from '../../input/focus';
-import { gestures } from '../../input/gestures';
-import { Glide } from '../../input/glide';
+import { gestures, Handlers } from '../../input/gestures';
+import { Glide, Range } from '../../input/glide';
 import { onModeChange, usingKeys } from '../../input/mode';
 import { useTyping } from '../../input/useTyping';
 import { mod } from '../../lib/math';
@@ -27,6 +27,10 @@ const GAP = 1.8;
 const LEFT = 224;
 /** Extra space between the last column and the first, where the gallery starts over. */
 const SEAM = 70;
+/** A wall this close to where it settles has stopped, as far as anyone can see. In columns. */
+const STOPPED = 0.03;
+/** One this close is slow enough to tap a cover on it. */
+const SLOW = 0.15;
 /** A jump to a far column only travels this many of them, the rest is skipped. */
 const RUN_UP = 10;
 
@@ -67,8 +71,18 @@ export function Gallery(p: {
         return { c: Math.floor(i / rows), r: i % rows };
     });
 
+    /**
+     * While a gesture moves the wall the selection stays behind. This is how many columns from the
+     * first one in view it will stand once the wall has stopped.
+     */
+    const pending = useRef<number | null>(null);
+
     /** How many columns the selection stands from the first one in view. */
-    const slot = () => Math.max(0, Math.min(free - 1, sel.c - Math.round(glide.target)));
+    const slot = () => {
+        const now = Math.max(0, Math.min(free - 1, sel.c - Math.round(glide.target)));
+
+        return pending.current ?? now;
+    };
 
     const [glide] = useState(() => {
         if (!loops) {
@@ -128,6 +142,10 @@ export function Gallery(p: {
 
             live.current.paint();
 
+            if (!glide.held && Math.abs(glide.pos - glide.target) < STOPPED) {
+                live.current.land();
+            }
+
             if (!fastRun && Math.abs(glide.pos - glide.target) < 0.1) {
                 delete box.current?.dataset.moving;
             }
@@ -142,6 +160,7 @@ export function Gallery(p: {
     /** Select a cover; "wall" is the column to bring to the front, if the wall should move. */
     const pick = (c: number, r: number, wall?: number) => {
         const next = { c, r: Math.min(r, inColumn(c) - 1) };
+        pending.current = null;
         memory.set(memoryKey, mod(c, cols) * rows + next.r);
         setSel(next);
 
@@ -159,6 +178,24 @@ export function Gallery(p: {
         glide.stiffness = 17;
         glide.to(wall);
         run();
+    };
+
+    /** The wall has stopped, or has to: what stands in the place of the selection becomes it. */
+    const land = () => {
+        if (pending.current === null) {
+            return;
+        }
+
+        const front = Math.round(glide.pos);
+        const c = front + pending.current;
+        pending.current = null;
+
+        if (c !== sel.c) {
+            void sound('move');
+            wantFocus.current = true;
+        }
+
+        pick(c, row.current, front);
     };
 
     /** The least the wall has to move to have a column among the free ones. */
@@ -197,6 +234,12 @@ export function Gallery(p: {
 
     /** Bring the selection back to where the input in use wants it. */
     const fit = () => {
+        if (pending.current !== null) {
+            land();
+
+            return;
+        }
+
         // The item of an open menu is shown in front of the wall, in the place it came from.
         if (loops && !fast.current && !getMenu()) {
             settle(sel.c, sel.r);
@@ -252,6 +295,30 @@ export function Gallery(p: {
         }
 
         pick(c, r, wall);
+    };
+
+    /**
+     * How far one gesture can take the wall, whose selection stands this many columns from the
+     * front. So that a fling from the middle does not spin round and round, it stops with the first
+     * or the last column selected. One that is on the screen already is passed, up to the same
+     * place a round further.
+     */
+    const rangeFrom = (pos: number, kept: number): Range => {
+        const front = Math.round(pos);
+        const selected = front + kept;
+        const first = selected - mod(selected, cols);
+        const last = first + cols - 1;
+
+        const onScreen = (c: number) => {
+            const left = x(c) - x(front);
+
+            return left + w > -LEFT && left < room;
+        };
+
+        return {
+            low: (onScreen(first) ? first - cols : first) - kept,
+            high: (onScreen(last) ? last + cols : last) - kept,
+        };
     };
 
     /** One frame of a fast run. */
@@ -332,8 +399,22 @@ export function Gallery(p: {
     const typed = useTyping(box, items, jump);
 
     // Listeners and the animation loop outlive a render; they always go through the latest one.
-    const live = useRef({ paint, pick, along, fit, run, rush, endFast, slot, sel, loops, pitch });
-    live.current = { paint, pick, along, fit, run, rush, endFast, slot, sel, loops, pitch };
+    const latest = {
+        paint,
+        along,
+        fit,
+        run,
+        rush,
+        endFast,
+        land,
+        rangeFrom,
+        slot,
+        loops,
+        pitch,
+    };
+
+    const live = useRef(latest);
+    live.current = latest;
 
     const menu = useMenu();
 
@@ -378,6 +459,7 @@ export function Gallery(p: {
     // Start, and start over when the wall itself changes (items added, window resized).
     useLayoutEffect(() => {
         const c = Math.min(mod(sel.c, cols), cols - 1);
+        pending.current = null;
         glide.loop = loops;
         glide.count = loops ? cols : 1;
         glide.jump(loops ? c - (memory.get(`${memoryKey}.slot`) ?? 0) : 0);
@@ -411,45 +493,54 @@ export function Gallery(p: {
     useEffect(() => {
         let from = 0;
         let kept = 0;
+        let range: Range | undefined;
         const f = frame.current;
 
-        const follow = (c: number) => {
-            const l = live.current;
-
-            if (!l.loops || c === l.sel.c) {
-                return;
-            }
-
-            wantFocus.current = true;
-            l.pick(c, row.current);
+        /** Takes hold of the wall, also while it is still moving. */
+        const begin = () => {
+            live.current.endFast();
+            from = glide.pos;
+            kept = live.current.slot();
+            range = live.current.loops ? live.current.rangeFrom(from, kept) : undefined;
+            pending.current = live.current.loops ? kept : null;
+            glide.drag(from, range);
         };
 
-        const stop = gestures(box.current!, {
-            begin: () => {
-                live.current.endFast();
-                from = glide.pos;
-                kept = live.current.slot();
-            },
-            move: (_axis, travelled) => {
-                glide.drag(from + travelled / (live.current.pitch * unit()));
-                live.current.paint();
-                const c = Math.round(glide.pos) + kept;
+        const handlers: Handlers = {
+            begin,
+            brake: () => {
+                const gliding = pending.current !== null;
 
-                if (live.current.loops && c !== live.current.sel.c) {
-                    void sound('move');
+                if (!gliding || Math.abs(glide.pos - glide.target) < SLOW) {
+                    return false;
                 }
 
-                follow(c);
+                begin();
+
+                return true;
+            },
+            move: (_axis, travelled) => {
+                glide.drag(from + travelled / (live.current.pitch * unit()), range);
+                live.current.paint();
             },
             end: (_axis, velocity) => {
+                pending.current = live.current.loops ? kept : null;
                 // A flick carries on for a while instead of stopping at the next column.
-                glide.stiffness = 8;
-                glide.release(velocity / (live.current.pitch * unit()), 0.35);
-                follow(glide.target + kept);
+                glide.stiffness = velocity ? 8 : 17;
+                const speed = velocity / (live.current.pitch * unit());
+
+                if (range) {
+                    glide.releaseWithin(range, speed, 0.35);
+                } else {
+                    glide.release(speed, 0.35);
+                }
+
                 live.current.run();
             },
             notch: (_axis, dir) => live.current.along(dir, true),
-        });
+        };
+
+        const stop = gestures(box.current!, handlers, true);
 
         return () => {
             stop();
@@ -467,6 +558,14 @@ export function Gallery(p: {
         if (fast.current && e.key !== hold.current.key) {
             hold.current.key = '';
             endFast();
+            e.preventDefault();
+
+            return;
+        }
+
+        // A key stops at what is passing by.
+        if (pending.current !== null) {
+            land();
             e.preventDefault();
 
             return;
