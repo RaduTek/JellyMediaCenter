@@ -26,6 +26,7 @@ export function Overlay({ asking }: { asking: boolean }) {
     const volume = useFlag(builtInVolume);
     const active = !!s.item;
     const playing = active && !s.paused;
+    const seekable = active && !s.ended;
     const bar = useRef<HTMLDivElement>(null);
 
     useEffect(() => watchControls(bar.current!), []);
@@ -58,7 +59,7 @@ export function Overlay({ asking }: { asking: boolean }) {
                 <div>{key('Stop', 'stop', () => void player.stop())}</div>
                 <i />
                 <div>
-                    {key('Rewind', 'rewind', () => player.skip(-10))}
+                    {key('Rewind', 'rewind', () => player.skip(-10), seekable)}
                     {key('Previous', 'previous', () => void player.prev())}
                     <button
                         className="ball"
@@ -70,7 +71,7 @@ export function Overlay({ asking }: { asking: boolean }) {
                         {playing ? <PauseBall /> : <PlayBall />}
                     </button>
                     {key('Next', 'next', () => void player.next(), active && player.hasNext())}
-                    {key('Fast forward', 'forward', () => player.skip(30))}
+                    {key('Fast forward', 'forward', () => player.skip(30), seekable)}
                 </div>
                 {volume && (
                     <>

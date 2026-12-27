@@ -52,6 +52,8 @@ Moving the mouse or touching the screen shows Back, Start and the transport cont
 The start menu and galleries follow swipes and two-finger touchpad scrolling. In a gallery only sideways scrolling counts on a touchpad, and a flick lets it glide on, as with a finger; a mouse wheel still moves it column by column. A swipe from the middle of a gallery stops with its first or last column selected; one that begins with that column on the screen goes on round. A tap stops a gallery that is still gliding.
 In a gallery, pointing at a cover selects it and a click opens it; with touch, the first tap selects and the second opens. Covers at the edge of the screen scroll into view when selected.
 In the music player, a swipe over the cover slides to the next or the previous song. If the controls and commands were away, they come back once the cover has come to rest.
+
+When the last song ends the queue stays, stopped. Songs that are added then go to its end and play right away; play starts again from the first song.
 On the seek bar, two fingers on a touchpad move the position sideways; playback follows once they stop.
 The arrows below the song list turn a page. The volume buttons repeat while they are held down.
 The settings can enlarge the controls up to twice their size (Interface), and hide the full screen button while full screen is on (Display; phones do so from the start). Without the built-in volume control (Interface), media always plays at full volume and the volume buttons are gone.

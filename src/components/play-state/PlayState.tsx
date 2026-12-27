@@ -16,6 +16,7 @@ export function PlayState() {
 
     return (
         <span className={sign ? 'play-state on' : 'play-state'} aria-hidden>
+            {last.current === 'add' && <i />}
             {/* A new element for every sign, so that each one pops up. */}
             <Icon key={last.current} />
         </span>

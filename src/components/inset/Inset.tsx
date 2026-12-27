@@ -58,8 +58,9 @@ export function Inset() {
             <span className="inset-picture">
                 <VideoHost />
                 {audio && (art ? <img src={art} alt="" /> : <span className="disc" />)}
-                <PlayState />
             </span>
+            {/* Not in the picture, because its glow reaches over the edge. */}
+            <PlayState />
             <span className="inset-text">
                 <b>{item.Name}</b>
                 {about && <span>{about}</span>}

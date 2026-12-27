@@ -5,8 +5,9 @@ import { Act, player } from './Player';
 /** The signs of the original's PlayStateView.mcml. */
 export type Sign = 'play' | 'pause' | Act;
 
-/** Its FadeTimeout. */
+/** Its FadeTimeout, and the HideTimeOut of Audio.AddToQueue.xml. */
 const STAYS = 3000;
+const ADD_STAYS = 6000;
 
 let sign: Sign | null = null;
 /** What the play sign was last shown for; nothing after a pause. */
@@ -34,12 +35,13 @@ const isPaused = () => {
 
 /** Shows a sign for a while, then whether it is paused. */
 function flash(next: Sign) {
+    const stays = next === 'add' ? ADD_STAYS : STAYS;
     clearTimeout(timer);
 
     timer = window.setTimeout(() => {
         timer = 0;
         show(isPaused() ? 'pause' : null);
-    }, STAYS);
+    }, stays);
 
     show(next);
 }
@@ -51,9 +53,9 @@ function clear() {
 }
 
 function update() {
-    const { item, paused, loading, error, act } = player.state;
+    const { item, paused, ended, loading, error, act } = player.state;
 
-    if (!item || error) {
+    if (!item || error || ended) {
         announced = null;
         resting = false;
         acts = player.state.acts;

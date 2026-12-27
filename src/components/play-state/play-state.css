@@ -5,7 +5,6 @@
     bottom: calc(5 * var(--u));
     width: calc(41 * var(--u));
     height: calc(41 * var(--u));
-    filter: drop-shadow(0 0 calc(3 * var(--u)) rgb(0 0 0 / 0.8));
     opacity: 0;
     transition: opacity 0.75s linear;
 }
@@ -14,8 +13,11 @@
     transition-duration: 0.1s;
 }
 .play-state svg {
+    position: relative;
+    display: block;
     width: 100%;
     height: 100%;
+    filter: drop-shadow(0 0 calc(3 * var(--u)) rgb(0 0 0 / 0.8));
 }
 .play-state.on svg {
     animation: play-state-pop 0.2s;
@@ -23,5 +25,30 @@
 @keyframes play-state-pop {
     50% {
         scale: 1.1;
+    }
+}
+/* AUDIO.ADDTOQUEUE.HALO, with the animation of Audio.AddToQueue.xml: three pulses while it shows. */
+.play-state i {
+    position: absolute;
+    inset: -57%;
+    border-radius: 50%;
+    background: radial-gradient(
+        closest-side,
+        #fff 48%,
+        rgb(255 255 255 / 0.85) 58%,
+        rgb(255 255 255 / 0.4) 70%,
+        rgb(255 255 255 / 0.1) 82%,
+        transparent 92%
+    );
+    opacity: 0.3;
+    scale: 0.4;
+}
+.play-state.on i {
+    animation: play-state-halo 1s linear infinite alternate;
+}
+@keyframes play-state-halo {
+    to {
+        opacity: 0.7;
+        scale: 1;
     }
 }

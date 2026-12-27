@@ -22,6 +22,8 @@ export interface PlayerState {
     subtitle: number;
     loading: boolean;
     paused: boolean;
+    /** All the music was played. The queue stays, and playing goes on with what is added to it. */
+    ended: boolean;
     time: number;
     /** Where a controller moves the position to, before playback follows. */
     scrub: number | null;
@@ -70,6 +72,7 @@ class Player {
         subtitle: -1,
         loading: false,
         paused: true,
+        ended: false,
         time: 0,
         scrub: null,
         duration: 0,
@@ -146,6 +149,8 @@ class Player {
         el.addEventListener('ended', () => {
             if (this.hasNext()) {
                 void this.advance();
+            } else if (isMusic(this.state.item)) {
+                this.finish();
             } else {
                 void this.stop();
             }
@@ -201,7 +206,7 @@ class Player {
     ];
 
     toggleShuffle() {
-        const { shuffle, item, queue, index } = this.state;
+        const { shuffle, item, queue, index, ended } = this.state;
         this.set({ shuffle: !shuffle });
 
         if (!item || !isMusic(item)) {
@@ -211,6 +216,10 @@ class Player {
         if (shuffle) {
             const place = Math.max(0, this.order.indexOf(item));
             this.set({ queue: this.order, index: place });
+        } else if (ended) {
+            // All of it is still to come, so nothing may be left behind the current song.
+            const [current, ...others] = this.mix(queue, index);
+            this.set({ queue: [...others, current], index: others.length });
         } else {
             this.set({ queue: this.mix(queue, index), index: 0 });
         }
@@ -220,9 +229,13 @@ class Player {
         this.set({ repeat: !this.state.repeat });
     }
 
-    /** Adds to what is playing, at the end or right after the current item. */
+    /**
+     * Adds to what is playing, at the end or right after the current item. When all of it was
+     * played it goes to the end, and playing goes on from there.
+     */
     enqueue(items: Item[], next = false) {
-        const { item, queue, index } = this.state;
+        const { item, queue, index, ended } = this.state;
+        const follows = next && !ended;
 
         if (!items.length) {
             return;
@@ -235,10 +248,15 @@ class Player {
             return;
         }
 
-        const at = next ? index + 1 : queue.length;
-        const place = next ? this.order.indexOf(item) + 1 : this.order.length;
+        const at = follows ? index + 1 : queue.length;
+        const place = follows ? this.order.indexOf(item) + 1 : this.order.length;
         this.order = [...this.order.slice(0, place), ...items, ...this.order.slice(place)];
         this.set({ queue: [...queue.slice(0, at), ...items, ...queue.slice(at)] });
+
+        if (ended) {
+            void this.jump(at);
+        }
+
         this.tell('add');
     }
 
@@ -269,7 +287,7 @@ class Player {
 
     /** Takes one song out. If it was playing, the one after it follows. */
     remove(at: number) {
-        const { index } = this.state;
+        const { index, ended } = this.state;
         const item = this.state.queue[at];
         const queue = this.state.queue.filter((_, i) => i !== at);
 
@@ -284,6 +302,14 @@ class Player {
         const place = this.order.indexOf(item);
         this.order = this.order.filter((_, i) => i !== place);
         this.rearrange(queue);
+
+        if (ended && at === index) {
+            this.set({ queue });
+            this.rest(Math.max(0, index - 1));
+
+            return;
+        }
+
         this.set({ queue, index: at < index ? index - 1 : index });
 
         if (at === index) {
@@ -308,6 +334,7 @@ class Player {
             source: null,
             error: null,
             loading: true,
+            ended: false,
             time: start,
             scrub: null,
             duration: (item.RunTimeTicks ?? 0) / TICKS,
@@ -551,6 +578,13 @@ class Player {
             return;
         }
 
+        if (this.state.ended) {
+            // With nothing after the current song, that is the first one again.
+            void this.advance();
+
+            return;
+        }
+
         if (this.el.paused) {
             void this.el.play().catch(() => {});
         } else {
@@ -559,6 +593,14 @@ class Player {
     }
 
     seek(seconds: number) {
+        const { item, ended } = this.state;
+
+        if (item && ended) {
+            void this.load(item, seconds);
+
+            return;
+        }
+
         if (!this.state.source) {
             return;
         }
@@ -570,9 +612,9 @@ class Player {
 
     /** Moves the position by some seconds, while playback stays where it is. */
     scrub(by: number) {
-        const { source, duration, scrub } = this.state;
+        const { source, ended, duration, scrub } = this.state;
 
-        if (source && duration) {
+        if ((source || ended) && duration) {
             const from = scrub ?? this.el.currentTime;
             this.set({ scrub: clamp(from + by, 0, Math.max(0, duration - 1)) });
         }
@@ -673,6 +715,31 @@ class Player {
         this.set({ dataVersion: this.state.dataVersion + 1 });
     }
 
+    /** The end of the music: everything stays in place, but nothing is loaded any more. */
+    private finish() {
+        this.loadId++;
+        void this.report('/Stopped');
+        this.teardown();
+        this.rest(this.state.index);
+    }
+
+    /** Stopped at the start of a song of the queue. */
+    private rest(index: number) {
+        const item = this.state.queue[index];
+
+        this.set({
+            index,
+            item,
+            source: null,
+            loading: false,
+            paused: true,
+            ended: true,
+            time: 0,
+            scrub: null,
+            duration: (item.RunTimeTicks ?? 0) / TICKS,
+        });
+    }
+
     async stop() {
         this.loadId++;
         const stopped = this.report('/Stopped');
@@ -685,6 +752,7 @@ class Player {
             index: 0,
             loading: false,
             paused: true,
+            ended: false,
             time: 0,
             scrub: null,
             duration: 0,

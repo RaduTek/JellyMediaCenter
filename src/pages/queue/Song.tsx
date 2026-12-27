@@ -18,7 +18,7 @@ interface Props {
 export const Song = memo(function Song({ song, at, playing, moving }: Props) {
     /** The song that can be heard already leads to the player instead. */
     const play = () => {
-        if (!playing) {
+        if (!playing || player.state.ended) {
             void player.jump(at);
         } else if (moving) {
             go('playing');
