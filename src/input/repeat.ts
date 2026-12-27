@@ -1,7 +1,7 @@
 import { DIRS } from './focus';
 
-/** Time between two steps while a navigation key is held: five items per second. */
-const INTERVAL = 200;
+/** Time between two steps while a navigation key is held: ten items per second. */
+const INTERVAL = 100;
 
 const PAGES = ['PageUp', 'PageDown'];
 
