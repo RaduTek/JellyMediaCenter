@@ -19,6 +19,8 @@
 @import '../components/context-menu/context-menu.css';
 @import '../components/slide-deck/slide-deck.css';
 @import '../components/spinner/spinner.css';
+@import '../components/radio-group/radio-group.css';
+@import '../components/faded-title/faded-title.css';
 @import './details.css';
 @import '../pages/settings/settings.css';
 @import '../pages/series/series.css';

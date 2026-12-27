@@ -1,0 +1,51 @@
+/* After the original's GLOBALSETTINGS.RADIOBUTTON pictures, 54 x 54, with the label beside it. */
+.radio {
+    display: flex;
+    align-items: center;
+    gap: calc(6 * var(--u));
+    width: 100%;
+    height: calc(54 * var(--u));
+    font-size: calc(28 * var(--u));
+    color: #97d9ff;
+}
+.radio:focus {
+    color: #f2f2f2;
+}
+.radio > i {
+    position: relative;
+    flex: none;
+    width: calc(54 * var(--u));
+    height: calc(54 * var(--u));
+}
+.radio > i::before,
+.radio > i::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+}
+/* The ring, which grows and fills with glass when selected. */
+.radio > i::before {
+    inset: calc(6 * var(--u));
+    border: calc(2 * var(--u)) solid rgb(255 255 255 / 0.45);
+}
+.radio:focus > i::before {
+    inset: calc(2 * var(--u));
+    padding: calc(2 * var(--u));
+    border-color: rgb(225 232 242 / 0.75);
+    background: linear-gradient(
+            160deg,
+            rgb(255 255 255 / 0.65),
+            rgb(255 255 255 / 0.25) 46%,
+            rgb(255 255 255 / 0.1) 48%,
+            rgb(255 255 255 / 0.22)
+        )
+        content-box;
+}
+/* The dot of the current choice. */
+.radio[aria-checked='true'] > i::after {
+    inset: calc(19 * var(--u));
+    background: #f2f2f2;
+}
+.radio[aria-checked='true']:focus > i::after {
+    inset: calc(17 * var(--u));
+}

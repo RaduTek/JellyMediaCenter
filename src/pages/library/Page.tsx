@@ -21,7 +21,7 @@ export function Page(p: {
             <div className="lib-stage">
                 {p.children}
                 <header className="lib-head">
-                    <h1>{p.title ?? ' '}</h1>
+                    {p.title && <h1 className="lib-title">{p.title}</h1>}
                     <div className="lib-actions" onKeyDown={onKeyDown}>
                         {p.actions?.slice(0, 3).map((a) => {
                             const Icon = LIBRARY[a.icon];

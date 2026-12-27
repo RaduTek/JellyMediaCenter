@@ -2,24 +2,28 @@ import { useLayoutEffect, useRef } from 'react';
 import { afterSwoosh } from '../../input/press';
 import { sound } from '../../lib/sound';
 import { controlsLift } from '../../lib/controls';
+import { screenSize } from '../../lib/screen';
 import { unit } from '../../lib/unit';
 import { copyOf } from './copyOf';
 import { closeMenu, Entry, getMenu, OpenMenu } from './menu';
 
 export function Panel({ shown: { el, sections, at, closing } }: { shown: OpenMenu }) {
+    const root = useRef<HTMLDivElement>(null);
     const item = useRef<HTMLDivElement>(null);
     const panel = useRef<HTMLDivElement>(null);
 
     useLayoutEffect(() => {
         const u = unit();
         const now = el.getBoundingClientRect();
+        // Where the screen begins, when it does not fill the window.
+        const screen = root.current!.getBoundingClientRect();
         const w = el.offsetWidth;
         const h = el.offsetHeight;
         const pop = Number(getComputedStyle(el).getPropertyValue('--pop')) || 1;
         // The cover may still be growing; aim for where it ends, and somewhat closer than that.
         const scale = pop * (w > 400 * u ? 1.02 : 1.09);
-        const x = now.left + now.width / 2;
-        const y = now.top + now.height / 2;
+        const x = now.left - screen.left + now.width / 2;
+        const y = now.top - screen.top + now.height / 2;
         const front = item.current!;
         front.replaceChildren(copyOf(el));
         front.style.left = `${x - w / 2}px`;
@@ -36,7 +40,7 @@ export function Panel({ shown: { el, sections, at, closing } }: { shown: OpenMen
         const edge = 36 * u;
         const right = x + (w * scale) / 2 + gap;
         const left = x - (w * scale) / 2 - gap - box.offsetWidth;
-        const far = innerWidth - edge - box.offsetWidth;
+        const far = screenSize.width - edge - box.offsetWidth;
         let place = far;
 
         if (right <= far) {
@@ -47,7 +51,7 @@ export function Panel({ shown: { el, sections, at, closing } }: { shown: OpenMen
 
         // Level with the middle of the item, but clear of the transport controls at the bottom.
         const middle = y - box.offsetHeight / 2;
-        const lowest = innerHeight - 62 * u - controlsLift() - box.offsetHeight;
+        const lowest = screenSize.height - 62 * u - controlsLift() - box.offsetHeight;
         const top = Math.max(edge, Math.min(middle, lowest));
 
         box.style.left = `${place}px`;
@@ -107,6 +111,7 @@ export function Panel({ shown: { el, sections, at, closing } }: { shown: OpenMen
 
     return (
         <div
+            ref={root}
             className={closing ? 'ctx closing' : 'ctx'}
             inert={closing}
             onClick={onClick}

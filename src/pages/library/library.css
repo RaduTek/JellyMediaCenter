@@ -23,7 +23,7 @@
     position: absolute;
     inset: 0;
 }
-.lib-head h1 {
+.lib-title {
     position: absolute;
     right: calc(57 * var(--u));
     top: calc(34 * var(--u));

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { getItems } from '../../api/library';
 import { Item } from '../../api/types';
+import { screenSize } from '../../lib/screen';
 import { unit } from '../../lib/unit';
 import { TILE, Tile } from './Tile';
 import { dealer } from './dealer';
@@ -12,9 +13,9 @@ const BLEED = 100;
 const ENOUGH = 6;
 
 const measure = () => ({
-    columns: Math.ceil((innerWidth / unit() + BLEED) / TILE),
+    columns: Math.ceil((screenSize.width / unit() + BLEED) / TILE),
     // One more than fit, waiting above the screen.
-    rows: Math.ceil(innerHeight / unit() / TILE) + 1,
+    rows: Math.ceil(screenSize.height / unit() / TILE) + 1,
 });
 
 export function Wall() {

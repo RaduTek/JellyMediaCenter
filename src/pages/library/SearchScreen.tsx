@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getItems } from '../../api/library';
 import { ItemList } from '../../api/types';
+import { FadedTitle } from '../../components/faded-title/FadedTitle';
 import { Gallery } from '../../components/gallery/Gallery';
 import { memory } from '../../lib/memory';
 import { openItem } from '../../lib/openItem';
@@ -52,20 +53,23 @@ export function SearchScreen({ kind = 'all' }: { kind?: string }) {
 
     const { data, error } = useData(`search.${kind}.${term}`, load);
 
-    const box = (
-        <input
-            className="lib-input"
-            data-nav
-            data-autofocus
-            autoFocus={!returning}
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            aria-label="Search"
-        />
+    const header = (
+        <>
+            <FadedTitle>{title}</FadedTitle>
+            <input
+                className="lib-input"
+                data-nav
+                data-autofocus
+                autoFocus={!returning}
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                aria-label="Search"
+            />
+        </>
     );
 
     return (
-        <Page title={title} header={box}>
+        <Page header={header}>
             {error && <p className="notice">{error}</p>}
             {term && data?.Items.length === 0 && (
                 <p className="notice">Nothing matches “{term}”.</p>

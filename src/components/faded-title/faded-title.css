@@ -1,0 +1,10 @@
+.faded-title {
+    position: absolute;
+    left: calc(191 * var(--u));
+    top: calc(41 * var(--u));
+    font-size: calc(39 * var(--u));
+    line-height: calc(56 * var(--u));
+    color: #97d9ff;
+    white-space: nowrap;
+    mask-image: linear-gradient(rgb(0 0 0 / 0.46) 25%, rgb(0 0 0 / 0.21) 73%);
+}

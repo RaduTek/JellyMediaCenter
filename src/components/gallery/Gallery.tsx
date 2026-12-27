@@ -9,6 +9,7 @@ import { mod } from '../../lib/math';
 import { memory } from '../../lib/memory';
 import { still } from '../../lib/motion';
 import { select } from '../../lib/selection';
+import { screenSize } from '../../lib/screen';
 import { sound } from '../../lib/sound';
 import { u, unit } from '../../lib/unit';
 import { Entry, getMenu, useMenu } from '../context-menu/menu';
@@ -54,7 +55,7 @@ export function Gallery(p: {
     const text = shapeOf(items) === 'text';
     const pitch = w + GAP;
     const cols = Math.ceil(items.length / rows);
-    const [room, setRoom] = useState(() => innerWidth / unit() - LEFT);
+    const [room, setRoom] = useState(() => screenSize.width / unit() - LEFT);
     const loops = cols * pitch > room;
     const inColumn = (c: number) => Math.min(rows, items.length - mod(c, cols) * rows);
 
@@ -369,7 +370,7 @@ export function Gallery(p: {
     }, [menu]);
 
     useLayoutEffect(() => {
-        const measure = () => setRoom(innerWidth / unit() - LEFT);
+        const measure = () => setRoom(screenSize.width / unit() - LEFT);
         window.addEventListener('resize', measure);
 
         return () => window.removeEventListener('resize', measure);

@@ -1,20 +1,72 @@
-.settings .actions {
+/* Its parts arrive by themselves. */
+.screen.settings {
+    animation: none;
+}
+/* The original's 768 high layout, centred when the screen is taller than that. */
+.settings-stage {
     position: absolute;
-    top: 17.5rem;
-    left: 13rem;
-    width: 24rem;
+    left: 0;
+    right: 0;
+    top: calc(50% - 384 * var(--u));
+    height: calc(768 * var(--u));
+}
+/*
+ * Both come flying from the middle of the screen, the title after "ccRight.Enter" and the settings
+ * after "SubHomeContent.LongEnter".
+ */
+.settings .faded-title,
+.settings-content {
+    transform-origin: 0 0;
+}
+.settings .faded-title {
+    --far: calc(var(--screen-width) / 2 - 263 * var(--u));
+    animation: settings-title-in 0.6s backwards;
+}
+.settings-content {
+    --far: calc(var(--screen-width) / 2 - 271 * var(--u));
+    position: absolute;
+    left: calc(225 * var(--u));
+    top: calc(125 * var(--u));
+    width: calc(410 * var(--u));
+    display: grid;
+    gap: calc(16 * var(--u));
+    animation: settings-in 0.85s backwards;
+}
+@keyframes settings-title-in {
+    0%,
+    16.7% {
+        translate: var(--far) calc(320 * var(--u));
+        scale: 0;
+        opacity: 0;
+        animation-timing-function: cubic-bezier(0.25, 0.43, 0.65, 0.78);
+    }
+    50% {
+        translate: calc(16 * var(--u)) calc(8 * var(--u));
+        scale: 0.95;
+        opacity: 1;
+        animation-timing-function: linear;
+    }
+}
+@keyframes settings-in {
+    0% {
+        translate: var(--far) calc(240 * var(--u));
+        scale: 0.1;
+        opacity: 0.24;
+        animation-timing-function: cubic-bezier(0.33, 0.26, 0.67, 0.58);
+    }
+    53% {
+        translate: calc(0.1 * var(--far)) calc(28 * var(--u));
+        scale: 0.9;
+        opacity: 1;
+        animation-timing-function: cubic-bezier(0.15, 0.48, 0.6, 0.83);
+    }
+}
+.settings .actions {
+    width: auto;
 }
 .settings .facts {
-    position: absolute;
-    top: 29.5rem;
-    left: 13rem;
-}
-.settings .setting {
-    position: absolute;
-    /* High enough to be out of reach of the controls at their largest. */
-    top: 11rem;
-    left: 13rem;
-    width: 24rem;
+    padding-left: calc(17 * var(--u));
+    white-space: nowrap;
 }
 .setting h2 {
     padding: 0 calc(17 * var(--u)) calc(4 * var(--u));

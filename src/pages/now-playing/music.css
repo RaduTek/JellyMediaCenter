@@ -64,7 +64,7 @@
         width 1.5s var(--slide);
 }
 .np.right .np-glow {
-    left: calc(100vw - 1299 * var(--u));
+    left: calc(var(--screen-width) - 1299 * var(--u));
     width: calc(900 * var(--u));
 }
 .np.left .np-glow {
@@ -104,7 +104,7 @@
     transition: transform 1.5s var(--slide);
 }
 .np.right .np-cover {
-    transform: translateX(calc(100vw - 598 * var(--u))) scale(1);
+    transform: translateX(calc(var(--screen-width) - 598 * var(--u))) scale(1);
 }
 .np.left .np-cover {
     transform: translateX(calc(200 * var(--u))) scale(1);
