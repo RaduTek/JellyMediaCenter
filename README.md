@@ -31,8 +31,9 @@ Settings > Pages > Source: **GitHub Actions**. Pages are always served over http
 
 ## Mouse and touch
 
-Moving the mouse or touching the screen shows Back, Start and the transport controls; any key hides them again.
+Moving the mouse or touching the screen shows Back, Start and the transport controls; any key hides them again, and so does leaving the mouse alone for 8 seconds.
 The start menu and galleries follow swipes and two-finger touchpad scrolling.
+In a gallery, pointing at a cover selects it and a click opens it; with touch, the first tap selects and the second opens. Covers at the edge of the screen scroll into view when selected.
 
 ## Keys
 

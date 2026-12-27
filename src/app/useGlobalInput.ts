@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { watchContextMenu } from '../components/context-menu/watchContextMenu';
 import { DIRS, moveFocus, pageFocus } from '../input/focus';
-import { pointerMoved, showOverlay, watchInput } from '../input/mode';
+import { byTouch, pointerMoved, showOverlay, watchInput } from '../input/mode';
 import { swoosh } from '../input/press';
 import { runShortcut } from '../input/shortcuts';
 import { toggleFullscreen } from '../lib/fullscreen';
@@ -94,8 +94,13 @@ export function useGlobalInput() {
             showOverlay();
             const el = (e.target as Element).closest?.<HTMLElement>('[data-nav]');
 
+            // Covers that slide past a mouse are not pointed at, and a tap, which browsers also
+            // report as a move, is handled by the gallery.
+            const passing = el?.closest('[data-moving]') || (byTouch() && el?.matches('.cover'));
+
             if (
                 el &&
+                !passing &&
                 !('still' in el.dataset) &&
                 el !== document.activeElement &&
                 !(document.activeElement instanceof HTMLInputElement)
@@ -106,6 +111,11 @@ export function useGlobalInput() {
         };
 
         const onClick = (e: MouseEvent) => {
+            // It only selected something.
+            if (e.defaultPrevented) {
+                return;
+            }
+
             const el = (e.target as Element).closest?.<HTMLElement>('[data-nav]');
 
             if (el) {

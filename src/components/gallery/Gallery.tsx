@@ -3,12 +3,13 @@ import { Item } from '../../api/types';
 import { DIRS } from '../../input/focus';
 import { gestures } from '../../input/gestures';
 import { Glide } from '../../input/glide';
+import { onModeChange, usingKeys } from '../../input/mode';
 import { useTyping } from '../../input/useTyping';
 import { mod } from '../../lib/math';
 import { memory } from '../../lib/memory';
 import { sound } from '../../lib/sound';
 import { u, unit } from '../../lib/unit';
-import { Entry } from '../context-menu/menu';
+import { Entry, getMenu, useMenu } from '../context-menu/menu';
 import { menuFor } from '../context-menu/menuFor';
 import { GalleryCover } from './GalleryCover';
 import { Info } from './Info';
@@ -31,7 +32,9 @@ const RUN_UP = 10;
  * three columns, starting below the selected tab; beyond those the wall moves instead. Columns are
  * numbered on endlessly (column "cols" is the first one again), and only those near the screen are
  * in the DOM, so libraries with thousands of titles stay smooth. A wall short enough to be seen
- * whole stands still and the selection moves across it instead.
+ * whole stands still and the selection moves across it instead. Only pointing at a cover can select
+ * one outside those three columns; the wall catches up once the pointer is no longer in use. A
+ * cover cut off by the edge of the screen brings the wall along by one column.
  */
 export function Gallery(p: {
     items: Item[];
@@ -78,6 +81,10 @@ export function Gallery(p: {
     const row = useRef(sel.r);
     const wantFocus = useRef(p.autoFocus !== false);
     const arriving = useRef(true);
+    /** The press under way began on the selected cover, so it opens that one. */
+    const opens = useRef(true);
+    /** A menu is being opened, which needs its cover to stay where it is. */
+    const asking = useRef(false);
 
     const x = (c: number) => c * pitch + Math.floor(c / cols) * SEAM;
 
@@ -101,6 +108,11 @@ export function Gallery(p: {
             glide.step(Math.min(0.04, Math.max(0, (now - f.last) / 1000)));
             f.last = now;
             live.current.paint();
+
+            if (Math.abs(glide.pos - glide.target) < 0.1) {
+                delete box.current?.dataset.moving;
+            }
+
             f.id = glide.resting || glide.held ? 0 : requestAnimationFrame(tick);
         };
 
@@ -131,6 +143,45 @@ export function Gallery(p: {
 
     /** The least the wall has to move to have a column among the free ones. */
     const toShow = (c: number) => Math.max(c - FREE + 1, Math.min(c, Math.round(glide.target)));
+
+    /** One column along if a column is cut off by an edge of the screen, else where the wall is. */
+    const toReveal = (c: number) => {
+        const front = Math.round(glide.target);
+        const grown = (w * (pop - 1)) / 2;
+        const left = x(c) - x(front) - grown;
+        const right = left + w + 2 * grown;
+
+        if (left < -LEFT) {
+            return front - 1;
+        }
+
+        return right > room ? front + 1 : front;
+    };
+
+    /** Select a cover and move the wall as far as the input in use asks for. */
+    const settle = (c: number, r: number) => {
+        const wall = usingKeys() ? toShow(c) : toReveal(c);
+
+        if (!loops || wall === Math.round(glide.target)) {
+            pick(c, r);
+
+            return;
+        }
+
+        if (!usingKeys()) {
+            box.current!.dataset.moving = '';
+        }
+
+        pick(c, r, wall);
+    };
+
+    /** Bring the selection back to where the input in use wants it. */
+    const fit = () => {
+        // The item of an open menu is shown in front of the wall, in the place it came from.
+        if (loops && !getMenu()) {
+            settle(sel.c, sel.r);
+        }
+    };
 
     /** One or more columns along, either across the wall or together with it. */
     const along = (by: number, together = false) => {
@@ -185,8 +236,18 @@ export function Gallery(p: {
     const typed = useTyping(box, items, jump);
 
     // Listeners and the animation loop outlive a render; they always go through the latest one.
-    const live = useRef({ paint, pick, along, run, slot, sel, loops, pitch });
-    live.current = { paint, pick, along, run, slot, sel, loops, pitch };
+    const live = useRef({ paint, pick, along, fit, run, slot, sel, loops, pitch });
+    live.current = { paint, pick, along, fit, run, slot, sel, loops, pitch };
+
+    const menu = useMenu();
+
+    useEffect(() => onModeChange(() => live.current.fit()), []);
+
+    useEffect(() => {
+        if (!menu) {
+            live.current.fit();
+        }
+    }, [menu]);
 
     useLayoutEffect(() => {
         const measure = () => setRoom(innerWidth / unit() - LEFT);
@@ -316,9 +377,41 @@ export function Gallery(p: {
             return;
         }
 
-        // Pointing at a cover selects it where it is; only keys move the wall to it.
-        const keys = document.documentElement.dataset.input === 'keys';
-        pick(c, r, keys ? toShow(c) : undefined);
+        if (asking.current) {
+            pick(c, r);
+        } else {
+            settle(c, r);
+        }
+    };
+
+    const onPointerDown = (e: React.PointerEvent) => {
+        const active = document.activeElement;
+        const cover = (e.target as Element).closest('.cover');
+        // Pointing does not take the focus from a text box, so there a click has to do.
+        const typing = e.pointerType !== 'touch' && active instanceof HTMLInputElement;
+        opens.current = cover === active || typing;
+        asking.current = e.button === 2;
+    };
+
+    const onClick = (e: React.MouseEvent<HTMLElement>, item: Item) => {
+        // Keys press the selected cover, without a pointer.
+        if (opens.current || e.detail === 0) {
+            p.onOpen(item);
+
+            return;
+        }
+
+        e.preventDefault();
+        void sound('move');
+        // Not every browser does this by itself.
+        e.currentTarget.focus({ preventScroll: true });
+    };
+
+    const onContextMenu = (e: React.MouseEvent<HTMLElement>, item: Item) => {
+        const open = menuFor(item, { viewId: p.viewId, library: p.library });
+        asking.current = true;
+        open(e);
+        asking.current = false;
     };
 
     const shown: number[] = [];
@@ -369,8 +462,8 @@ export function Gallery(p: {
                 selected={c === sel.c && r === sel.r}
                 style={style}
                 onFocus={() => onFocus(c, r)}
-                onClick={() => p.onOpen(item)}
-                onContextMenu={menuFor(item, { viewId: p.viewId, library: p.library })}
+                onClick={(e) => onClick(e, item)}
+                onContextMenu={(e) => onContextMenu(e, item)}
             />
         );
     };
@@ -382,6 +475,7 @@ export function Gallery(p: {
                 ref={box}
                 data-group
                 onKeyDown={onKeyDown}
+                onPointerDownCapture={onPointerDown}
             >
                 <div className="gallery-track" ref={track}>
                     {shown.flatMap((c) => {

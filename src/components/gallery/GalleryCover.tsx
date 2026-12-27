@@ -9,7 +9,7 @@ export function GalleryCover(p: {
     selected: boolean;
     style: React.CSSProperties;
     onFocus: () => void;
-    onClick: () => void;
+    onClick: (e: React.MouseEvent<HTMLElement>) => void;
     onContextMenu: (e: React.MouseEvent<HTMLElement>) => void;
 }) {
     const { item, selected } = p;
