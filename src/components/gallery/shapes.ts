@@ -1,6 +1,6 @@
 import { Item } from '../../api/types';
 
-export type Shape = 'poster' | 'square' | 'wide' | 'text';
+export type Shape = 'poster' | 'square' | 'wide' | 'text' | 'named';
 
 /** Every shape fills the same height. */
 interface Layout {
@@ -13,14 +13,21 @@ interface Layout {
     lean: number;
     /** The selection moves freely across this many columns before the wall moves along. */
     free: number;
+    /** How much of it stands to the left of where its column begins. */
+    hang?: number;
 }
 
-/** Of the names, two columns and a part of the third fit on a 16:9 screen. */
+/**
+ * Of the names, two columns and a part of the third fit on a 16:9 screen. The named ones have a
+ * number and a small picture in front of every name; the pictures stand below the selected tab, and
+ * the numbers to the left of that.
+ */
 export const SHAPES: Record<Shape, Layout> = {
     square: { rows: 3, w: 122, h: 122, pop: 1.27, lean: 10, free: 3 },
     poster: { rows: 2, w: 122, h: 183.9, pop: 1.2, lean: 12, free: 3 },
     wide: { rows: 3, w: 217, h: 122, pop: 1.2, lean: 8, free: 3 },
     text: { rows: 4, w: 458, h: 90.6, pop: 1.12, lean: 0, free: 1 },
+    named: { rows: 4, w: 520, h: 90.6, pop: 1.15, lean: 6, free: 1, hang: 72 },
 };
 
 export function shapeOf(items: Item[]): Shape {

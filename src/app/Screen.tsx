@@ -2,11 +2,11 @@ import { Help } from '../pages/help/Help';
 import { ContinueScreen } from '../pages/library/ContinueScreen';
 import { FolderScreen } from '../pages/library/FolderScreen';
 import { LibraryScreen } from '../pages/library/LibraryScreen';
+import { SeriesScreen } from '../pages/library/SeriesScreen';
 import { NowPlaying } from '../pages/now-playing/NowPlaying';
 import { PhotoScreen } from '../pages/photo/PhotoScreen';
 import { Queue } from '../pages/queue/Queue';
 import { Search } from '../pages/search/Search';
-import { SeriesScreen } from '../pages/series/SeriesScreen';
 import { Settings } from '../pages/settings/Settings';
 import { Start } from '../pages/start/Start';
 

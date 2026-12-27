@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { getItem } from '../../api/library';
 import { Item } from '../../api/types';
-import { facts } from '../../lib/format';
+import { episodeFacts, facts } from '../../lib/format';
 import { useData } from '../../lib/useData';
+import { Shape } from './shapes';
 
 /** What is selected, in up to three lines below the gallery. */
-export function Info({ item }: { item: Item }) {
+export function Info({ item, shape }: { item: Item; shape: Shape }) {
     // Lists come without the number of tracks; ask for it once the selection rests on an album.
     const [resting, setResting] = useState('');
 
@@ -23,7 +24,9 @@ export function Info({ item }: { item: Item }) {
         resting ? getItem(resting) : Promise.resolve(null),
     );
 
-    const [second, third] = facts(data?.Id === item.Id ? data : item);
+    const known = data?.Id === item.Id ? data : item;
+    const inSeason = shape === 'named' && item.Type === 'Episode';
+    const [second, third] = inSeason ? episodeFacts(known) : facts(known);
 
     return (
         <div className="gallery-info">

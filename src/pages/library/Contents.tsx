@@ -1,5 +1,6 @@
 import { Item, ItemList } from '../../api/types';
 import { Gallery } from '../../components/gallery/Gallery';
+import { Shape } from '../../components/gallery/shapes';
 import { Part } from '../../lib/homeLibraries';
 import { openItem } from '../../lib/openItem';
 import { useData } from '../../lib/useData';
@@ -14,6 +15,10 @@ export function Contents(p: {
     /** Which part of a home library is shown. */
     part?: Part;
     actions?: PageAction[];
+    /** Where it is not the usual one for these items. */
+    shape?: Shape;
+    /** The id of the item to begin with. */
+    startId?: string;
     onOpen?: (i: Item) => void;
 }) {
     const { data, error } = useData(p.cacheKey, p.load);
@@ -30,6 +35,8 @@ export function Contents(p: {
         );
     }
 
+    const start = data.Items.findIndex((i) => i.Id === p.startId);
+
     return (
         <FlyIn>
             <Gallery
@@ -39,6 +46,8 @@ export function Contents(p: {
                 onOpen={p.onOpen ?? ((i) => openItem(i, p.viewId, p.part))}
                 viewId={p.viewId}
                 part={p.part}
+                shape={p.shape}
+                start={Math.max(0, start)}
                 library={p.actions?.map(asEntry)}
             />
         </FlyIn>

@@ -1,17 +1,17 @@
-import {
-    getEpisodes,
-    getNextUp,
-    getPlaylistItems,
-    setFavorite,
-    setPlayed,
-} from '../../api/library';
+import { getPlaylistItems, setFavorite, setPlayed } from '../../api/library';
 import { Item, ItemList } from '../../api/types';
 import { Part } from '../../lib/homeLibraries';
 import { openItem } from '../../lib/openItem';
 import { isMusicPlaylist } from '../../lib/playlists';
 import { go } from '../../lib/router';
 import { player } from '../../player/Player';
-import { albumTracks, playAll, playVideo, resumeSeconds } from '../../player/actions';
+import {
+    albumTracks,
+    playAll,
+    playNextEpisode,
+    playVideo,
+    resumeSeconds,
+} from '../../player/actions';
 import { shuffled } from '../../player/shuffled';
 import { Entry, openMenu } from './menu';
 
@@ -25,9 +25,13 @@ interface Options {
     open?: () => void;
 }
 
-/** A way to another page, unless that is where we are. */
-const link = (label: string, ...to: string[]): Entry[] =>
-    location.hash === '#/' + to.join('/') ? [] : [{ label, run: () => go(...to) }];
+/** A way to another page, unless that is where we are, be it on one of its tabs. */
+function link(label: string, ...to: string[]): Entry[] {
+    const address = '#/' + to.join('/');
+    const here = location.hash === address || location.hash.startsWith(`${address}/`);
+
+    return here ? [] : [{ label, run: () => go(...to) }];
+}
 
 function libraryEntries(item: Item): Entry[] {
     if (/^(Audio|Music)/.test(item.Type)) {
@@ -50,21 +54,6 @@ function libraryEntries(item: Item): Entry[] {
     }
 
     return link('Search', 'search', /^Photo/.test(item.Type) ? 'pictures' : 'all');
-}
-
-async function playNextEpisode(series: Item) {
-    const nextUp = await getNextUp(series.Id);
-    let next = nextUp.Items[0];
-
-    // Nothing started yet: begin at the beginning.
-    if (!next) {
-        const first = await getEpisodes(series.Id, { limit: 1 });
-        next = first.Items[0];
-    }
-
-    if (next) {
-        await playVideo(next);
-    }
 }
 
 function itemEntries(item: Item, o: Options): Entry[] {
@@ -145,7 +134,7 @@ function itemEntries(item: Item, o: Options): Entry[] {
             ];
         case 'Series':
             return [
-                { label: 'Play next episode', run: () => playNextEpisode(item) },
+                { label: 'Play next episode', run: () => playNextEpisode(item.Id) },
                 show('View episodes'),
                 watched,
                 favorite,

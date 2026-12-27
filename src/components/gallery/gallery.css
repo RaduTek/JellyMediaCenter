@@ -96,6 +96,68 @@
     box-shadow: none;
     color: #fff;
 }
+/* A name as well, beside a picture that comes off the wall like the others. */
+.cover.named {
+    display: flex;
+    background: none;
+    color: #97d9ff;
+    text-align: left;
+    /* The middle of the picture. */
+    transform-origin: calc(152.5 * var(--u)) 50%;
+    transition:
+        transform 0.2s cubic-bezier(0.2, 0.7, 0.3, 1),
+        color 0.2s;
+}
+.cover-number {
+    flex: none;
+    align-self: center;
+    width: calc(72 * var(--u));
+    padding-right: calc(14 * var(--u));
+    text-align: right;
+    font-size: calc(50 * var(--u));
+    font-weight: 300;
+    line-height: 1;
+}
+.cover-number.long {
+    font-size: calc(32 * var(--u));
+}
+.cover-thumb {
+    position: relative;
+    flex: none;
+    width: calc(161 * var(--u));
+    height: 100%;
+    background: linear-gradient(160deg, #3f86cf, #164a8f 55%, #0d2f66);
+    transition: box-shadow 0.2s;
+}
+.cover-name {
+    flex: 1;
+    min-width: 0;
+    align-self: center;
+    /* Leaves room to grow. */
+    padding: 0 calc(52 * var(--u)) 0 calc(18 * var(--u));
+    font-size: calc(27 * var(--u));
+    line-height: calc(33 * var(--u));
+}
+.cover-name > span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+/* The frame goes round the picture only. */
+.cover.named::after {
+    left: calc(69.6 * var(--u));
+    right: auto;
+    width: calc(161 * var(--u));
+}
+.lib:not(:has(.lib-head :focus)):not(:has(~ .inset:focus)) .cover.named.selected {
+    box-shadow: none;
+    color: #fff;
+}
+.lib:not(:has(.lib-head :focus)):not(:has(~ .inset:focus)) .cover.named.selected .cover-thumb {
+    box-shadow: 0 calc(8 * var(--u)) calc(20 * var(--u)) calc(2 * var(--u)) rgb(0 6 30 / 0.65);
+}
 .gallery-info,
 .gallery-count {
     position: absolute;

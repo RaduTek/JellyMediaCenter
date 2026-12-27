@@ -26,16 +26,6 @@ export function primaryImage(i: Item, height = 480): string | undefined {
     }
 }
 
-export function backdropImage(i: Item, height = 1080): string | undefined {
-    if (i.BackdropImageTags?.[0]) {
-        return imageUrl(i.Id, 'Backdrop', i.BackdropImageTags[0], height);
-    }
-
-    if (i.ParentBackdropItemId && i.ParentBackdropImageTags?.[0]) {
-        return imageUrl(i.ParentBackdropItemId, 'Backdrop', i.ParentBackdropImageTags[0], height);
-    }
-}
-
 /** Media elements cannot send headers, so the token travels in the query string. */
 export function mediaUrl(path: string, query: Record<string, string> = {}) {
     // The demo gives whole addresses, of files that are open to everybody.

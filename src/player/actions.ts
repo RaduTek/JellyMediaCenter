@@ -1,5 +1,5 @@
 import { TICKS } from '../api/constants';
-import { getEpisodes, getItems, getPlaylistItems } from '../api/library';
+import { getEpisodes, getItems, getNextUp, getPlaylistItems } from '../api/library';
 import { Item, ItemList, Query } from '../api/types';
 import { isMusicPlaylist } from '../lib/playlists';
 import { go } from '../lib/router';
@@ -23,6 +23,21 @@ export async function playVideo(item: Item, fromStart = false) {
     }
 
     await player.play(queue, 0, fromStart ? 0 : resumeSeconds(item));
+}
+
+/** The next one to watch of a series, or the first if none was started yet. */
+export async function playNextEpisode(seriesId: string) {
+    const nextUp = await getNextUp(seriesId);
+    let next = nextUp.Items[0];
+
+    if (!next) {
+        const first = await getEpisodes(seriesId, { limit: 1 });
+        next = first.Items[0];
+    }
+
+    if (next) {
+        await playVideo(next);
+    }
 }
 
 export const albumTracks = (id: string) =>

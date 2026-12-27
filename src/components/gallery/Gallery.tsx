@@ -19,7 +19,7 @@ import { FastScroll } from './FastScroll';
 import { GalleryCover } from './GalleryCover';
 import { Info } from './Info';
 import { FastRun, HOLD } from './fastRun';
-import { shapeOf, SHAPES } from './shapes';
+import { Shape, shapeOf, SHAPES } from './shapes';
 
 // Layout is in pixels of the original at 1366 x 768 ("u").
 
@@ -36,15 +36,16 @@ const SLOW = 0.15;
 const RUN_UP = 10;
 
 /**
- * Wall of covers that runs in a circle. Items flow down columns. The selection keeps to the first
- * three columns, starting below the selected tab; beyond those the wall moves instead. Items
- * without pictures are plain names in wider columns, and there it keeps to the first one. Columns
- * are numbered on endlessly (column "cols" is the first one again), and only those near the screen
- * are in the DOM, so libraries with thousands of titles stay smooth. A wall short enough to be seen
- * whole stands still and the selection moves across it instead. Only pointing at a cover can select
- * one outside those columns; the wall catches up once the pointer is no longer in use. A cover cut
- * off by the edge of the screen brings the wall along by one column. Holding left or right for long
- * enough starts a fast run, see fastRun.ts.
+ * Wall of covers that runs in a circle. Items flow down columns. The selection keeps to the
+ * first three columns, starting below the selected tab; beyond those the wall moves instead.
+ * Items without pictures are plain names in wider columns, and there it keeps to the first one,
+ * as it does with names beside pictures. Columns are numbered on endlessly
+ * (column "cols" is the first one again), and only those near the screen are in the DOM, so
+ * libraries with thousands of titles stay smooth. A wall short enough to be seen whole stands
+ * still and the selection moves across it instead. Only pointing at a cover can select one
+ * outside those columns; the wall catches up once the pointer is no longer in use. A cover cut
+ * off by the edge of the screen brings the wall along by one column. Holding left or right for
+ * long enough starts a fast run, see fastRun.ts.
  */
 export function Gallery(p: {
     items: Item[];
@@ -55,10 +56,14 @@ export function Gallery(p: {
     library?: Entry[];
     /** Which part of a home library is shown. */
     part?: Part;
+    /** Where it is not the usual one for these items. */
+    shape?: Shape;
+    /** The item to begin with, until another one has been selected. */
+    start?: number;
 }) {
     const { items, memoryKey } = p;
-    const { rows, w, h, pop, lean, free } = SHAPES[shapeOf(items)];
-    const text = shapeOf(items) === 'text';
+    const shape = p.shape ?? shapeOf(items);
+    const { rows, w, h, pop, lean, free, hang = 0 } = SHAPES[shape];
     const pitch = w + GAP;
     const cols = Math.ceil(items.length / rows);
     const [room, setRoom] = useState(() => screenSize.width / unit() - LEFT);
@@ -69,7 +74,7 @@ export function Gallery(p: {
     const track = useRef<HTMLDivElement>(null);
 
     const [sel, setSel] = useState(() => {
-        const i = Math.min(memory.get(memoryKey) ?? 0, items.length - 1);
+        const i = Math.min(memory.get(memoryKey) ?? p.start ?? 0, items.length - 1);
 
         return { c: Math.floor(i / rows), r: i % rows };
     });
@@ -208,7 +213,7 @@ export function Gallery(p: {
     const toReveal = (c: number) => {
         const front = Math.round(glide.target);
         const grown = (w * (pop - 1)) / 2;
-        const left = x(c) - x(front) - grown;
+        const left = x(c) - x(front) - hang - grown;
         const right = left + w + 2 * grown;
 
         if (left < -LEFT) {
@@ -698,7 +703,7 @@ export function Gallery(p: {
         const style = {
             width: u(w),
             height: u(h),
-            left: u(x(c)),
+            left: u(x(c) - hang),
             top: u(r * (h + GAP)),
             '--pop': pop,
             '--lean': u(leanOf(r)),
@@ -708,7 +713,7 @@ export function Gallery(p: {
             <GalleryCover
                 key={`${c}.${r}`}
                 item={item}
-                text={text}
+                shape={shape}
                 selected={!shownRun && c === sel.c && r === sel.r}
                 style={style}
                 onFocus={() => onFocus(c, r)}
@@ -718,7 +723,7 @@ export function Gallery(p: {
         );
     };
 
-    const classes = ['gallery', text && 'text', shownRun && 'fast'];
+    const classes = ['gallery', shape === 'text' && 'text', shownRun && 'fast'];
 
     return (
         <>
@@ -743,7 +748,7 @@ export function Gallery(p: {
                 </p>
             )}
             <FastScroll items={items} shown={shownRun} />
-            {!shownRun && items[index] && <Info item={items[index]} />}
+            {!shownRun && items[index] && <Info item={items[index]} shape={shape} />}
             <p className="gallery-count">
                 <b>{index + 1}</b>
                 <i />

@@ -32,7 +32,7 @@
 @import '../components/reading/reading.css';
 @import '../pages/settings/settings.css';
 @import '../pages/help/help.css';
-@import '../pages/series/series.css';
+@import './list.css';
 @import '../pages/photo/photo.css';
 @import '../components/video-host/video-host.css';
 @import '../components/play-state/play-state.css';

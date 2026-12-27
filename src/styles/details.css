@@ -1,39 +1,4 @@
-.sub {
-    position: absolute;
-    top: 7.2rem;
-    left: 13rem;
-    font-size: 1.4rem;
-    color: var(--dim);
-}
 .facts {
     color: var(--dim);
     font-size: 1.15rem;
-}
-.overview {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 10;
-    overflow: hidden;
-}
-.actions {
-    flex: none;
-    display: grid;
-    gap: 0.5rem;
-    width: 17rem;
-    align-content: start;
-}
-/* May be wider than the text above it. */
-.actions.inline {
-    display: flex;
-    gap: calc(6 * var(--u));
-    width: auto;
-}
-.actions .btn {
-    min-width: calc(170 * var(--u));
-}
-.actions small {
-    float: right;
-    /* On the same line as the larger words before it. */
-    margin-top: calc(4 * var(--u));
-    font-size: calc(24 * var(--u));
 }

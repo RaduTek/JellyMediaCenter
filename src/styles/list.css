@@ -1,0 +1,9 @@
+/* A column of buttons that scrolls: the settings, the song list and the search. */
+.list {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 0.3rem 0.6rem;
+}

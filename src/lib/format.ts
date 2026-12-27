@@ -70,11 +70,11 @@ export function subtitle(i: Item): string {
     }
 }
 
+const join = (...parts: (string | number | undefined | false)[]) =>
+    parts.filter(Boolean).join('   ');
+
 /** The two lines under a title in a gallery. */
 export function facts(i: Item): [string, string] {
-    const join = (...parts: (string | number | undefined | false)[]) =>
-        parts.filter(Boolean).join('   ');
-
     switch (i.Type) {
         case 'MusicAlbum':
             return [i.AlbumArtist ?? '', join(trackCount(i), length(i), i.ProductionYear)];
@@ -89,4 +89,11 @@ export function facts(i: Item): [string, string] {
         default:
             return [join(i.ProductionYear, i.OfficialRating), minutes(i)];
     }
+}
+
+/** The same for an episode on the page of its series, which needs no name there. */
+export function episodeFacts(i: Item): [string, string] {
+    const overview = i.Overview?.replace(/\s+/g, ' ') ?? '';
+
+    return [join(episodeCode(i), airDate(i), minutes(i)), overview];
 }

@@ -2,7 +2,7 @@ import { Query } from '../../api/types';
 import { Entry } from '../../components/context-menu/menu';
 import { Part } from '../../lib/homeLibraries';
 import { go } from '../../lib/router';
-import { playAll } from '../../player/actions';
+import { playAll, playNextEpisode } from '../../player/actions';
 import { PageAction } from './types';
 
 const searchFor = (kind: string): PageAction => ({
@@ -48,6 +48,11 @@ export function actionsFor(
             return [searchFor('all')];
     }
 }
+
+export const seriesActions = (seriesId: string): PageAction[] => [
+    { label: 'play next episode', icon: 'play', run: () => void playNextEpisode(seriesId) },
+    ...actionsFor(seriesId, 'tvshows'),
+];
 
 /** The page's actions as they are written on the context menu. */
 export const asEntry = (a: PageAction): Entry => ({
