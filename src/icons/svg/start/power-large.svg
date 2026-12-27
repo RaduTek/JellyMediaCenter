@@ -2,7 +2,10 @@
     <g transform="translate(39 47)" opacity="0.24">
         <rect x="1" y="1" width="46" height="46" rx="4" fill="none" stroke="#e6eefb" stroke-width="2" />
         <g transform="translate(24 24)" fill="none" stroke="#dfe8f6" stroke-width="5">
-            <path d="M6-8a6 6 0 1 1-6 6M-2-2L-12 9v4h5" stroke-width="3" />
+            <g transform="scale(.83)">
+                <path d="M1.500 1.800A9 9 0 1 0-3.400-4.900V-1L-13.500 9.500V14.500H-8L-5.500 12H-2V8.500H1.500Z" stroke-width="2.700" stroke-linejoin="round" />
+                <circle cx="6.500" cy="-7.500" r="2.200" fill="#dfe8f6" stroke="none" />
+            </g>
         </g>
     </g>
     <g transform="translate(99.5 43.5)" opacity="1">
