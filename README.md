@@ -89,6 +89,7 @@ automatically, `npm run lint` checks it.
 
 `public/wmc/` holds Windows Media Center artwork upscaled with waifu2x. Rebuild it from `ehres/PNG` with
 `tools/upscale-art.sh /path/to/waifu2x-ncnn-vulkan`. `public/wmc/sounds/` holds the
-original interface sounds, copied by `tools/copy-sounds.sh`. Segoe Media Center fonts are used when installed, otherwise Segoe UI, which is loaded from Microsoft's server, or Selawik when that cannot be reached.
+original interface sounds, copied by `tools/copy-sounds.sh`. Images used in CSS are also listed as
+`preload` links in `index.html`, so that they are ready before they are first shown; add new ones there. Segoe Media Center fonts are used when installed, otherwise Segoe UI, which is loaded from Microsoft's server, or Selawik when that cannot be reached.
 
 Not affiliated with Microsoft or Jellyfin.

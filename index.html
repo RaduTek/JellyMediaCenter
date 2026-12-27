@@ -7,6 +7,27 @@
         <link rel="icon" href="./icon.svg" />
         <link rel="apple-touch-icon" href="./icons/apple-touch.png" />
         <link rel="manifest" href="./manifest.webmanifest" />
+        <!--
+            Every image the stylesheets use. Browsers would only ask for one once it is on screen, so
+            it would pop in late. src/lib/preload.ts keeps these ready for as long as the app is open.
+        -->
+        <link rel="preload" as="image" href="./wmc/bg.base.webp" />
+        <link rel="preload" as="image" href="./wmc/bg.layer4.webp" />
+        <link rel="preload" as="image" href="./wmc/bg.layer5.webp" />
+        <link rel="preload" as="image" href="./wmc/bg.layer6.webp" />
+        <link rel="preload" as="image" href="./wmc/bg.shard1.webp" />
+        <link rel="preload" as="image" href="./wmc/bg.shard2.webp" />
+        <link rel="preload" as="image" href="./wmc/deck.stripe.webp" />
+        <link rel="preload" as="image" href="./wmc/deck.glow.webp" />
+        <link rel="preload" as="image" href="./wmc/deck.body.webp" />
+        <link rel="preload" as="image" href="./wmc/button.focus.webp" />
+        <link rel="preload" as="image" href="./wmc/button.pulse.webp" />
+        <link rel="preload" as="image" href="./wmc/button.wide.focus.webp" />
+        <link rel="preload" as="image" href="./wmc/button.wide.pulse.webp" />
+        <link rel="preload" as="image" href="./wmc/button.swoosh.webp" />
+        <link rel="preload" as="image" href="./wmc/mask.start.webp" />
+        <link rel="preload" as="image" href="./wmc/glow.menu.webp" />
+        <link rel="preload" as="image" href="./wmc/glow.cover.webp" />
         <title>Jelly Media Center</title>
     </head>
     <body>

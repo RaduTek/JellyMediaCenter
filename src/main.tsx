@@ -4,5 +4,8 @@ import '@fontsource/selawik/600.css';
 import './styles/index.css';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
+import { keepPreloaded } from './lib/preload';
+
+keepPreloaded();
 
 createRoot(document.getElementById('root')!).render(<App />);
