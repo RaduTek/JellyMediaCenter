@@ -32,6 +32,10 @@ body {
     overflow: clip;
     background: #04164a;
 }
+/* The app opens from black. */
+#root:empty {
+    background: #000;
+}
 body {
     color: var(--text);
     font:

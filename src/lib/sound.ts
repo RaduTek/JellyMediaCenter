@@ -76,3 +76,61 @@ export async function sound(name: Name, felt = true) {
         // no audio device, or the file is missing: stay silent
     }
 }
+
+/** Has the intro ready, so that it starts together with its picture. */
+export async function loadIntro() {
+    if (menuSounds.get()) {
+        await load('intro');
+    }
+}
+
+/** Past this delay the intro would no longer match its picture. */
+const INTRO_LATE = 400;
+const INTRO_FADE = 0.5;
+
+/**
+ * Plays the intro of the app where the browser allows sound before the first key press or click,
+ * which it mostly does for installed apps and sites that are used a lot. Returns what fades it out.
+ */
+export function playIntro() {
+    let volume: GainNode | null = null;
+    let stopped = false;
+
+    const start = async () => {
+        if (!menuSounds.get()) {
+            return;
+        }
+
+        const asked = performance.now();
+        ctx ??= new AudioContext();
+
+        if (ctx.state !== 'running') {
+            // While sound is not allowed, this waits for the first key press or click.
+            await ctx.resume();
+        }
+
+        const buffer = await load('intro');
+
+        if (stopped || performance.now() - asked > INTRO_LATE) {
+            return;
+        }
+
+        const source = ctx.createBufferSource();
+        volume = ctx.createGain();
+        source.buffer = buffer;
+        source.connect(volume).connect(ctx.destination);
+        source.start();
+    };
+
+    // No audio device, or the file is missing: stay silent.
+    start().catch(() => {});
+
+    return () => {
+        stopped = true;
+
+        if (volume && ctx) {
+            volume.gain.setValueAtTime(1, ctx.currentTime);
+            volume.gain.linearRampToValueAtTime(0, ctx.currentTime + INTRO_FADE);
+        }
+    };
+}

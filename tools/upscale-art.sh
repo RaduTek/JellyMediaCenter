@@ -24,7 +24,7 @@ for f in "$tmp"/x4/*.png; do
   magick "$f" -quality 90 -define webp:alpha-quality=95 "$out/$(basename "${f%.png}").webp"
 done
 # Soft glows and gradients: these only need a smooth enlargement.
-glow() { magick "$src/$1.png" -filter Mitchell -resize 300% -quality 90 -define webp:alpha-quality=95 "$out/$2.webp"; }
+glow() { magick "$src/$1.png" -filter Mitchell -resize "${3:-300%}" -quality 90 -define webp:alpha-quality=95 "$out/$2.webp"; }
 glow STARTMASK.OVERLAY mask.start
 glow NOWPLAYING.LEFT.FOG fog.left
 glow NOWPLAYING.RIGHT.FOG fog.right
@@ -46,3 +46,13 @@ wave() {
 }
 wave NOWPLAYING.WAVE.LARGE wave.large
 wave NOWPLAYING.WAVE.SMALL wave.small
+# The light in the intro. The logo it falls on is made by build-logo.sh.
+glow SKITTLE.MIDDLE.PIECE intro.shine 200%
+glow SKITTLE.MIDDLE.GLEAM.PIECE intro.glint 200%
+glow LAUNCH.FLARE intro.flare 200%
+glow COMMON.BACKGROUND.SHARDA1 intro.shaft.a1 100%
+glow COMMON.BACKGROUND.SHARDA2 intro.shaft.a2 100%
+glow COMMON.BACKGROUND.SHARDB1 intro.shaft.b1 100%
+glow COMMON.BACKGROUND.SHARDB2 intro.shaft.b2 100%
+glow COMMON.BACKGROUND.LITESHARD intro.shaft.lite 100%
+glow COMMON.BACKGROUND.GOODSHARD intro.shaft.good 100%

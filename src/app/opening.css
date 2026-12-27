@@ -1,0 +1,41 @@
+/* What the app opens with: the intro, or a fade from black. The times belong to Opening.tsx. */
+.opening {
+    position: absolute;
+    inset: 0;
+    z-index: 100;
+    overflow: clip;
+}
+/* The original begins with a cut from black. */
+.opening[data-phase='loading'],
+.opening[data-phase='fade'] {
+    background: #000;
+}
+.opening[data-phase='loading'] .intro {
+    visibility: hidden;
+}
+.opening[data-phase='revealing'],
+.opening[data-phase='leaving'],
+.opening[data-phase='fade'] {
+    pointer-events: none;
+}
+.opening[data-phase='fade'] {
+    animation: opening-out 1s linear both;
+}
+.opening[data-phase='leaving'] {
+    animation: opening-out 0.3s linear both;
+}
+@keyframes opening-out {
+    to {
+        opacity: 0;
+    }
+}
+.intro img {
+    position: absolute;
+    max-width: none;
+}
+
+/* Only the backdrop is seen behind the intro. */
+html[data-held] :is(.screen, .overlay) {
+    opacity: 0;
+    animation: none;
+}

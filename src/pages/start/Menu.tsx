@@ -4,11 +4,13 @@ import { Orb, START, TileGlass } from '../../icons';
 import { DIRS } from '../../input/focus';
 import { gestures } from '../../input/gestures';
 import { Glide } from '../../input/glide';
+import { isLaunching, useEntranceHeld } from '../../lib/entrance';
 import { lerp } from '../../lib/math';
 import { still } from '../../lib/motion';
 import { sound } from '../../lib/sound';
 import { u, unit } from '../../lib/unit';
 import { actionX, DIM, LIT, rowY } from './layout';
+import { launch as launchMenu } from './launch';
 import { Row } from './rows';
 
 /** Remembered while the app is open, so returning to the menu lands where you left it. */
@@ -18,6 +20,7 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
     const root = useRef<HTMLElement>(null);
     const frame = useRef<HTMLButtonElement>(null);
     const leaving = useRef(false);
+    const held = useEntranceHeld();
     const live = useRef(rows);
     live.current = rows;
 
@@ -249,11 +252,18 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
     /**
      * On entering, the contents zoom out into place around the top left corner of the frame: titles
      * stand on it, the strip hangs from it. The frame itself only fades in with the screen.
+     * At the end of the intro it is the longer animation of launch.ts instead.
      * Animates "scale", which adds to the transforms written by paint() and wrap().
      */
     useLayoutEffect(() => {
-        if (still()) {
+        if (still() || held) {
             return;
+        }
+
+        if (isLaunching()) {
+            const parts = launchMenu(root.current!, glide.rows.stop);
+
+            return () => parts.forEach((a) => a.cancel());
         }
 
         const enter = (selector: string, delay: number) =>
@@ -279,7 +289,7 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
         ];
 
         return () => zoom.forEach((a) => a.cancel());
-    }, []);
+    }, [held]);
 
     /** "rush" marks a held key or a spinning wheel, which stop at the ends instead of wrapping. */
     const step = (axis: 'x' | 'y', dir: number, rush = false) => {
@@ -444,7 +454,7 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
                                 key={row.id}
                                 onClick={() => select(r, across(row).stop)}
                             >
-                                {row.title}
+                                <span>{row.title}</span>
                             </h2>
                         ))}
                     </div>

@@ -17,3 +17,15 @@ export function keepPreloaded() {
         image.decode().catch(() => {});
     }
 }
+
+/** Settles once these images can be shown without a delay, or have failed to load. */
+export function decoded(sources: string[]) {
+    const jobs = sources.map((source) => {
+        const image = new Image();
+        image.src = source;
+
+        return image.decode();
+    });
+
+    return Promise.allSettled(jobs);
+}

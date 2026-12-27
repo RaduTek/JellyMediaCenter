@@ -35,7 +35,12 @@ export function App() {
     }, [session]);
 
     if (!session) {
-        return <Login />;
+        return (
+            <div className="app">
+                <Backdrop />
+                <Login />
+            </div>
+        );
     }
 
     const deck = isDeck(route);

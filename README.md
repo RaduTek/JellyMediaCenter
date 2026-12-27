@@ -15,7 +15,7 @@ Edit `config.json` next to `index.html` to prefill the server address:
     { "server": "http://192.168.1.10:8096" }
 
 Browsers can install it as an app of its own (`public/manifest.webmanifest`). That needs https or localhost.
-Its icon is the Start orb: `public/icon.svg` is `src/icons/svg/balls/orb.svg` with its gradients included, and `public/icons/` holds pictures of it.
+Its icon is the Start orb.
 
 ## GitHub Pages
 
@@ -29,6 +29,11 @@ Settings > Pages > Source: **GitHub Actions**. Pages are always served over http
   and the `Authorization` header through.
 - **HTTPS**: a page served over https cannot call an http Jellyfin server. Use https for both, or http for both.
 - The access token is kept in `localStorage`, and appears in media URLs because video elements cannot send headers.
+
+## Intro
+
+Opening the app on the start menu plays the intro of Windows Media Center, with the layers and keyframes of the original (`src/app/introLayers.ts`, and `src/pages/start/launch.ts` for the menu that follows); any key, click or tap skips it. Opened on any other page, the app only fades in from black.
+Browsers decide whether a page may make sound before it is first used: installed apps and sites that are visited often usually may, otherwise the intro is silent. It is also silent with the menu sounds turned off, and left out when the system asks for less motion.
 
 ## Mouse and touch
 
@@ -76,14 +81,14 @@ A browser may keep some of these to itself in a normal tab, Ctrl+Shift+T above a
 
 One component per file, with its stylesheet beside it.
 
-- `app/` the shell: which page is shown, keys and pointer behaviour shared by all of them, the moving backdrop, the `Waves` that replace it behind the song list and the `Film` going on behind the start menu
+- `app/` the shell: which page is shown, keys and pointer behaviour shared by all of them, the moving backdrop, the `Waves` that replace it behind the song list, the `Film` going on behind the start menu, and the `Opening` (the intro on the start menu, a fade from black on other pages)
 - `pages/` a folder per screen, with the parts only it uses: `start`, `library` (also folders, search and continue watching), `series`, `photo`, `now-playing` (`Watching` for video, with its `SeekBar` and `Details`, and `Music`, which can show the seek bar too), `login`, `settings` (`parts.ts` lists its pages), `queue` (the song list behind the music player, with its pages to edit and save it)
 - `components/` what several screens share: `gallery` (`fastRun.ts` is its fast scrolling), `slide-deck` (details of albums, songs and videos), `context-menu`, `mosaic` (the wall of album covers behind music, which the settings can stop or leave out), `overlay` (the mouse and touch controls), `volume-panel` (the volume in the corner while it changes), `inset` (the preview in the corner), `spinner` (a value with - and + buttons), `check-box` (something on or off), `radio-group` (a choice between a few values), `faded-title` (the name of a page in its top left corner), `play-state` (the sign for play, pause, skips and additions on the picture of what is playing), `video-host` (the one video element, and `VideoCopy` for a second picture of it), `clock`
 - `icons/` redrawn SVG artwork, one file each in `svg/`; `index.ts` gives them their names. `defs.svg` holds the gradients they share, so icons that use it look incomplete when opened on their own
 - `api/` Jellyfin requests, session and image addresses
 - `player/` the single media element, queue, HLS and progress reporting; `deviceProfile.ts` what this browser can decode
 - `input/` keyboard or pointer mode, arrow key focus, `shortcuts.ts` (those of Windows Media Center), `gestures.ts` and `glide.ts` (touch, touchpad and wheel with the settling motion), `useTyping.ts` (jumping to an item by its name), `repeat.ts` (the pace of held keys), `press.ts` (the light that crosses a common button, class `btn`)
-- `lib/` hash routes, data loading, formatting, sounds and haptics, `flag.ts` (settings that are on or off), and `unit.ts`: the layout unit `--u`, one pixel of the original at 1366 x 768. `screen.ts` holds the part of the window that is used, which the settings can limit to 16:9 or 4:3; use its `--screen-width` and `--screen-height` instead of `vw` and `vh`
+- `lib/` hash routes, data loading, formatting, sounds and haptics, `keyframes.ts` (animations with the timing curves of Windows Media Center), `entrance.ts` (pages wait with entering until the intro lets them), `flag.ts` (settings that are on or off), and `unit.ts`: the layout unit `--u`, one pixel of the original at 1366 x 768. `screen.ts` holds the part of the window that is used, which the settings can limit to 16:9 or 4:3; use its `--screen-width` and `--screen-height` instead of `vw` and `vh`
 - `styles/` shared styles; `index.css` lists every stylesheet of the app. Their order matters, so add new ones there instead of importing them from components
 
 `api`, `player`, `input` and `lib` do not import from `components` or `pages`, and pages do not import from each other.
@@ -92,6 +97,8 @@ The code style is described in [CLAUDE.md](CLAUDE.md). `npm run format` applies 
 automatically, `npm run lint` checks it.
 
 ## Artwork and sounds
+
+The logo is our own: a jellyfish in the glass ball of the original Start orb. `tools/logo/orb.svg` is its source, from which `tools/build-logo.sh` makes the pictures of the intro (`public/wmc/intro.*`), `public/icon.svg` and `public/icons/`. The small orb in the interface, `src/icons/svg/balls/orb.svg`, is a copy by hand that shares its gradients in `defs.svg`.
 
 `public/wmc/` holds Windows Media Center artwork upscaled with waifu2x. Rebuild it from `ehres/PNG` with
 `tools/upscale-art.sh /path/to/waifu2x-ncnn-vulkan`. `public/wmc/sounds/` holds the

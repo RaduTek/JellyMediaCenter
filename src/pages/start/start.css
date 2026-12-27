@@ -42,6 +42,9 @@
     cursor: pointer;
     will-change: transform;
 }
+.sm-title > span {
+    display: inline-block;
+}
 /*
  * A gap as wide as the frame: small icons vanish at its sides instead of showing behind the large
  * artwork.

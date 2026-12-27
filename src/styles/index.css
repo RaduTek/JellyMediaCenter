@@ -8,6 +8,7 @@
 @import '../app/backdrop.css';
 @import '../app/waves.css';
 @import '../app/film.css';
+@import '../app/opening.css';
 @import '../components/overlay/overlay.css';
 @import '../components/volume-panel/volume-panel.css';
 @import './button.css';

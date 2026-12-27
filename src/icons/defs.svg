@@ -23,37 +23,40 @@
             <stop offset=".5" stop-color="#5a78e0" />
             <stop offset="1" stop-color="#b6f3ff" />
         </linearGradient>
-        <radialGradient id="greenBall" cx=".5" cy="1.02" r="1.04">
-            <stop offset="0" stop-color="#d6ff1c" />
-            <stop offset=".2" stop-color="#94d80c" />
-            <stop offset=".45" stop-color="#2f8f0c" />
-            <stop offset=".64" stop-color="#11500e" />
-            <stop offset="1" stop-color="#3f6a38" />
+        <linearGradient id="orbRim" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#36561a" />
+            <stop offset=".45" stop-color="#44701a" />
+            <stop offset=".8" stop-color="#86b829" />
+            <stop offset="1" stop-color="#b9e631" />
+        </linearGradient>
+        <radialGradient id="orbGlass" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(165 292) scale(215 195)">
+            <stop offset="0" stop-color="#d3ec74" />
+            <stop offset=".2" stop-color="#b4db49" />
+            <stop offset=".42" stop-color="#8dbf2b" />
+            <stop offset=".68" stop-color="#5c8a22" />
+            <stop offset=".9" stop-color="#36541a" />
+            <stop offset="1" stop-color="#2f4a18" />
         </radialGradient>
-        <linearGradient id="greenGloss" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#eef6e6" stop-opacity=".85" />
-            <stop offset="1" stop-color="#9fc489" stop-opacity=".28" />
+        <linearGradient id="orbGloss" gradientUnits="userSpaceOnUse" x1="0" y1="34" x2="0" y2="114">
+            <stop offset="0" stop-color="#f3f7ec" stop-opacity=".66" />
+            <stop offset=".55" stop-color="#cfd9c2" stop-opacity=".34" />
+            <stop offset="1" stop-color="#8fa07c" stop-opacity="0" />
         </linearGradient>
-        <linearGradient id="greenRim" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#c4d8b8" />
-            <stop offset=".5" stop-color="#3f8a26" />
-            <stop offset="1" stop-color="#d9ff52" />
+        <clipPath id="jellyAroundPlay">
+            <path clip-rule="evenodd" d="M-100 -100H100V20H-100ZM-8.3 -68.2Q-16.5 -73.0 -16.5 -63.4L-16.5 -22.6Q-16.5 -13.0 -8.3 -17.8L26.3 -38.2Q34.5 -43.0 26.3 -47.8Z" />
+        </clipPath>
+        <linearGradient id="jellyBell" gradientUnits="userSpaceOnUse" x1="0" y1="-86" x2="0" y2="4">
+            <stop offset="0" stop-color="#fff" stop-opacity=".88" />
+            <stop offset=".5" stop-color="#fff" stop-opacity=".5" />
+            <stop offset="1" stop-color="#fff" stop-opacity=".76" />
         </linearGradient>
-        <linearGradient id="paneR" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#f7a07c" />
-            <stop offset="1" stop-color="#d8380c" />
+        <linearGradient id="jellyGloss" gradientUnits="userSpaceOnUse" x1="0" y1="-80" x2="0" y2="-36">
+            <stop offset="0" stop-color="#fff" stop-opacity=".95" />
+            <stop offset="1" stop-color="#fff" stop-opacity=".12" />
         </linearGradient>
-        <linearGradient id="paneG" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#c0e08e" />
-            <stop offset="1" stop-color="#5da92a" />
-        </linearGradient>
-        <linearGradient id="paneB" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#8fcdf6" />
-            <stop offset="1" stop-color="#1f74d2" />
-        </linearGradient>
-        <linearGradient id="paneY" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#ffdf7d" />
-            <stop offset="1" stop-color="#f8a411" />
+        <linearGradient id="jellyTentacle" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="104">
+            <stop offset="0" stop-color="#fff" stop-opacity=".95" />
+            <stop offset="1" stop-color="#fff" stop-opacity=".5" />
         </linearGradient>
         <linearGradient id="fadeRight">
             <stop offset="0" stop-color="#fff" stop-opacity=".62" />
