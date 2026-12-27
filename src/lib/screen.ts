@@ -23,7 +23,9 @@ export function aspect(): Aspect {
 export const screenSize = { width: 0, height: 0 };
 
 function measure() {
-    const ratio = RATIOS[aspect()];
+    const shape = aspect();
+    const ratio = RATIOS[shape];
+    root.dataset.aspect = shape;
     screenSize.width = innerWidth;
     screenSize.height = innerHeight;
 

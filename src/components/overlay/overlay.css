@@ -14,16 +14,30 @@ html[data-idle] .video .overlay {
     opacity: 0;
     visibility: hidden;
 }
+/*
+ * The page runs on behind a notch and the status bar, but the controls stay clear of them. Held to
+ * another shape, the screen has space around it already.
+ */
+html[data-aspect='full'] .overlay {
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
 .overlay.top {
-    left: calc(15 * var(--k));
-    top: calc(9 * var(--k));
+    --left: max(calc(15 * var(--k)), var(--safe-left, 0px));
+    --top: max(calc(9 * var(--k)), var(--safe-top, 0px));
+    left: var(--left);
+    top: var(--top);
     gap: calc(15 * var(--k));
     height: calc(40 * var(--k));
 }
 .overlay.bottom {
-    right: calc(10 * var(--k));
-    bottom: calc(10 * var(--k));
-    max-width: calc(100% - 20 * var(--k));
+    --right: max(calc(10 * var(--k)), var(--safe-right, 0px));
+    --bottom: max(calc(10 * var(--k)), var(--safe-bottom, 0px));
+    right: var(--right);
+    bottom: var(--bottom);
+    max-width: calc(100% - 10 * var(--k) - var(--right));
     /* Enlarged, they may need a second row. */
     flex-wrap: wrap;
     justify-content: flex-end;
@@ -46,11 +60,12 @@ html[data-idle] .video .overlay {
     pointer-events: none;
 }
 .overlay.top::before {
-    inset: calc(-9 * var(--k)) calc(-90 * var(--k)) calc(-40 * var(--k)) calc(-15 * var(--k));
+    inset: calc(-1 * var(--top)) calc(-90 * var(--k)) calc(-40 * var(--k)) calc(-1 * var(--left));
     background: radial-gradient(farthest-side at 0 0, rgb(8 44 110 / 0.9), transparent);
 }
 .overlay.bottom::before {
-    inset: calc(-26 * var(--k)) calc(-10 * var(--k)) calc(-10 * var(--k)) calc(-70 * var(--k));
+    inset: calc(-26 * var(--k)) calc(-1 * var(--right)) calc(-1 * var(--bottom))
+        calc(-70 * var(--k));
     background: linear-gradient(
         to right,
         transparent,
@@ -61,7 +76,7 @@ html[data-idle] .video .overlay {
 }
 /* Covers are brighter than most films: a wider and denser glow. */
 .app:has(> .mosaic) .overlay.top::before {
-    inset: calc(-9 * var(--k)) calc(-130 * var(--k)) calc(-65 * var(--k)) calc(-15 * var(--k));
+    inset: calc(-1 * var(--top)) calc(-130 * var(--k)) calc(-65 * var(--k)) calc(-1 * var(--left));
     background: radial-gradient(
         farthest-side at 0 0,
         rgb(8 44 110 / 0.95),
@@ -70,7 +85,8 @@ html[data-idle] .video .overlay {
     );
 }
 .app:has(> .mosaic) .overlay.bottom::before {
-    inset: calc(-45 * var(--k)) calc(-10 * var(--k)) calc(-10 * var(--k)) calc(-200 * var(--k));
+    inset: calc(-45 * var(--k)) calc(-1 * var(--right)) calc(-1 * var(--bottom))
+        calc(-200 * var(--k));
 }
 .ball {
     width: calc(40 * var(--k));
