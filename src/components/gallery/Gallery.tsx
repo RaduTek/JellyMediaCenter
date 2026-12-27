@@ -7,12 +7,15 @@ import { onModeChange, usingKeys } from '../../input/mode';
 import { useTyping } from '../../input/useTyping';
 import { mod } from '../../lib/math';
 import { memory } from '../../lib/memory';
+import { still } from '../../lib/motion';
 import { sound } from '../../lib/sound';
 import { u, unit } from '../../lib/unit';
 import { Entry, getMenu, useMenu } from '../context-menu/menu';
 import { menuFor } from '../context-menu/menuFor';
+import { FastScroll } from './FastScroll';
 import { GalleryCover } from './GalleryCover';
 import { Info } from './Info';
+import { FastRun, HOLD } from './fastRun';
 import { shapeOf, SHAPES } from './shapes';
 
 // Layout is in pixels of the original at 1366 x 768 ("u").
@@ -34,7 +37,8 @@ const RUN_UP = 10;
  * in the DOM, so libraries with thousands of titles stay smooth. A wall short enough to be seen
  * whole stands still and the selection moves across it instead. Only pointing at a cover can select
  * one outside those three columns; the wall catches up once the pointer is no longer in use. A
- * cover cut off by the edge of the screen brings the wall along by one column.
+ * cover cut off by the edge of the screen brings the wall along by one column. Holding left or
+ * right for long enough starts a fast run, see fastRun.ts.
  */
 export function Gallery(p: {
     items: Item[];
@@ -86,6 +90,12 @@ export function Gallery(p: {
     /** A menu is being opened, which needs its cover to stay where it is. */
     const asking = useRef(false);
 
+    /** Since when left or right is down. */
+    const hold = useRef({ key: '', since: 0 });
+    const fast = useRef<FastRun | null>(null);
+    /** What the fast run shows; "index" is the item in front. */
+    const [shownRun, setRun] = useState<{ run: FastRun; index: number } | null>(null);
+
     const x = (c: number) => c * pitch + Math.floor(c / cols) * SEAM;
 
     const paint = () => {
@@ -105,15 +115,24 @@ export function Gallery(p: {
         f.last = performance.now();
 
         const tick = (now: number) => {
-            glide.step(Math.min(0.04, Math.max(0, (now - f.last) / 1000)));
+            const dt = Math.min(0.04, Math.max(0, (now - f.last) / 1000));
+            const fastRun = fast.current;
             f.last = now;
+
+            if (fastRun) {
+                live.current.rush(fastRun, dt);
+            } else {
+                glide.step(dt);
+            }
+
             live.current.paint();
 
-            if (Math.abs(glide.pos - glide.target) < 0.1) {
+            if (!fastRun && Math.abs(glide.pos - glide.target) < 0.1) {
                 delete box.current?.dataset.moving;
             }
 
-            f.id = glide.resting || glide.held ? 0 : requestAnimationFrame(tick);
+            const done = !fastRun && (glide.resting || glide.held);
+            f.id = done ? 0 : requestAnimationFrame(tick);
         };
 
         f.id = requestAnimationFrame(tick);
@@ -178,7 +197,7 @@ export function Gallery(p: {
     /** Bring the selection back to where the input in use wants it. */
     const fit = () => {
         // The item of an open menu is shown in front of the wall, in the place it came from.
-        if (loops && !getMenu()) {
+        if (loops && !fast.current && !getMenu()) {
             settle(sel.c, sel.r);
         }
     };
@@ -209,6 +228,7 @@ export function Gallery(p: {
      * reach.
      */
     const jump = (index: number) => {
+        endFast();
         const r = index % rows;
         const front = Math.round(glide.target);
         let c = Math.floor(index / rows);
@@ -233,13 +253,111 @@ export function Gallery(p: {
         pick(c, r, wall);
     };
 
+    /** One frame of a fast run. */
+    const rush = (fastRun: FastRun, dt: number) => {
+        const jumped = fastRun.advance(dt);
+
+        if (!still()) {
+            glide.coast((fastRun.dir * fastRun.pace) / pitch, dt);
+        }
+
+        if (jumped) {
+            void sound('move');
+            setRun({ run: fastRun, index: fastRun.index });
+        }
+    };
+
+    const startFast = (dir: 1 | -1) => {
+        const from = mod(sel.c, cols) * rows + sel.r;
+
+        const fastRun = new FastRun(items, from, dir, {
+            front: Math.round(glide.target),
+            ahead: Math.ceil(room / pitch) + 2,
+            count: cols,
+        });
+
+        fast.current = fastRun;
+        // Nothing is selected by a mouse that lies on the wall.
+        box.current!.dataset.moving = '';
+        void sound('move');
+        setRun({ run: fastRun, index: fastRun.index });
+        run();
+    };
+
+    /** The item in front becomes the selected one, and the wall slows down until it is there. */
+    const endFast = () => {
+        const fastRun = fast.current;
+
+        if (!fastRun) {
+            return;
+        }
+
+        fast.current = null;
+        setRun(null);
+
+        const { index, dir } = fastRun;
+        const r = index % rows;
+        const first = Math.floor(index / rows);
+        const c = first + Math.round((glide.pos - first) / cols) * cols;
+        const wall = dir > 0 ? c - FREE + 1 : c;
+
+        row.current = r;
+        wantFocus.current = true;
+        pick(c, r, wall);
+
+        if (still()) {
+            glide.jump(wall);
+        } else {
+            // At this pace nobody sees that the wall skips to the last stretch before the item.
+            glide.brake(wall, (-dir * FastRun.BRAKING) / pitch, FastRun.PACE / pitch);
+        }
+    };
+
+    /** Left or right is down. Tells whether a fast run takes care of it. */
+    const holding = (e: React.KeyboardEvent, dir: 1 | -1) => {
+        const now = performance.now();
+
+        if (!e.repeat || hold.current.key !== e.key) {
+            hold.current = { key: e.key, since: now };
+        }
+
+        if (loops && !fast.current && now - hold.current.since >= HOLD) {
+            startFast(dir);
+        }
+
+        return !!fast.current;
+    };
+
     const typed = useTyping(box, items, jump);
 
     // Listeners and the animation loop outlive a render; they always go through the latest one.
-    const live = useRef({ paint, pick, along, fit, run, slot, sel, loops, pitch });
-    live.current = { paint, pick, along, fit, run, slot, sel, loops, pitch };
+    const live = useRef({ paint, pick, along, fit, run, rush, endFast, slot, sel, loops, pitch });
+    live.current = { paint, pick, along, fit, run, rush, endFast, slot, sel, loops, pitch };
 
     const menu = useMenu();
+
+    useEffect(() => {
+        const onKeyUp = (e: KeyboardEvent) => {
+            if (e.key === hold.current.key) {
+                hold.current.key = '';
+                live.current.endFast();
+            }
+        };
+
+        // A key let go while another window is in use is never reported.
+        const onBlur = () => {
+            hold.current.key = '';
+            live.current.endFast();
+        };
+
+        window.addEventListener('keyup', onKeyUp, true);
+        window.addEventListener('blur', onBlur);
+
+        return () => {
+            window.removeEventListener('keyup', onKeyUp, true);
+            window.removeEventListener('blur', onBlur);
+        };
+    }, []);
 
     useEffect(() => onModeChange(() => live.current.fit()), []);
 
@@ -307,6 +425,7 @@ export function Gallery(p: {
 
         const stop = gestures(box.current!, {
             begin: () => {
+                live.current.endFast();
                 from = glide.pos;
                 kept = live.current.slot();
             },
@@ -341,6 +460,22 @@ export function Gallery(p: {
     const onKeyDown = (e: React.KeyboardEvent) => {
         const page = Math.max(1, Math.floor(room / pitch));
         const dir = DIRS[e.key];
+        const sideways = dir === 'left' || dir === 'right';
+
+        // Any other key only ends it.
+        if (fast.current && e.key !== hold.current.key) {
+            hold.current.key = '';
+            endFast();
+            e.preventDefault();
+
+            return;
+        }
+
+        if (sideways && holding(e, dir === 'left' ? -1 : 1)) {
+            e.preventDefault();
+
+            return;
+        }
 
         if (dir === 'left') {
             along(-1);
@@ -385,6 +520,7 @@ export function Gallery(p: {
     };
 
     const onPointerDown = (e: React.PointerEvent) => {
+        endFast();
         const active = document.activeElement;
         const cover = (e.target as Element).closest('.cover');
         // Pointing does not take the focus from a text box, so there a click has to do.
@@ -431,7 +567,11 @@ export function Gallery(p: {
         shown.push(sel.c);
     }
 
-    const index = Math.min(items.length - 1, mod(sel.c, cols) * rows + sel.r);
+    const selected = Math.min(items.length - 1, mod(sel.c, cols) * rows + sel.r);
+    const index = shownRun ? shownRun.index : selected;
+
+    /** Which column of the library stands at a place on the wall. */
+    const columnAt = (c: number) => mod(shownRun ? shownRun.run.column(c) : c, cols);
 
     /** Covers in the outer rows grow towards the middle. */
     const leanOf = (r: number) => {
@@ -443,7 +583,7 @@ export function Gallery(p: {
     };
 
     const cover = (c: number, r: number) => {
-        const item = items[mod(c, cols) * rows + r];
+        const item = items[columnAt(c) * rows + r];
 
         const style = {
             width: u(w),
@@ -459,7 +599,7 @@ export function Gallery(p: {
                 key={`${c}.${r}`}
                 item={item}
                 text={text}
-                selected={c === sel.c && r === sel.r}
+                selected={!shownRun && c === sel.c && r === sel.r}
                 style={style}
                 onFocus={() => onFocus(c, r)}
                 onClick={(e) => onClick(e, item)}
@@ -468,10 +608,12 @@ export function Gallery(p: {
         );
     };
 
+    const classes = ['gallery', text && 'text', shownRun && 'fast'];
+
     return (
         <>
             <div
-                className={`gallery ${text ? 'text' : ''}`}
+                className={classes.filter(Boolean).join(' ')}
                 ref={box}
                 data-group
                 onKeyDown={onKeyDown}
@@ -479,7 +621,7 @@ export function Gallery(p: {
             >
                 <div className="gallery-track" ref={track}>
                     {shown.flatMap((c) => {
-                        const count = Math.max(0, inColumn(c));
+                        const count = Math.max(0, inColumn(columnAt(c)));
 
                         return Array.from({ length: count }, (_, r) => cover(c, r));
                     })}
@@ -490,7 +632,8 @@ export function Gallery(p: {
                     <span>{typed}</span>
                 </p>
             )}
-            {items[index] && <Info item={items[index]} />}
+            <FastScroll items={items} shown={shownRun} />
+            {!shownRun && items[index] && <Info item={items[index]} />}
             <p className="gallery-count">
                 <b>{index + 1}</b>
                 <i />

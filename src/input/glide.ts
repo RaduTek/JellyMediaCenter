@@ -73,6 +73,25 @@ export class Glide {
         this.to(Math.round(this.pos + velocity * reach));
     }
 
+    /** Move on at a steady pace (stops per second), without a target. */
+    coast(velocity: number, dt: number) {
+        this.held = false;
+        this.v = velocity;
+        this.pos += velocity * dt;
+        this.target = this.pos;
+    }
+
+    /**
+     * Come to a halt at a stop from this many stops away (negative from the left), starting at the
+     * pace that slows down evenly from there.
+     */
+    brake(stop: number, from: number, pace: number) {
+        this.to(stop);
+        this.pos = this.target + from;
+        this.v = -Math.sign(from) * pace;
+        this.stiffness = pace / Math.abs(from);
+    }
+
     /** Critically damped spring; matches the quarter-second feel of the original. */
     step(dt: number) {
         if (this.held) {

@@ -1,0 +1,110 @@
+/* A fast run: the wall is dimmed, and one item at a time comes to the front. */
+.gallery-track {
+    transition: opacity 0.4s;
+}
+.gallery.fast .gallery-track {
+    opacity: 0.25;
+}
+.fast-scroll {
+    --side: 1;
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+}
+.fast-scroll.back {
+    --side: -1;
+}
+.fast-item {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(388 * var(--u));
+    height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(36 * var(--u));
+    /* Turbo.Item.Audio.ContentShow: half a second to arrive, then it drifts on. */
+    animation:
+        fast-arrive 0.5s cubic-bezier(0.1, 0.7, 0.2, 1) both,
+        fast-drift 0.5s 0.5s linear forwards;
+}
+.fast-item.leaving {
+    animation: fast-leave 0.25s ease-in-out both;
+}
+.fast-item .art {
+    flex: none;
+    width: calc(253 * var(--u));
+    height: calc(253 * var(--u));
+    box-shadow: 0 calc(10 * var(--u)) calc(40 * var(--u)) calc(4 * var(--u)) rgb(0 6 30 / 0.7);
+}
+.fast-scroll.poster .art {
+    width: calc(183 * var(--u));
+}
+.fast-scroll.wide .art {
+    width: calc(384 * var(--u));
+    height: calc(216 * var(--u));
+}
+.fast-scroll.text .art {
+    display: none;
+}
+.fast-item .art em {
+    font-size: calc(36 * var(--u));
+    padding: calc(10 * var(--u));
+}
+.fast-item b {
+    /* Wide enough for most pairs of letters, so that the picture stays in one place. */
+    min-width: calc(260 * var(--u));
+    font-size: calc(190 * var(--u));
+    font-weight: 300;
+    line-height: 1;
+    white-space: pre;
+    color: #e6f3ff;
+    text-shadow: calc(2 * var(--u)) calc(2 * var(--u)) calc(12 * var(--u)) rgb(0 6 30 / 0.8);
+}
+.fast-scroll.text b {
+    text-align: center;
+}
+/* TurboScroll.PositionIndicator: how far through the library it is. */
+.fast-place {
+    position: absolute;
+    left: calc(50% - 491.5 * var(--u));
+    top: calc(628 * var(--u));
+    width: calc(983 * var(--u));
+    height: calc(3 * var(--u));
+    background: url('/wmc/turbo.bar.webp') center / 100% 100%;
+}
+.fast-place i {
+    position: absolute;
+    top: calc(-33 * var(--u));
+    width: calc(121 * var(--u));
+    height: calc(69 * var(--u));
+    margin-left: calc(-60.5 * var(--u));
+    background: url('/wmc/turbo.thumb.webp') center / 100% 100%;
+    transition: left 0.5s cubic-bezier(0.1, 0.7, 0.2, 1);
+}
+@keyframes fast-arrive {
+    from {
+        opacity: 0;
+        transform: translateX(calc(600 * var(--side) * var(--u))) scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(calc(20 * var(--side) * var(--u)));
+    }
+}
+@keyframes fast-drift {
+    from {
+        transform: translateX(calc(20 * var(--side) * var(--u)));
+    }
+    to {
+        transform: translateX(calc(-20 * var(--side) * var(--u)));
+    }
+}
+@keyframes fast-leave {
+    to {
+        opacity: 0;
+        transform: translateX(calc(-300 * var(--side) * var(--u)));
+    }
+}

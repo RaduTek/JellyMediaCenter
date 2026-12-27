@@ -13,6 +13,7 @@
 @import '../components/clock/clock.css';
 @import '../pages/library/library.css';
 @import '../components/gallery/gallery.css';
+@import '../components/gallery/fast-scroll.css';
 @import '../components/context-menu/context-menu.css';
 @import '../components/slide-deck/slide-deck.css';
 @import './details.css';

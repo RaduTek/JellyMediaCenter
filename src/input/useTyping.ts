@@ -19,7 +19,7 @@ const plain = (s: string) =>
         .replace(/[^\p{L}\p{N}]/gu, '');
 
 /** Lists are sorted without the article, so that is also how titles are looked for first. */
-const withoutArticle = (s: string) => s.replace(/^\W*(the|an?)\s+(?=\S)/i, '');
+export const withoutArticle = (s: string) => s.replace(/^\W*(the|an?)\s+(?=\S)/i, '');
 
 /** The first item whose name starts like this, or -1. */
 function find(items: Item[], text: string) {

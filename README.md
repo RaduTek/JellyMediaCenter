@@ -39,7 +39,7 @@ In a gallery, pointing at a cover selects it and a click opens it; with touch, t
 
 | Key | Action |
 | --- | --- |
-| Arrows, Enter | Move, select; a held arrow moves five items per second |
+| Arrows, Enter | Move, select; a held arrow moves five items per second. Left or right held for 10 seconds in a gallery rushes through it 50 items at a time, until the key is let go |
 | Esc or Backspace | Back (playback continues in the corner). In a text field, Backspace goes back once it is empty |
 | Letters and digits in a gallery | Jump to the item with that name; keep typing to narrow it down, Backspace takes a letter back |
 | Page Up, Page Down | A page of covers or list items |
@@ -73,7 +73,7 @@ One component per file, with its stylesheet beside it.
 
 - `app/` the shell: which page is shown, keys and pointer behaviour shared by all of them, the moving backdrop
 - `pages/` a folder per screen, with the parts only it uses: `start`, `library` (also folders, search and continue watching), `series`, `photo`, `now-playing` (`Watching` for video, `Music`), `login`, `settings`
-- `components/` what several screens share: `gallery`, `slide-deck` (details of albums and videos), `context-menu`, `mosaic` (the wall of album covers behind music), `overlay` (the mouse and touch controls), `inset` (the preview in the corner), `video-host`, `clock`
+- `components/` what several screens share: `gallery` (`fastRun.ts` is its fast scrolling), `slide-deck` (details of albums and videos), `context-menu`, `mosaic` (the wall of album covers behind music), `overlay` (the mouse and touch controls), `inset` (the preview in the corner), `video-host`, `clock`
 - `icons/` redrawn SVG artwork, one file each in `svg/`; `index.ts` gives them their names. `defs.svg` holds the gradients they share, so icons that use it look incomplete when opened on their own
 - `api/` Jellyfin requests, session and image addresses
 - `player/` the single media element, queue, HLS and progress reporting; `deviceProfile.ts` what this browser can decode
