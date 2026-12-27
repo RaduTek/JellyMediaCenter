@@ -9,6 +9,7 @@ import {
     useFullscreen,
 } from '../../lib/fullscreen';
 import { Aspect, aspect, setAspect } from '../../lib/screen';
+import { hasFullScreenNotice, showFullScreenNotice } from '../../lib/fullScreenNotice';
 import { Setting } from './Setting';
 
 const SHAPES: Choice<Aspect>[] = [
@@ -20,6 +21,7 @@ const SHAPES: Choice<Aspect>[] = [
 export function Display() {
     const fullscreen = useFullscreen();
     const hidden = useFlag(hideFullscreenButton);
+    const notice = useFlag(showFullScreenNotice);
     const [shape, setShape] = useState(aspect);
 
     const reshape = (next: Aspect) => {
@@ -44,12 +46,20 @@ export function Display() {
                     />
                 </>
             )}
+            {hasFullScreenNotice && (
+                <CheckBox
+                    label="Show full screen notice when the app opens"
+                    on={notice}
+                    first={!canFullscreen}
+                    onChange={showFullScreenNotice.set}
+                />
+            )}
             <Setting title="Aspect ratio">
                 <RadioGroup
                     label="Aspect ratio"
                     value={shape}
                     choices={SHAPES}
-                    first={!canFullscreen}
+                    first={!canFullscreen && !hasFullScreenNotice}
                     onChange={reshape}
                 />
             </Setting>

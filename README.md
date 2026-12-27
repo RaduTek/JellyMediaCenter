@@ -35,6 +35,10 @@ Settings > Pages > Source: **GitHub Actions**. Pages are always served over http
 Opening the app on the start menu plays the intro of Windows Media Center, with the layers and keyframes of the original (`src/app/introLayers.ts`, and `src/pages/start/launch.ts` for the menu that follows); any key, click or tap skips it. Opened on any other page, the app only fades in from black.
 Browsers decide whether a page may make sound before it is first used: installed apps and sites that are visited often usually may, otherwise the intro is silent. It is also silent with the menu sounds turned off, and left out when the system asks for less motion.
 
+## Phones
+
+On phones a full screen notice comes before the intro, and offers to install the app (unless it already runs as one) and to use the full screen. Browsers forget full screen when a page is closed, so it is asked each time the app opens, until "Do not show again" is ticked; the settings can turn it back on (Display, only on phones). Browsers without an install prompt, Safari and Firefox for example, get a hint where to find it in their menu. iPhones only allow full screen for videos, so there the installed app opens without asking anything.
+
 ## Mouse and touch
 
 Moving the mouse or touching the screen shows Back, Start and the transport controls; any key hides them again, and so does leaving the mouse alone for 8 seconds. In the player, a tap or click beside the buttons hides them too.
@@ -81,7 +85,7 @@ A browser may keep some of these to itself in a normal tab, Ctrl+Shift+T above a
 
 One component per file, with its stylesheet beside it.
 
-- `app/` the shell: which page is shown, keys and pointer behaviour shared by all of them, the moving backdrop, the `Waves` that replace it behind the song list, the `Film` going on behind the start menu, and the `Opening` (the intro on the start menu, a fade from black on other pages)
+- `app/` the shell: which page is shown, keys and pointer behaviour shared by all of them, the moving backdrop, the `Waves` that replace it behind the song list, the `Film` going on behind the start menu, `FullScreenNotice` (what phones are asked before anything else) and the `Opening` (the intro on the start menu, a fade from black on other pages)
 - `pages/` a folder per screen, with the parts only it uses: `start`, `library` (also folders, search and continue watching), `series`, `photo`, `now-playing` (`Watching` for video, with its `SeekBar` and `Details`, and `Music`, which can show the seek bar too), `login`, `settings` (`parts.ts` lists its pages), `queue` (the song list behind the music player, with its pages to edit and save it)
 - `components/` what several screens share: `gallery` (`fastRun.ts` is its fast scrolling), `slide-deck` (details of albums, songs and videos), `context-menu`, `mosaic` (the wall of album covers behind music, which the settings can stop or leave out), `overlay` (the mouse and touch controls), `volume-panel` (the volume in the corner while it changes), `inset` (the preview in the corner), `spinner` (a value with - and + buttons), `check-box` (something on or off), `radio-group` (a choice between a few values), `faded-title` (the name of a page in its top left corner), `play-state` (the sign for play, pause, skips and additions on the picture of what is playing), `video-host` (the one video element, and `VideoCopy` for a second picture of it), `clock`
 - `icons/` redrawn SVG artwork, one file each in `svg/`; `index.ts` gives them their names. `defs.svg` holds the gradients they share, so icons that use it look incomplete when opened on their own

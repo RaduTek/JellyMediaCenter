@@ -7,6 +7,15 @@ export const canFullscreen = document.fullscreenEnabled;
 /** Whether the button in the corner goes away while full screen is on. */
 export const hideFullscreenButton = createFlag('jmc.hideFullscreenButton', false);
 
+/** Resolves once the browser has done it, or has refused. */
+export async function enterFullscreen() {
+    try {
+        await document.documentElement.requestFullscreen();
+    } catch {
+        // Refused by the browser: stay as it is.
+    }
+}
+
 export function toggleFullscreen() {
     if (!canFullscreen) {
         return;

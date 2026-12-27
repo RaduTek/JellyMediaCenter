@@ -4,6 +4,7 @@ import { still } from '../lib/motion';
 import { decoded } from '../lib/preload';
 import { useRoute } from '../lib/router';
 import { loadIntro, playIntro } from '../lib/sound';
+import { wait } from '../lib/wait';
 import { Intro, INTRO_ART } from './Intro';
 import { swallowInput } from './swallowInput';
 
@@ -23,8 +24,6 @@ const NEXT: Partial<Record<Phase, { phase: Phase; after: number }>> = {
 
 /** The intro does not wait longer than this for its pictures and sound. */
 const PATIENCE = 2000;
-
-const wait = (time: number) => new Promise<void>((resolve) => setTimeout(resolve, time));
 
 function firstPhase(route: string[]): Phase {
     if (still()) {

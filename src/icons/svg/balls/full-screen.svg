@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="19" fill="url(#slateBall)" />
+    <path d="M2.2 20A17.8 17.8 0 0 1 37.8 20C28.9 16.44 11.1 16.44 2.2 20Z" fill="url(#slateGloss)" />
+    <circle cx="20" cy="20" r="19" fill="none" stroke="url(#slateRim)" stroke-width=".9" />
+    <g filter="url(#lift)" fill="none" stroke="url(#glyph)" stroke-width="2.4">
+        <path d="M11.500 17V12.500H17M23 12.500H28.500V17M28.500 23V27.500H23M17 27.500H11.500V23" />
+    </g>
+</svg>

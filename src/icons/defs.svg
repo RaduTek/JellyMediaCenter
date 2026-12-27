@@ -23,6 +23,22 @@
             <stop offset=".5" stop-color="#5a78e0" />
             <stop offset="1" stop-color="#b6f3ff" />
         </linearGradient>
+        <radialGradient id="slateBall" cx=".5" cy="1.02" r="1.02">
+            <stop offset="0" stop-color="#c3d6ea" />
+            <stop offset=".22" stop-color="#8ba5c3" />
+            <stop offset=".45" stop-color="#54708f" />
+            <stop offset=".62" stop-color="#334c69" />
+            <stop offset="1" stop-color="#4a607c" />
+        </radialGradient>
+        <linearGradient id="slateGloss" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f4f8fc" stop-opacity=".85" />
+            <stop offset="1" stop-color="#a3b5ca" stop-opacity=".35" />
+        </linearGradient>
+        <linearGradient id="slateRim" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e8eef5" />
+            <stop offset=".5" stop-color="#8197b0" />
+            <stop offset="1" stop-color="#dbe8f5" />
+        </linearGradient>
         <linearGradient id="orbRim" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#36561a" />
             <stop offset=".45" stop-color="#44701a" />

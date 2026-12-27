@@ -1,0 +1,78 @@
+/*
+ * What phones are asked before the intro. The layout of the original would be too small to read on a
+ * phone held upright, so the unit has a fixed size here.
+ */
+.full-screen-notice {
+    --u: 0.65px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: max(12px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px))
+        max(12px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px));
+}
+.full-screen-notice header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: calc(12 * var(--u));
+}
+.full-screen-notice header img:first-child {
+    width: calc(64 * var(--u));
+}
+/* The name as the intro shows it. */
+.full-screen-notice header img:last-child {
+    width: calc(340 * var(--u));
+}
+/* Automatic margins keep the top within reach when it is too high for the screen. */
+.full-screen-notice-choices {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(14 * var(--u));
+    width: 100%;
+    max-width: calc(440 * var(--u));
+    margin: auto;
+}
+.full-screen-notice p {
+    /* Two lines, so that the buttons stay in place when the text changes. */
+    min-height: 2.7em;
+    font-size: calc(20 * var(--u));
+    font-weight: 400;
+    line-height: 1.35;
+    text-align: center;
+}
+.full-screen-orb {
+    width: calc(140 * var(--u));
+    height: calc(140 * var(--u));
+    border-radius: 50%;
+}
+.full-screen-orb:focus-visible {
+    filter: brightness(1.22) drop-shadow(0 0 calc(8 * var(--u)) rgb(140 215 255 / 0.7));
+}
+.full-screen-orb:active {
+    filter: brightness(0.7);
+}
+.full-screen-notice .check-box {
+    width: auto;
+}
+.full-screen-notice-buttons {
+    display: flex;
+    justify-content: center;
+    gap: calc(14 * var(--u));
+    width: 100%;
+}
+/* Nothing is selected on a touch screen, so buttons have to be recognised without it. */
+.full-screen-notice .btn {
+    width: calc(200 * var(--u));
+    text-align: center;
+    border-radius: calc(5 * var(--u));
+    background: rgb(255 255 255 / 0.08);
+    box-shadow: inset 0 0 0 calc(1.5 * var(--u)) rgb(255 255 255 / 0.3);
+}
+/* Turns the screen black before the intro. The time belongs to FullScreenNotice.tsx. */
+.full-screen-notice-fade {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    animation: appear 0.4s linear;
+}

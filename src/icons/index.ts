@@ -4,6 +4,7 @@
  */
 import Defs from './defs.svg?react';
 import BallsBack from './svg/balls/back.svg?react';
+import BallsFullScreen from './svg/balls/full-screen.svg?react';
 import BallsOrb from './svg/balls/orb.svg?react';
 import BallsPause from './svg/balls/pause.svg?react';
 import BallsPlay from './svg/balls/play.svg?react';
@@ -67,7 +68,13 @@ import TransportStop from './svg/transport/stop.svg?react';
 export { Defs };
 
 /** Round buttons. */
-export { BallsBack as BackBall, BallsOrb as Orb, BallsPause as PauseBall, BallsPlay as PlayBall };
+export {
+    BallsBack as BackBall,
+    BallsFullScreen as FullScreenBall,
+    BallsOrb as Orb,
+    BallsPause as PauseBall,
+    BallsPlay as PlayBall,
+};
 
 /** The player and its preview. Note stands in for a missing cover. */
 export {
