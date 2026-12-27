@@ -89,6 +89,25 @@ These are Windows Media Center's own shortcuts:
 
 A browser may keep some of these to itself in a normal tab, Ctrl+Shift+T above all.
 
+## Controller
+
+Game controllers work in browsers that know their layout, over https or on localhost, and only while the page has the focus. A browser reports one after the first press of a button. The names are those of an Xbox controller:
+
+| Button | Action |
+| --- | --- |
+| D-pad, left stick | The arrow keys |
+| A, B | Select, back |
+| X | Play / pause. With nothing playing, plays the selected music |
+| Y | The player; from the music player its song list, and back |
+| Menu | Menu of the selected item, details while watching |
+| View | Start menu |
+| LB, RB | Previous, next tab. In the player previous, next song, or back 10 s / forward 30 s while watching |
+| LT, RT | A page of covers or list items. In the player they move the position, faster the further they are pressed; playback follows once they are let go |
+| Right stick up, down, pressed | Volume, mute |
+| Left stick pressed | Full screen, where the browser allows it from a controller |
+
+The haptics in the settings (Interface) also work with the motors of a controller, once it is connected. Text still needs a keyboard.
+
 ## Code
 
 One component per file, with its stylesheet beside it.
@@ -99,7 +118,7 @@ One component per file, with its stylesheet beside it.
 - `icons/` redrawn SVG artwork, one file each in `svg/`; `index.ts` gives them their names. `defs.svg` holds the gradients they share, so icons that use it look incomplete when opened on their own
 - `api/` Jellyfin requests, session and image addresses
 - `player/` the single media element, queue, HLS and progress reporting; `deviceProfile.ts` what this browser can decode
-- `input/` keyboard or pointer mode, arrow key focus, `shortcuts.ts` (those of Windows Media Center), `gestures.ts` and `glide.ts` (touch, touchpad and wheel with the settling motion), `useTyping.ts` (jumping to an item by its name), `repeat.ts` (the pace of held keys), `press.ts` (the light that crosses a common button, class `btn`)
+- `input/` keyboard or pointer mode, arrow key focus, `shortcuts.ts` (those of Windows Media Center), `gestures.ts` and `glide.ts` (touch, touchpad and wheel with the settling motion), `useTyping.ts` (jumping to an item by its name), `repeat.ts` (the pace of held keys), `controller.ts` (what the buttons of a controller do) and `pad.ts` (reading them), `press.ts` (the light that crosses a common button, class `btn`)
 - `lib/` hash routes, data loading, formatting, sounds and haptics, `keyframes.ts` (animations with the timing curves of Windows Media Center), `entrance.ts` (pages wait with entering until the intro lets them), `onboarding.ts` (which page is shown while nobody is signed in), `flag.ts` (settings that are on or off), and `unit.ts`: the layout unit `--u`, one pixel of the original at 1366 x 768. `screen.ts` holds the part of the window that is used, which the settings can limit to 16:9 or 4:3; use its `--screen-width` and `--screen-height` instead of `vw` and `vh`
 - `styles/` shared styles; `index.css` lists every stylesheet of the app. Their order matters, so add new ones there instead of importing them from components
 

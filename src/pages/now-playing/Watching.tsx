@@ -37,7 +37,7 @@ export function Watching() {
     /** Put away by a tap, which also holds while paused. */
     const [away, setAway] = useState(false);
     const timer = useRef(0);
-    const inUse = shown || held || open;
+    const inUse = shown || held || open || s.scrub !== null;
     const visible = inUse || (s.paused && !away) || !!s.error;
 
     const wake = () => {
@@ -75,6 +75,10 @@ export function Watching() {
 
         return () => clearTimeout(timer.current);
     }, []);
+
+    // Stays for a while after a controller has moved the position.
+    const scrubbing = s.scrub !== null;
+    useEffect(wake, [scrubbing]);
 
     useEffect(() => {
         if (open) {

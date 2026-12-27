@@ -4,8 +4,8 @@ import { Spinner } from '../../components/spinner/Spinner';
 import { CONTROLS, controlsSize, setControlsSize } from '../../lib/controls';
 import { useFlag } from '../../lib/flag';
 import {
-    canVibrate,
     hapticsStrength,
+    hasHaptics,
     menuHaptics,
     setHapticsStrength,
     STRENGTH,
@@ -40,7 +40,7 @@ export function Interface() {
     return (
         <>
             <CheckBox label="Menu sounds" on={sounds} first onChange={menuSounds.set} />
-            {canVibrate && (
+            {hasHaptics() && (
                 <CheckBox label="Menu haptics" on={haptics} onChange={menuHaptics.set} />
             )}
             <CheckBox
@@ -48,7 +48,7 @@ export function Interface() {
                 on={volume}
                 onChange={builtInVolume.set}
             />
-            {canVibrate && haptics && (
+            {hasHaptics() && haptics && (
                 <Setting title={HAPTICS}>
                     <Spinner label={HAPTICS} value={strength} {...STRENGTH} onChange={strengthen} />
                 </Setting>

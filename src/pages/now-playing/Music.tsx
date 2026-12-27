@@ -126,6 +126,9 @@ export function Music({ item }: { item: Item }) {
         };
     }, []);
 
+    const scrubbing = s.scrub !== null;
+    useEffect(() => wakeNow.current(), [scrubbing]);
+
     useEffect(() => {
         if (place === 'menu') {
             return;
@@ -180,7 +183,7 @@ export function Music({ item }: { item: Item }) {
                     <h1>{item.Name}</h1>
                     <p>{item.AlbumArtist}</p>
                     <p>{item.Album}</p>
-                    <time>{clock(s.time)}</time>
+                    <time>{clock(s.scrub ?? s.time)}</time>
                     {s.error ? <p className="np-error">{s.error}</p> : <Facts item={item} />}
                 </div>
                 <Cover item={item} resting={place === 'menu' ? null : place} onSwipe={onSwipe} />

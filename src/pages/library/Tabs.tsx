@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import { DIRS, moveFocus } from '../../input/focus';
 import { gestures } from '../../input/gestures';
 import { still } from '../../lib/motion';
+import { answerTabs } from '../../lib/tabSteps';
 import { sound } from '../../lib/sound';
 import { unit } from '../../lib/unit';
 import { TRAVEL } from './travel';
@@ -109,6 +110,17 @@ export function Tabs(p: { tabs: Pivot[]; active: Pivot; onPick: (id: string) => 
 
     const live = useRef(pick);
     live.current = pick;
+
+    // Not while something stands in front of the page.
+    useEffect(() => {
+        answerTabs((by) => {
+            if (!box.current!.closest('[inert]')) {
+                live.current(here.current + by);
+            }
+        });
+
+        return () => answerTabs(null);
+    }, []);
 
     useEffect(() => {
         let used = 0;

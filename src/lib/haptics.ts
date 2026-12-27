@@ -28,10 +28,28 @@ export function hapticsStrength() {
 
 export const setHapticsStrength = (strength: number) => localStorage.setItem(KEY, String(strength));
 
+/**
+ * The motors of a controller, which take a strength from 0 to 1 and tell whether they were used.
+ */
+type Motor = (strength: number) => boolean;
+
+let motor: Motor | null = null;
+
+export function setMotor(next: Motor | null) {
+    motor = next;
+}
+
+/** Whether there is anything here that can be felt. */
+export const hasHaptics = () => canVibrate || !!motor;
+
 /** A single light click. */
 export function tick() {
+    if (!menuHaptics.get() || motor?.(hapticsStrength() / STRENGTH.max)) {
+        return;
+    }
+
     // Browsers refuse it until the first key press or tap.
-    if (canVibrate && menuHaptics.get() && navigator.userActivation?.hasBeenActive !== false) {
+    if (canVibrate && navigator.userActivation?.hasBeenActive !== false) {
         navigator.vibrate(TICKS[hapticsStrength() - 1]);
     }
 }

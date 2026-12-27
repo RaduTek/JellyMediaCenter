@@ -23,6 +23,8 @@ export interface PlayerState {
     loading: boolean;
     paused: boolean;
     time: number;
+    /** Where a controller moves the position to, before playback follows. */
+    scrub: number | null;
     duration: number;
     volume: number;
     muted: boolean;
@@ -69,6 +71,7 @@ class Player {
         loading: false,
         paused: true,
         time: 0,
+        scrub: null,
         duration: 0,
         volume: keptVolume(),
         muted: false,
@@ -306,6 +309,7 @@ class Player {
             error: null,
             loading: true,
             time: start,
+            scrub: null,
             duration: (item.RunTimeTicks ?? 0) / TICKS,
             audio: o.audio,
             subtitle: o.subtitle ?? -1,
@@ -564,6 +568,26 @@ class Player {
         this.set({ time: t });
     }
 
+    /** Moves the position by some seconds, while playback stays where it is. */
+    scrub(by: number) {
+        const { source, duration, scrub } = this.state;
+
+        if (source && duration) {
+            const from = scrub ?? this.el.currentTime;
+            this.set({ scrub: clamp(from + by, 0, Math.max(0, duration - 1)) });
+        }
+    }
+
+    /** Playback follows to where the position was moved. */
+    endScrub() {
+        const { scrub } = this.state;
+
+        if (scrub !== null) {
+            this.seek(scrub);
+            this.set({ scrub: null });
+        }
+    }
+
     skip = (delta: number) => {
         if (this.state.source) {
             this.tell(delta < 0 ? 'rewind' : 'forward');
@@ -662,6 +686,7 @@ class Player {
             loading: false,
             paused: true,
             time: 0,
+            scrub: null,
             duration: 0,
             error: null,
         });

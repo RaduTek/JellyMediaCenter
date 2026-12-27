@@ -28,10 +28,12 @@ export function SeekBar({ onHold }: { onHold?: (held: boolean) => void }) {
     const pressed = useRef(false);
 
     const now = s.duration ? clamp(s.time / s.duration, 0, 1) : 0;
-    const at = aim ?? now;
+    const scrubbed = s.scrub !== null && s.duration ? s.scrub / s.duration : null;
+    const target = aim ?? scrubbed;
+    const at = target ?? now;
     const place = `calc(${at * 100}% + var(--behind) * 100%)`;
     const stopGlide = useGlide(bar, now);
-    const time = aim === null ? s.time : aim * s.duration;
+    const time = target === null ? s.time : target * s.duration;
 
     const aimAt = (x: number) => {
         const { left, width } = bar.current!.getBoundingClientRect();
