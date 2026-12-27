@@ -17,7 +17,10 @@
     color: #97d9ff;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
+    /* Fades over the padding of the row. */
+    margin-right: calc(-16 * var(--u));
+    padding-right: calc(16 * var(--u));
+    mask-image: linear-gradient(to left, transparent, #000 calc(16 * var(--u)));
 }
 .search-message {
     padding: calc(7 * var(--u)) calc(21 * var(--u));

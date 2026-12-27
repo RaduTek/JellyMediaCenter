@@ -88,7 +88,8 @@
 }
 .details-about > * {
     overflow: hidden;
-    text-overflow: ellipsis;
+    padding-right: var(--fade);
+    mask-image: var(--fade-out);
     white-space: pre;
 }
 .details-about strong {

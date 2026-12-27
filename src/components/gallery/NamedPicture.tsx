@@ -1,4 +1,5 @@
 import { Item } from '../../api/types';
+import { FadingLines } from '../fading-lines/FadingLines';
 
 /** A small picture with the name beside it. */
 export function NamedPicture(p: {
@@ -24,7 +25,7 @@ export function NamedPicture(p: {
                 {p.marks}
             </span>
             <span className="cover-name">
-                <span>{name}</span>
+                <FadingLines lines={2}>{name}</FadingLines>
             </span>
         </>
     );

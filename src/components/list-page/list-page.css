@@ -73,7 +73,8 @@
     min-width: 0;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
+    padding-right: var(--fade);
+    mask-image: var(--fade-out);
 }
 .list-row .btn {
     padding-left: calc(21 * var(--u));

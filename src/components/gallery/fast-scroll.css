@@ -42,8 +42,8 @@
 .fast-scroll.poster .art {
     width: calc(183 * var(--u));
 }
-.fast-scroll.wide .art {
-    width: calc(384 * var(--u));
+.fast-scroll.video .art {
+    width: calc(288 * var(--u));
     height: calc(216 * var(--u));
 }
 .fast-scroll.text .art {

@@ -227,14 +227,6 @@
 .np-text h1,
 .np-text p {
     font-weight: 400;
-    overflow-wrap: anywhere;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-}
-.np-text p:empty {
-    display: none;
 }
 .np-text h1,
 .np-text time {
@@ -249,7 +241,6 @@
 }
 .np-text .np-error {
     font-size: calc(21 * var(--u));
-    -webkit-line-clamp: 4;
 }
 .np-facts {
     position: relative;
@@ -263,7 +254,8 @@
     inset: 0;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
+    padding-right: var(--fade);
+    mask-image: var(--fade-out);
 }
 .np-facts .come {
     animation: fact-in 1s var(--slide);

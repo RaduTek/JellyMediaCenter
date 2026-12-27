@@ -67,8 +67,55 @@
     opacity: 1;
 }
 .cover em {
+    justify-items: start;
+    text-align: left;
     font-size: calc(17 * var(--u));
     padding: calc(8 * var(--u));
+}
+/* GalleryFolderFill, and GalleryFolderFillFocus when selected. */
+.cover.folder {
+    background: rgb(151 217 255 / 0.157);
+    transition:
+        transform 0.2s cubic-bezier(0.2, 0.7, 0.3, 1),
+        box-shadow 0.2s,
+        background-color 0.2s,
+        z-index 0.2s;
+}
+.lib:not(:has(.lib-head :focus)):not(:has(~ .inset:focus)) .cover.folder.selected {
+    background-color: #4788ae;
+}
+/* A folder of videos: one large and two small pictures, all 4:3, with its name below. The margins
+   are those of a folder in 3RowGalleryItem4x3. */
+.cover-folder {
+    position: absolute;
+    inset: calc(8 * var(--u)) calc(8 * var(--u)) calc(9 * var(--u));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+}
+.cover-folder-videos {
+    display: grid;
+    grid-template: repeat(2, calc(35 * var(--u))) / calc(97.3 * var(--u)) calc(46.7 * var(--u));
+    gap: calc(3 * var(--u));
+}
+/* Those that there are no videos for stay empty. */
+.cover-folder-videos > span {
+    overflow: hidden;
+    background: #0a2558;
+}
+.cover-folder-videos > span:first-child {
+    grid-row: span 2;
+}
+.cover-folder-name {
+    overflow: hidden;
+    /* Gone where the pictures end, a little before the edge of the tile. */
+    margin-right: calc(-8 * var(--u));
+    padding: 0 calc(50 * var(--u)) 0 calc(2 * var(--u));
+    font-size: calc(21.3 * var(--u));
+    line-height: calc(28 * var(--u));
+    white-space: nowrap;
+    mask-image: linear-gradient(to left, transparent calc(10 * var(--u)), #000 calc(50 * var(--u)));
 }
 /* Nothing but a name, which grows to the right and lights up when selected. */
 .cover.text {
@@ -81,13 +128,13 @@
 }
 .cover.text em {
     display: block;
-    /* Leaves room to grow. */
-    padding: 0 calc(60 * var(--u)) 0 0;
+    /* Leaves room to grow, and for longer names to fade out in before that. */
+    padding: 0 calc(96 * var(--u)) 0 0;
     font-size: calc(38 * var(--u));
     line-height: calc(90.6 * var(--u));
     text-align: left;
     white-space: nowrap;
-    text-overflow: ellipsis;
+    mask-image: linear-gradient(to left, transparent calc(52 * var(--u)), #000 calc(96 * var(--u)));
 }
 .cover.text::after {
     display: none;
@@ -112,7 +159,7 @@
 }
 .cover.named.numbered {
     --number: calc(72 * var(--u));
-    --picture: calc(161 * var(--u));
+    --picture: calc(120.8 * var(--u));
 }
 .cover-number {
     flex: none;
@@ -143,13 +190,6 @@
     padding: 0 calc(52 * var(--u)) 0 calc(18 * var(--u));
     font-size: calc(27 * var(--u));
     line-height: calc(33 * var(--u));
-}
-.cover-name > span {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-    overflow-wrap: anywhere;
 }
 /* The frame goes round the picture only. */
 .cover.named::after {
@@ -184,7 +224,8 @@
     display: block;
     height: calc(31 * var(--u));
     overflow: hidden;
-    text-overflow: ellipsis;
+    padding-right: var(--fade);
+    mask-image: var(--fade-out);
     white-space: pre;
 }
 .gallery-info strong {

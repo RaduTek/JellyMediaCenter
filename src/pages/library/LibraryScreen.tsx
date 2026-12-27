@@ -79,6 +79,10 @@ export function LibraryScreen({
     const actions = actionsFor(id, contents, query, only);
     const page = part ?? 'library';
 
+    // Its folders have to know that they are among videos. One that only was given this type may
+    // hold other things, which must not be left out there.
+    const nothingElse = only === 'videos' && library?.holds.length === 1;
+
     const tabs = <Tabs tabs={pivots} active={active} onPick={(to) => swap(page, id, to)} />;
 
     return (
@@ -88,7 +92,8 @@ export function LibraryScreen({
                     cacheKey={`${page}.${id}.${active.id}.${filter ?? ''}`}
                     load={() => (grouped ? active.loadGroup!(id, filter) : active.load(id))}
                     viewId={id}
-                    part={part}
+                    part={nothingElse ? only : part}
+                    shape={only === 'videos' ? 'video' : undefined}
                     actions={actions}
                 />
             </TabContents>

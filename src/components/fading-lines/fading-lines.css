@@ -1,0 +1,15 @@
+.fading-lines {
+    display: block;
+    max-height: calc(var(--lines) * 1lh);
+    overflow: hidden;
+}
+.fading-lines > span {
+    display: block;
+    overflow-wrap: anywhere;
+}
+/* The last line ends with a whole word, so it fades early enough to reach that. */
+.fading-lines[data-cut] {
+    mask:
+        linear-gradient(#000, #000) 0 0 / 100% calc(100% - 1lh) no-repeat,
+        linear-gradient(to left, transparent 8%, #000 65%) 0 100% / 100% 1lh no-repeat;
+}

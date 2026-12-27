@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Item } from '../../api/types';
+import { FadingLines } from '../../components/fading-lines/FadingLines';
 import { Check } from '../../icons';
 import { DIRS } from '../../input/focus';
 import { useFlag } from '../../lib/flag';
@@ -180,11 +181,27 @@ export function Music({ item }: { item: Item }) {
                 {/* A new element for every place: the text is not seen moving,
     it fades in where it belongs. */}
                 <div className="np-text" key={place}>
-                    <h1>{item.Name}</h1>
-                    <p>{item.AlbumArtist}</p>
-                    <p>{item.Album}</p>
+                    <h1>
+                        <FadingLines lines={2}>{item.Name}</FadingLines>
+                    </h1>
+                    {item.AlbumArtist && (
+                        <p>
+                            <FadingLines lines={2}>{item.AlbumArtist}</FadingLines>
+                        </p>
+                    )}
+                    {item.Album && (
+                        <p>
+                            <FadingLines lines={2}>{item.Album}</FadingLines>
+                        </p>
+                    )}
                     <time>{clock(s.scrub ?? s.time)}</time>
-                    {s.error ? <p className="np-error">{s.error}</p> : <Facts item={item} />}
+                    {s.error ? (
+                        <p className="np-error">
+                            <FadingLines lines={4}>{s.error}</FadingLines>
+                        </p>
+                    ) : (
+                        <Facts item={item} />
+                    )}
                 </div>
                 <Cover item={item} resting={place === 'menu' ? null : place} onSwipe={onSwipe} />
                 <div className="np-menu" ref={menu} inert={place !== 'menu'}>

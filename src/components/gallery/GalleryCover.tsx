@@ -1,6 +1,8 @@
 import { primaryImage } from '../../api/images';
 import { Item } from '../../api/types';
+import { WatchedBall } from '../../icons';
 import { NamedPicture } from './NamedPicture';
+import { VideoFolder } from './VideoFolder';
 import { Shape } from './shapes';
 
 /** One cover on the wall. Where it stands and what it does is up to the gallery. */
@@ -21,6 +23,7 @@ export function GalleryCover(p: {
 
     const numbered = shape === 'episode';
     const named = shape === 'named' || numbered;
+    const folder = shape === 'video' && item.Type === 'Folder';
     const lettered = shape === 'text' || named;
 
     const classes = [
@@ -28,21 +31,36 @@ export function GalleryCover(p: {
         shape === 'text' && 'text',
         named && 'named',
         numbered && 'numbered',
+        folder && 'folder',
         selected && 'selected',
     ];
 
     const marks = (
         <>
-            {watched && <i className="watched" aria-label="Watched" />}
+            {watched && (
+                <i className="watched" aria-label="Watched">
+                    <WatchedBall />
+                </i>
+            )}
             {!!progress && <i className="progress" style={{ width: `${progress}%` }} />}
         </>
     );
 
-    const picture = image ? (
-        <img src={image} alt="" loading="lazy" draggable={false} />
-    ) : (
-        <em>{item.Name}</em>
-    );
+    const picture = () => {
+        if (named) {
+            return <NamedPicture item={item} numbered={numbered} image={image} marks={marks} />;
+        }
+
+        if (folder) {
+            return <VideoFolder folder={item} />;
+        }
+
+        if (image) {
+            return <img src={image} alt="" loading="lazy" draggable={false} />;
+        }
+
+        return <em>{item.Name}</em>;
+    };
 
     return (
         <button
@@ -57,14 +75,8 @@ export function GalleryCover(p: {
             onClick={p.onClick}
             onContextMenu={p.onContextMenu}
         >
-            {named ? (
-                <NamedPicture item={item} numbered={numbered} image={image} marks={marks} />
-            ) : (
-                <>
-                    {picture}
-                    {marks}
-                </>
-            )}
+            {picture()}
+            {!named && marks}
         </button>
     );
 }

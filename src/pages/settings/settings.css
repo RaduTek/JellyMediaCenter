@@ -42,7 +42,8 @@
 .account dd {
     margin: 0;
     overflow: hidden;
-    text-overflow: ellipsis;
+    padding-right: var(--fade);
+    mask-image: var(--fade-out);
     white-space: nowrap;
 }
 .account-note {
@@ -66,7 +67,8 @@
     min-width: 0;
     overflow: hidden;
     text-align: left;
-    text-overflow: ellipsis;
+    padding-right: var(--fade);
+    mask-image: var(--fade-out);
     white-space: nowrap;
 }
 .library-list span:last-child {

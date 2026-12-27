@@ -15,7 +15,9 @@ export function endOf(el: HTMLElement) {
 
     while (texts.nextNode()) {
         const text = texts.currentNode;
-        const { bottom } = text.parentElement!.getBoundingClientRect();
+        const parent = text.parentElement!;
+        const holder = parent.closest('.fading-lines') ?? parent;
+        const { bottom } = holder.getBoundingClientRect();
         range.selectNodeContents(text);
 
         for (const line of range.getClientRects()) {

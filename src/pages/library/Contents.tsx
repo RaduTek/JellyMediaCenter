@@ -36,7 +36,8 @@ export function Contents(p: {
         );
     }
 
-    const shape = p.shape ?? view.shape;
+    const usual = p.part === 'videos' ? 'video' : view.shape;
+    const shape = p.shape ?? usual;
     const start = data.Items.findIndex((i) => i.Id === p.startId);
 
     return (

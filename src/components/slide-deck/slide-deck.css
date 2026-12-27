@@ -135,7 +135,8 @@
 .deck-heading > * {
     flex: none;
     overflow: hidden;
-    text-overflow: ellipsis;
+    padding-right: var(--fade);
+    mask-image: var(--fade-out);
     white-space: pre;
 }
 .deck-heading strong {
@@ -284,8 +285,13 @@
 }
 .deck-line > span {
     overflow: hidden;
-    text-overflow: ellipsis;
+    padding-right: var(--fade);
+    mask-image: var(--fade-out);
     white-space: nowrap;
+}
+.deck-line > span:last-child {
+    /* What ends the line still ends where it did. */
+    margin-right: calc(-1 * var(--fade));
 }
 .deck-line > span + span {
     flex: none;

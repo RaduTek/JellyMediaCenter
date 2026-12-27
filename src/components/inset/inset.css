@@ -106,7 +106,8 @@
     display: block;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
+    padding-right: var(--fade);
+    mask-image: var(--fade-out);
 }
 .inset-text b {
     font-size: calc(29 * var(--u));

@@ -8,6 +8,7 @@ import BallsFullScreen from './svg/balls/full-screen.svg?react';
 import BallsOrb from './svg/balls/orb.svg?react';
 import BallsPause from './svg/balls/pause.svg?react';
 import BallsPlay from './svg/balls/play.svg?react';
+import BallsWatched from './svg/balls/watched.svg?react';
 import DeckAdd from './svg/deck/add.svg?react';
 import DeckNext from './svg/deck/next.svg?react';
 import DeckPlay from './svg/deck/play.svg?react';
@@ -83,6 +84,9 @@ export {
     BallsPause as PauseBall,
     BallsPlay as PlayBall,
 };
+
+/** Marks a cover as watched. */
+export { BallsWatched as WatchedBall };
 
 /** The player and its preview. Note stands in for a missing cover. */
 export {

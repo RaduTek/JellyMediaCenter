@@ -25,9 +25,9 @@
 }
 .lib-title {
     position: absolute;
-    right: calc(57 * var(--u));
+    right: calc(57 * var(--u) - var(--fade));
     top: calc(34 * var(--u));
-    max-width: calc(100% - 540 * var(--u));
+    max-width: calc(100% - 540 * var(--u) + var(--fade));
     margin: 0;
     font-size: calc(62 * var(--u));
     font-weight: 300;
@@ -35,9 +35,10 @@
     color: #1583b8;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
+    padding-right: var(--fade);
     opacity: calc(0.75 - 0.35 * var(--back));
-    mask-image: linear-gradient(165deg, #000 35%, rgb(0 0 0 / 0.35) 80%);
+    mask-image: linear-gradient(165deg, #000 35%, rgb(0 0 0 / 0.35) 80%), var(--fade-out);
+    mask-composite: intersect;
 }
 .lib-actions {
     position: absolute;

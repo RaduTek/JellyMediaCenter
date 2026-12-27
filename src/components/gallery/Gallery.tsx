@@ -756,7 +756,7 @@ export function Gallery(p: {
                     <span>{typed}</span>
                 </p>
             )}
-            <FastScroll items={items} shown={shownRun} />
+            <FastScroll items={items} shown={shownRun} video={shape === 'video'} />
             {!shownRun && items[index] && <Info item={items[index]} shape={shape} />}
             <p className="gallery-count">
                 <b>{index + 1}</b>

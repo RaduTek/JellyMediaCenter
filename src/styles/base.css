@@ -12,6 +12,10 @@
     --edge: 5rem;
     /* One pixel of the original at 1366 x 768. Everything traced from it is sized in this. */
     --u: 1px; /* kept up to date by lib/unit.ts */
+    /* For a line of text that may be too long: padding on its right, which only text that does not
+       fit runs into, and the mask that fades it out there, a little before the edge. */
+    --fade: calc(56 * var(--u));
+    --fade-out: linear-gradient(to left, transparent calc(12 * var(--u)), #000 var(--fade));
 }
 * {
     box-sizing: border-box;
@@ -84,7 +88,8 @@ svg {
     color: #cfe5ff;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
+    padding-right: var(--fade);
+    mask-image: var(--fade-out);
 }
 .loading,
 .notice {
