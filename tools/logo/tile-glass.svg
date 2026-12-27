@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="27.5 27.5 275 275" width="275" height="275">
+    <!-- The glass of orb.svg without its round edge, for icons that the system cuts into shape. -->
+    <defs>
+        <radialGradient
+            id="glass"
+            gradientUnits="userSpaceOnUse"
+            cx="0"
+            cy="0"
+            r="1"
+            gradientTransform="translate(165 306) scale(270 212)"
+        >
+            <stop offset="0" stop-color="#d3ec74" />
+            <stop offset=".2" stop-color="#b4db49" />
+            <stop offset=".42" stop-color="#8dbf2b" />
+            <stop offset=".68" stop-color="#5c8a22" />
+            <stop offset=".9" stop-color="#36541a" />
+            <stop offset="1" stop-color="#2f4a18" />
+        </radialGradient>
+        <linearGradient id="gloss" gradientUnits="userSpaceOnUse" x1="0" y1="27.5" x2="0" y2="122">
+            <stop offset="0" stop-color="#f3f7ec" stop-opacity=".66" />
+            <stop offset=".55" stop-color="#cfd9c2" stop-opacity=".34" />
+            <stop offset="1" stop-color="#8fa07c" stop-opacity="0" />
+        </linearGradient>
+    </defs>
+    <rect x="27.5" y="27.5" width="275" height="275" fill="url(#glass)" />
+    <path d="M27.5 27.5H302.500V140C262 118 214 122 165 122S68 118 27.5 140Z" fill="url(#gloss)" />
+</svg>

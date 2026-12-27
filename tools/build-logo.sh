@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Makes every picture of the logo from tools/logo/orb.svg: the layers of the intro and the app icons.
+# Makes every picture of the logo from the drawings in tools/logo: the layers of the intro and the app icons.
 # Needs ImageMagick with librsvg, and the fonts of Windows Media Center in ehres/ehome.
 # The small orb of the interface, src/icons/svg/balls/orb.svg, is a copy by hand.
 set -euo pipefail
@@ -65,18 +65,22 @@ magick "$tmp/name-large.png" -resize 25% "$tmp/name-small.png"
 rush "$tmp/name-small.png" "$tmp/name-rush.png" 1100x220 172 200 480
 webp "$tmp/name-rush.png" name.rush
 
-# The app icons: the ball without its shadow, and in front of blue where the system cuts them.
+# The app icons: the ball without its shadow.
 sed -e 's/viewBox="0 0 330 330" width="330" height="330"/viewBox="25 25 280 280"/' \
   -e 's/ filter="url(#shadow)"//' -e '/id="shadow"/,/<\/filter>/d' -e '/<!--/d' \
   "$logo/orb.svg" > "$public/icon.svg"
 magick -background none -density 400 "$public/icon.svg" "$tmp/icon.png"
-icon() { magick "$tmp/icon.png" -resize "$2x$2" -background none -gravity center -extent "$1x$1" "$tmp/i.png"; }
-plain() { icon "$1" "$1"; magick "$tmp/i.png" -depth 8 "$public/icons/$2.png"; }
-filled() {
-  icon "$1" "$2"
-  magick -size "$1x$1" radial-gradient:'#0d3f94-#051a4c' "$tmp/i.png" -composite -depth 8 "$public/icons/$3.png"
-}
-plain 192 192
-plain 512 512
-filled 180 148 apple-touch
-filled 512 370 maskable
+for size in 192 512; do
+  magick "$tmp/icon.png" -resize "${size}x$size" -strip -depth 8 "$public/icons/$size.png"
+done
+
+# Phones cut these to a circle, a squircle or a rounded square, so the glass reaches the corners.
+# The jellyfish is as large on it as on the ball, which is within the circle that is never cut.
+sed 's/viewBox="0 0 330 330" width="330" height="330"/viewBox="27.5 27.5 275 275" width="275" height="275"/' \
+  "$tmp/jellyfish.svg" > "$tmp/tile-jellyfish.svg"
+for part in "$logo/tile-glass.svg" "$tmp/tile-jellyfish.svg"; do
+  magick -background none -density 400 "$part" "$tmp/$(basename "$part" .svg).png"
+done
+magick "$tmp/tile-glass.png" "$tmp/tile-jellyfish.png" -composite -alpha off "$tmp/tile.png"
+magick "$tmp/tile.png" -resize 180x180 -strip -depth 8 "$public/icons/apple-touch.png"
+magick "$tmp/tile.png" -resize 512x512 -strip -depth 8 "$public/icons/maskable.png"

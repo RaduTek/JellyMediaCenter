@@ -98,7 +98,7 @@ automatically, `npm run lint` checks it.
 
 ## Artwork and sounds
 
-The logo is our own: a jellyfish in the glass ball of the original Start orb. `tools/logo/orb.svg` is its source, from which `tools/build-logo.sh` makes the pictures of the intro (`public/wmc/intro.*`), `public/icon.svg` and `public/icons/`. The small orb in the interface, `src/icons/svg/balls/orb.svg`, is a copy by hand that shares its gradients in `defs.svg`.
+The logo is our own: a jellyfish in the glass ball of the original Start orb. `tools/logo/orb.svg` is its source, from which `tools/build-logo.sh` makes the pictures of the intro (`public/wmc/intro.*`), `public/icon.svg` and `public/icons/`. The icons that phones cut into shape, `maskable.png` and `apple-touch.png`, have `tools/logo/tile-glass.svg` behind the jellyfish instead of the ball. The small orb in the interface, `src/icons/svg/balls/orb.svg`, is a copy by hand that shares its gradients in `defs.svg`.
 
 `public/wmc/` holds Windows Media Center artwork upscaled with waifu2x. Rebuild it from `ehres/PNG` with
 `tools/upscale-art.sh /path/to/waifu2x-ncnn-vulkan`. `public/wmc/sounds/` holds the
