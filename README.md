@@ -61,7 +61,7 @@ On phones and tablets that let web pages vibrate (Android, not iPhones), Interfa
 | Arrows, Enter | Move, select; a held arrow moves five items per second. Left or right held for 10 seconds in a gallery rushes through it 50 items at a time, until the key is let go |
 | Esc or Backspace | Back (playback continues in the corner). In a text field, Backspace goes back once it is empty |
 | Letters and digits in a gallery | Jump to the item with that name; keep typing to narrow it down, Backspace takes a letter back |
-| Enter on a song | Its details, where it can be played or added to what is playing |
+| Enter on a song | Its details, where it can be played or added to what is playing. In the list of what is playing, it plays the song; on the one that plays already, it opens the player |
 | Page Up, Page Down | A page of covers or list items |
 | Ctrl+D, Menu key or Shift+F10 | Menu of the selected item (also: right mouse button, long press) |
 | Home | Start menu |
