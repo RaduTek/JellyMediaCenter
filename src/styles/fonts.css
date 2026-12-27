@@ -1,0 +1,90 @@
+/*
+ * Segoe UI from Microsoft's own server; an installed copy is preferred. Selawik takes over when
+ * offline.
+ */
+@font-face {
+    font-family: 'SegoeUI';
+    font-weight: 300;
+    font-display: swap;
+    src:
+        local('Segoe UI Light'),
+        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/light/latest.woff2')
+            format('woff2'),
+        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/light/latest.woff')
+            format('woff'),
+        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/light/latest.ttf')
+            format('truetype');
+}
+@font-face {
+    font-family: 'SegoeUI';
+    font-weight: 350;
+    font-display: swap;
+    src:
+        local('Segoe UI Semilight'),
+        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/semilight/latest.woff2')
+            format('woff2'),
+        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/semilight/latest.woff')
+            format('woff'),
+        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/semilight/latest.ttf')
+            format('truetype');
+}
+@font-face {
+    font-family: 'SegoeUI';
+    font-weight: 400;
+    font-display: swap;
+    src:
+        local('Segoe UI'),
+        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/normal/latest.woff2')
+            format('woff2'),
+        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/normal/latest.woff')
+            format('woff'),
+        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/normal/latest.ttf')
+            format('truetype');
+}
+@font-face {
+    font-family: 'SegoeUI';
+    font-weight: 600;
+    font-display: swap;
+    src:
+        local('Segoe UI Semibold'),
+        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/semibold/latest.woff2')
+            format('woff2'),
+        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/semibold/latest.woff')
+            format('woff'),
+        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/semibold/latest.ttf')
+            format('truetype');
+}
+@font-face {
+    font-family: 'SegoeUI';
+    font-weight: 700;
+    font-display: swap;
+    src:
+        local('Segoe UI Bold'),
+        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/bold/latest.woff2')
+            format('woff2'),
+        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/bold/latest.woff')
+            format('woff'),
+        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/bold/latest.ttf')
+            format('truetype');
+}
+
+/*
+ * Use the real Media Center face when it is installed, then Segoe UI (above); Selawik shares its
+ * metrics.
+ */
+@font-face {
+    font-family: 'WMC';
+    font-weight: 300;
+    src:
+        local('Segoe Media Center Light'), local('SegoeMediaCenter-Light'), local('Segoe UI Light');
+}
+@font-face {
+    font-family: 'WMC';
+    font-weight: 400;
+    src: local('Segoe Media Center'), local('Segoe Media Center Regular'), local('Segoe UI');
+}
+@font-face {
+    font-family: 'WMC';
+    font-weight: 600;
+    src: local('Segoe Media Center Semibold'), local('Segoe UI Semibold');
+}

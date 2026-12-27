@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 162 91">
+    <g fill="url(#sheen)">
+        <path d="M95.500 63.700A22 22 0 1 1 102 53" fill="none" stroke="url(#sheen)" stroke-width="3" />
+        <path d="M74 32.500q0-3 2.500-1.500l20.500 12.500q2 1.500 0 3L76.500 59.500q-2.500 1.500-2.500-1.500z" />
+        <path d="M90 60.500h15v13H90zM92.500 60v-2.500a5 5 0 0 1 10 0V60" stroke="url(#sheen)" stroke-width="1.600" />
+    </g>
+</svg>

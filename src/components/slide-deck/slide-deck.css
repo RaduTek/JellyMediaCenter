@@ -1,0 +1,316 @@
+.base {
+    position: absolute;
+    inset: 0;
+    transition:
+        transform 0.38s cubic-bezier(0.15, 0.7, 0.2, 1),
+        opacity 0.38s;
+}
+.base.behind {
+    transform: scale(0.951);
+    opacity: 0.5;
+}
+.deck,
+.deck-away {
+    position: absolute;
+    inset: 0;
+}
+.deck {
+    z-index: 10;
+}
+.deck-card {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 403 * var(--u));
+    width: calc(806 * var(--u));
+    touch-action: pan-y;
+}
+/*
+ * The card itself reaches past the top and bottom of the screen, so that no gap shows there while
+ * it is tilted.
+ */
+.deck-sheet {
+    position: absolute;
+    inset: calc(-100 * var(--u)) 0 -20%;
+    background:
+        url('/wmc/deck.stripe.webp') 0 0 / 100% calc(362 * var(--u)) no-repeat,
+        url('/wmc/deck.glow.webp') 0 calc(361 * var(--u)) / 100% calc(345 * var(--u)) no-repeat,
+        url('/wmc/deck.body.webp') 0 calc(361 * var(--u)) / 100% calc(100% - 361 * var(--u))
+            no-repeat;
+}
+/* Shadows it throws to either side. */
+.deck-sheet::before,
+.deck-sheet::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: calc(81 * var(--u));
+    background: linear-gradient(
+        to left,
+        rgb(0 0 8 / 0.72),
+        rgb(0 0 8 / 0.42) 30%,
+        rgb(0 0 8 / 0.12) 68%,
+        transparent
+    );
+    pointer-events: none;
+}
+.deck-sheet::before {
+    right: 100%;
+}
+.deck-sheet::after {
+    left: 100%;
+    transform: scaleX(-1);
+}
+.deck-titles {
+    position: absolute;
+    left: calc(71 * var(--u));
+    right: calc(140 * var(--u));
+    top: calc(15 * var(--u));
+    height: calc(90 * var(--u));
+    padding-left: calc(14 * var(--u));
+    overflow: clip;
+    mask-image:
+        linear-gradient(#000 45%, rgb(0 0 0 / 0.3) 88%),
+        linear-gradient(
+            to right,
+            transparent,
+            #000 calc(12 * var(--u)),
+            #000 calc(100% - 50 * var(--u)),
+            transparent
+        );
+    mask-composite: intersect;
+}
+.deck-titles > div {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    width: max-content;
+}
+.deck-titles button {
+    margin-right: calc(42 * var(--u));
+    font-size: calc(40 * var(--u));
+    line-height: calc(90 * var(--u));
+    font-weight: 300;
+    color: #eeeeef;
+    opacity: 0.75;
+}
+.deck-titles .active {
+    font-size: calc(64 * var(--u));
+    opacity: 1;
+}
+.deck-titles button:hover {
+    opacity: 1;
+}
+.deck-turn {
+    position: absolute;
+    top: calc(59 * var(--u));
+    right: calc(27 * var(--u));
+    display: flex;
+    gap: calc(17 * var(--u));
+}
+.deck-turn button {
+    width: calc(22 * var(--u));
+    height: calc(27 * var(--u));
+}
+.deck-turn svg {
+    width: 100%;
+    height: 100%;
+    fill: #c9d6e6;
+}
+.deck-turn button:hover svg {
+    fill: #fff;
+}
+.deck-heading {
+    position: absolute;
+    left: calc(85 * var(--u));
+    top: calc(77 * var(--u));
+    height: calc(186 * var(--u));
+    width: calc(620 * var(--u));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #eeeeef;
+}
+.deck-heading > * {
+    flex: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: pre;
+}
+.deck-heading strong {
+    font-size: calc(26.7 * var(--u));
+    line-height: calc(33 * var(--u));
+    font-weight: 600;
+}
+.deck-heading span {
+    font-size: calc(24 * var(--u));
+    line-height: calc(32 * var(--u));
+}
+.deck-heading small {
+    margin-top: calc(7 * var(--u));
+    font-size: calc(18.7 * var(--u));
+    line-height: calc(25 * var(--u));
+}
+.deck-commands {
+    position: absolute;
+    left: calc(41 * var(--u));
+    top: calc(275.5 * var(--u));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.deck-commands button {
+    display: flex;
+    align-items: center;
+    height: calc(35 * var(--u));
+    font-size: calc(24 * var(--u));
+    white-space: nowrap;
+    color: rgb(238 238 239 / 0.6);
+}
+.deck-commands svg {
+    flex: none;
+    width: calc(38 * var(--u));
+    height: calc(30 * var(--u));
+    margin-right: calc(10 * var(--u));
+    border-radius: calc(5 * var(--u));
+    fill: #f2f2f2;
+}
+.deck-commands path {
+    transform: scale(0.8);
+    transform-origin: 50% 50%;
+}
+.deck-commands small {
+    margin-left: calc(12 * var(--u));
+    font-size: calc(18.7 * var(--u));
+    font-weight: 400;
+}
+.deck-commands button:focus {
+    color: #fff;
+    font-weight: 600;
+}
+.deck-commands button:focus svg {
+    background: linear-gradient(165deg, #8c9ba8, #3b566b 42%, #12324a 44%, #0b2a41);
+    box-shadow:
+        inset 0 0 0 calc(2.5 * var(--u)) #aab6c4,
+        inset 0 0 0 calc(4 * var(--u)) #0b2a41;
+}
+.deck-commands button:focus path {
+    transform: none;
+}
+.deck-picture {
+    position: absolute;
+    right: calc(27 * var(--u));
+    top: calc(210 * var(--u));
+    background: linear-gradient(160deg, #3f86cf, #164a8f 55%, #0d2f66);
+    box-shadow: 0 calc(2 * var(--u)) calc(11 * var(--u)) calc(2 * var(--u)) rgb(0 0 0 / 0.6);
+}
+.deck-picture.square {
+    width: calc(144 * var(--u));
+    height: calc(144 * var(--u));
+}
+.deck-picture.tall {
+    width: calc(125 * var(--u));
+    height: calc(184 * var(--u));
+}
+.deck-picture.wide {
+    width: calc(194 * var(--u));
+    height: calc(109 * var(--u));
+}
+.deck-picture img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.deck-picture em {
+    display: grid;
+    height: 100%;
+    place-items: center;
+    padding: calc(8 * var(--u));
+    text-align: center;
+    font-style: normal;
+    font-size: calc(18.7 * var(--u));
+}
+/* As wide as the card: slides on their way in or out fade away at its sides. */
+.deck-window {
+    position: absolute;
+    inset: calc(388 * var(--u)) 0 calc(20 * var(--u));
+    overflow: clip;
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 calc(30 * var(--u)),
+        #000 calc(100% - 30 * var(--u)),
+        transparent
+    );
+}
+.deck-body {
+    position: absolute;
+    inset: 0 calc(27 * var(--u)) 0 calc(74 * var(--u));
+    font-size: calc(24 * var(--u));
+    color: #eeeeef;
+}
+.deck-body > div {
+    height: 100%;
+}
+/* Lines fade where they leave the panel. */
+.deck-scroll {
+    height: 100%;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    padding: calc(8 * var(--u)) 0 calc(36 * var(--u)) calc(11 * var(--u));
+    scroll-padding: calc(20 * var(--u)) 0 calc(36 * var(--u));
+    mask-image: linear-gradient(
+        transparent,
+        #000 calc(14 * var(--u)),
+        #000 calc(100% - 30 * var(--u)),
+        transparent
+    );
+}
+.deck-line {
+    display: flex;
+    justify-content: space-between;
+    gap: calc(20 * var(--u));
+    width: calc(666 * var(--u));
+    line-height: calc(40 * var(--u));
+    text-align: left;
+    opacity: 0.7;
+    transform-origin: 0 50%;
+    transition: transform 0.15s cubic-bezier(0.1, 0.7, 0.3, 1);
+}
+.deck-line > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.deck-line > span + span {
+    flex: none;
+    max-width: 50%;
+}
+.deck-line.current {
+    color: #a8ecff;
+}
+.deck-line:focus {
+    opacity: 1;
+    font-weight: 600;
+    transform: scale(1.02);
+}
+.deck-scroll h3 {
+    margin: calc(8 * var(--u)) 0 0;
+    font-size: calc(18.7 * var(--u));
+    font-weight: 600;
+    color: rgb(0 0 0 / 0.7);
+}
+.deck-text {
+    padding-right: calc(18 * var(--u));
+    font-size: calc(26.7 * var(--u));
+    line-height: 1.32;
+    white-space: pre-line;
+    opacity: 0.85;
+}
+.deck-text:focus {
+    outline: none;
+    opacity: 1;
+}

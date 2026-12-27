@@ -68,18 +68,22 @@ A browser may keep some of these to itself in a normal tab, Ctrl+Shift+T above a
 
 ## Code
 
-- `api.ts` Jellyfin requests and session; `profile.ts` what this browser can decode
-- `player.ts` the single media element, queue, HLS and progress reporting
-- `nav.ts` hash routes and arrow key focus
-- `keys.ts` the shortcuts of Windows Media Center
-- `input.ts` keyboard or pointer mode, and the layout unit `--u` (one pixel of the original at 1366 x 768)
-- `glide.ts` touch, touchpad and wheel gestures with the settling motion
-- `Mosaic.tsx` the wall of album covers behind music, on the player and the start menu
-- `ContextMenu.tsx` the menu of an item and its library
-- `press.ts` the light that crosses a common button (class `btn`) when it is used
-- `typing.ts` jumping to an item by typing its name
-- `Icons.tsx` redrawn SVG artwork; `Overlay.tsx` the mouse and touch controls
-- `Start`, `Library` + `Gallery`, `SlideDeck` (albums and videos), `Details` (series, photos), `NowPlaying` (video) and `Music`, `Login`, `Settings`: the screens
+One component per file, with its stylesheet beside it.
+
+- `app/` the shell: which page is shown, keys and pointer behaviour shared by all of them, the moving backdrop
+- `pages/` a folder per screen, with the parts only it uses: `start`, `library` (also folders, search and continue watching), `series`, `photo`, `now-playing` (`Watching` for video, `Music`), `login`, `settings`
+- `components/` what several screens share: `gallery`, `slide-deck` (details of albums and videos), `context-menu`, `mosaic` (the wall of album covers behind music), `overlay` (the mouse and touch controls), `inset` (the preview in the corner), `video-host`, `clock`
+- `icons/` redrawn SVG artwork, one file each in `svg/`; `index.ts` gives them their names. `defs.svg` holds the gradients they share, so icons that use it look incomplete when opened on their own
+- `api/` Jellyfin requests, session and image addresses
+- `player/` the single media element, queue, HLS and progress reporting; `deviceProfile.ts` what this browser can decode
+- `input/` keyboard or pointer mode, arrow key focus, `shortcuts.ts` (those of Windows Media Center), `gestures.ts` and `glide.ts` (touch, touchpad and wheel with the settling motion), `useTyping.ts` (jumping to an item by its name), `press.ts` (the light that crosses a common button, class `btn`)
+- `lib/` hash routes, data loading, formatting, sounds, and `unit.ts`: the layout unit `--u`, one pixel of the original at 1366 x 768
+- `styles/` shared styles; `index.css` lists every stylesheet of the app. Their order matters, so add new ones there instead of importing them from components
+
+`api`, `player`, `input` and `lib` do not import from `components` or `pages`, and pages do not import from each other.
+
+The code style is described in [CLAUDE.md](CLAUDE.md). `npm run format` applies what can be applied
+automatically, `npm run lint` checks it.
 
 ## Artwork and sounds
 

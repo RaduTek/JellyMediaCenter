@@ -1,0 +1,11 @@
+.settings .actions {
+    position: absolute;
+    top: 12rem;
+    left: 13rem;
+    width: 24rem;
+}
+.settings .facts {
+    position: absolute;
+    top: 27rem;
+    left: 13rem;
+}

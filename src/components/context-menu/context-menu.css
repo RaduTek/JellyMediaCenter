@@ -1,0 +1,114 @@
+/* The page steps back quickly and dims to half. */
+.with-menu .base,
+.with-menu .deck {
+    transition:
+        transform 0.2s cubic-bezier(0.1, 0.7, 0.2, 1),
+        opacity 0.3s;
+}
+.receded .base,
+.receded .deck {
+    transform: scale(0.951);
+    opacity: 0.5;
+}
+/* Behind a card that is itself see-through now, the page would only be in the way. */
+.receded .base.behind {
+    opacity: 0.1;
+}
+/* Only what the menu belongs to stands out. */
+.receded .base .cover.selected {
+    transform: none !important;
+    box-shadow: none !important;
+}
+.receded .base .cover.selected::after {
+    opacity: 0 !important;
+}
+.ctx {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+}
+.ctx-item {
+    position: absolute;
+    scale: var(--to);
+    filter: drop-shadow(0 calc(10 * var(--u)) calc(14 * var(--u)) rgb(0 6 30 / 0.7));
+    animation: ctx-pop 0.2s cubic-bezier(0.2, 0.7, 0.3, 1);
+    transition: scale 0.2s;
+    pointer-events: none;
+}
+@keyframes ctx-pop {
+    from {
+        scale: var(--from);
+    }
+}
+.ctx-item .cover::after {
+    opacity: 1;
+}
+.ctx-panel {
+    position: absolute;
+    /* As wide as the longest item needs, wherever it is placed. */
+    width: max-content;
+    min-width: calc(280 * var(--u));
+    /* The frame: a pale film with a brighter outer edge. */
+    border: calc(4.3 * var(--u)) solid rgb(255 255 255 / 0.27);
+    border-radius: calc(4.5 * var(--u));
+    animation: appear 0.2s;
+    transition: opacity 0.1s;
+}
+.ctx-panel::before {
+    content: '';
+    position: absolute;
+    inset: calc(-4.3 * var(--u));
+    border: calc(1 * var(--u)) solid rgb(255 255 255 / 0.28);
+    border-radius: calc(4.5 * var(--u));
+    pointer-events: none;
+}
+.ctx.closing .ctx-item {
+    scale: var(--from);
+}
+.ctx.closing .ctx-panel {
+    opacity: 0;
+}
+/* What concerns the item, and in a darker shade below it what concerns the library. */
+.ctx-panel > div {
+    padding: calc(8 * var(--u)) calc(9 * var(--u)) calc(8 * var(--u)) calc(7 * var(--u));
+    background: linear-gradient(
+        to right,
+        rgb(71 129 169 / 0.95),
+        rgb(63 119 161 / 0.95) 23%,
+        rgb(47 100 143 / 0.95) 49%,
+        rgb(27 79 126 / 0.95) 75%,
+        rgb(17 66 115 / 0.95)
+    );
+}
+.ctx-panel > div + div {
+    background: linear-gradient(
+        to right,
+        rgb(64 117 155 / 0.95),
+        rgb(56 107 149 / 0.95) 13%,
+        rgb(33 78 120 / 0.95) 49%,
+        rgb(19 58 102 / 0.95) 83%,
+        rgb(15 53 97 / 0.95)
+    );
+}
+.ctx-panel > div:first-child {
+    border-radius: calc(3 * var(--u)) calc(3 * var(--u)) 0 0;
+}
+.ctx-panel > div:last-child {
+    border-radius: 0 0 calc(3 * var(--u)) calc(3 * var(--u));
+}
+.ctx-panel > div:only-child {
+    border-radius: calc(3 * var(--u));
+}
+.ctx-panel .btn {
+    display: block;
+    width: 100%;
+    color: #fff;
+    font-size: calc(24 * var(--u));
+    font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+    .ctx * {
+        animation: none;
+        transition: none;
+    }
+}

@@ -1,0 +1,56 @@
+.mosaic,
+.mosaic > i {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.mosaic {
+    overflow: hidden;
+    transition: opacity 0.5s;
+}
+.mosaic.leaving {
+    opacity: 0;
+}
+/* The glow behind the strip of the start menu. */
+.mosaic > i {
+    background: url('/wmc/mask.start.webp') center / 100% 100%;
+    opacity: 0;
+    transition: opacity 0.5s;
+    animation: appear 0.5s;
+}
+.mosaic > i.shown {
+    opacity: 1;
+}
+.mosaic-wall {
+    position: absolute;
+    inset: 0;
+    /* 4 of the original's pixels every 2 seconds; a lap is one row. */
+    animation: drift 62s linear infinite;
+}
+@keyframes drift {
+    to {
+        transform: translateY(calc(124 * var(--u)));
+    }
+}
+.mosaic-wall img {
+    position: absolute;
+    /* A hair too large, so no gaps show where the unit is not a whole pixel. */
+    width: calc(124 * var(--u) + 0.5px);
+    height: calc(124 * var(--u) + 0.5px);
+    object-fit: cover;
+    box-shadow: 0 0 calc(19 * var(--u)) rgb(40 40 40);
+    visibility: hidden;
+}
+.mosaic-wall img.fallen {
+    visibility: visible;
+    animation: fall 1.5s linear backwards;
+}
+@keyframes fall {
+    0% {
+        opacity: 0;
+        scale: 1.2;
+    }
+    33.3% {
+        opacity: 1;
+    }
+}

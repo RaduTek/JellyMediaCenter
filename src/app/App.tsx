@@ -1,0 +1,84 @@
+import { useEffect } from 'react';
+import { ContextMenu } from '../components/context-menu/ContextMenu';
+import { useMenu } from '../components/context-menu/menu';
+import { Inset } from '../components/inset/Inset';
+import { Mosaic } from '../components/mosaic/Mosaic';
+import { Overlay } from '../components/overlay/Overlay';
+import { Decks } from '../components/slide-deck/Decks';
+import { Defs } from '../icons';
+import { baseOf, isDeck, useRoute } from '../lib/router';
+import { useSession } from '../lib/useSession';
+import { Login } from '../pages/login/Login';
+import { player } from '../player/Player';
+import { usePlayer } from '../player/usePlayer';
+import { Backdrop } from './Backdrop';
+import { Screen } from './Screen';
+import { useGlobalInput } from './useGlobalInput';
+import { useReturnFocus } from './useReturnFocus';
+
+export function App() {
+    const session = useSession();
+    const route = useRoute();
+    const { item } = usePlayer();
+    const menu = useMenu();
+    useGlobalInput();
+    useReturnFocus(!!session && isDeck(route));
+
+    useEffect(() => {
+        if (!session) {
+            void player.stop();
+        }
+    }, [session]);
+
+    if (!session) {
+        return <Login />;
+    }
+
+    const deck = isDeck(route);
+    const receded = !!menu && !menu.closing;
+    const page = deck ? baseOf(route) : route;
+    const start = page.length === 0;
+    const full = route[0] === 'playing';
+    const audio = item?.MediaType === 'Audio';
+    const video = full && !audio;
+    // The start menu has its own Now Playing row, and the player shows the real thing.
+    const inset = item && !full && !start;
+
+    const classes = [
+        'app',
+        inset && 'has-inset',
+        video && 'video',
+        menu && 'with-menu',
+        receded && 'receded',
+    ];
+
+    /** The wall of covers belongs to music, on the player and on the start menu. */
+    const mosaic = () => {
+        if (!audio || deck) {
+            return null;
+        }
+
+        if (full) {
+            return 'playing';
+        }
+
+        return start ? 'start' : null;
+    };
+
+    return (
+        <div className={classes.filter(Boolean).join(' ')}>
+            <Defs aria-hidden />
+            <Backdrop />
+            <Mosaic on={mosaic()} />
+            <div className={deck ? 'base behind' : 'base'} inert={deck || receded}>
+                <Screen route={page} />
+                {inset && <Inset />}
+            </div>
+            <div inert={receded}>
+                <Decks route={deck ? route : null} instantly={full} />
+            </div>
+            <ContextMenu />
+            <Overlay />
+        </div>
+    );
+}

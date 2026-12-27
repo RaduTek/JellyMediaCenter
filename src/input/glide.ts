@@ -1,0 +1,94 @@
+/**
+ * Position along a row of stops (menu rows, actions). Fingers and touchpads move it freely,
+ * keys and mouse wheels move it by whole stops, and it always settles on a stop.
+ */
+export class Glide {
+    pos: number;
+    target: number;
+    private v = 0;
+    held = false;
+    /** How firmly it is drawn to its target. */
+    stiffness = 17;
+
+    constructor(
+        start: number,
+        public count: number,
+        /**
+         * Runs in a circle: positions carry on past the end, where the first stop follows the last.
+         */
+        public loop = false,
+    ) {
+        this.pos = start;
+        this.target = start;
+    }
+
+    get stop() {
+        if (this.loop) {
+            return ((Math.round(this.target) % this.count) + this.count) % this.count;
+        }
+
+        return Math.max(0, Math.min(this.count - 1, Math.round(this.target)));
+    }
+
+    get resting() {
+        return !this.held && this.pos === this.target;
+    }
+
+    to(stop: number) {
+        this.held = false;
+        this.target = this.loop ? Math.round(stop) : Math.max(0, Math.min(this.count - 1, stop));
+    }
+
+    /** Be somewhere else at once, without travelling there. */
+    jump(stop: number) {
+        this.to(stop);
+        this.pos = this.target;
+        this.v = 0;
+    }
+
+    /** Follow a finger. Past either end it gives, but only a little. */
+    drag(pos: number) {
+        const max = this.count - 1;
+        const give = (over: number) => 0.35 * (1 - Math.exp(-over / 0.5));
+        this.held = true;
+
+        if (this.loop) {
+            this.pos = pos;
+        } else if (pos < 0) {
+            this.pos = -give(-pos);
+        } else if (pos > max) {
+            this.pos = max + give(pos - max);
+        } else {
+            this.pos = pos;
+        }
+
+        this.target = this.pos;
+        this.v = 0;
+    }
+
+    /** Let go: glide on in the direction of travel (stops per second), then settle. */
+    release(velocity = 0, reach = 0.18) {
+        this.held = false;
+        this.v = velocity;
+        this.to(Math.round(this.pos + velocity * reach));
+    }
+
+    /** Critically damped spring; matches the quarter-second feel of the original. */
+    step(dt: number) {
+        if (this.held) {
+            return;
+        }
+
+        const w = this.stiffness;
+        const x = this.pos - this.target;
+        const k = (this.v + w * x) * dt;
+        const decay = Math.exp(-w * dt);
+        this.v = (this.v - w * k) * decay;
+        this.pos = this.target + (x + k) * decay;
+
+        if (Math.abs(this.pos - this.target) < 0.001 && Math.abs(this.v) < 0.02) {
+            this.pos = this.target;
+            this.v = 0;
+        }
+    }
+}

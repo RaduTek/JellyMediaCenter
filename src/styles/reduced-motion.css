@@ -1,0 +1,18 @@
+@media (prefers-reduced-motion: reduce) {
+    .mosaic-wall,
+    .mosaic-wall img.fallen,
+    .np *,
+    .np .np-text {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

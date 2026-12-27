@@ -1,0 +1,201 @@
+/* 0 while the gallery is in use, 1 when it has stepped back behind the controls. */
+@property --back {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+.lib {
+    --back: 0;
+    transition: --back 0.28s cubic-bezier(0.2, 0.6, 0.3, 1);
+}
+.lib:has(.lib-head :focus),
+.lib:has(~ .inset:focus) {
+    --back: 1;
+}
+/* The original's 768 high layout, centred when the screen is taller than that. */
+.lib-stage {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(50% - 384 * var(--u));
+    height: calc(768 * var(--u));
+}
+.lib-layer {
+    position: absolute;
+    inset: 0;
+}
+.lib-head h1 {
+    position: absolute;
+    right: calc(57 * var(--u));
+    top: calc(34 * var(--u));
+    max-width: calc(100% - 540 * var(--u));
+    margin: 0;
+    font-size: calc(62 * var(--u));
+    font-weight: 300;
+    line-height: calc(84 * var(--u));
+    color: #1583b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: calc(0.75 - 0.35 * var(--back));
+    mask-image: linear-gradient(165deg, #000 35%, rgb(0 0 0 / 0.35) 80%);
+}
+.lib-actions {
+    position: absolute;
+    left: calc(178 * var(--u));
+    top: calc(29.5 * var(--u));
+    height: calc(105 * var(--u));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+.lib-actions button {
+    position: relative;
+    height: calc(35 * var(--u));
+    padding-left: calc(47 * var(--u));
+    font-size: calc(24 * var(--u));
+    line-height: calc(35 * var(--u));
+    text-align: left;
+    white-space: nowrap;
+    color: #129fd3;
+}
+.lib-actions svg {
+    position: absolute;
+    left: calc(13 * var(--u));
+    top: calc(7.5 * var(--u));
+    width: calc(20 * var(--u));
+    height: calc(20 * var(--u));
+    color: #fff;
+    border-radius: calc(4 * var(--u));
+}
+.lib-actions:focus-within button {
+    color: #9bd3f7;
+    padding-left: calc(42 * var(--u));
+}
+.lib-actions button:focus {
+    color: #fff;
+    font-weight: 600;
+}
+.lib-actions button:focus svg {
+    left: 0;
+    top: calc(4.5 * var(--u));
+    width: calc(31 * var(--u));
+    height: calc(26 * var(--u));
+    padding: calc(3 * var(--u));
+    background: linear-gradient(#6f9fd0, #2c62a4 48%, #123f80 52%, #2f78bd);
+    box-shadow:
+        inset 0 0 0 calc(1.5 * var(--u)) #dcebfa,
+        0 0 calc(12 * var(--u)) rgb(150 210 255 / 0.55);
+}
+.lib-tabs {
+    position: absolute;
+    left: calc(225 * var(--u));
+    right: 0;
+    top: calc(140 * var(--u));
+    height: calc(38 * var(--u));
+    font-size: calc(24 * var(--u));
+    /* Grows out from the selected tab, which keeps its place. */
+    transform-origin: 0 50%;
+    transition: transform 0.2s;
+    touch-action: none;
+}
+.lib-tabs:focus-within {
+    transform: scale(1.067);
+}
+.lib-strip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    gap: calc(65 * var(--u));
+}
+.lib-tabs button {
+    position: relative;
+    flex: none;
+    font-size: 1em;
+    line-height: calc(38 * var(--u));
+    white-space: nowrap;
+    color: #129fd3;
+    transform-origin: 0 50%;
+    transition: color 0.3s;
+}
+.lib-tabs .active {
+    font-size: 1.18em;
+    font-weight: 600;
+    color: #a5dcfa;
+}
+.lib-tabs:focus-within button {
+    color: #8fcdf5;
+}
+.lib-tabs:focus-within .active,
+.lib-tabs button:hover {
+    color: #fff;
+}
+.lib:has(.lib-actions :focus) .lib-tabs .active {
+    color: #35b3e4;
+}
+/* The arrows go when the tabs move, and fade in once the new one is in place. */
+@keyframes in-place {
+    from {
+        opacity: 0;
+    }
+}
+.lib-tabs[data-moved] .active::before,
+.lib-tabs[data-moved] .active::after {
+    animation: in-place 0.25s 0.6s both;
+}
+.lib-tabs .active::before,
+.lib-tabs .active::after {
+    content: '';
+    position: absolute;
+    top: calc(14.5 * var(--u));
+    width: calc(9 * var(--u));
+    height: calc(9 * var(--u));
+    border: solid currentColor;
+    border-width: calc(3 * var(--u)) calc(3 * var(--u)) 0 0;
+}
+.lib-tabs .active::before {
+    left: calc(-19 * var(--u));
+    transform: rotate(-135deg);
+}
+.lib-tabs .active::after {
+    right: calc(-20 * var(--u));
+    transform: rotate(45deg);
+}
+.lib-input {
+    position: absolute;
+    left: calc(224 * var(--u));
+    top: calc(140 * var(--u));
+    width: calc(494 * var(--u));
+    height: calc(40 * var(--u));
+    padding: 0 calc(12 * var(--u));
+    border: calc(1.5 * var(--u)) solid rgb(255 255 255 / 0.4);
+    border-radius: calc(3 * var(--u));
+    background: rgb(4 16 43 / 0.6);
+    color: #fff;
+    font-size: calc(24 * var(--u));
+}
+.lib-input:focus {
+    border-color: #dcebfa;
+    box-shadow: 0 0 calc(12 * var(--u)) rgb(150 210 255 / 0.5);
+}
+.lib .notice,
+.lib .loading {
+    top: calc(330 * var(--u));
+    left: calc(225 * var(--u));
+    font-size: calc(26 * var(--u));
+}
+/* Here the preview of what is playing stands clear of the lines about the selection. */
+.lib ~ .inset {
+    left: calc(36 * var(--u));
+    bottom: calc(32 * var(--u));
+    width: calc(177 * var(--u));
+    height: calc(100 * var(--u));
+}
+.lib ~ .inset.audio {
+    width: calc(118 * var(--u));
+    height: calc(118 * var(--u));
+}
+.lib ~ .inset .caption {
+    display: none;
+}

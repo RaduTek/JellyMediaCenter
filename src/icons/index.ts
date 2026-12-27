@@ -1,0 +1,126 @@
+/**
+ * Media Center artwork redrawn as SVG, traced from the ehres originals at their native pixel grid.
+ * Many icons use the gradients in defs.svg, which App mounts once for the whole page.
+ */
+import Defs from './defs.svg?react';
+import BallsBack from './svg/balls/back.svg?react';
+import BallsOrb from './svg/balls/orb.svg?react';
+import BallsPause from './svg/balls/pause.svg?react';
+import BallsPlay from './svg/balls/play.svg?react';
+import DeckAdd from './svg/deck/add.svg?react';
+import DeckNext from './svg/deck/next.svg?react';
+import DeckPlay from './svg/deck/play.svg?react';
+import DeckPrevious from './svg/deck/previous.svg?react';
+import DeckRestart from './svg/deck/restart.svg?react';
+import LibraryContinue from './svg/library/continue.svg?react';
+import LibraryPlay from './svg/library/play.svg?react';
+import LibrarySearch from './svg/library/search.svg?react';
+import PlayerCheck from './svg/player/check.svg?react';
+import PlayerNote from './svg/player/note.svg?react';
+import PlayerPause from './svg/player/pause.svg?react';
+import PlayerPaused from './svg/player/paused.svg?react';
+import PlayerPlay from './svg/player/play.svg?react';
+import StartDisc from './svg/start/disc.svg?react';
+import StartExtras from './svg/start/extras.svg?react';
+import StartMediaonly from './svg/start/mediaonly.svg?react';
+import StartMovies from './svg/start/movies.svg?react';
+import StartMusic from './svg/start/music.svg?react';
+import StartPictures from './svg/start/pictures.svg?react';
+import StartPower from './svg/start/power.svg?react';
+import StartPowerLarge from './svg/start/power-large.svg?react';
+import StartSearch from './svg/start/search.svg?react';
+import StartSettings from './svg/start/settings.svg?react';
+import StartSettingsLarge from './svg/start/settings-large.svg?react';
+import StartShelf from './svg/start/shelf.svg?react';
+import StartStar from './svg/start/star.svg?react';
+import StartTileGlass from './svg/start/tile-glass.svg?react';
+import StartTv from './svg/start/tv.svg?react';
+import StartVideos from './svg/start/videos.svg?react';
+import TransportForward from './svg/transport/forward.svg?react';
+import TransportGuide from './svg/transport/guide.svg?react';
+import TransportMinus from './svg/transport/minus.svg?react';
+import TransportMuted from './svg/transport/muted.svg?react';
+import TransportNext from './svg/transport/next.svg?react';
+import TransportPlus from './svg/transport/plus.svg?react';
+import TransportPrevious from './svg/transport/previous.svg?react';
+import TransportRecord from './svg/transport/record.svg?react';
+import TransportRewind from './svg/transport/rewind.svg?react';
+import TransportSound from './svg/transport/sound.svg?react';
+import TransportStop from './svg/transport/stop.svg?react';
+
+export { Defs };
+
+/** Round buttons. */
+export { BallsBack as BackBall, BallsOrb as Orb, BallsPause as PauseBall, BallsPlay as PlayBall };
+
+/** The player and its preview. Note stands in for a missing cover. */
+export {
+    PlayerCheck as Check,
+    PlayerNote as Note,
+    PlayerPaused as PausedDisc,
+    PlayerPause as SeekPause,
+    PlayerPlay as SeekPlay,
+};
+
+/** Transport glyphs on the original 38 x 31 grid, centred on 19,15.5. */
+export const TRANSPORT = {
+    forward: TransportForward,
+    guide: TransportGuide,
+    minus: TransportMinus,
+    muted: TransportMuted,
+    next: TransportNext,
+    plus: TransportPlus,
+    previous: TransportPrevious,
+    record: TransportRecord,
+    rewind: TransportRewind,
+    sound: TransportSound,
+    stop: TransportStop,
+} as const;
+
+/** Commands on a slide deck, and the arrows that turn its slides. */
+export const DECK = {
+    add: DeckAdd,
+    next: DeckNext,
+    play: DeckPlay,
+    previous: DeckPrevious,
+    restart: DeckRestart,
+} as const;
+
+/** Actions above the tabs of a library. */
+export const LIBRARY = {
+    continue: LibraryContinue,
+    play: LibraryPlay,
+    search: LibrarySearch,
+} as const;
+
+/**
+ * Unselected actions of the start menu, on their original 162 x 91 canvas. Grids fade out to the
+ * right.
+ */
+export const START = {
+    disc: StartDisc,
+    extras: StartExtras,
+    mediaonly: StartMediaonly,
+    movies: StartMovies,
+    music: StartMusic,
+    pictures: StartPictures,
+    power: StartPower,
+    search: StartSearch,
+    settings: StartSettings,
+    shelf: StartShelf,
+    star: StartStar,
+    tv: StartTv,
+    videos: StartVideos,
+} as const;
+
+export type StartIcon = keyof typeof START;
+
+/**
+ * Selected artwork of the start menu that is plain enough to draw instead of using a bitmap, and
+ * the glass over it.
+ */
+export {
+    StartPowerLarge as PowerLarge,
+    StartSettingsLarge as SettingsLarge,
+    StartTileGlass as TileGlass,
+};

@@ -1,0 +1,132 @@
+import { useEffect } from 'react';
+import { watchContextMenu } from '../components/context-menu/watchContextMenu';
+import { DIRS, moveFocus, pageFocus } from '../input/focus';
+import { pointerMoved, showOverlay, watchInput } from '../input/mode';
+import { swoosh } from '../input/press';
+import { runShortcut } from '../input/shortcuts';
+import { toggleFullscreen } from '../lib/fullscreen';
+import { back, home } from '../lib/router';
+import { sound } from '../lib/sound';
+import { player } from '../player/Player';
+
+/** Keys and pointer behaviour shared by every screen. Screens may preventDefault to take over. */
+export function useGlobalInput() {
+    useEffect(() => {
+        const unwatch = watchInput();
+        const unwatchMenu = watchContextMenu();
+
+        const onKey = (e: KeyboardEvent) => {
+            if (e.defaultPrevented || runShortcut(e) || e.ctrlKey || e.metaKey || e.altKey) {
+                return;
+            }
+
+            const typing = e.target instanceof HTMLInputElement;
+            const dir = DIRS[e.key];
+
+            if (dir) {
+                if (typing && (dir === 'left' || dir === 'right')) {
+                    return;
+                }
+
+                e.preventDefault();
+                moveFocus(dir);
+
+                return;
+            }
+
+            // In a text field Backspace goes back once it is empty, but not while the key is held
+            // to clear it.
+            const erasing =
+                e.target instanceof HTMLInputElement && (e.target.value !== '' || e.repeat);
+
+            if (
+                e.key === 'Escape' ||
+                e.key === 'BrowserBack' ||
+                (e.key === 'Backspace' && !erasing)
+            ) {
+                e.preventDefault();
+                void sound('back');
+                back();
+
+                return;
+            }
+
+            if (typing) {
+                return;
+            }
+
+            if (e.key === 'PageDown' || e.key === 'PageUp') {
+                const moved = pageFocus(e.key === 'PageDown' ? 1 : -1);
+
+                if (moved) {
+                    e.preventDefault();
+
+                    return;
+                }
+            }
+
+            const media: Record<string, () => void> = {
+                MediaPlayPause: () => player.toggle(),
+                MediaStop: () => void player.stop(),
+                MediaTrackNext: () => void player.next(),
+                MediaTrackPrevious: () => void player.prev(),
+                p: () => player.toggle(),
+                m: () => player.toggleMute(),
+                f: toggleFullscreen,
+                '+': () => player.setVolume(player.state.volume + 0.05),
+                '-': () => player.setVolume(player.state.volume - 0.05),
+                Home: home,
+            };
+
+            const action = media[e.key];
+
+            if (action) {
+                e.preventDefault();
+                action();
+            }
+        };
+
+        const onMove = (e: MouseEvent) => {
+            if (!pointerMoved(e)) {
+                return;
+            }
+
+            showOverlay();
+            const el = (e.target as Element).closest?.<HTMLElement>('[data-nav]');
+
+            if (
+                el &&
+                !('still' in el.dataset) &&
+                el !== document.activeElement &&
+                !(document.activeElement instanceof HTMLInputElement)
+            ) {
+                el.focus({ preventScroll: true });
+                void sound('move');
+            }
+        };
+
+        const onClick = (e: MouseEvent) => {
+            const el = (e.target as Element).closest?.<HTMLElement>('[data-nav]');
+
+            if (el) {
+                void sound('select');
+            }
+
+            if (el?.matches('.btn')) {
+                swoosh(el);
+            }
+        };
+
+        window.addEventListener('keydown', onKey);
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('click', onClick);
+
+        return () => {
+            unwatch();
+            unwatchMenu();
+            window.removeEventListener('keydown', onKey);
+            window.removeEventListener('mousemove', onMove);
+            window.removeEventListener('click', onClick);
+        };
+    }, []);
+}

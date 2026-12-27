@@ -1,0 +1,134 @@
+import { useLayoutEffect, useRef } from 'react';
+import { afterSwoosh } from '../../input/press';
+import { sound } from '../../lib/sound';
+import { unit } from '../../lib/unit';
+import { copyOf } from './copyOf';
+import { closeMenu, Entry, getMenu, OpenMenu } from './menu';
+
+export function Panel({ shown: { el, sections, at, closing } }: { shown: OpenMenu }) {
+    const item = useRef<HTMLDivElement>(null);
+    const panel = useRef<HTMLDivElement>(null);
+
+    useLayoutEffect(() => {
+        const u = unit();
+        const now = el.getBoundingClientRect();
+        const w = el.offsetWidth;
+        const h = el.offsetHeight;
+        const pop = Number(getComputedStyle(el).getPropertyValue('--pop')) || 1;
+        // The cover may still be growing; aim for where it ends, and somewhat closer than that.
+        const scale = pop * (w > 400 * u ? 1.02 : 1.09);
+        const x = now.left + now.width / 2;
+        const y = now.top + now.height / 2;
+        const front = item.current!;
+        front.replaceChildren(copyOf(el));
+        front.style.left = `${x - w / 2}px`;
+        front.style.top = `${y - h / 2}px`;
+        front.style.width = `${w}px`;
+        front.style.height = `${h}px`;
+        front.style.setProperty('--from', String(now.width / w));
+        front.style.setProperty('--to', String(scale));
+        el.style.opacity = '0';
+
+        // Beside the item where there is room, otherwise over the far end of it.
+        const box = panel.current!;
+        const gap = 16 * u;
+        const edge = 36 * u;
+        const right = x + (w * scale) / 2 + gap;
+        const left = x - (w * scale) / 2 - gap - box.offsetWidth;
+        const far = innerWidth - edge - box.offsetWidth;
+        let place = far;
+
+        if (right <= far) {
+            place = right;
+        } else if (left >= edge) {
+            place = left;
+        }
+
+        // Level with the middle of the item, but clear of the transport controls at the bottom.
+        const middle = y - box.offsetHeight / 2;
+        const lowest = innerHeight - 62 * u - box.offsetHeight;
+        const top = Math.max(edge, Math.min(middle, lowest));
+
+        box.style.left = `${place}px`;
+        box.style.top = `${top}px`;
+        box.querySelector('button')?.focus({ preventScroll: true });
+
+        window.addEventListener('resize', closeMenu);
+
+        return () => {
+            window.removeEventListener('resize', closeMenu);
+            el.style.opacity = '';
+        };
+    }, []);
+
+    // The page can be used again while the menu is still fading.
+    useLayoutEffect(() => {
+        if (closing && el.isConnected && !el.closest('[inert]')) {
+            el.focus({ preventScroll: true });
+        }
+    }, [closing]);
+
+    const choose = (entry: Entry) =>
+        afterSwoosh(async () => {
+            const now = getMenu();
+
+            // Dismissed in the meantime.
+            if (!now || now.closing) {
+                return;
+            }
+
+            closeMenu();
+
+            try {
+                await entry.run();
+            } catch {
+                void sound('error');
+            }
+        });
+
+    const dismiss = () => {
+        void sound('back');
+        closeMenu();
+    };
+
+    const onClick = (e: React.MouseEvent) => {
+        if (!panel.current!.contains(e.target as Node)) {
+            dismiss();
+        }
+    };
+
+    // A long press may be reported a second time by the browser itself.
+    const onContextMenu = () => {
+        if (performance.now() - at > 800) {
+            dismiss();
+        }
+    };
+
+    return (
+        <div
+            className={closing ? 'ctx closing' : 'ctx'}
+            inert={closing}
+            onClick={onClick}
+            onContextMenu={onContextMenu}
+        >
+            <div className="ctx-item" ref={item} aria-hidden />
+            <div className="ctx-panel" ref={panel} data-modal role="menu">
+                {sections.map((entries, i) => (
+                    <div key={i} role="group">
+                        {entries.map((entry) => (
+                            <button
+                                key={entry.label}
+                                className="btn"
+                                data-nav
+                                role="menuitem"
+                                onClick={() => choose(entry)}
+                            >
+                                {entry.label}
+                            </button>
+                        ))}
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+}

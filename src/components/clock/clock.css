@@ -1,0 +1,5 @@
+.clock {
+    font-weight: 600;
+    font-size: calc(23 * var(--u));
+    color: #f2f2f2;
+}

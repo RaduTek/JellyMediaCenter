@@ -1,0 +1,40 @@
+{
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "jsPlugins": ["@stylistic/eslint-plugin"],
+    "categories": { "correctness": "off" },
+    "rules": {
+        "curly": ["error", "all"],
+        "no-nested-ternary": "error",
+        "no-sequences": ["error", { "allowInParentheses": false }],
+        "no-multi-assign": "error",
+        "no-return-assign": ["error", "always"],
+        "no-unused-expressions": "error",
+        "no-cond-assign": ["error", "always"],
+        "@stylistic/max-len": [
+            "error",
+            { "code": 100, "ignoreUrls": true, "ignorePattern": "^import |viewBox| d=" }
+        ],
+        "@stylistic/max-statements-per-line": ["error", { "max": 1 }],
+        "@stylistic/lines-between-class-members": [
+            "error",
+            "always",
+            { "exceptAfterSingleLine": true }
+        ],
+        "@stylistic/padding-line-between-statements": [
+            "error",
+            {
+                "blankLine": "always",
+                "prev": ["block-like", "multiline-const", "multiline-let", "multiline-expression"],
+                "next": "*"
+            },
+            {
+                "blankLine": "always",
+                "prev": "*",
+                "next": ["block-like", "multiline-const", "multiline-expression", "return", "throw"]
+            },
+            { "blankLine": "always", "prev": "export", "next": "*" },
+            { "blankLine": "always", "prev": "*", "next": "export" },
+            { "blankLine": "any", "prev": ["case", "default"], "next": ["case", "default"] }
+        ]
+    }
+}

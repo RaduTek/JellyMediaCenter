@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute">
+    <defs>
+        <linearGradient id="glyph" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" />
+            <stop offset="1" stop-color="#c9d8e6" />
+        </linearGradient>
+        <filter id="lift" x="-30%" y="-30%" width="160%" height="170%">
+            <feDropShadow dx="0.6" dy="0.9" stdDeviation="0.6" flood-color="#001030" flood-opacity=".75" />
+        </filter>
+        <radialGradient id="blueBall" cx=".5" cy="1.02" r="1.02">
+            <stop offset="0" stop-color="#86f0ff" />
+            <stop offset=".22" stop-color="#38b4fb" />
+            <stop offset=".45" stop-color="#0b45dc" />
+            <stop offset=".62" stop-color="#0420a4" />
+            <stop offset="1" stop-color="#2a3cae" />
+        </radialGradient>
+        <linearGradient id="blueGloss" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f1f0ff" stop-opacity=".95" />
+            <stop offset="1" stop-color="#8f9be4" stop-opacity=".5" />
+        </linearGradient>
+        <linearGradient id="ballRim" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e6e6ff" />
+            <stop offset=".5" stop-color="#5a78e0" />
+            <stop offset="1" stop-color="#b6f3ff" />
+        </linearGradient>
+        <radialGradient id="greenBall" cx=".5" cy="1.02" r="1.04">
+            <stop offset="0" stop-color="#d6ff1c" />
+            <stop offset=".2" stop-color="#94d80c" />
+            <stop offset=".45" stop-color="#2f8f0c" />
+            <stop offset=".64" stop-color="#11500e" />
+            <stop offset="1" stop-color="#3f6a38" />
+        </radialGradient>
+        <linearGradient id="greenGloss" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#eef6e6" stop-opacity=".85" />
+            <stop offset="1" stop-color="#9fc489" stop-opacity=".28" />
+        </linearGradient>
+        <linearGradient id="greenRim" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c4d8b8" />
+            <stop offset=".5" stop-color="#3f8a26" />
+            <stop offset="1" stop-color="#d9ff52" />
+        </linearGradient>
+        <linearGradient id="paneR" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f7a07c" />
+            <stop offset="1" stop-color="#d8380c" />
+        </linearGradient>
+        <linearGradient id="paneG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#c0e08e" />
+            <stop offset="1" stop-color="#5da92a" />
+        </linearGradient>
+        <linearGradient id="paneB" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8fcdf6" />
+            <stop offset="1" stop-color="#1f74d2" />
+        </linearGradient>
+        <linearGradient id="paneY" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffdf7d" />
+            <stop offset="1" stop-color="#f8a411" />
+        </linearGradient>
+        <linearGradient id="fadeRight">
+            <stop offset="0" stop-color="#fff" stop-opacity=".62" />
+            <stop offset=".45" stop-color="#fff" stop-opacity=".95" />
+            <stop offset=".6" stop-color="#fff" stop-opacity=".72" />
+            <stop offset="1" stop-color="#fff" stop-opacity=".04" />
+        </linearGradient>
+        <linearGradient id="sheen">
+            <stop offset="0" stop-color="#fff" stop-opacity=".95" />
+            <stop offset="1" stop-color="#fff" stop-opacity=".45" />
+        </linearGradient>
+        <radialGradient id="tileGloss" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(38 4) scale(190 66)">
+            <stop offset="0" stop-color="#fff" stop-opacity=".6" />
+            <stop offset=".5" stop-color="#fff" stop-opacity=".33" />
+            <stop offset="1" stop-color="#fff" stop-opacity=".13" />
+        </radialGradient>
+        <linearGradient id="tileGlossLow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".09" />
+            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="tileRim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".6" />
+            <stop offset=".3" stop-color="#fff" stop-opacity=".78" />
+            <stop offset=".6" stop-color="#fff" stop-opacity=".5" />
+            <stop offset="1" stop-color="#fff" stop-opacity=".16" />
+        </linearGradient>
+        <linearGradient id="plate" x1="0" y1="0" x2=".5" y2="1">
+            <stop offset="0" stop-color="#8296bb" />
+            <stop offset=".45" stop-color="#1d3767" />
+            <stop offset="1" stop-color="#04204f" />
+        </linearGradient>
+        <linearGradient id="plateRed" x1="0" y1="0" x2=".5" y2="1">
+            <stop offset="0" stop-color="#d99a9a" />
+            <stop offset=".45" stop-color="#a31c1c" />
+            <stop offset="1" stop-color="#6d0808" />
+        </linearGradient>
+    </defs>
+</svg>

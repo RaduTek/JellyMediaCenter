@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="19" fill="url(#blueBall)" />
+    <path d="M2.2 20A17.8 17.8 0 0 1 37.8 20C28.9 16.44 11.1 16.44 2.2 20Z" fill="url(#blueGloss)" />
+    <circle cx="20" cy="20" r="19" fill="none" stroke="url(#ballRim)" stroke-width=".9" />
+    <g filter="url(#lift)" fill="url(#glyph)">
+        <path d="M7 20L18.500 9.500Q20.500 8 22 10Q23 11.700 21.500 13.200L17.800 17H31Q33 17 33 20T31 23H17.800L21.500 26.800Q23 28.300 22 30Q20.500 32 18.500 30.500Z" />
+    </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 162 91">
+    <mask id="fade-shelf" maskUnits="userSpaceOnUse" x="0" y="0" width="162" height="91">
+        <rect x="20" width="122" height="91" fill="url(#fadeRight)" />
+    </mask>
+    <g fill="#fff" mask="url(#fade-shelf)">
+        <rect x="27" y="28" width="24" height="36" />
+        <rect x="52" y="28" width="5" height="36" />
+        <rect x="72" y="28" width="5" height="36" />
+        <rect x="78" y="28" width="5" height="36" />
+        <rect x="84" y="28" width="25" height="36" />
+        <rect x="110" y="28" width="24" height="36" />
+        <path d="M65 28l5 1-8 35-5-1z" />
+    </g>
+</svg>

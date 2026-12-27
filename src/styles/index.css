@@ -1,0 +1,29 @@
+/*
+ * Every stylesheet of the app, in the order it applies. The order matters: some rules here have the
+ * same weight and the later one wins, so components do not import their own CSS.
+ */
+@import './fonts.css';
+@import './base.css';
+@import './forms.css';
+@import '../app/backdrop.css';
+@import '../components/overlay/overlay.css';
+@import './button.css';
+@import './cover.css';
+@import '../pages/start/start.css';
+@import '../components/clock/clock.css';
+@import '../pages/library/library.css';
+@import '../components/gallery/gallery.css';
+@import '../components/context-menu/context-menu.css';
+@import '../components/slide-deck/slide-deck.css';
+@import './details.css';
+@import '../pages/settings/settings.css';
+@import '../pages/series/series.css';
+@import '../pages/photo/photo.css';
+@import '../components/video-host/video-host.css';
+@import '../components/inset/inset.css';
+@import '../pages/now-playing/now-playing.css';
+@import '../components/mosaic/mosaic.css';
+@import '../pages/now-playing/music.css';
+@import '../pages/now-playing/watching.css';
+@import '../pages/login/login.css';
+@import './reduced-motion.css';

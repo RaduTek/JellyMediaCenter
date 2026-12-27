@@ -1,0 +1,96 @@
+/*
+ * Everything is sized in rem and 1rem follows the window, so the layout scales like a TV interface.
+ */
+:root {
+    font-size: max(9px, min(calc(100vh / 45), calc(100vw / 62)));
+    --glow: #8fd0ff;
+    --text: #eef6ff;
+    --dim: #a9c4e6;
+    --edge: 5rem;
+    /* One pixel of the original at 1366 x 768. Everything traced from it is sized in this. */
+    --u: 1px; /* kept up to date by lib/unit.ts */
+}
+* {
+    box-sizing: border-box;
+}
+html,
+body,
+#root {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+body {
+    color: var(--text);
+    font:
+        400 1.25rem/1.4 'WMC',
+        'SegoeUI',
+        'Selawik',
+        sans-serif;
+    background: #04164a;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+html[data-input='keys'],
+html[data-input='keys'] * {
+    cursor: none !important;
+}
+h1,
+h2,
+p {
+    margin: 0;
+    font-weight: 300;
+}
+svg {
+    fill: currentColor;
+    display: block;
+}
+
+.screen {
+    position: absolute;
+    inset: 0;
+    animation: arrive 0.28s ease-out;
+}
+@keyframes arrive {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+}
+.screen > h1 {
+    position: absolute;
+    top: 2.6rem;
+    left: 13rem;
+    right: 11rem;
+    font-size: 3.4rem;
+    line-height: 1.2;
+    color: #cfe5ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.loading,
+.notice {
+    position: absolute;
+    top: 45%;
+    left: var(--edge);
+    right: var(--edge);
+    font-size: 1.7rem;
+    color: var(--dim);
+}
+.loading {
+    animation: pulse 1.4s 0.4s infinite alternate both;
+}
+.centre {
+    text-align: center;
+}
+@keyframes pulse {
+    from {
+        opacity: 0;
+    }
+}
+@keyframes appear {
+    from {
+        opacity: 0;
+    }
+}

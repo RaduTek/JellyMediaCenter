@@ -1,0 +1,87 @@
+/*
+ * Made of the original's COMMON.BUTTON pictures: nothing but text until it is selected, then a
+ * glass face on which a faint light swells and fades. When activated a streak of light crosses it,
+ * see input/press.ts.
+ */
+.btn {
+    position: relative;
+    isolation: isolate;
+    height: calc(51 * var(--u));
+    /*
+     * Letters sit low in their line; the space below brings them to the middle of the face at any
+     * size.
+     */
+    padding: 0 calc(17 * var(--u)) 0.23em;
+    font-size: calc(28 * var(--u));
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #97d9ff;
+}
+.btn:focus {
+    color: #f2f2f2;
+}
+.btn:focus::before,
+.btn:focus::after,
+.ctx-item .btn::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border: calc(8 * var(--u)) solid transparent;
+    border-image: url('/wmc/button.focus.webp') 24 fill;
+}
+.btn:focus::after {
+    border-image-source: url('/wmc/button.pulse.webp');
+    animation: btn-pulse 3s ease-in-out infinite;
+}
+.btn.wide:focus::before,
+.ctx-item .btn.wide::before {
+    border-image-source: url('/wmc/button.wide.focus.webp');
+}
+.btn.wide:focus::after {
+    border-image-source: url('/wmc/button.wide.pulse.webp');
+}
+@keyframes btn-pulse {
+    0%,
+    100% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.63;
+    }
+}
+/* On the face, behind the text; it comes and goes softly at both ends. */
+.btn > .swoosh {
+    position: absolute;
+    z-index: -1;
+    inset: calc(4 * var(--u));
+    overflow: hidden;
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 calc(12 * var(--u)),
+        #000 calc(100% - 12 * var(--u)),
+        transparent
+    );
+}
+.btn > .swoosh > i {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    aspect-ratio: 443 / 56;
+    background: url('/wmc/button.swoosh.webp') center / 100% 100%;
+    opacity: 0.75;
+}
+.btn > .check {
+    position: absolute;
+    right: calc(14 * var(--u));
+    top: calc(12.5 * var(--u));
+    width: calc(27 * var(--u));
+    height: calc(26 * var(--u));
+    fill: none;
+    stroke: #e8eaee;
+    stroke-width: 3.6;
+}

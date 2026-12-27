@@ -1,0 +1,147 @@
+.osd {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.25s,
+        visibility 0.25s;
+}
+.shown .osd {
+    opacity: 1;
+    visibility: visible;
+}
+.osd::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 38%;
+    pointer-events: none;
+    background: linear-gradient(transparent, rgb(0 6 24 / 0.7));
+}
+.osd .clock {
+    position: absolute;
+    right: calc(147 * var(--u));
+    top: calc(57 * var(--u));
+    transform: translate(50%, -50%);
+    padding: calc(16 * var(--u)) calc(44 * var(--u));
+    background: radial-gradient(
+        closest-side,
+        rgb(74 118 170 / 0.75),
+        rgb(40 80 140 / 0.4) 55%,
+        transparent
+    );
+}
+.osd .title {
+    position: absolute;
+    left: calc(267 * var(--u));
+    right: calc(262 * var(--u));
+    bottom: calc(158 * var(--u));
+    font-size: calc(28 * var(--u));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.seek {
+    position: absolute;
+    left: calc(267 * var(--u));
+    right: calc(262 * var(--u));
+    bottom: calc(80 * var(--u));
+    height: calc(24 * var(--u));
+    cursor: pointer;
+    touch-action: none;
+}
+.seek::before,
+.seek > i {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(10 * var(--u));
+    height: calc(5 * var(--u));
+    border-radius: calc(3 * var(--u));
+}
+.seek::before {
+    right: 0;
+    background: linear-gradient(#5b5f6b, #a5a9b4);
+    opacity: 0.75;
+}
+.seek > i {
+    background: linear-gradient(#fff, #cfe0f4);
+}
+.seek > i::after {
+    content: '';
+    position: absolute;
+    right: calc(-6 * var(--u));
+    top: 50%;
+    width: calc(12 * var(--u));
+    height: calc(12 * var(--u));
+    margin-top: calc(-6 * var(--u));
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 calc(8 * var(--u)) #cfe6ff;
+}
+.bubble {
+    position: absolute;
+    bottom: calc(28 * var(--u));
+    transform: translateX(-50%);
+    min-width: calc(140 * var(--u));
+    height: calc(31 * var(--u));
+    padding: 0 calc(14 * var(--u));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(12 * var(--u));
+    border-radius: calc(4 * var(--u));
+    background: linear-gradient(#c9ced9, #aab0c0);
+    color: #4c5160;
+    font-weight: 600;
+    font-size: calc(20 * var(--u));
+}
+.bubble::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    margin-left: calc(-7 * var(--u));
+    border: calc(7 * var(--u)) solid transparent;
+    border-top-color: #aab0c0;
+    border-bottom: 0;
+}
+.bubble svg {
+    width: calc(11 * var(--u));
+}
+.total {
+    position: absolute;
+    left: calc(100% + 12 * var(--u));
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 600;
+    font-size: calc(20 * var(--u));
+}
+.words {
+    position: absolute;
+    right: calc(262 * var(--u));
+    bottom: calc(116 * var(--u));
+    display: flex;
+    gap: calc(12 * var(--u));
+}
+.words .btn {
+    height: calc(40 * var(--u));
+    padding-inline: calc(14 * var(--u));
+    font-size: calc(22 * var(--u));
+}
+.popup {
+    position: absolute;
+    right: 3rem;
+    bottom: 10rem;
+    width: 28rem;
+    max-height: 28rem;
+    overflow-y: auto;
+    padding: 1.4rem;
+    display: grid;
+    gap: 0.5rem;
+    background: rgb(6 28 68 / 0.95);
+    border: 0.1rem solid rgb(255 255 255 / 0.35);
+    border-radius: 0.3rem;
+}
+.popup .btn {
+    padding-right: calc(48 * var(--u));
+}

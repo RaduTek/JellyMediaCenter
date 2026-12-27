@@ -1,0 +1,270 @@
+.np {
+    --slide: cubic-bezier(0.45, 0, 0.25, 1);
+    position: absolute;
+    inset: 0;
+}
+/* The original's 768 high layout, centred when the screen is taller than that. */
+.np-stage {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(50% - 384 * var(--u));
+    height: calc(768 * var(--u));
+}
+.np-menu,
+.np-menu-glow {
+    transition:
+        transform 1s var(--slide),
+        opacity 1s;
+    animation: from-left 1s var(--slide);
+}
+.np:not(.menu) .np-menu,
+.np:not(.menu) .np-menu-glow {
+    transform: translateX(calc(-600 * var(--u)));
+    opacity: 0;
+    transition-duration: 1.5s, 1s;
+}
+@keyframes from-left {
+    from {
+        transform: translateX(calc(-600 * var(--u)));
+        opacity: 0;
+    }
+}
+.np-menu-glow {
+    position: absolute;
+    left: calc(-120 * var(--u));
+    width: calc(530 * var(--u));
+    top: calc(-120 * var(--u));
+    bottom: calc(-120 * var(--u));
+    background: url('/wmc/glow.menu.webp') center / 100% 100%;
+}
+.np-menu {
+    position: absolute;
+    left: calc(43 * var(--u));
+    top: calc(200 * var(--u));
+    display: grid;
+    gap: calc(4 * var(--u));
+}
+.np-menu .btn {
+    width: calc(251 * var(--u));
+    text-shadow: 0 calc(1 * var(--u)) calc(3 * var(--u)) rgb(0 10 40 / 0.6);
+}
+/* From the middle of the cover out over the text, and beyond the edge of the screen. */
+.np-glow {
+    position: absolute;
+    top: calc(50 * var(--u));
+    height: calc(646 * var(--u));
+    left: calc(513 * var(--u));
+    right: calc(-150 * var(--u));
+    transition:
+        left 1.5s var(--slide),
+        right 1.5s var(--slide);
+}
+.np.right .np-glow {
+    left: calc(-150 * var(--u));
+    right: calc(399 * var(--u));
+}
+.np.left .np-glow {
+    left: calc(399 * var(--u));
+}
+.np-glow i {
+    position: absolute;
+    inset: 0;
+    background: url('/wmc/glow.cover.webp') center / 100% 100%;
+    transform-origin: 0 30%;
+    animation:
+        glow-grow 0.4s linear,
+        glow-in 1s var(--slide);
+}
+@keyframes glow-grow {
+    from {
+        scale: 0;
+    }
+}
+@keyframes glow-in {
+    0% {
+        translate: calc(-200 * var(--u));
+        opacity: 0;
+    }
+    30% {
+        opacity: 0;
+    }
+}
+.np-cover {
+    position: absolute;
+    left: 0;
+    top: calc(174 * var(--u));
+    width: calc(398 * var(--u));
+    height: calc(398 * var(--u));
+    transform: translateX(calc(314 * var(--u))) scale(0.76);
+    transition: transform 1.5s var(--slide);
+}
+.np.right .np-cover {
+    transform: translateX(calc(100vw - 598 * var(--u))) scale(1);
+}
+.np.left .np-cover {
+    transform: translateX(calc(200 * var(--u))) scale(1);
+}
+.np-cover > div {
+    position: absolute;
+    inset: 0;
+    box-shadow: 0 0 calc(60 * var(--u)) rgb(20 20 20 / 0.9);
+    animation: cover-in 2.6s;
+}
+/* Flies in from its centre, then settles slowly. */
+@keyframes cover-in {
+    0% {
+        scale: 0;
+        opacity: 0;
+        animation-timing-function: cubic-bezier(0.3, 0.5, 0.6, 0.93);
+    }
+    27% {
+        scale: 0.92;
+        opacity: 1;
+        animation-timing-function: cubic-bezier(0.2, 0.5, 0.4, 1);
+    }
+}
+.np-cover img,
+.np-note {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.np-note {
+    background: linear-gradient(160deg, #3f86cf, #164a8f 55%, #0d2f66);
+    fill: rgb(190 212 236 / 0.55);
+    stroke: rgb(225 238 250 / 0.8);
+    stroke-width: 3;
+}
+.np-paused {
+    position: absolute;
+    right: calc(20 * var(--u));
+    bottom: calc(20 * var(--u));
+    width: calc(54 * var(--u));
+    height: calc(54 * var(--u));
+    filter: drop-shadow(0 0 calc(3 * var(--u)) rgb(0 0 0 / 0.8));
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.np-paused.on {
+    opacity: 1;
+}
+.np-text {
+    position: absolute;
+    top: calc(377 * var(--u));
+    left: calc(689 * var(--u));
+    right: calc(20 * var(--u));
+    max-width: calc(480 * var(--u));
+    /* "translate" is left to the entrance. */
+    transform: translateY(-50%);
+    display: grid;
+    gap: calc(8 * var(--u));
+    font-size: calc(24 * var(--u));
+    line-height: 1.27;
+    color: #eeeeef;
+    text-shadow: 0 calc(1 * var(--u)) calc(3 * var(--u)) rgb(0 10 40 / 0.6);
+    transform-origin: 0 100%;
+    animation: text-move 1.5s;
+}
+.np.entering .np-text {
+    animation: text-in 2.6s;
+}
+.np:not(.menu) .np-text {
+    font-size: calc(32 * var(--u));
+}
+.np.right .np-text {
+    left: auto;
+    right: calc(645 * var(--u));
+    text-align: right;
+}
+.np.left .np-text {
+    left: calc(645 * var(--u));
+}
+@keyframes text-in {
+    0% {
+        translate: calc(-200 * var(--u));
+        scale: 0.97;
+        opacity: 0;
+        animation-timing-function: cubic-bezier(0.45, 0, 0.35, 1);
+    }
+    11.5% {
+        opacity: 0;
+    }
+    38.5% {
+        translate: calc(-10 * var(--u));
+        scale: 0.97;
+        opacity: 1;
+        animation-timing-function: ease-out;
+    }
+}
+@keyframes text-move {
+    0%,
+    53% {
+        opacity: 0;
+    }
+    80% {
+        opacity: 0.2;
+    }
+}
+.np-text h1,
+.np-text p {
+    font-weight: 400;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+.np-text p:empty {
+    display: none;
+}
+.np-text h1,
+.np-text time {
+    font-size: calc(28 * var(--u));
+}
+.np:not(.menu) .np-text :is(h1, time) {
+    font-size: calc(37 * var(--u));
+}
+.np-text time,
+.np-facts {
+    color: #97d9ff;
+}
+.np-text .np-error {
+    font-size: calc(21 * var(--u));
+    -webkit-line-clamp: 4;
+}
+.np-facts {
+    position: relative;
+    height: calc(36 * var(--u));
+    overflow: hidden;
+    font-size: calc(24 * var(--u));
+    line-height: calc(36 * var(--u));
+}
+.np-facts span {
+    position: absolute;
+    inset: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.np-facts .come {
+    animation: fact-in 1s var(--slide);
+}
+.np-facts .gone {
+    animation: fact-out 1s var(--slide) forwards;
+}
+@keyframes fact-in {
+    from {
+        transform: translateY(-100%);
+    }
+}
+@keyframes fact-out {
+    to {
+        transform: translateY(100%);
+    }
+}
+.app:has(.np:not(.menu)) .overlay {
+    opacity: 0;
+    visibility: hidden;
+}

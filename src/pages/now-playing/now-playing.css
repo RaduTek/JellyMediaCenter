@@ -1,0 +1,18 @@
+.playing {
+    background: #000;
+    animation: none;
+}
+.stage,
+.stage .video-host {
+    position: absolute;
+    inset: 0;
+}
+.playing.audio {
+    background: none;
+}
+.playing.audio .stage {
+    visibility: hidden;
+}
+.playing:not(.shown) {
+    cursor: none;
+}

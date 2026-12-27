@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 54">
+    <defs>
+        <radialGradient id="npBall" cx=".5" cy="1" r=".95">
+            <stop offset="0" stop-color="#cfd0d2" />
+            <stop offset=".45" stop-color="#77787a" />
+            <stop offset="1" stop-color="#4b4a4a" />
+        </radialGradient>
+        <linearGradient id="npShine" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".7" />
+            <stop offset="1" stop-color="#fff" stop-opacity=".12" />
+        </linearGradient>
+    </defs>
+    <circle cx="27" cy="27" r="24.500" fill="url(#npBall)" stroke="#a9abae" stroke-width="1.500" />
+    <ellipse cx="27" cy="14.500" rx="17" ry="11" fill="url(#npShine)" />
+    <path d="M16.500 15.500h7.500v24h-7.500zM30.500 15.500H38v24h-7.500z" fill="#f1f1f1" />
+</svg>

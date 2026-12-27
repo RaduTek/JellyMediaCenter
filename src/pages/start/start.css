@@ -1,0 +1,333 @@
+.start {
+    touch-action: none;
+    overflow: hidden;
+    /* No zoom of the whole screen here: the frame never moves. */
+    animation-name: appear;
+}
+/*
+ * Fixed to the screen: whatever moves inside, contents fade out towards the top and bottom edges.
+ */
+.sm-fade {
+    position: absolute;
+    inset: 0;
+    mask-image: linear-gradient(
+        transparent calc(88 * var(--u)),
+        #000 calc(168 * var(--u)),
+        #000 calc(100% - 78 * var(--u)),
+        transparent calc(100% - 20 * var(--u))
+    );
+}
+/* The original's 768 high layout, centred when the screen is taller than that. */
+.sm-stage {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(50% - 384 * var(--u));
+    height: calc(768 * var(--u));
+}
+.sm-titles {
+    position: absolute;
+    inset: 0;
+    transform-origin: calc(229 * var(--u)) calc(464.5 * var(--u));
+}
+/* Titles, then icons, then the frame. Positions within these layers are written by Menu.tsx. */
+.sm-title {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: calc(58.5 * var(--u));
+    line-height: 1.2;
+    font-weight: 300;
+    white-space: nowrap;
+    cursor: pointer;
+    will-change: transform;
+}
+/*
+ * A gap as wide as the frame: small icons vanish at its sides instead of showing behind the large
+ * artwork.
+ */
+.sm-icons {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    clip-path: polygon(
+        evenodd,
+        0 -100vh,
+        100% -100vh,
+        100% 200vh,
+        0 200vh,
+        0 -100vh,
+        calc(229 * var(--u)) -100vh,
+        calc(485 * var(--u)) -100vh,
+        calc(485 * var(--u)) 200vh,
+        calc(229 * var(--u)) 200vh,
+        calc(229 * var(--u)) -100vh
+    );
+}
+.sm-icons > div {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    transform-origin: calc(229 * var(--u)) calc(464.5 * var(--u));
+    will-change: transform;
+}
+.sm-action {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+}
+.sm-action > * {
+    position: absolute;
+}
+.sm-small {
+    left: calc(-81 * var(--u));
+    top: calc(-45.5 * var(--u));
+    width: calc(162 * var(--u));
+    height: calc(91 * var(--u));
+    opacity: 0.3;
+}
+.sm-small svg {
+    width: 100%;
+    height: 100%;
+}
+.sm-name {
+    top: calc(46 * var(--u));
+    left: calc(-100 * var(--u));
+    width: calc(200 * var(--u));
+    text-align: center;
+    white-space: nowrap;
+    font-size: calc(21 * var(--u));
+    line-height: 1.3;
+    color: #97c0ea;
+    opacity: 0.68;
+}
+.sm-frame {
+    position: absolute;
+    left: calc(229 * var(--u));
+    top: calc(464.5 * var(--u));
+    width: calc(256 * var(--u));
+    height: calc(141 * var(--u));
+    border-radius: calc(3 * var(--u));
+    box-shadow: calc(10 * var(--u)) calc(12 * var(--u)) calc(22 * var(--u)) rgb(0 8 40 / 0.5);
+}
+.sm-window {
+    position: absolute;
+    inset: calc(2 * var(--u));
+    /* Cut off left and right only. */
+    clip-path: inset(-100vh 0);
+}
+.sm-window > div {
+    position: absolute;
+    inset: 0;
+    transform-origin: calc(-2 * var(--u)) calc(-2 * var(--u));
+}
+.sm-art,
+.sm-art > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.sm-art img {
+    object-fit: fill;
+}
+.sm-art .cover-art {
+    object-fit: contain;
+}
+.sm-frame .glass {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/*
+ * The focus loop: one faint light circling the frame, seen as a halo outside it, a hotspot on the
+ * rim and a sheen on the glass. It only surfaces around the top right and bottom left corners.
+ */
+.sm-halo,
+.sm-rim,
+.sm-sheen {
+    position: absolute;
+    pointer-events: none;
+}
+.sm-halo i,
+.sm-rim i,
+.sm-sheen i {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    animation:
+        loop 15s linear infinite,
+        corners 15s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+/* Everything but the inside of the frame. */
+.sm-halo {
+    inset: calc(-80 * var(--u));
+    padding: calc(80 * var(--u));
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+}
+.sm-halo i {
+    left: 0;
+    top: 0;
+    width: calc(160 * var(--u));
+    height: calc(160 * var(--u));
+    background: radial-gradient(
+        closest-side,
+        rgb(214 236 255 / 0.2),
+        rgb(160 212 255 / 0.1) 36%,
+        rgb(110 185 255 / 0.03) 68%,
+        transparent
+    );
+}
+/* Only the rim itself. */
+.sm-rim {
+    inset: 0;
+    padding: calc(2.2 * var(--u));
+    border-radius: calc(3 * var(--u));
+    overflow: hidden;
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+}
+.sm-rim i {
+    left: calc(-36 * var(--u));
+    top: calc(-36 * var(--u));
+    width: calc(72 * var(--u));
+    height: calc(72 * var(--u));
+    background: radial-gradient(
+        closest-side,
+        rgb(255 255 255 / 0.6),
+        rgb(190 238 255 / 0.3) 50%,
+        transparent
+    );
+}
+/* Only the upper, glossy part of the glass, along its curve. */
+.sm-sheen {
+    inset: calc(2 * var(--u));
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% 19%, 80% 19.5%, 60% 23%, 40% 29%, 20% 37.5%, 0 46.5%);
+}
+.sm-sheen i {
+    left: calc(-88 * var(--u));
+    top: calc(-88 * var(--u));
+    width: calc(176 * var(--u));
+    height: calc(176 * var(--u));
+    background: radial-gradient(
+        closest-side,
+        rgb(255 255 255 / 0.12),
+        rgb(255 255 255 / 0.04) 50%,
+        transparent
+    );
+}
+/* Constant speed: each side takes its share of the perimeter. */
+@keyframes loop {
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+    32.240% {
+        transform: translate(calc(256 * var(--u)), 0);
+    }
+    50% {
+        transform: translate(calc(256 * var(--u)), calc(141 * var(--u)));
+    }
+    82.240% {
+        transform: translate(0, calc(141 * var(--u)));
+    }
+}
+
+/* Same clock as the loop: zero at the middle of each side, brightest on the two corners. */
+@keyframes corners {
+    0%,
+    16.120% {
+        opacity: 0;
+    }
+    32.240% {
+        opacity: 1;
+    }
+    41.120%,
+    66.120% {
+        opacity: 0;
+    }
+    82.240% {
+        opacity: 1;
+    }
+    91.120%,
+    100% {
+        opacity: 0;
+    }
+}
+
+.sm-labels {
+    position: absolute;
+    left: calc(230 * var(--u));
+    top: calc(612 * var(--u));
+    width: calc(244 * var(--u));
+    pointer-events: none;
+}
+.sm-labels > div {
+    position: absolute;
+    inset: 0;
+    transform-origin: calc(-1 * var(--u)) calc(-147.5 * var(--u));
+}
+.sm-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    color: #dbdee4;
+}
+.sm-label b {
+    display: block;
+    font-weight: 400;
+    font-size: calc(30 * var(--u));
+    line-height: 1.24;
+}
+.sm-label em {
+    display: block;
+    font-style: normal;
+    font-size: calc(21 * var(--u));
+    line-height: 1.25;
+    color: #97d9ff;
+}
+.sm-label.left b {
+    text-align: left;
+}
+.sm-clock {
+    position: absolute;
+    right: calc(50 * var(--u));
+    top: calc(28 * var(--u));
+    height: calc(36 * var(--u));
+    display: flex;
+    align-items: center;
+    gap: calc(12 * var(--u));
+    opacity: 0.68;
+    transition: opacity 0.25s;
+}
+.sm-clock .clock {
+    font-size: calc(22 * var(--u));
+}
+.sm-clock svg {
+    width: calc(36 * var(--u));
+    height: calc(36 * var(--u));
+}
+html[data-input='pointer'] .sm-clock {
+    opacity: 0;
+}
+.notice.low {
+    top: auto;
+    bottom: 1.5rem;
+}
