@@ -96,8 +96,9 @@ export function useGlobalInput() {
             const el = (e.target as Element).closest?.<HTMLElement>('[data-nav]');
 
             // Covers that slide past a mouse are not pointed at, and a tap, which browsers also
-            // report as a move, is handled by the gallery.
-            const passing = el?.closest('[data-moving]') || (byTouch() && el?.matches('.cover'));
+            // report as a move, is handled by the gallery and the preview in the corner.
+            const tapped = byTouch() && el?.matches('.cover, .inset');
+            const passing = el?.closest('[data-moving]') || tapped;
 
             if (
                 el &&

@@ -1,6 +1,8 @@
+import { useRef } from 'react';
 import { primaryImage } from '../../api/images';
 import { facts } from '../../lib/format';
 import { go } from '../../lib/router';
+import { sound } from '../../lib/sound';
 import { usePlayer } from '../../player/usePlayer';
 import { menuFor } from '../context-menu/menuFor';
 import { PlayState } from '../play-state/PlayState';
@@ -10,11 +12,13 @@ const open = () => go('playing');
 
 /**
  * What is playing, in the corner of every page. Selecting it brings it forward with its name beside
- * it, while the page steps back.
+ * it, while the page steps back. As with covers, the first tap selects it and the second opens it.
  */
 export function Inset() {
     const s = usePlayer();
     const { item } = s;
+    /** The press under way opens it, instead of only selecting it. */
+    const opens = useRef(true);
 
     if (!item) {
         return null;
@@ -24,11 +28,30 @@ export function Inset() {
     const art = audio ? primaryImage(item, 300) : undefined;
     const [about] = facts(item);
 
+    const onPointerDown = (e: React.PointerEvent) => {
+        opens.current = e.pointerType !== 'touch' || e.currentTarget === document.activeElement;
+    };
+
+    const onClick = (e: React.MouseEvent<HTMLElement>) => {
+        // Keys press it without a pointer.
+        if (opens.current || e.detail === 0) {
+            open();
+
+            return;
+        }
+
+        e.preventDefault();
+        void sound('move');
+        // Not every browser does this by itself.
+        e.currentTarget.focus({ preventScroll: true });
+    };
+
     return (
         <button
             className={audio ? 'inset audio' : 'inset'}
             data-nav
-            onClick={open}
+            onPointerDown={onPointerDown}
+            onClick={onClick}
             onContextMenu={menuFor(item, { open })}
             aria-label={`Now playing: ${item.Name}`}
         >
