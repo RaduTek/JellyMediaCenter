@@ -39,6 +39,8 @@ glow COMMON.BUTTON.PRESSEDHIGHLIGHT button.swoosh
 glow TURBOSCROLL.POSITIONINDICATOR.BAR turbo.bar
 glow TURBOSCROLL.POSITIONINDICATOR.THUMB turbo.thumb
 glow AUDIO.NOWPLAYING.BACKGROUND bg.waves
+glow BROWSE.LISTVIEWSTRIPTOP glow.above 200%
+glow BROWSE.LISTVIEWSTRIP glow.below 200%
 # The pictures that stand on it are made by tools/welcome.
 glow FIRSTRUN.WELCOMECAROUSEL.BACKGROUND welcome.floor 100%
 # Waves are repeated sideways: enlarged between two copies, so that the ends still meet.

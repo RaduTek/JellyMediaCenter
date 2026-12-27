@@ -12,6 +12,24 @@
         rgb(0 0 0 / calc(1 - 0.25 * var(--back))) calc(560 * var(--u))
     );
 }
+/* Light that falls from the covers on what is above and below them: Browse.ListViewStrip. */
+.gallery::before,
+.gallery::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-inline: calc(150 * var(--u));
+    height: calc(100 * var(--u));
+    pointer-events: none;
+}
+.gallery::before {
+    top: calc(104 * var(--u));
+    background: url('/wmc/glow.above.webp') 0 0 / 100% 100%;
+}
+.gallery::after {
+    top: calc(573.6 * var(--u));
+    background: url('/wmc/glow.below.webp') 0 0 / 100% 100%;
+}
 .gallery-track {
     position: absolute;
     left: calc(374 * var(--u));
