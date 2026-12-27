@@ -1,3 +1,5 @@
+import { createFlag } from './flag';
+
 /** The interface sounds of Windows Media Center, at their original volume. */
 const FILES = {
     move: 'focus',
@@ -9,9 +11,7 @@ const FILES = {
 
 type Name = keyof typeof FILES;
 
-export const soundsOn = () => localStorage.getItem('jmc.sounds') !== 'off';
-
-export const setSounds = (on: boolean) => localStorage.setItem('jmc.sounds', on ? 'on' : 'off');
+export const menuSounds = createFlag('jmc.sounds', true);
 
 let ctx: AudioContext | null = null;
 
@@ -33,7 +33,7 @@ function load(name: Name) {
     return sample;
 }
 
-if (soundsOn()) {
+if (menuSounds.get()) {
     for (const name of ['move', 'select', 'back', 'error'] as const) {
         load(name).catch(() => {});
     }
@@ -41,7 +41,7 @@ if (soundsOn()) {
 
 export async function sound(name: Name) {
     // Browsers stay silent until the first key press or click.
-    if (!soundsOn() || navigator.userActivation?.hasBeenActive === false) {
+    if (!menuSounds.get() || navigator.userActivation?.hasBeenActive === false) {
         return;
     }
 

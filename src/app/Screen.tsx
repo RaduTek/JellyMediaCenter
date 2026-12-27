@@ -26,7 +26,7 @@ export function Screen({ route }: { route: string[] }) {
         case 'continue':
             return <ContinueScreen key={a} kind={a} />;
         case 'settings':
-            return <Settings />;
+            return <Settings key={a} part={a} />;
         case 'queue':
             return <Queue part={a} />;
         case 'playing':

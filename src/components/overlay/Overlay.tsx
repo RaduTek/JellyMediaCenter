@@ -1,7 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { BackBall, Orb, PauseBall, PlayBall, TRANSPORT } from '../../icons';
 import { watchControls } from '../../lib/controls';
-import { canFullscreen, toggleFullscreen, useFullscreen } from '../../lib/fullscreen';
+import { useFlag } from '../../lib/flag';
+import {
+    canFullscreen,
+    hideFullscreenButton,
+    toggleFullscreen,
+    useFullscreen,
+} from '../../lib/fullscreen';
 import { useInfo } from '../../lib/info';
 import { back, home } from '../../lib/router';
 import { useSelection } from '../../lib/selection';
@@ -22,6 +28,8 @@ export function Overlay() {
     const selection = useSelection();
     const info = useInfo();
     const fullscreen = useFullscreen();
+    const hideButton = useFlag(hideFullscreenButton);
+    const hasWindowKey = canFullscreen && !(fullscreen && hideButton);
     const active = !!s.item;
     const playing = active && !s.paused;
     const bar = useRef<HTMLDivElement>(null);
@@ -67,7 +75,7 @@ export function Overlay() {
                     <Orb />
                 </button>
             </div>
-            {canFullscreen && (
+            {hasWindowKey && (
                 <div className="overlay window" onMouseDown={keepFocus}>
                     {key(
                         fullscreen ? 'Leave full screen' : 'Full screen',

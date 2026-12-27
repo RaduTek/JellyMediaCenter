@@ -1,7 +1,11 @@
 import { useSyncExternalStore } from 'react';
+import { createFlag } from './flag';
 
 /** Some browsers only offer it for videos, iPhones for example. */
 export const canFullscreen = document.fullscreenEnabled;
+
+/** Whether the button in the corner goes away while full screen is on. */
+export const hideFullscreenButton = createFlag('jmc.hideFullscreenButton', false);
 
 export function toggleFullscreen() {
     if (!canFullscreen) {
