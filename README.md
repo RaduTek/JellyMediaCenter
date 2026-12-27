@@ -15,6 +15,7 @@ Edit `config.json` next to `index.html` to prefill the server address:
     { "server": "http://192.168.1.10:8096" }
 
 Browsers can install it as an app of its own (`public/manifest.webmanifest`). That needs https or localhost.
+Its icon is the Start orb: `public/icon.svg` is `src/icons/svg/balls/orb.svg` with its gradients included, and `public/icons/` holds pictures of it.
 
 ## GitHub Pages
 
