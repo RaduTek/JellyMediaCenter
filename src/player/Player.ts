@@ -213,6 +213,62 @@ class Player {
         this.set({ queue: [...queue.slice(0, at), ...items, ...queue.slice(at)] });
     }
 
+    /** Puts one song somewhere else in the queue, without disturbing what is playing. */
+    move(from: number, to: number) {
+        const { index } = this.state;
+        const queue = [...this.state.queue];
+        const [item] = queue.splice(from, 1);
+
+        if (!item || to < 0 || to > queue.length) {
+            return;
+        }
+
+        queue.splice(to, 0, item);
+        this.rearrange(queue);
+
+        if (from === index) {
+            this.set({ queue, index: to });
+
+            return;
+        }
+
+        // What is playing gives way when something passes it.
+        const before = from < index ? 1 : 0;
+        const after = to <= index - before ? 1 : 0;
+        this.set({ queue, index: index - before + after });
+    }
+
+    /** Takes one song out. If it was playing, the one after it follows. */
+    remove(at: number) {
+        const { index } = this.state;
+        const item = this.state.queue[at];
+        const queue = this.state.queue.filter((_, i) => i !== at);
+
+        if (!item) {
+            return;
+        }
+
+        if (!queue.length) {
+            return void this.stop();
+        }
+
+        const place = this.order.indexOf(item);
+        this.order = this.order.filter((_, i) => i !== place);
+        this.rearrange(queue);
+        this.set({ queue, index: at < index ? index - 1 : index });
+
+        if (at === index) {
+            void this.jump(index % queue.length);
+        }
+    }
+
+    /** While shuffled, the order to return to stays as it was. */
+    private rearrange(queue: Item[]) {
+        if (!this.state.shuffle) {
+            this.order = queue;
+        }
+    }
+
     private async load(item: Item, start: number, o: LoadOptions = {}) {
         const stopped = this.report('/Stopped');
         this.teardown();
@@ -488,7 +544,8 @@ class Player {
         this.state.index < this.state.queue.length - 1 ||
         (this.state.repeat && isMusic(this.state.item));
 
-    private async jump(index: number) {
+    /** Plays another song of the queue. */
+    async jump(index: number) {
         this.set({ index });
         await this.load(this.state.queue[index], 0);
     }

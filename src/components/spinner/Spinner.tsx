@@ -56,6 +56,7 @@ export function Spinner(p: {
 
         return (
             <button
+                className="glass-key"
                 data-nav
                 aria-label={`${p.label}: ${by > 0 ? 'more' : 'less'}`}
                 aria-disabled={end}

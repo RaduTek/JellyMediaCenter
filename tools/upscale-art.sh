@@ -35,3 +35,11 @@ glow COMMON.BUTTON.RIGHT.FOCUSOVERLAY button.wide.pulse
 glow COMMON.BUTTON.PRESSEDHIGHLIGHT button.swoosh
 glow TURBOSCROLL.POSITIONINDICATOR.BAR turbo.bar
 glow TURBOSCROLL.POSITIONINDICATOR.THUMB turbo.thumb
+glow AUDIO.NOWPLAYING.BACKGROUND bg.waves
+# Waves are repeated sideways: enlarged between two copies, so that the ends still meet.
+wave() {
+  magick "$src/$1.png" "$src/$1.png" "$src/$1.png" +append -filter Mitchell -resize 200% \
+    -gravity center -crop 33.3333%x100%+0+0 +repage -quality 90 -define webp:alpha-quality=95 "$out/$2.webp"
+}
+wave NOWPLAYING.WAVE.LARGE wave.large
+wave NOWPLAYING.WAVE.SMALL wave.small

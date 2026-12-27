@@ -3,6 +3,7 @@ import { Item } from '../../api/types';
 import { Check } from '../../icons';
 import { DIRS } from '../../input/focus';
 import { clock } from '../../lib/format';
+import { go } from '../../lib/router';
 import { player } from '../../player/Player';
 import { usePlayer } from '../../player/usePlayer';
 import { Cover } from './Cover';
@@ -112,7 +113,7 @@ export function Music({ item }: { item: Item }) {
         }
     }, [place]);
 
-    const command = (label: string, on: boolean, run: () => void) => (
+    const command = (label: string, run: () => void, on?: boolean) => (
         <button
             className="btn"
             data-nav
@@ -145,8 +146,9 @@ export function Music({ item }: { item: Item }) {
                 </div>
                 <Cover item={item} resting={place === 'menu' ? null : place} />
                 <div className="np-menu" ref={menu} inert={place !== 'menu'}>
-                    {command('Shuffle', s.shuffle, () => player.toggleShuffle())}
-                    {command('Repeat', s.repeat, () => player.toggleRepeat())}
+                    {command('View Song List', () => go('queue'))}
+                    {command('Shuffle', () => player.toggleShuffle(), s.shuffle)}
+                    {command('Repeat', () => player.toggleRepeat(), s.repeat)}
                 </div>
             </div>
         </div>

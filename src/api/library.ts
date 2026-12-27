@@ -49,5 +49,18 @@ export const getEpisodes = (seriesId: string, query: Query) =>
 export const setPlayed = (id: string, on: boolean) =>
     api(`/UserPlayedItems/${id}`, { method: on ? 'POST' : 'DELETE', query: { userId: user() } });
 
+/** Only for this user; it can be shared from the server's own pages. */
+export const createPlaylist = (name: string, songs: Item[]) =>
+    api('/Playlists', {
+        method: 'POST',
+        body: {
+            Name: name,
+            Ids: songs.map((s) => s.Id),
+            UserId: user(),
+            MediaType: 'Audio',
+            IsPublic: false,
+        },
+    });
+
 export const setFavorite = (id: string, on: boolean) =>
     api(`/UserFavoriteItems/${id}`, { method: on ? 'POST' : 'DELETE', query: { userId: user() } });

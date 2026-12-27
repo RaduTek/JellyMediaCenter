@@ -15,7 +15,13 @@ import DeckRestart from './svg/deck/restart.svg?react';
 import LibraryContinue from './svg/library/continue.svg?react';
 import LibraryPlay from './svg/library/play.svg?react';
 import LibrarySearch from './svg/library/search.svg?react';
+import ListDown from './svg/list/down.svg?react';
+import ListLess from './svg/list/scroll-up.svg?react';
+import ListMore from './svg/list/scroll-down.svg?react';
+import ListRemove from './svg/list/remove.svg?react';
+import ListUp from './svg/list/up.svg?react';
 import PlayerCheck from './svg/player/check.svg?react';
+import PlayerLevels from './svg/player/levels.svg?react';
 import PlayerNote from './svg/player/note.svg?react';
 import PlayerPause from './svg/player/pause.svg?react';
 import PlayerPaused from './svg/player/paused.svg?react';
@@ -58,6 +64,7 @@ export { BallsBack as BackBall, BallsOrb as Orb, BallsPause as PauseBall, BallsP
 /** The player and its preview. Note stands in for a missing cover. */
 export {
     PlayerCheck as Check,
+    PlayerLevels as Levels,
     PlayerNote as Note,
     PlayerPaused as PausedDisc,
     PlayerPause as SeekPause,
@@ -81,6 +88,15 @@ export const TRANSPORT = {
 
 /** Buttons that change a value in the settings. */
 export const SPINNER = { minus: SpinnerMinus, plus: SpinnerPlus } as const;
+
+/** Buttons that change a list, and the arrows that scroll it. */
+export const LIST = {
+    down: ListDown,
+    remove: ListRemove,
+    scrollDown: ListMore,
+    scrollUp: ListLess,
+    up: ListUp,
+} as const;
 
 /** Commands on a slide deck, and the arrows that turn its slides. */
 export const DECK = {

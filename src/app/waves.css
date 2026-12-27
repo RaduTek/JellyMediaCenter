@@ -1,0 +1,81 @@
+/*
+ * The original's "AudioAnimated" background. Its pictures are known, but not how they move: that is
+ * described in a file that is not among the resources. Lengths and heights are measured from a
+ * screenshot, the speeds are a guess.
+ */
+.waves {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    background: url('/wmc/bg.waves.webp') center / 100% 100%;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.5s,
+        visibility 0s 0.5s;
+}
+.waves.on {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s;
+}
+/* All of them hang from the same height and are one wave longer than the screen. */
+.waves i {
+    position: absolute;
+    top: 57%;
+    left: 0;
+    width: calc(100% + var(--length));
+    height: var(--height);
+    background: url('/wmc/wave.small.webp') 0 0 / var(--length) 100% repeat-x;
+    opacity: 0.05;
+    transform-origin: 0 0;
+    animation:
+        wave-drift var(--time) linear infinite,
+        wave-swell calc(var(--time) * 0.37) ease-in-out infinite alternate;
+    animation-play-state: paused;
+}
+.waves.on i {
+    animation-play-state: running;
+}
+.waves .thick {
+    --length: calc(1300 * var(--u));
+    --height: calc(38 * var(--u));
+    --time: 70s;
+    background-image: url('/wmc/wave.large.webp');
+}
+.waves i:nth-child(2) {
+    --length: calc(630 * var(--u));
+    --height: calc(78 * var(--u));
+    --time: 46s;
+    animation-direction: reverse, alternate;
+}
+.waves i:nth-child(3) {
+    --length: calc(790 * var(--u));
+    --height: calc(100 * var(--u));
+    --time: 62s;
+}
+.waves i:nth-child(4) {
+    --length: calc(880 * var(--u));
+    --height: calc(46 * var(--u));
+    --time: 54s;
+    animation-direction: reverse, alternate-reverse;
+}
+.waves i:nth-child(5) {
+    --length: calc(1120 * var(--u));
+    --height: calc(66 * var(--u));
+    --time: 83s;
+}
+@keyframes wave-drift {
+    from {
+        translate: calc(-1 * var(--length));
+    }
+}
+@keyframes wave-swell {
+    from {
+        scale: 1 1.1;
+    }
+    to {
+        scale: 1 0.6;
+    }
+}

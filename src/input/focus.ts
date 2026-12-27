@@ -23,6 +23,34 @@ function distance(dir: Dir, from: DOMRect, to: DOMRect) {
     }
 }
 
+/** Whether it is in a list that has to be scrolled first. Within that list this does not matter. */
+function outOfSight(el: HTMLElement, from: HTMLElement) {
+    const list = el.closest('.list, .deck-scroll');
+
+    if (!list || list.contains(from)) {
+        return false;
+    }
+
+    const view = list.getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+
+    return box.top >= view.bottom || box.bottom <= view.top;
+}
+
+/** Up and down do not lead into a list that lies beside; left and right do. */
+function inListBeside(el: HTMLElement, from: HTMLElement) {
+    const list = el.closest('.list');
+
+    if (!list || list.contains(from)) {
+        return false;
+    }
+
+    const there = list.getBoundingClientRect();
+    const here = from.getBoundingClientRect();
+
+    return there.left >= here.right || there.right <= here.left;
+}
+
 /** Move focus to the nearest [data-nav] element in a direction. */
 export function moveFocus(dir: Dir) {
     const root: ParentNode = document.querySelector('[data-modal]') ?? document;
@@ -69,7 +97,11 @@ export function moveFocus(dir: Dir) {
 
         const score = ahead + aside * 3 + offCentre * 0.2;
 
-        if (score < bestScore) {
+        if (score >= bestScore || outOfSight(el, from)) {
+            continue;
+        }
+
+        if (horizontal || !inListBeside(el, from)) {
             best = el;
             bestScore = score;
         }
@@ -98,7 +130,11 @@ export function pageFocus(by: 1 | -1) {
         return false;
     }
 
-    const all = [...list.querySelectorAll<HTMLElement>('[data-nav]')];
+    // Where rows have several buttons, it stays on the same one.
+    const all = [...list.querySelectorAll<HTMLElement>('[data-nav]')].filter(
+        (el) => el.offsetLeft === from.offsetLeft,
+    );
+
     const at = all.indexOf(from);
     const page = Math.max(1, Math.floor(list.clientHeight / from.offsetHeight) - 1);
     const to = all[Math.max(0, Math.min(all.length - 1, at + by * page))];

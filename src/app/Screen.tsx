@@ -4,6 +4,7 @@ import { LibraryScreen } from '../pages/library/LibraryScreen';
 import { SearchScreen } from '../pages/library/SearchScreen';
 import { NowPlaying } from '../pages/now-playing/NowPlaying';
 import { PhotoScreen } from '../pages/photo/PhotoScreen';
+import { Queue } from '../pages/queue/Queue';
 import { SeriesScreen } from '../pages/series/SeriesScreen';
 import { Settings } from '../pages/settings/Settings';
 import { Start } from '../pages/start/Start';
@@ -26,6 +27,8 @@ export function Screen({ route }: { route: string[] }) {
             return <ContinueScreen key={a} kind={a} />;
         case 'settings':
             return <Settings />;
+        case 'queue':
+            return <Queue part={a} />;
         case 'playing':
             return <NowPlaying />;
         default:

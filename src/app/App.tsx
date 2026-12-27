@@ -15,6 +15,7 @@ import { Backdrop } from './Backdrop';
 import { Screen } from './Screen';
 import { useGlobalInput } from './useGlobalInput';
 import { useReturnFocus } from './useReturnFocus';
+import { Waves } from './Waves';
 
 export function App() {
     const session = useSession();
@@ -44,6 +45,9 @@ export function App() {
     // The start menu has its own Now Playing row, and the player shows the real thing.
     const inset = item && !full && !start;
 
+    // The list of songs has a background of its own, but not the pages that change it.
+    const waves = page[0] === 'queue' && !page[1];
+
     const classes = [
         'app',
         inset && 'has-inset',
@@ -69,6 +73,7 @@ export function App() {
         <div className={classes.filter(Boolean).join(' ')}>
             <Defs aria-hidden />
             <Backdrop />
+            <Waves on={waves} />
             <Mosaic on={mosaic()} />
             <div className={deck ? 'base behind' : 'base'} inert={deck || receded}>
                 <Screen route={page} />

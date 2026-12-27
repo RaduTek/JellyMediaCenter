@@ -6,6 +6,7 @@
 @import './base.css';
 @import './forms.css';
 @import '../app/backdrop.css';
+@import '../app/waves.css';
 @import '../components/overlay/overlay.css';
 @import './button.css';
 @import './cover.css';
@@ -27,5 +28,6 @@
 @import '../components/mosaic/mosaic.css';
 @import '../pages/now-playing/music.css';
 @import '../pages/now-playing/watching.css';
+@import '../pages/queue/queue.css';
 @import '../pages/login/login.css';
 @import './reduced-motion.css';

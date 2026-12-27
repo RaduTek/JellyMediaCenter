@@ -8,6 +8,7 @@ const parse = () =>
 
 let route = parse();
 let depth = 0;
+let returned = false;
 const listeners = new Set<() => void>();
 
 window.addEventListener('hashchange', () => {
@@ -52,6 +53,7 @@ export function go(...segments: string[]) {
         sessionStorage.setItem(BASES, JSON.stringify([...bases]));
     }
 
+    returned = false;
     depth++;
     location.hash = hash;
 }
@@ -73,6 +75,8 @@ export function back() {
         return inFront();
     }
 
+    returned = true;
+
     if (depth > 0) {
         depth--;
         history.back();
@@ -80,6 +84,9 @@ export function back() {
         swap(...(isDeck(route) ? baseOf(route) : []));
     }
 }
+
+/** Whether the current page was returned to, rather than opened. */
+export const cameBack = () => returned;
 
 export function home() {
     if (route.length) {

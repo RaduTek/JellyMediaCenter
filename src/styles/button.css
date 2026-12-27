@@ -85,3 +85,34 @@
     stroke: #e8eaee;
     stroke-width: 3.6;
 }
+/* A small square button with a sign on it, 50 x 51. */
+.glass-key {
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    width: calc(50 * var(--u));
+    color: #fff;
+}
+.glass-key::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: calc(5 * var(--u));
+    border: calc(1.5 * var(--u)) solid rgb(255 255 255 / 0.45);
+    border-radius: calc(4 * var(--u));
+}
+.glass-key:focus::before {
+    inset: calc(2 * var(--u));
+    border: calc(2 * var(--u)) solid #c9d6e8;
+    background: linear-gradient(165deg, #8398bd, #2b4777 45%, #0c2352 50%, #17356b);
+}
+.glass-key svg {
+    width: 100%;
+    height: 100%;
+}
+.glass-key[aria-disabled='true'] svg {
+    opacity: 0.3;
+}
+.glass-key[aria-disabled='true']:not(:focus)::before {
+    border-color: transparent;
+}
