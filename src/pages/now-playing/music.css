@@ -49,23 +49,27 @@
     width: calc(251 * var(--u));
     text-shadow: 0 calc(1 * var(--u)) calc(3 * var(--u)) rgb(0 10 40 / 0.6);
 }
-/* From the middle of the cover out over the text, and beyond the edge of the screen. */
+/*
+ * From the middle of the cover out over the text. Unlike the original's it ends soon after the text,
+ * however wide the screen is.
+ */
 .np-glow {
     position: absolute;
     top: calc(50 * var(--u));
     height: calc(646 * var(--u));
     left: calc(513 * var(--u));
-    right: calc(-150 * var(--u));
+    width: calc(800 * var(--u));
     transition:
         left 1.5s var(--slide),
-        right 1.5s var(--slide);
+        width 1.5s var(--slide);
 }
 .np.right .np-glow {
-    left: calc(-150 * var(--u));
-    right: calc(399 * var(--u));
+    left: calc(100vw - 1299 * var(--u));
+    width: calc(900 * var(--u));
 }
 .np.left .np-glow {
     left: calc(399 * var(--u));
+    width: calc(900 * var(--u));
 }
 .np-glow i {
     position: absolute;
