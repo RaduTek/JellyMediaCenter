@@ -3,10 +3,14 @@ import { afterSwoosh } from '../../input/press';
 import { tick } from '../../lib/haptics';
 import { sound } from '../../lib/sound';
 import { controlsLift } from '../../lib/controls';
+import { playTracks } from '../../lib/keyframes';
+import { still } from '../../lib/motion';
 import { screenSize } from '../../lib/screen';
 import { unit } from '../../lib/unit';
+import { BUTTON_HIDE, PANEL_HIDE } from '../dialog/tracks';
 import { copyOf } from './copyOf';
 import { closeMenu, Entry, getMenu, OpenMenu } from './menu';
+import { ITEM_SHOW, PANEL_SHOW } from './tracks';
 
 export function Panel({ shown: { el, sections, at, closing } }: { shown: OpenMenu }) {
     const root = useRef<HTMLDivElement>(null);
@@ -72,6 +76,22 @@ export function Panel({ shown: { el, sections, at, closing } }: { shown: OpenMen
         if (closing && el.isConnected && !el.closest('[inert]')) {
             el.focus({ preventScroll: true });
         }
+    }, [closing]);
+
+    useLayoutEffect(() => {
+        if (still()) {
+            return;
+        }
+
+        const box = panel.current!;
+        const items = [...box.querySelectorAll('button')];
+
+        const animations = [
+            playTracks(box, closing ? PANEL_HIDE : PANEL_SHOW),
+            ...items.map((entry) => playTracks(entry, closing ? BUTTON_HIDE : ITEM_SHOW)),
+        ];
+
+        return () => animations.forEach((animation) => animation.cancel());
     }, [closing]);
 
     const choose = (entry: Entry) =>

@@ -21,7 +21,8 @@ export interface OpenMenu {
     closing: boolean;
 }
 
-const LEAVE = 200;
+/** As long as "Menu.Hide" takes. */
+const LEAVE = 250;
 let menu: OpenMenu | null = null;
 const listeners = new Set<() => void>();
 
