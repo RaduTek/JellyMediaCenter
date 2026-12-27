@@ -26,8 +26,13 @@ window.addEventListener('hashchange', () => {
 
     // An address that was typed has none yet.
     if (kept === undefined) {
+        returned = false;
         keepDepth();
     } else {
+        if (kept !== depth) {
+            returned = kept < depth;
+        }
+
         depth = kept;
     }
 

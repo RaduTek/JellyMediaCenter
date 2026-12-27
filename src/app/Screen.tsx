@@ -18,12 +18,20 @@ export function Screen({ route }: { route: string[] }) {
 
     switch (name) {
         case 'library':
-            return <LibraryScreen key={a} id={a} pivot={b} filter={c} />;
+            return <LibraryScreen key={`${a}.${c ?? ''}`} id={a} pivot={b} filter={c} />;
         case 'pictures':
         case 'videos':
-            return <LibraryScreen key={a} id={a} part={name} pivot={b} filter={c} />;
+            return (
+                <LibraryScreen
+                    key={`${name}.${a}.${c ?? ''}`}
+                    id={a}
+                    part={name}
+                    pivot={b}
+                    filter={c}
+                />
+            );
         case 'folder':
-            return <FolderScreen key={a} id={a} part={partOf(b)} />;
+            return <FolderScreen key={`${a}.${b ?? ''}`} id={a} part={partOf(b)} />;
         case 'series':
             return <SeriesScreen key={a} id={a} seasonId={b} />;
         case 'year':

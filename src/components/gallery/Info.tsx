@@ -6,7 +6,15 @@ import { useData } from '../../lib/useData';
 import { Shape } from './shapes';
 
 /** What is selected, in up to three lines below the gallery. */
-export function Info({ item, shape }: { item: Item; shape: Shape }) {
+export function Info({
+    item,
+    shape,
+    ref,
+}: {
+    item: Item;
+    shape: Shape;
+    ref?: React.Ref<HTMLDivElement>;
+}) {
     // Lists come without the number of tracks; ask for it once the selection rests on an album.
     const [resting, setResting] = useState('');
 
@@ -29,7 +37,7 @@ export function Info({ item, shape }: { item: Item; shape: Shape }) {
     const [second, third] = inSeason ? episodeFacts(known) : facts(known);
 
     return (
-        <div className="gallery-info">
+        <div className="gallery-info" ref={ref}>
             <strong>{item.Name}</strong>
             <span>{second}</span>
             <span>{third}</span>

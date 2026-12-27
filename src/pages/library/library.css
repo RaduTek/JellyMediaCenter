@@ -4,6 +4,10 @@
     inherits: true;
     initial-value: 0;
 }
+/* Its parts arrive by themselves. */
+.screen.lib {
+    animation: none;
+}
 .lib {
     --back: 0;
     transition: --back 0.28s cubic-bezier(0.2, 0.6, 0.3, 1);
@@ -36,6 +40,7 @@
     white-space: nowrap;
     overflow: hidden;
     padding-right: var(--fade);
+    transform-origin: 50% 50%;
     opacity: calc(0.75 - 0.35 * var(--back));
     mask-image: linear-gradient(165deg, #000 35%, rgb(0 0 0 / 0.35) 80%), var(--fade-out);
     mask-composite: intersect;

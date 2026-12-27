@@ -1,12 +1,24 @@
+import { useContext, useRef, useState } from 'react';
 import { Item, ItemList } from '../../api/types';
+import { Arrival } from '../../components/gallery/arrival';
 import { Gallery } from '../../components/gallery/Gallery';
 import { Shape } from '../../components/gallery/shapes';
 import { useView } from '../../components/gallery/views';
 import { Part } from '../../lib/homeLibraries';
 import { openItem } from '../../lib/openItem';
+import { cameBack } from '../../lib/router';
 import { useData } from '../../lib/useData';
 import { FlyIn } from './FlyIn';
+import { Way } from './travel';
 import { PageAction } from './types';
+
+function initialArrival(way: number): Arrival | undefined {
+    if (way) {
+        return undefined;
+    }
+
+    return cameBack() ? 'return' : 'enter';
+}
 
 export function Contents(p: {
     cacheKey: string;
@@ -21,6 +33,9 @@ export function Contents(p: {
     startId?: string;
     onOpen?: (i: Item) => void;
 }) {
+    const way = useContext(Way);
+    const [arrival] = useState(() => initialArrival(way));
+    const firstShape = useRef<Shape | '' | null>(null);
     const { data, error } = useData(p.cacheKey, p.load);
     const view = useView(data?.Items ?? []);
 
@@ -40,6 +55,13 @@ export function Contents(p: {
     const shape = p.shape ?? usual;
     const start = data.Items.findIndex((i) => i.Id === p.startId);
 
+    // Switching between normal and large covers remounts the gallery without arriving anew.
+    if (firstShape.current === null) {
+        firstShape.current = shape;
+    } else if (firstShape.current !== shape) {
+        firstShape.current = '';
+    }
+
     return (
         <FlyIn>
             <Gallery
@@ -54,6 +76,7 @@ export function Contents(p: {
                 start={Math.max(0, start)}
                 views={p.shape ? undefined : view.entries}
                 hasCommands={!!p.actions}
+                arrival={shape === firstShape.current ? arrival : undefined}
             />
         </FlyIn>
     );

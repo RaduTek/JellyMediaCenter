@@ -10,6 +10,8 @@ export function GalleryCover(p: {
     item: Item;
     /** As "text" or "year" it shows only the name, as "named" or "episode" a picture too. */
     shape: Shape;
+    col: number;
+    row: number;
     selected: boolean;
     style: React.CSSProperties;
     onFocus: () => void;
@@ -68,6 +70,8 @@ export function GalleryCover(p: {
         <button
             className={classes.filter(Boolean).join(' ')}
             data-nav
+            data-col={p.col}
+            data-row={p.row}
             data-current={selected || undefined}
             data-loose={lettered || undefined}
             tabIndex={selected ? 0 : -1}

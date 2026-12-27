@@ -18,6 +18,7 @@ import { menuFor } from '../context-menu/menuFor';
 import { FastScroll } from './FastScroll';
 import { GalleryCover } from './GalleryCover';
 import { Info } from './Info';
+import { animateGalleryArrival, Arrival, GalleryArrivalHandle } from './arrival';
 import { FastRun, HOLD } from './fastRun';
 import { Shape, shapeOf, SHAPES } from './shapes';
 
@@ -63,6 +64,8 @@ export function Gallery(p: {
     shape?: Shape;
     /** The item to begin with, until another one has been selected. */
     start?: number;
+    /** How this gallery is arriving on screen, when not sliding in from another tab. */
+    arrival?: Arrival;
 }) {
     const { items, memoryKey } = p;
     const shape = p.shape ?? shapeOf(items);
@@ -75,6 +78,9 @@ export function Gallery(p: {
 
     const box = useRef<HTMLDivElement>(null);
     const track = useRef<HTMLDivElement>(null);
+    const infoRef = useRef<HTMLDivElement>(null);
+    const countRef = useRef<HTMLParagraphElement>(null);
+    const arrivalAnim = useRef<GalleryArrivalHandle | null>(null);
 
     const [sel, setSel] = useState(() => {
         const i = Math.min(memory.get(memoryKey) ?? p.start ?? 0, items.length - 1);
@@ -168,8 +174,13 @@ export function Gallery(p: {
         f.id = requestAnimationFrame(tick);
     };
 
+    const endEntering = () => {
+        delete box.current?.dataset.entering;
+    };
+
     /** Select a cover; "wall" is the column to bring to the front, if the wall should move. */
     const pick = (c: number, r: number, wall?: number) => {
+        endEntering();
         const next = { c, r: Math.min(r, inColumn(c) - 1) };
         pending.current = null;
         memory.set(memoryKey, mod(c, cols) * rows + next.r);
@@ -479,6 +490,39 @@ export function Gallery(p: {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [items.length, cols, loops, pitch]);
 
+    // Entrance cascade or randomized return fall, only on initial arrival.
+    useLayoutEffect(() => {
+        if (!p.arrival || still()) {
+            return;
+        }
+
+        if (p.arrival === 'enter') {
+            box.current!.dataset.entering = '';
+        }
+
+        const handle = animateGalleryArrival({
+            mode: p.arrival,
+            track: track.current!,
+            base,
+            sel,
+            rows,
+            shape,
+            count: countRef.current,
+            info: infoRef.current,
+            onSettled: endEntering,
+        });
+
+        arrivalAnim.current = handle;
+
+        return () => {
+            handle.cancel();
+            arrivalAnim.current = null;
+            endEntering();
+        };
+        // Only on arrival.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
     useLayoutEffect(() => {
         // Arriving on the screen selects a cover, but changing tabs keeps the tabs selected.
         if (arriving.current && document.activeElement?.closest('.lib-head')) {
@@ -509,6 +553,9 @@ export function Gallery(p: {
 
         /** Takes hold of the wall, also while it is still moving. */
         const begin = () => {
+            endEntering();
+            arrivalAnim.current?.finish();
+            arrivalAnim.current = null;
             live.current.endFast();
             from = glide.pos;
             kept = live.current.slot();
@@ -723,6 +770,8 @@ export function Gallery(p: {
                 key={`${c}.${r}`}
                 item={item}
                 shape={shape}
+                col={c}
+                row={r}
                 selected={!shownRun && c === sel.c && r === sel.r}
                 style={style}
                 onFocus={() => onFocus(c, r)}
@@ -740,6 +789,7 @@ export function Gallery(p: {
                 className={classes.filter(Boolean).join(' ')}
                 ref={box}
                 data-group
+                data-arrival={p.arrival}
                 onKeyDown={onKeyDown}
                 onPointerDownCapture={onPointerDown}
             >
@@ -757,8 +807,8 @@ export function Gallery(p: {
                 </p>
             )}
             <FastScroll items={items} shown={shownRun} video={shape === 'video'} />
-            {!shownRun && items[index] && <Info item={items[index]} shape={shape} />}
-            <p className="gallery-count">
+            {!shownRun && items[index] && <Info ref={infoRef} item={items[index]} shape={shape} />}
+            <p className="gallery-count" ref={countRef}>
                 <b>{index + 1}</b>
                 <i />
                 {items.length}
