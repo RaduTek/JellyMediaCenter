@@ -1,0 +1,101 @@
+/* How far the bar still has to glide after a skip, see useGlide.ts. */
+@property --behind {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+.seek {
+    position: absolute;
+    left: calc(267 * var(--u));
+    right: calc(262 * var(--u));
+    bottom: calc(80 * var(--u));
+    height: calc(24 * var(--u));
+    cursor: pointer;
+    touch-action: none;
+}
+/* What can be pressed: a good deal more than what is seen. */
+.seek::after {
+    content: '';
+    position: absolute;
+    inset: calc(-16 * var(--u)) calc(-24 * var(--u));
+}
+.seek::before,
+.seek > i {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(10 * var(--u));
+    height: calc(5 * var(--u));
+    border-radius: calc(3 * var(--u));
+}
+.seek::before {
+    right: 0;
+    background: linear-gradient(rgb(91 95 107 / 0.75), rgb(165 169 180 / 0.75));
+    /* The original's shadows are close to the bar too, only fainter. */
+    box-shadow:
+        0 0 calc(4 * var(--u)) rgb(0 0 0 / 0.8),
+        0 0 calc(16 * var(--u)) calc(3 * var(--u)) rgb(0 0 0 / 0.45);
+}
+.seek > i {
+    background: linear-gradient(#fff, #cfe0f4);
+}
+.seek > i::after {
+    content: '';
+    position: absolute;
+    right: calc(-6 * var(--u));
+    top: 50%;
+    width: calc(12 * var(--u));
+    height: calc(12 * var(--u));
+    margin-top: calc(-6 * var(--u));
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 calc(8 * var(--u)) #cfe6ff;
+}
+.bubble {
+    position: absolute;
+    bottom: calc(28 * var(--u));
+    transform: translateX(-50%);
+    min-width: calc(140 * var(--u));
+    height: calc(31 * var(--u));
+    padding: 0 calc(14 * var(--u));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(12 * var(--u));
+    border-radius: calc(4 * var(--u));
+    background: linear-gradient(#c9ced9, #aab0c0);
+    color: #4c5160;
+    font-weight: 600;
+    font-size: calc(20 * var(--u));
+    box-shadow: 0 0 calc(12 * var(--u)) rgb(0 0 0 / 0.55);
+}
+/* Covers the way down to the bar as well, and some space around it. */
+.bubble::before {
+    content: '';
+    position: absolute;
+    inset: calc(-12 * var(--u)) calc(-10 * var(--u));
+}
+.bubble::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    margin-left: calc(-7 * var(--u));
+    border: calc(7 * var(--u)) solid transparent;
+    border-top-color: #aab0c0;
+    border-bottom: 0;
+}
+.bubble svg {
+    width: calc(11 * var(--u));
+}
+.total {
+    position: absolute;
+    left: calc(100% + 12 * var(--u));
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 600;
+    font-size: calc(20 * var(--u));
+    text-shadow:
+        0 0 calc(4 * var(--u)) #000,
+        0 0 calc(10 * var(--u)) rgb(0 0 0 / 0.7);
+}

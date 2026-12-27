@@ -6,15 +6,17 @@ import { tick } from '../../lib/haptics';
 import { unit } from '../../lib/unit';
 import { player } from '../../player/Player';
 import { usePlayer } from '../../player/usePlayer';
+import { useGlide } from './useGlide';
 
 /** A press this close to the thumb takes hold of it, in pixels of the original. */
 const REACH = 24;
 
 /**
- * Where the film is. A press on the bar goes there; the thumb and the time above it can be dragged.
- * The film only follows once it is let go, because every jump may have to be converted first.
+ * Where the film or song is. A press on the bar goes there; the thumb and the time above it can be
+ * dragged. Playback only follows once it is let go, because every jump may have to be converted
+ * first.
  */
-export function SeekBar({ onHold }: { onHold: (held: boolean) => void }) {
+export function SeekBar({ onHold }: { onHold?: (held: boolean) => void }) {
     const s = usePlayer();
     const bar = useRef<HTMLDivElement>(null);
     /** Where it is being dragged to, from 0 to 1. */
@@ -24,6 +26,8 @@ export function SeekBar({ onHold }: { onHold: (held: boolean) => void }) {
 
     const now = s.duration ? clamp(s.time / s.duration, 0, 1) : 0;
     const at = aim ?? now;
+    const place = `calc(${at * 100}% + var(--behind) * 100%)`;
+    const stopGlide = useGlide(bar, now);
     const time = aim === null ? s.time : aim * s.duration;
 
     const aimAt = (x: number) => {
@@ -42,10 +46,11 @@ export function SeekBar({ onHold }: { onHold: (held: boolean) => void }) {
         const onBubble = !!(e.target as Element).closest('.bubble');
         const holds = onBubble || Math.abs(beside) < REACH * unit();
 
+        stopGlide();
         grip.current = holds ? beside : 0;
         bar.current!.setPointerCapture(e.pointerId);
         setAim(aimAt(e.clientX - grip.current));
-        onHold(true);
+        onHold?.(true);
         tick();
     };
 
@@ -57,7 +62,7 @@ export function SeekBar({ onHold }: { onHold: (held: boolean) => void }) {
 
     const letGo = () => {
         setAim(null);
-        onHold(false);
+        onHold?.(false);
     };
 
     const onPointerUp = () => {
@@ -96,8 +101,8 @@ export function SeekBar({ onHold }: { onHold: (held: boolean) => void }) {
             onPointerCancel={letGo}
             onContextMenu={onContextMenu}
         >
-            <i style={{ width: `${at * 100}%` }} />
-            <span className="bubble" style={{ left: `${at * 100}%` }}>
+            <i style={{ width: place }} />
+            <span className="bubble" style={{ left: place }}>
                 {clock(time)}
                 {s.paused ? <SeekPause /> : <SeekPlay />}
             </span>

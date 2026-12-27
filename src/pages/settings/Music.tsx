@@ -1,6 +1,9 @@
 import { useState } from 'react';
+import { CheckBox } from '../../components/check-box/CheckBox';
 import { Choice, RadioGroup } from '../../components/radio-group/RadioGroup';
+import { useFlag } from '../../lib/flag';
 import { MusicBackground, musicBackground, setMusicBackground } from '../../lib/musicBackground';
+import { musicSeekBar } from '../../lib/musicSeekBar';
 import { Setting } from './Setting';
 
 const TITLE = 'Now Playing background';
@@ -12,6 +15,7 @@ const BACKGROUNDS: Choice<MusicBackground>[] = [
 ];
 
 export function Music() {
+    const seekBar = useFlag(musicSeekBar);
     const [background, setBackground] = useState(musicBackground);
 
     const change = (next: MusicBackground) => {
@@ -20,14 +24,21 @@ export function Music() {
     };
 
     return (
-        <Setting title={TITLE}>
-            <RadioGroup
-                label={TITLE}
-                value={background}
-                choices={BACKGROUNDS}
+        <>
+            <CheckBox
+                label="Show seek bar in Now Playing"
+                on={seekBar}
                 first
-                onChange={change}
+                onChange={musicSeekBar.set}
             />
-        </Setting>
+            <Setting title={TITLE}>
+                <RadioGroup
+                    label={TITLE}
+                    value={background}
+                    choices={BACKGROUNDS}
+                    onChange={change}
+                />
+            </Setting>
+        </>
     );
 }

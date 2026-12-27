@@ -266,3 +266,13 @@
     opacity: 0;
     visibility: hidden;
 }
+/* Goes away with the commands while the screen is left alone. */
+.np-seek {
+    transition:
+        opacity 0.5s,
+        visibility 0.5s;
+}
+.np:not(.menu) .np-seek {
+    opacity: 0;
+    visibility: hidden;
+}

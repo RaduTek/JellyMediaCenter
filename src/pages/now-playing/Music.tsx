@@ -2,12 +2,15 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Item } from '../../api/types';
 import { Check } from '../../icons';
 import { DIRS } from '../../input/focus';
+import { useFlag } from '../../lib/flag';
 import { clock } from '../../lib/format';
+import { musicSeekBar } from '../../lib/musicSeekBar';
 import { go } from '../../lib/router';
 import { player } from '../../player/Player';
 import { usePlayer } from '../../player/usePlayer';
 import { Cover } from './Cover';
 import { Facts } from './Facts';
+import { SeekBar } from './SeekBar';
 import { Place } from './place';
 
 const REST = 15_000;
@@ -19,6 +22,7 @@ const SWITCH = 45_000;
  */
 export function Music({ item }: { item: Item }) {
     const s = usePlayer();
+    const seekBar = useFlag(musicSeekBar);
     const [place, setPlace] = useState<Place>('menu');
     const menu = useRef<HTMLDivElement>(null);
     const chosen = useRef<HTMLElement | null>(null);
@@ -151,6 +155,11 @@ export function Music({ item }: { item: Item }) {
                     {command('Repeat', () => player.toggleRepeat(), s.repeat)}
                 </div>
             </div>
+            {seekBar && (
+                <div className="np-seek">
+                    <SeekBar />
+                </div>
+            )}
         </div>
     );
 }
