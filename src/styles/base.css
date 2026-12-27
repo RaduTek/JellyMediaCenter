@@ -42,6 +42,7 @@ body {
     background: #000;
     user-select: none;
     -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
 }
 html[data-input='keys'],
 html[data-input='keys'] * {
