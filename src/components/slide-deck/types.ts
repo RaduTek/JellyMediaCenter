@@ -15,6 +15,7 @@ export interface Deck {
     id: string;
     heading?: [string, string, string];
     picture?: { src?: string; shape: 'square' | 'tall' | 'wide' };
+    /** The usual one comes last, next to the slides; it is selected at first. */
     commands: Command[];
     slides: Slide[];
     error?: string;

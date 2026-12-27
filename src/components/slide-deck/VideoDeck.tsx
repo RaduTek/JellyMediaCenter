@@ -60,7 +60,7 @@ export function VideoDeck({ id, ...showing }: { id: string } & Showing) {
             id={id}
             heading={headingOf(item)}
             picture={{ src: primaryImage(item), shape: item.Type === 'Movie' ? 'tall' : 'wide' }}
-            commands={resume > 0 ? [continueCommand, playCommand] : [playCommand]}
+            commands={resume > 0 ? [playCommand, continueCommand] : [playCommand]}
             slides={slides}
             {...showing}
         />

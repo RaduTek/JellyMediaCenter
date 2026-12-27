@@ -24,7 +24,7 @@ export interface Line {
 export function Lines({ lines, memoryKey }: { lines: Line[]; memoryKey?: string }) {
     const box = useRef<HTMLDivElement>(null);
 
-    // Runs before the deck itself would select its first command.
+    // Runs before the deck itself would select its usual command.
     useLayoutEffect(() => {
         const at = memoryKey && cameBack() ? memory.get(memoryKey) : undefined;
 

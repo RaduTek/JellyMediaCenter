@@ -7,6 +7,8 @@ import { SlideTitles } from './SlideTitles';
 import { Deck, Showing } from './types';
 import { useSlides } from './useSlides';
 
+const USUAL = '.deck-commands [data-autofocus]';
+
 /**
  * Details of an album or a video on a card in front of the page they were opened from. After
  * SlideDeck.Details.mcml and its slides: the heading, commands and picture belong to the whole
@@ -69,23 +71,23 @@ export function SlideDeck({
         };
     }, [open]);
 
-    // Commands may still change when fresh data arrives (a resume point, say); stay with the first
-    // one then.
-    const first = commands[0]?.id;
+    // The last command is the usual one, right above the slide. Commands may still change when
+    // fresh data arrives (a resume point, say); stay with the last one then.
+    const usual = commands.at(-1)?.id;
 
     useLayoutEffect(() => {
-        if (!open || !first || body.current!.contains(document.activeElement)) {
+        if (!open || !usual || body.current!.contains(document.activeElement)) {
             return;
         }
 
-        const command = card.current!.querySelector<HTMLElement>('.deck-commands button');
+        const command = card.current!.querySelector<HTMLElement>(USUAL);
         command?.focus({ preventScroll: true });
-    }, [open, first]);
+    }, [open, usual]);
 
     const land = () => {
         const to =
             body.current!.querySelector<HTMLElement>('[data-nav]') ??
-            card.current!.querySelector<HTMLElement>('.deck-commands button');
+            card.current!.querySelector<HTMLElement>(USUAL);
 
         to?.focus({ preventScroll: true });
     };
@@ -120,7 +122,12 @@ export function SlideDeck({
                         const Icon = DECK[c.icon];
 
                         return (
-                            <button key={c.id} data-nav onClick={c.run}>
+                            <button
+                                key={c.id}
+                                data-nav
+                                data-autofocus={c.id === usual || undefined}
+                                onClick={c.run}
+                            >
                                 <Icon aria-hidden />
                                 {c.label}
                                 {c.detail && <small>{c.detail}</small>}
