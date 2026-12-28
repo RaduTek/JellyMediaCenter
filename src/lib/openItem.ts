@@ -2,12 +2,15 @@ import { Item } from '../api/types';
 import { Part } from './homeLibraries';
 import { isMusicPlaylist } from './playlists';
 import { go } from './router';
+import { seedData } from './useData';
 
 /**
  * What Enter does on an item, wherever it is shown. Folders go on showing only the part of a home
  * library they were found in.
  */
 export function openItem(item: Item, viewId = '', part?: Part) {
+    seedData(`item.${item.Id}`, item);
+
     if (isMusicPlaylist(item)) {
         return go('playlist', item.Id);
     }

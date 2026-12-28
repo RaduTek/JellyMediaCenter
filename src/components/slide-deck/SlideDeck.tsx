@@ -3,6 +3,7 @@ import { DECK } from '../../icons';
 import { memory } from '../../lib/memory';
 import { still } from '../../lib/motion';
 import { back } from '../../lib/router';
+import { screenSize } from '../../lib/screen';
 import { SlideTitles } from './SlideTitles';
 import { Deck, Showing } from './types';
 import { useSlides } from './useSlides';
@@ -38,9 +39,10 @@ export function SlideDeck({
 
     useLayoutEffect(() => {
         const el = card.current!;
+        const perspective = 1.95 * (screenSize.height || el.offsetHeight);
 
         const turned = (degrees: number) => ({
-            transform: `perspective(${1.95 * el.offsetHeight}px) rotateX(${degrees}deg)`,
+            transform: `perspective(${perspective}px) rotateX(${degrees}deg)`,
         });
 
         const arrive = () =>
@@ -57,13 +59,22 @@ export function SlideDeck({
                 fill: 'both',
             });
 
+        if (open && !still()) {
+            el.dataset.entering = '';
+        }
+
         const a = open ? arrive() : leave();
 
-        if (!open) {
+        if (open) {
+            a.onfinish = () => {
+                delete el.dataset.entering;
+            };
+        } else {
             a.onfinish = () => closed.current();
         }
 
         return () => {
+            delete el.dataset.entering;
             // Closed while still turning: leave from there.
             const { transform, opacity } = getComputedStyle(el);
             pose.current = { transform, opacity };

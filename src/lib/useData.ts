@@ -5,6 +5,13 @@ import { player } from '../player/Player';
 const cache = new Map<string, unknown>();
 onSession(() => cache.clear());
 
+/** Pre-fills the cache with a summary we already have, until the full fetch arrives. */
+export function seedData(key: string, data: unknown) {
+    if (!cache.has(key)) {
+        cache.set(key, data);
+    }
+}
+
 /** Fetch with a stale-while-revalidate cache, so going back is instant but never outdated. */
 export function useData<T>(key: string, fetcher: () => Promise<T>) {
     const version = useSyncExternalStore(player.subscribe, () => player.state.dataVersion);

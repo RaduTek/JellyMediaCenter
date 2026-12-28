@@ -43,12 +43,23 @@ export function useSlides({ card, body, count, at, onTurn, land }: Slides) {
 
     // The chosen title always starts at the same place.
     const place = () => {
+        if (!strip.current) {
+            return;
+        }
+
+        // The first title is already at 0; skip reading offsetLeft to avoid a forced layout.
+        if (shown.current === 0) {
+            strip.current.style.transform = '';
+
+            return;
+        }
+
         // The size watcher may still call once after the deck is gone.
-        const title = strip.current?.children[shown.current] as HTMLElement | undefined;
+        const title = strip.current.children[shown.current] as HTMLElement | undefined;
 
         if (title) {
             const x = -title.offsetLeft / unit();
-            strip.current!.style.transform = `translateX(calc(${x} * var(--u)))`;
+            strip.current.style.transform = `translateX(calc(${x} * var(--u)))`;
         }
     };
 

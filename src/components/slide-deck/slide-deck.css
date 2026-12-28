@@ -1,6 +1,7 @@
 .base {
     position: absolute;
     inset: 0;
+    will-change: transform, opacity;
     transition:
         transform 0.38s cubic-bezier(0.15, 0.7, 0.2, 1),
         opacity 0.38s;
@@ -8,6 +9,16 @@
 .base.behind {
     transform: scale(0.951);
     opacity: 0.5;
+}
+/*
+ * While the page sits dimmed behind a deck, drop offscreen mask and blur passes that are not
+ * visible there so the compositor does not re-render them during the card's entrance.
+ */
+.base.behind .gallery {
+    mask-image: none;
+}
+.base.behind .selection-frame::after {
+    backdrop-filter: none;
 }
 .deck,
 .deck-away {
@@ -24,6 +35,15 @@
     left: calc(50% - 403 * var(--u));
     width: calc(806 * var(--u));
     touch-action: pan-y;
+    will-change: transform, opacity;
+}
+/* Defer nested edge-fade masks until the 3D entrance tilt settles, avoiding multi-pass raster spikes. */
+.deck-card[data-entering] .deck-titles,
+.deck-card[data-entering] .deck-heading > *,
+.deck-card[data-entering] .deck-window,
+.deck-card[data-entering] .deck-scroll,
+.deck-card[data-entering] .deck-line > span {
+    mask-image: none;
 }
 /*
  * The card itself reaches past the top and bottom of the screen, so that no gap shows there while
