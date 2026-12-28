@@ -1,16 +1,34 @@
-/* Steps back as a whole: a little smaller, fading into the background towards the top.
+/* 0 while the gallery is in use, 1 when it has stepped back behind the header controls. */
+@property --gallery-fade {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+/* Steps back as a whole: a little smaller, dimmed and faded from the top (BrowsePage.mcml).
    Reaches past both sides of the screen, so that more covers come into view when it does. */
 .gallery {
+    --gallery-fade: 0;
     position: absolute;
     inset: 0 calc(-150 * var(--u));
     touch-action: none;
     transform-origin: calc(945 * var(--u)) calc(410 * var(--u));
-    transform: scale(calc(1 - 0.049 * var(--back)));
+    transform: scale(1);
+    opacity: 1;
+    /* Browse.Gallery.Show.Focus / Hide.Focus (Log, 4.0) and Browse.Page.GradientOffset. */
+    transition:
+        transform 0.3s cubic-bezier(0.18, 0.66, 0.4, 0.96),
+        opacity 0.3s linear,
+        --gallery-fade 0.267s linear;
     mask-image: linear-gradient(
-        rgb(0 0 0 / calc(1 - 0.92 * var(--back))) calc(215 * var(--u)),
-        rgb(0 0 0 / calc(1 - 0.62 * var(--back))) calc(330 * var(--u)),
-        rgb(0 0 0 / calc(1 - 0.25 * var(--back))) calc(560 * var(--u))
+        rgb(0 0 0 / calc(1 - var(--gallery-fade)))
+            calc((-146 + 350 * var(--gallery-fade)) * var(--u)),
+        #000 calc((204 + 350 * var(--gallery-fade)) * var(--u))
     );
+}
+.lib:has(.lib-head :focus) .gallery {
+    --gallery-fade: 1;
+    transform: scale(0.95);
+    opacity: 0.7;
 }
 /* Light that falls from the covers on what is above and below them: Browse.ListViewStrip. */
 .gallery::before,
