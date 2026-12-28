@@ -1,12 +1,47 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { DIRS, moveFocus } from '../../input/focus';
 import { gestures } from '../../input/gestures';
 import { still } from '../../lib/motion';
 import { answerTabs } from '../../lib/tabSteps';
 import { sound } from '../../lib/sound';
 import { unit } from '../../lib/unit';
-import { TRAVEL } from './travel';
 import { Pivot } from './types';
+
+interface Spring {
+    pos: number;
+    target: number;
+    v: number;
+}
+
+interface TabMotion {
+    x: Spring;
+    size: Spring;
+}
+
+/** Critically damped spring; matches the 600 ms pivot glide of the original. */
+const STIFFNESS = 10;
+
+/** How long to wait after the last step before loading the newly chosen tab. */
+const SETTLE = 250;
+
+const sizeOf = (i: number, active: number) => (i === active ? 1.18 : 1);
+
+function stepSpring(s: Spring, dt: number, epsilon: number) {
+    const x = s.pos - s.target;
+    const k = (s.v + STIFFNESS * x) * dt;
+    const decay = Math.exp(-STIFFNESS * dt);
+    s.v = (s.v - STIFFNESS * k) * decay;
+    s.pos = s.target + (x + k) * decay;
+
+    if (Math.abs(s.pos - s.target) < epsilon && Math.abs(s.v) < epsilon * 20) {
+        s.pos = s.target;
+        s.v = 0;
+
+        return true;
+    }
+
+    return false;
+}
 
 /**
  * The selected tab always stands in the same place, above the first column; the row of tabs slides
@@ -15,97 +50,307 @@ import { Pivot } from './types';
 export function Tabs(p: { tabs: Pivot[]; active: Pivot; onPick: (id: string) => void }) {
     const box = useRef<HTMLElement>(null);
     const strip = useRef<HTMLDivElement>(null);
-    const at = p.tabs.indexOf(p.active);
-    /** Where the last key press went; the page itself follows a moment later. */
-    const here = useRef(at);
-    /**
-     * What the tabs looked like just before a change: distance from the fixed place, and text size.
-     */
-    const before = useRef<{ x: number; size: number }[]>([]);
-    const moving = useRef<Animation[]>([]);
-    const shownAt = useRef(at);
+    const at = Math.max(0, p.tabs.indexOf(p.active));
+    const tabsKey = p.tabs.map((t) => t.id).join('\0');
+
+    /** Which tab is currently highlighted on the strip; the page loads once stepping settles. */
+    const [shown, setShown] = useState(at);
+    const shownRef = useRef(shown);
+    shownRef.current = shown;
+
+    const atRef = useRef(at);
+    atRef.current = at;
+
+    const tabsRef = useRef(p.tabs);
+    tabsRef.current = p.tabs;
+
+    const onPickRef = useRef(p.onPick);
+    onPickRef.current = p.onPick;
+
+    const motion = useRef<TabMotion[]>([]);
+    const frame = useRef({ id: 0, last: 0 });
+    const pending = useRef<number | null>(null);
+    const timer = useRef(0);
+    const lastShown = useRef(shown);
+    const lastTabsKey = useRef(tabsKey);
+    const motionTabsKey = useRef(tabsKey);
 
     const tabs = () => [...strip.current!.children] as HTMLElement[];
-    const sizeOf = (i: number, active: number) => (i === active ? 1.18 : 1);
 
-    const look = () => {
-        const nav = box.current!.getBoundingClientRect();
-        const zoom = nav.height / box.current!.offsetHeight;
+    const cancelCommit = () => {
+        if (timer.current) {
+            window.clearTimeout(timer.current);
+            timer.current = 0;
+        }
 
-        before.current = tabs().map((e, i) => {
-            const r = e.getBoundingClientRect();
-
-            return {
-                x: (r.left - nav.left) / zoom,
-                size: (r.height / zoom / e.offsetHeight) * sizeOf(i, shownAt.current),
-            };
-        });
+        pending.current = null;
     };
 
-    const place = () => {
+    const commit = (to: number) => {
+        cancelCommit();
+        const target = tabsRef.current[to];
+
+        if (target && to !== atRef.current) {
+            onPickRef.current(target.id);
+        }
+    };
+
+    const flush = () => {
+        if (pending.current !== null) {
+            commit(pending.current);
+        }
+    };
+
+    const stopMotion = () => {
+        if (frame.current.id) {
+            cancelAnimationFrame(frame.current.id);
+            frame.current.id = 0;
+        }
+    };
+
+    const place = (index: number) => {
         // The size watcher may still call once after the tabs are gone.
         if (!strip.current) {
             return;
         }
 
-        const x = -tabs()[here.current].offsetLeft / unit();
+        const all = tabs();
+        const current = all[index];
+
+        if (!current) {
+            return;
+        }
+
+        const x = -current.offsetLeft / unit();
         strip.current.style.transform = `translateX(calc(${x} * var(--u)))`;
     };
 
-    useLayoutEffect(() => {
-        here.current = at;
-        place();
+    const clearStyles = (all: HTMLElement[]) => {
+        for (const el of all) {
+            el.style.translate = '';
+            el.style.scale = '';
+        }
+    };
 
-        if (shownAt.current === at) {
+    const paint = () => {
+        if (!strip.current) {
             return;
         }
 
-        shownAt.current = at;
         const all = tabs();
+        const u = unit();
 
-        if (box.current!.contains(document.activeElement)) {
-            all[at].focus({ preventScroll: true });
+        for (let i = 0; i < all.length; i++) {
+            const m = motion.current[i];
+
+            if (!m) {
+                continue;
+            }
+
+            const dx = (m.x.pos - m.x.target) * u;
+            const scale = m.size.pos / m.size.target;
+            all[i].style.translate = `${dx}px`;
+            all[i].style.scale = String(scale);
         }
+    };
 
-        moving.current.forEach((a) => a.cancel());
+    const run = () => {
+        const f = frame.current;
 
-        if (still() || !before.current.length) {
+        if (f.id) {
             return;
         }
+
+        f.last = performance.now();
+
+        const tick = (now: number) => {
+            const dt = Math.min(0.04, Math.max(0, (now - f.last) / 1000));
+            f.last = now;
+            let settled = true;
+
+            for (const m of motion.current) {
+                const xDone = stepSpring(m.x, dt, 0.05);
+                const sizeDone = stepSpring(m.size, dt, 0.0005);
+
+                if (!xDone || !sizeDone) {
+                    settled = false;
+                }
+            }
+
+            if (settled) {
+                f.id = 0;
+
+                if (strip.current) {
+                    clearStyles(tabs());
+                }
+
+                return;
+            }
+
+            paint();
+            f.id = requestAnimationFrame(tick);
+        };
+
+        f.id = requestAnimationFrame(tick);
+    };
+
+    // Sync with external route changes (e.g. browser back/forward) or a new list of tabs.
+    useEffect(() => {
+        if (lastTabsKey.current !== tabsKey) {
+            lastTabsKey.current = tabsKey;
+            cancelCommit();
+            shownRef.current = at;
+            setShown(at);
+
+            return;
+        }
+
+        if (pending.current === null && shownRef.current !== at) {
+            shownRef.current = at;
+            setShown(at);
+        }
+    }, [at, tabsKey]);
+
+    useLayoutEffect(() => {
+        const all = tabs();
+        const current = all[shown];
+
+        if (!current) {
+            return;
+        }
+
+        place(shown);
+        const u = unit();
+        const origin = current.offsetLeft;
+        const changed = lastShown.current !== shown;
+
+        if (changed && box.current!.contains(document.activeElement)) {
+            current.focus({ preventScroll: true });
+        }
+
+        const reset =
+            motionTabsKey.current !== tabsKey || motion.current.length !== all.length || still();
+
+        if (reset) {
+            stopMotion();
+
+            motion.current = all.map((el, i) => {
+                const x = (el.offsetLeft - origin) / u;
+                const size = sizeOf(i, shown);
+
+                return {
+                    x: { pos: x, target: x, v: 0 },
+                    size: { pos: size, target: size, v: 0 },
+                };
+            });
+
+            clearStyles(all);
+            lastShown.current = shown;
+            motionTabsKey.current = tabsKey;
+
+            return;
+        }
+
+        if (!changed) {
+            return;
+        }
+
+        lastShown.current = shown;
 
         // From now on the arrows wait for the tab to arrive.
         box.current!.dataset.moved = '';
 
-        moving.current = all.map((e, i) => {
-            const { x, size } = before.current[i];
+        for (let i = 0; i < all.length; i++) {
+            motion.current[i].x.target = (all[i].offsetLeft - origin) / u;
+            motion.current[i].size.target = sizeOf(i, shown);
+        }
 
-            return e.animate(
-                {
-                    translate: [`${x - (e.offsetLeft - all[at].offsetLeft)}px`, '0px'],
-                    scale: [String(size / sizeOf(i, at)), '1'],
-                },
-                TRAVEL,
-            );
-        });
-    }, [at]);
+        paint();
+        run();
+    }, [shown, tabsKey]);
 
     // Text changes width when its font arrives or the window is resized.
     useEffect(() => {
-        const watch = new ResizeObserver(place);
+        const onResize = () => {
+            if (!strip.current) {
+                return;
+            }
+
+            const all = tabs();
+            const active = shownRef.current;
+            const current = all[active];
+
+            if (!current) {
+                return;
+            }
+
+            place(active);
+            const u = unit();
+            const origin = current.offsetLeft;
+            const resting = !frame.current.id;
+
+            for (let i = 0; i < all.length; i++) {
+                const m = motion.current[i];
+
+                if (!m) {
+                    continue;
+                }
+
+                const target = (all[i].offsetLeft - origin) / u;
+                m.x.target = target;
+
+                if (resting) {
+                    m.x.pos = target;
+                    m.x.v = 0;
+                }
+            }
+
+            if (!resting) {
+                paint();
+            }
+        };
+
+        const watch = new ResizeObserver(onResize);
         watch.observe(strip.current!);
 
         return () => watch.disconnect();
     }, []);
 
-    const pick = (to: number) => {
-        if (to < 0 || to >= p.tabs.length || to === here.current) {
+    useEffect(() => {
+        return () => {
+            stopMotion();
+            cancelCommit();
+        };
+    }, []);
+
+    const pick = (to: number, immediate = false) => {
+        if (to < 0 || to >= tabsRef.current.length || to === shownRef.current) {
             return;
         }
 
-        look();
-        here.current = to;
+        shownRef.current = to;
+        setShown(to);
         void sound('move');
-        p.onPick(p.tabs[to].id);
+
+        if (immediate) {
+            commit(to);
+
+            return;
+        }
+
+        if (timer.current) {
+            window.clearTimeout(timer.current);
+            timer.current = 0;
+        }
+
+        if (to === atRef.current) {
+            pending.current = null;
+
+            return;
+        }
+
+        pending.current = to;
+        timer.current = window.setTimeout(() => commit(to), SETTLE);
     };
 
     const live = useRef(pick);
@@ -115,7 +360,7 @@ export function Tabs(p: { tabs: Pivot[]; active: Pivot; onPick: (id: string) => 
     useEffect(() => {
         answerTabs((by) => {
             if (!box.current!.closest('[inert]')) {
-                live.current(here.current + by);
+                live.current(shownRef.current + by);
             }
         });
 
@@ -136,30 +381,40 @@ export function Tabs(p: { tabs: Pivot[]; active: Pivot; onPick: (id: string) => 
                     return;
                 }
 
-                live.current(here.current + Math.sign(steps - used));
+                live.current(shownRef.current + Math.sign(steps - used));
                 used = steps;
             },
             end: () => {},
-            notch: (_axis, dir) => live.current(here.current + dir),
+            notch: (_axis, dir) => live.current(shownRef.current + dir),
         });
     }, []);
 
     const onKeyDown = (e: React.KeyboardEvent) => {
         const dir = DIRS[e.key];
 
+        if (dir === 'down' || e.key === 'Enter') {
+            flush();
+
+            return;
+        }
+
         if (dir !== 'left' && dir !== 'right') {
             return;
         }
 
         e.preventDefault();
-        pick(here.current + (dir === 'left' ? -1 : 1));
+        pick(shownRef.current + (dir === 'left' ? -1 : 1));
     };
 
     const onClick = (i: number) => {
-        if (i === at) {
-            moveFocus('down');
+        if (i === shown) {
+            if (pending.current !== null) {
+                flush();
+            } else {
+                moveFocus('down');
+            }
         } else {
-            pick(i);
+            pick(i, true);
         }
     };
 
@@ -170,8 +425,8 @@ export function Tabs(p: { tabs: Pivot[]; active: Pivot; onPick: (id: string) => 
                     <button
                         key={t.id}
                         data-nav
-                        data-current={i === at || undefined}
-                        className={i === at ? 'active' : ''}
+                        data-current={i === shown || undefined}
+                        className={i === shown ? 'active' : ''}
                         onClick={() => onClick(i)}
                     >
                         {t.label}
