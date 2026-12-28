@@ -3,7 +3,6 @@ import { TICKS } from '../../api/constants';
 import { Item } from '../../api/types';
 import { menuFor } from '../../components/context-menu/menuFor';
 import { clock } from '../../lib/format';
-import { go } from '../../lib/router';
 import { player } from '../../player/Player';
 import { Equalizer } from './Equalizer';
 
@@ -16,12 +15,9 @@ interface Props {
 }
 
 export const Song = memo(function Song({ song, at, playing, moving }: Props) {
-    /** The song that can be heard already leads to the player instead. */
     const play = () => {
         if (!playing || player.state.ended) {
             void player.jump(at);
-        } else if (moving) {
-            go('playing');
         } else {
             player.toggle();
         }
