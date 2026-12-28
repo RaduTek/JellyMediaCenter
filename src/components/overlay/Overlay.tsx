@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { PauseBall, PlayBall, TRANSPORT } from '../../icons';
+import { askForMenu } from '../../input/askForMenu';
 import { watchControls } from '../../lib/controls';
 import { useFlag } from '../../lib/flag';
-import { useInfo } from '../../lib/info';
 import { useSelection } from '../../lib/selection';
 import { player } from '../../player/Player';
 import { isPlayable, playOrPause } from '../../player/actions';
@@ -22,7 +22,6 @@ import { VolumeKey } from './VolumeKey';
 export function Overlay({ asking }: { asking: boolean }) {
     const s = usePlayer();
     const selection = useSelection();
-    const info = useInfo();
     const volume = useFlag(builtInVolume);
     const active = !!s.item;
     const playing = active && !s.paused;
@@ -54,7 +53,7 @@ export function Overlay({ asking }: { asking: boolean }) {
             <FullScreenKey />
             <div className="overlay bottom" ref={bar} onMouseDown={keepFocus}>
                 {/* Stands where the original has recording and channels, which need live TV. */}
-                <div>{key('Details', 'info', info ?? undefined)}</div>
+                <div>{key('Details', 'info', askForMenu, true)}</div>
                 <i />
                 <div>{key('Stop', 'stop', () => void player.stop())}</div>
                 <i />

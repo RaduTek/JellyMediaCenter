@@ -6,7 +6,6 @@ import { trembles } from '../../input/mode';
 import { combo } from '../../input/shortcuts';
 import { toggleFullscreen } from '../../lib/fullscreen';
 import { tick } from '../../lib/haptics';
-import { answerInfo } from '../../lib/info';
 import { interceptBack } from '../../lib/router';
 import { player } from '../../player/Player';
 import { usePlayer } from '../../player/usePlayer';
@@ -90,13 +89,6 @@ export function Watching() {
     // Pausing or going on shows the controls again, wherever it was asked for.
     useEffect(() => setAway(false), [s.paused]);
 
-    // The info button opens the details, and closes them again.
-    useEffect(() => {
-        answerInfo(open ? close : () => show('program information'));
-
-        return () => answerInfo(null);
-    }, [open]);
-
     // There are no on-screen buttons for the keyboard: the keys drive playback directly.
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
@@ -154,9 +146,12 @@ export function Watching() {
             wake();
         };
 
-        // The right mouse button, a long press and the menu key ask for the details.
+        // The right mouse button, a long press, Ctrl+D, the menu key and the info button toggle
+        // the details.
         const onMenu = () => {
-            if (!open) {
+            if (open) {
+                close();
+            } else {
                 show('program information');
             }
         };

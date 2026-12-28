@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { VideoHost } from '../../components/video-host/VideoHost';
-import { back, cameBack } from '../../lib/router';
+import { back, cameBack, swap } from '../../lib/router';
 import { player } from '../../player/Player';
+import { isStarting } from '../../player/actions';
 import { usePlayer } from '../../player/usePlayer';
 import { Music } from './Music';
 import { useTapToHide } from './useTapToHide';
@@ -18,10 +19,18 @@ export function NowPlaying({ mode }: { mode?: string }) {
         last.current = item;
     }
 
-    // Leave when playback ends, but not while the first item is still being fetched. Nothing is on
-    // its way when this page was returned to.
+    // Opened directly (or reloaded) with nothing playing or starting.
+    const empty = !item && !last.current && !isStarting();
+
+    // Leave when playback ends, or immediately return to the start menu when opened directly.
     useEffect(() => {
         if (item) {
+            return;
+        }
+
+        if (empty) {
+            swap();
+
             return;
         }
 
@@ -34,7 +43,11 @@ export function NowPlaying({ mode }: { mode?: string }) {
         }, wait);
 
         return () => clearTimeout(t);
-    }, [item]);
+    }, [item, empty]);
+
+    if (empty) {
+        return null;
+    }
 
     if (last.current?.MediaType !== 'Audio') {
         return <Watching />;

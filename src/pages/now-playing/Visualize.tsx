@@ -3,7 +3,6 @@ import { primaryImage } from '../../api/images';
 import { Item } from '../../api/types';
 import { Note } from '../../icons';
 import { toggleFullscreen } from '../../lib/fullscreen';
-import { answerInfo } from '../../lib/info';
 import { sound } from '../../lib/sound';
 import {
     keepVisualization,
@@ -114,9 +113,9 @@ export function Visualize({ item }: { item: Item }) {
         return () => clearTimeout(songTimer.current);
     }, [item.Id, infoMode]);
 
-    // Wire the overlay Info button and Ctrl+D to toggle the visualization and song info bars.
+    // Ctrl+D, right click, long press and the info button all dispatch contextmenu.
     useEffect(() => {
-        answerInfo(() => {
+        const onMenu = () => {
             clearTimeout(manualTimer.current);
 
             if (manualInfo) {
@@ -127,10 +126,12 @@ export function Visualize({ item }: { item: Item }) {
                 showVizBanner(`${preset.group}: ${preset.name}`, false);
                 manualTimer.current = window.setTimeout(() => setManualInfo(false), SONG_INFO_MS);
             }
-        });
+        };
+
+        window.addEventListener('contextmenu', onMenu);
 
         return () => {
-            answerInfo(null);
+            window.removeEventListener('contextmenu', onMenu);
             clearTimeout(manualTimer.current);
         };
     }, [manualInfo, preset.group, preset.name, showVizBanner]);

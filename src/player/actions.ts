@@ -6,23 +6,34 @@ import { go } from '../lib/router';
 import { getSelection, Selection } from '../lib/selection';
 import { player } from './Player';
 
+let starting = 0;
+
+/** Whether a play action is currently fetching items before the player has one. */
+export const isStarting = () => starting > 0;
+
 export const resumeSeconds = (i: Item) => (i.UserData?.PlaybackPositionTicks ?? 0) / TICKS;
 
 export async function playVideo(item: Item, fromStart = false) {
-    go('playing');
-    let queue = [item];
+    starting++;
 
-    if (item.Type === 'Episode' && item.SeriesId) {
-        // Queue the rest of the series so the next episode follows on.
-        const query = { startItemId: item.Id, limit: 50 };
-        const rest = await getEpisodes(item.SeriesId, query).catch(() => null);
+    try {
+        go('playing');
+        let queue = [item];
 
-        if (rest?.Items[0]?.Id === item.Id) {
-            queue = rest.Items;
+        if (item.Type === 'Episode' && item.SeriesId) {
+            // Queue the rest of the series so the next episode follows on.
+            const query = { startItemId: item.Id, limit: 50 };
+            const rest = await getEpisodes(item.SeriesId, query).catch(() => null);
+
+            if (rest?.Items[0]?.Id === item.Id) {
+                queue = rest.Items;
+            }
         }
-    }
 
-    await player.play(queue, 0, fromStart ? 0 : resumeSeconds(item));
+        await player.play(queue, 0, fromStart ? 0 : resumeSeconds(item));
+    } finally {
+        starting--;
+    }
 }
 
 /** The next one to watch of a series, or the first if none was started yet. */
