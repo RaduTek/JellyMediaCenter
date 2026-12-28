@@ -190,9 +190,11 @@
 .np:not(.menu) .np-text {
     font-size: calc(32 * var(--u));
 }
+/* As wide as it may be, so that a short title does not cut off the facts. */
 .np.right .np-text {
-    left: auto;
+    left: 0;
     right: calc(645 * var(--u));
+    margin-left: auto;
     text-align: right;
 }
 .np.left .np-text {
@@ -248,6 +250,10 @@
     overflow: hidden;
     font-size: calc(24 * var(--u));
     line-height: calc(36 * var(--u));
+}
+/* The fade goes past the edge, so that the text itself ends there. */
+.np.right .np-facts {
+    margin-right: calc(-1 * var(--fade));
 }
 .np-facts span {
     position: absolute;
