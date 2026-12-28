@@ -1,16 +1,19 @@
 import { primaryImage } from '../../api/images';
 import { Item } from '../../api/types';
+import { Part } from '../../lib/homeLibraries';
 import { useData } from '../../lib/useData';
 import { COUNT, folderPictures } from './folderPictures';
 
-/** A folder on a wall of videos: the first few of them, and its name. */
-export function VideoFolder({ folder }: { folder: Item }) {
-    const { data } = useData(`pictures.${folder.Id}`, () => folderPictures(folder.Id));
+/** A folder on a wall of photos or videos: the first few of them, and its name. */
+export function VideoFolder({ folder, part }: { folder: Item; part?: Part }) {
+    const { data } = useData(`pictures.${folder.Id}.${part ?? ''}`, () =>
+        folderPictures(folder.Id, part),
+    );
 
     const pictures = Array.from({ length: COUNT }, (_, i) => {
-        const video = data?.[i];
+        const item = data?.[i];
 
-        return video && primaryImage(video, 240);
+        return item && primaryImage(item, 240);
     });
 
     return (

@@ -834,6 +834,7 @@ export function Gallery(p: {
                 key={`${c}.${r}`}
                 item={item}
                 shape={shape}
+                part={p.part}
                 col={c}
                 row={r}
                 eager={!!fastRun}

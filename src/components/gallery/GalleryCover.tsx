@@ -1,6 +1,7 @@
 import { primaryImage } from '../../api/images';
 import { Item } from '../../api/types';
 import { WatchedBall } from '../../icons';
+import { Part } from '../../lib/homeLibraries';
 import { SelectionFrame } from '../selection-frame/SelectionFrame';
 import { NamedPicture } from './NamedPicture';
 import { VideoFolder } from './VideoFolder';
@@ -14,6 +15,8 @@ export function GalleryCover(p: {
     item: Item;
     /** As "text" or "year" it shows only the name, as "named" or "episode" a picture too. */
     shape: Shape;
+    /** Which part of a home library is shown. */
+    part?: Part;
     col: number;
     row: number;
     /** Has its picture loaded even while it is out of view. */
@@ -24,7 +27,7 @@ export function GalleryCover(p: {
     onClick: (e: React.MouseEvent<HTMLElement>) => void;
     onContextMenu: (e: React.MouseEvent<HTMLElement>) => void;
 }) {
-    const { item, shape, selected } = p;
+    const { item, shape, part, selected } = p;
     const plain = shape === 'text' || shape === 'year';
     const loading = p.eager ? 'eager' : 'lazy';
     const image = plain ? undefined : primaryImage(item);
@@ -33,7 +36,8 @@ export function GalleryCover(p: {
 
     const numbered = shape === 'episode';
     const named = shape === 'named' || numbered;
-    const folder = shape === 'video' && item.Type === 'Folder';
+    const isFolder = item.Type === 'Folder' || item.Type === 'PhotoAlbum';
+    const folder = (shape === 'video' || shape === 'square') && isFolder;
     const lettered = plain || named;
 
     const classes = [
@@ -71,7 +75,7 @@ export function GalleryCover(p: {
         }
 
         if (folder) {
-            return <VideoFolder folder={item} />;
+            return <VideoFolder folder={item} part={part} />;
         }
 
         if (image) {

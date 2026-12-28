@@ -142,7 +142,7 @@
     .cover.folder.selected {
     background-color: #4788ae;
 }
-/* A folder of videos: one large and two small pictures, all 4:3, with its name below. The margins
+/* A folder of photos or videos: one large and two small pictures, with its name below. The margins
    are those of a folder in 3RowGalleryItem4x3. */
 .cover-folder {
     position: absolute;
@@ -154,10 +154,10 @@
 }
 .cover-folder-videos {
     display: grid;
-    grid-template: repeat(2, calc(35 * var(--u))) / calc(97.3 * var(--u)) calc(46.7 * var(--u));
+    grid-template: repeat(2, calc(35 * var(--u))) / minmax(0, 2fr) minmax(0, 1fr);
     gap: calc(3 * var(--u));
 }
-/* Those that there are no videos for stay empty. */
+/* Those that there are no items for stay empty. */
 .cover-folder-videos > span {
     overflow: hidden;
     background: #0a2558;

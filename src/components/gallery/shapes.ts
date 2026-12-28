@@ -42,7 +42,7 @@ export const isGrid = (shape: Shape) => !LETTERED.includes(shape);
 
 export function shapeOf(items: Item[]): Shape {
     const t = items[0]?.Type ?? '';
-    const file = items.find((i) => i.Type !== 'Folder');
+    const file = items.find((i) => i.Type !== 'Folder' && i.Type !== 'PhotoAlbum');
 
     // Folders come first, but have no shape of their own.
     if (file?.Type === 'Video' || file?.Type === 'Episode') {
