@@ -7,7 +7,8 @@ import { clamp } from './math';
  */
 export const canVibrate = 'vibrate' in navigator && matchMedia('(any-pointer: coarse)').matches;
 
-export const menuHaptics = createFlag('jmc.haptics', false);
+/** On from the start: without anything that can vibrate, `tick` does nothing. */
+export const menuHaptics = createFlag('jmc.haptics', true);
 
 export const STRENGTH = { min: 1, max: 5, step: 1 };
 

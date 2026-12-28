@@ -86,7 +86,7 @@ When the last song ends the queue stays, stopped. Songs that are added then go t
 On the seek bar, two fingers on a touchpad move the position sideways; playback follows once they stop.
 The arrows below the song list turn a page. The volume buttons repeat while they are held down.
 The settings can enlarge the controls up to twice their size (Interface), and hide the full screen button while full screen is on (Display; phones do so from the start). Without the built-in volume control (Interface), media always plays at full volume and the volume buttons are gone.
-On phones and tablets that let web pages vibrate (Android, not iPhones), Interface also offers a light click whenever the selection moves or a tap does something, in five strengths.
+On phones and tablets that let web pages vibrate (Android, not iPhones), Interface also offers a light click whenever the selection moves or a tap does something, in five strengths. It is on by default.
 
 ## Keys
 
