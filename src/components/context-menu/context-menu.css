@@ -1,7 +1,15 @@
 /* Only what the menu belongs to stands out. */
-.receded .base .cover.selected {
+.receded .base .cover.selected:not([data-lifted]) {
     transform: none !important;
     box-shadow: none !important;
+    transition-delay: 0s !important;
+}
+.receded .base .gallery-selector:not([data-lifted]) > .selection-frame {
+    transform: none;
+}
+/* Its copy in front of the page takes its place. */
+[data-lifted] {
+    opacity: 0 !important;
 }
 .receded .base .cover.selected::after {
     opacity: 0 !important;

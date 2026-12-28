@@ -136,6 +136,8 @@ export interface GalleryArrivalOptions {
     shape: Shape;
     count: HTMLElement | null;
     info: HTMLElement | null;
+    /** The selection frame, where it is not a part of the selected cover. */
+    selector?: HTMLElement | null;
     onSettled?: () => void;
 }
 
@@ -145,7 +147,7 @@ export interface GalleryArrivalHandle {
 }
 
 export function animateGalleryArrival(options: GalleryArrivalOptions): GalleryArrivalHandle {
-    const { mode, track, base, sel, rows, shape, count, info, onSettled } = options;
+    const { mode, track, base, sel, rows, shape, count, info, selector, onSettled } = options;
     const animations: Animation[] = [];
     let selectedAnimation: Animation | undefined;
 
@@ -171,6 +173,11 @@ export function animateGalleryArrival(options: GalleryArrivalOptions): GalleryAr
 
         if (mode === 'enter' && selected) {
             selectedAnimation = animation;
+        }
+
+        // Falls together with the cover inside it. On entering it only shows up afterwards.
+        if (mode === 'return' && selected && selector) {
+            animations.push(playTracks(selector, tracks, delay, 'backwards'));
         }
     }
 

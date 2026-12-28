@@ -15,13 +15,14 @@ import { sound } from '../../lib/sound';
 import { u, unit } from '../../lib/unit';
 import { Entry, getMenu, useMenu } from '../context-menu/menu';
 import { menuFor } from '../context-menu/menuFor';
+import { SelectionFrame } from '../selection-frame/SelectionFrame';
 import { FastScroll } from './FastScroll';
 import { GalleryCover } from './GalleryCover';
 import { Info } from './Info';
 import { animateGalleryArrival, Arrival, GalleryArrivalHandle } from './arrival';
 import { FastRun, HOLD, STAY } from './fastRun';
 import { rush } from './rush';
-import { Shape, shapeOf, SHAPES } from './shapes';
+import { isGrid, Shape, shapeOf, SHAPES } from './shapes';
 
 // Layout is in pixels of the original at 1366 x 768 ("u").
 
@@ -48,6 +49,9 @@ const RUN_UP = 10;
  * outside those columns; the wall catches up once the pointer is no longer in use. A cover cut
  * off by the edge of the screen brings the wall along by one column. Holding left or right for
  * long enough starts a fast run, see fastRun.ts.
+ *
+ * In a grid of pictures the selection frame lies above the wall, which moves along below it. The
+ * selected cover rises into the frame, and drops back when the frame goes on to another one.
  */
 export function Gallery(p: {
     items: Item[];
@@ -71,6 +75,7 @@ export function Gallery(p: {
     const { items, memoryKey } = p;
     const shape = p.shape ?? shapeOf(items);
     const { rows, w, h, pop, lean, free, hang = 0 } = SHAPES[shape];
+    const grid = isGrid(shape);
     const pitch = w + GAP;
     const cols = Math.ceil(items.length / rows);
     const [room, setRoom] = useState(() => screenSize.width / unit() - LEFT);
@@ -79,6 +84,8 @@ export function Gallery(p: {
 
     const box = useRef<HTMLDivElement>(null);
     const track = useRef<HTMLDivElement>(null);
+    /** What the selection frame of a grid is in. */
+    const selector = useRef<HTMLDivElement>(null);
     const infoRef = useRef<HTMLDivElement>(null);
     const countRef = useRef<HTMLParagraphElement>(null);
     const arrivalAnim = useRef<GalleryArrivalHandle | null>(null);
@@ -142,7 +149,14 @@ export function Gallery(p: {
     };
 
     const paint = () => {
-        track.current!.style.transform = `translate3d(${u(-wallAt())}, 0, 0)`;
+        const wall = u(-wallAt());
+        track.current!.style.transform = `translate3d(${wall}, 0, 0)`;
+
+        // A wall that stands still only gives a little when it is pulled, and the frame with it.
+        if (selector.current) {
+            selector.current.style.translate = loops ? '' : wall;
+        }
+
         setBase(Math.floor(glide.pos));
     };
 
@@ -174,6 +188,10 @@ export function Gallery(p: {
 
             if (Math.abs(glide.pos - glide.target) < 0.1) {
                 delete box.current?.dataset.moving;
+
+                if (!glide.held && pending.current === null) {
+                    endGliding();
+                }
             }
 
             const done = glide.resting || glide.held;
@@ -187,10 +205,25 @@ export function Gallery(p: {
         delete box.current?.dataset.entering;
     };
 
+    /** While the wall glides along below the frame, no cover rises into it. */
+    const startGliding = () => {
+        box.current!.dataset.gliding = '';
+    };
+
+    const endGliding = () => {
+        delete box.current?.dataset.gliding;
+    };
+
     /** Select a cover; "wall" is the column to bring to the front, if the wall should move. */
     const pick = (c: number, r: number, wall?: number) => {
-        endEntering();
         const next = { c, r: Math.min(r, inColumn(c) - 1) };
+
+        // Merely settling on the same cover does not cut the entrance short.
+        if (next.c !== sel.c || next.r !== sel.r) {
+            endEntering();
+        }
+
+        endGliding();
         pending.current = null;
         memory.set(memoryKey, mod(c, cols) * rows + next.r);
         setSel(next);
@@ -397,6 +430,7 @@ export function Gallery(p: {
             glide.jump(wall);
         } else {
             // At this pace nobody sees that the wall skips to the last stretch before the item.
+            startGliding();
             glide.brake(wall, (-dir * FastRun.BRAKING) / pitch, FastRun.PACE / pitch);
         }
 
@@ -431,6 +465,7 @@ export function Gallery(p: {
         land,
         rangeFrom,
         slot,
+        startGliding,
         loops,
         pitch,
     };
@@ -503,6 +538,7 @@ export function Gallery(p: {
     useLayoutEffect(() => {
         const c = Math.min(mod(sel.c, cols), cols - 1);
         pending.current = null;
+        endGliding();
         glide.loop = loops;
         glide.count = loops ? cols : 1;
         glide.jump(loops ? c - (memory.get(`${memoryKey}.slot`) ?? 0) : 0);
@@ -530,6 +566,7 @@ export function Gallery(p: {
             shape,
             count: countRef.current,
             info: infoRef.current,
+            selector: selector.current?.querySelector<HTMLElement>('.selection-frame'),
             onSettled: endEntering,
         });
 
@@ -583,6 +620,10 @@ export function Gallery(p: {
             range = live.current.loops ? live.current.rangeFrom(from, kept) : undefined;
             pending.current = live.current.loops ? kept : null;
             glide.drag(from, range);
+
+            if (live.current.loops) {
+                live.current.startGliding();
+            }
         };
 
         const handlers: Handlers = {
@@ -820,7 +861,23 @@ export function Gallery(p: {
         rushing.current = { run: fastRun, covers: covers() };
     }
 
-    const classes = ['gallery', fastRun && 'fast'];
+    /** Where the frame goes: to the place the selected cover has once the wall has settled. */
+    const selectorStyle = () => {
+        const front = loops ? Math.round(glide.target) : 0;
+        const c = pending.current === null ? sel.c : front + pending.current;
+        const left = x(c) - x(front) - hang;
+        const top = sel.r * (h + GAP);
+
+        return {
+            width: u(w),
+            height: u(h),
+            transform: `translate3d(${u(left)}, ${u(top)}, 0)`,
+            '--pop': pop,
+            '--lean': u(leanOf(sel.r)),
+        };
+    };
+
+    const classes = ['gallery', grid && 'grid', fastRun && 'fast'];
 
     return (
         <>
@@ -835,6 +892,11 @@ export function Gallery(p: {
                 <div className="gallery-track" ref={track}>
                     {rushing.current?.covers ?? covers()}
                 </div>
+                {grid && (
+                    <div className="gallery-selector" ref={selector} style={selectorStyle()}>
+                        <SelectionFrame />
+                    </div>
+                )}
             </div>
             {typed && (
                 <p className="gallery-jump" role="status">

@@ -35,6 +35,11 @@ export const SHAPES: Record<Shape, Layout> = {
     episode: { rows: 4, w: 480, h: 90.6, pop: 1.15, lean: 6, free: 1, hang: 72 },
 };
 
+const LETTERED: Shape[] = ['text', 'year', 'named', 'episode'];
+
+/** Nothing but pictures, without names beside or instead of them. */
+export const isGrid = (shape: Shape) => !LETTERED.includes(shape);
+
 export function shapeOf(items: Item[]): Shape {
     const t = items[0]?.Type ?? '';
     const file = items.find((i) => i.Type !== 'Folder');

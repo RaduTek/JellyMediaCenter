@@ -6,7 +6,10 @@ import { NamedPicture } from './NamedPicture';
 import { VideoFolder } from './VideoFolder';
 import { Shape } from './shapes';
 
-/** One cover on the wall. Where it stands and what it does is up to the gallery. */
+/**
+ * One cover on the wall. Where it stands and what it does is up to the gallery, which also has the
+ * selection frame, except for the one round a picture with a name.
+ */
 export function GalleryCover(p: {
     item: Item;
     /** As "text" or "year" it shows only the name, as "named" or "episode" a picture too. */
@@ -95,7 +98,7 @@ export function GalleryCover(p: {
         >
             {picture()}
             {!named && marks}
-            {selected && !plain && <SelectionFrame />}
+            {selected && named && <SelectionFrame />}
         </button>
     );
 }

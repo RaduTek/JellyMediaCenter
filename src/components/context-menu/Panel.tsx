@@ -34,13 +34,24 @@ export function Panel({ shown: { el, sections, at, closing } }: { shown: OpenMen
         const reach = ((endOf(el) - now.left - now.width / 2) * w) / now.width;
         const front = item.current!;
         front.replaceChildren(copyOf(el));
+
+        // In a grid the frame is not a part of the cover, but goes with it.
+        const selector = el.closest('.gallery')?.querySelector<HTMLElement>('.gallery-selector');
+        const frame = selector?.querySelector<HTMLElement>('.selection-frame');
+
+        if (frame) {
+            front.append(copyOf(frame));
+        }
+
         front.style.left = `${x - w / 2}px`;
         front.style.top = `${y - h / 2}px`;
         front.style.width = `${w}px`;
         front.style.height = `${h}px`;
         front.style.setProperty('--from', String(now.width / w));
         front.style.setProperty('--to', String(scale));
-        el.style.opacity = '0';
+
+        const lifted = selector ? [el, selector] : [el];
+        lifted.forEach((element) => element.setAttribute('data-lifted', ''));
 
         // Beside the item where there is room, otherwise over the far end of it.
         const box = panel.current!;
@@ -70,7 +81,7 @@ export function Panel({ shown: { el, sections, at, closing } }: { shown: OpenMen
 
         return () => {
             window.removeEventListener('resize', closeMenu);
-            el.style.opacity = '';
+            lifted.forEach((element) => element.removeAttribute('data-lifted'));
         };
     }, []);
 

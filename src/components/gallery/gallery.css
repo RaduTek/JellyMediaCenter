@@ -73,22 +73,57 @@
 .cover {
     position: absolute;
     overflow: visible;
+    /* Drops back: Browse.Gallery.Item.Thumb.Scale.LoseFocus (Exp). */
     transition:
-        transform 0.2s cubic-bezier(0.2, 0.7, 0.3, 1),
-        box-shadow 0.2s,
-        z-index 0.2s;
+        transform 0.1s cubic-bezier(0.5, 0.12, 0.87, 0.58),
+        box-shadow 0.1s,
+        background-color 0.1s,
+        z-index 0.1s;
 }
 /* The selected cover comes off the wall towards the viewer. */
 .lib:not(:has(.lib-head :focus)):not(:has(~ .inset:focus))
-    .gallery:not([data-entering])
+    .gallery:not([data-entering], .grid[data-gliding])
     .cover.selected {
     z-index: 2;
     transform: translateY(var(--lean)) scale(var(--pop));
     box-shadow: 0 calc(8 * var(--u)) calc(20 * var(--u)) calc(2 * var(--u)) rgb(0 6 30 / 0.65);
 }
 .lib:not(:has(.lib-head :focus)):not(:has(~ .inset:focus))
-    .gallery:not([data-entering])
+    .gallery:not([data-entering], .grid[data-gliding])
     .cover.selected
+    > .selection-frame {
+    opacity: 1;
+}
+/* In a grid it waits for the frame before it rises: Browse.Gallery.Item.Thumb.Scale.GainFocus
+   (Log, 8.0). */
+.lib:not(:has(.lib-head :focus)):not(:has(~ .inset:focus))
+    .gallery.grid:not([data-entering], [data-gliding])
+    .cover.selected {
+    transition:
+        transform 0.2s 0.2s cubic-bezier(0.12, 0.62, 0.3, 1),
+        box-shadow 0.2s 0.2s,
+        background-color 0.2s 0.2s,
+        z-index 0.2s 0.2s;
+}
+/* The frame above a grid, which slides from one place to the next while the wall moves below it:
+   Browse.Gallery.Selector.Move.Key. It always has the size of a cover that has risen. */
+.gallery-selector {
+    position: absolute;
+    left: calc(374 * var(--u));
+    top: calc(204 * var(--u));
+    pointer-events: none;
+    will-change: transform;
+    transition: transform 0.2s linear;
+}
+.gallery-selector > .selection-frame {
+    transform: translateY(var(--lean)) scale(var(--pop));
+    transition:
+        opacity 0.2s,
+        transform 0.2s linear;
+}
+.lib:not(:has(.lib-head :focus)):not(:has(~ .inset:focus))
+    .gallery:not([data-entering], .fast)
+    .gallery-selector
     > .selection-frame {
     opacity: 1;
 }
@@ -101,14 +136,9 @@
 /* GalleryFolderFill, and GalleryFolderFillFocus when selected. */
 .cover.folder {
     background: rgb(151 217 255 / 0.157);
-    transition:
-        transform 0.2s cubic-bezier(0.2, 0.7, 0.3, 1),
-        box-shadow 0.2s,
-        background-color 0.2s,
-        z-index 0.2s;
 }
 .lib:not(:has(.lib-head :focus)):not(:has(~ .inset:focus))
-    .gallery:not([data-entering])
+    .gallery:not([data-entering], .grid[data-gliding])
     .cover.folder.selected {
     background-color: #4788ae;
 }
@@ -170,7 +200,7 @@
     mask-image: none;
 }
 .lib:not(:has(.lib-head :focus)):not(:has(~ .inset:focus))
-    .gallery:not([data-entering])
+    .gallery:not([data-entering], .grid[data-gliding])
     .cover.text.selected {
     box-shadow: none;
     color: #fff;
@@ -230,13 +260,13 @@
     width: var(--picture);
 }
 .lib:not(:has(.lib-head :focus)):not(:has(~ .inset:focus))
-    .gallery:not([data-entering])
+    .gallery:not([data-entering], .grid[data-gliding])
     .cover.named.selected {
     box-shadow: none;
     color: #fff;
 }
 .lib:not(:has(.lib-head :focus)):not(:has(~ .inset:focus))
-    .gallery:not([data-entering])
+    .gallery:not([data-entering], .grid[data-gliding])
     .cover.named.selected
     .cover-thumb {
     box-shadow: 0 calc(8 * var(--u)) calc(20 * var(--u)) calc(2 * var(--u)) rgb(0 6 30 / 0.65);
