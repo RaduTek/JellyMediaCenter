@@ -29,6 +29,7 @@
     position: absolute;
     inset: 0;
     transform-origin: calc(229 * var(--u)) calc(464.5 * var(--u));
+    will-change: transform, opacity;
 }
 /* Titles, then icons, then the frame. Positions within these layers are written by Menu.tsx. */
 .sm-title {
@@ -40,10 +41,22 @@
     font-weight: 300;
     white-space: nowrap;
     cursor: pointer;
-    will-change: transform;
+    will-change: transform, opacity;
 }
 .sm-title > span {
     display: inline-block;
+    position: relative;
+}
+.sm-dim {
+    color: rgb(75 128 175);
+    will-change: opacity;
+}
+.sm-lit {
+    position: absolute;
+    inset: 0;
+    color: rgb(238 238 239);
+    pointer-events: none;
+    will-change: opacity;
 }
 /*
  * A gap as wide as the frame: small icons vanish at its sides instead of showing behind the large
@@ -53,6 +66,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
+    will-change: transform;
     clip-path: polygon(
         evenodd,
         0 -100vh,
@@ -74,7 +88,7 @@
     width: 0;
     height: 0;
     transform-origin: calc(229 * var(--u)) calc(464.5 * var(--u));
-    will-change: transform;
+    will-change: transform, opacity;
 }
 .sm-action {
     position: absolute;
@@ -82,6 +96,7 @@
     top: 0;
     width: 0;
     height: 0;
+    will-change: transform, opacity;
 }
 .sm-action > * {
     position: absolute;
@@ -115,18 +130,33 @@
     width: calc(256 * var(--u));
     height: calc(141 * var(--u));
     border-radius: calc(3 * var(--u));
+}
+.sm-shadow {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
     box-shadow: calc(10 * var(--u)) calc(12 * var(--u)) calc(22 * var(--u)) rgb(0 8 40 / 0.5);
+    pointer-events: none;
 }
 .sm-window {
     position: absolute;
     inset: calc(3 * var(--u));
     /* Cut off left and right only. */
     clip-path: inset(-100vh 0);
+    pointer-events: none;
+    will-change: transform;
+}
+.start[data-launching] .sm-window {
+    clip-path: none;
 }
 .sm-window > div {
     position: absolute;
     inset: 0;
     transform-origin: calc(-3 * var(--u)) calc(-3 * var(--u));
+    will-change: transform, opacity;
+}
+.sm-art {
+    will-change: transform;
 }
 .sm-art,
 .sm-art > * {
@@ -154,11 +184,13 @@
     top: calc(612 * var(--u));
     width: calc(244 * var(--u));
     pointer-events: none;
+    will-change: transform;
 }
 .sm-labels > div {
     position: absolute;
     inset: 0;
     transform-origin: calc(-1 * var(--u)) calc(-147.5 * var(--u));
+    will-change: transform, opacity;
 }
 .sm-label {
     position: absolute;
@@ -169,6 +201,7 @@
     white-space: nowrap;
     overflow: hidden;
     color: #dbdee4;
+    will-change: opacity;
 }
 .sm-label b {
     display: block;

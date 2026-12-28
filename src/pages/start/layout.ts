@@ -30,8 +30,3 @@ export function actionX(d: number) {
 
     return 246 + (d - 1) * 197;
 }
-
-/** Colours of a row title: away from the selection, and selected. */
-export const DIM = [75, 128, 175];
-
-export const LIT = [238, 238, 239];

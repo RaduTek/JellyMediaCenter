@@ -8,11 +8,76 @@ import { Glide } from '../../input/glide';
 import { takeLaunch, useEntranceHeld } from '../../lib/entrance';
 import { lerp } from '../../lib/math';
 import { still } from '../../lib/motion';
+import { screenSize } from '../../lib/screen';
 import { sound } from '../../lib/sound';
-import { u, unit } from '../../lib/unit';
-import { actionX, DIM, LIT, rowY } from './layout';
+import { unit } from '../../lib/unit';
+import { actionX, rowY } from './layout';
 import { launch as launchMenu } from './launch';
 import { Row } from './rows';
+
+interface RowNodes {
+    title: HTMLElement;
+    dim: HTMLElement;
+    lit: HTMLElement;
+    iconsRow: HTMLElement;
+    icons: HTMLElement[];
+    windowRow: HTMLElement;
+    arts: HTMLElement[];
+    labelsRow: HTMLElement;
+    labels: HTMLElement[];
+    lastD: number;
+    lastPos: number;
+    lastFocus: number;
+    lastTitleOpacity: string;
+    lastShown: boolean;
+    lastInteractive: boolean;
+}
+
+const near = (d: number) => Math.max(0, 1 - Math.abs(d));
+// Small icons, large artwork and label of a row travel and fade together.
+const shift = (d: number) => rowY(d) - rowY(0);
+const presence = (d: number) => Math.max(0, near(d) * 2 - 1);
+
+function collectRows(el: HTMLElement): RowNodes[] {
+    const titles = el.querySelectorAll<HTMLElement>('.sm-title');
+    const iconsRows = el.querySelectorAll<HTMLElement>('.sm-icons > div');
+    const windowRows = el.querySelectorAll<HTMLElement>('.sm-window > div');
+    const labelsRows = el.querySelectorAll<HTMLElement>('.sm-labels > div');
+    const list: RowNodes[] = [];
+
+    for (let i = 0; i < titles.length; i++) {
+        const title = titles[i];
+        const dim = title.querySelector<HTMLElement>('.sm-dim');
+        const lit = title.querySelector<HTMLElement>('.sm-lit');
+        const iconsRow = iconsRows[i];
+        const windowRow = windowRows[i];
+        const labelsRow = labelsRows[i];
+
+        if (!dim || !lit || !iconsRow || !windowRow || !labelsRow) {
+            continue;
+        }
+
+        list.push({
+            title,
+            dim,
+            lit,
+            iconsRow,
+            icons: Array.from(iconsRow.children) as HTMLElement[],
+            windowRow,
+            arts: Array.from(windowRow.children) as HTMLElement[],
+            labelsRow,
+            labels: Array.from(labelsRow.children) as HTMLElement[],
+            lastD: NaN,
+            lastPos: NaN,
+            lastFocus: NaN,
+            lastTitleOpacity: '',
+            lastShown: true,
+            lastInteractive: false,
+        });
+    }
+
+    return list;
+}
 
 /** Remembered while the app is open, so returning to the menu lands where you left it. */
 const place = { row: '', actions: new Map<string, string>() };
@@ -21,7 +86,8 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
     const root = useRef<HTMLElement>(null);
     const frame = useRef<HTMLButtonElement>(null);
     const leaving = useRef(false);
-    const launching = useRef<{ row: number; strip: Animation[] }>(null);
+    const launching = useRef<{ row: number; strip: Animation[]; close: () => void }>(null);
+    const cached = useRef<RowNodes[]>([]);
     const held = useEntranceHeld();
     const live = useRef(rows);
     live.current = rows;
@@ -59,7 +125,7 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
     };
 
     /** Write the current positions straight to the DOM; React only deals with structure. */
-    const paint = () => {
+    const paint = (force = false) => {
         const el = root.current;
 
         if (!el) {
@@ -69,90 +135,112 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
         // The strip that is still coming in would not fade with its row.
         if (launching.current && glide.rows.pos !== launching.current.row) {
             launching.current.strip.forEach((a) => a.finish());
+            launching.current.close();
             launching.current = null;
         }
 
-        type Paint = (e: HTMLElement, d: number, row: Row) => void;
+        const px = unit();
+        const nodes = cached.current;
+        const currentRows = live.current;
 
-        const each = (selector: string, fn: Paint) => {
-            el.querySelectorAll<HTMLElement>(selector).forEach((e, i) => {
-                const row = live.current[i];
+        for (let i = 0; i < nodes.length; i++) {
+            const row = currentRows[i];
 
-                if (row) {
-                    fn(e, i - glide.rows.pos, row);
-                }
-            });
-        };
-
-        const near = (d: number) => Math.max(0, 1 - Math.abs(d));
-        // Small icons, large artwork and label of a row travel and fade together.
-        const shift = (d: number) => rowY(d) - rowY(0);
-        const presence = (d: number) => Math.max(0, near(d) * 2 - 1);
-
-        each('.sm-title', (e, d) => {
-            const focus = near(d);
-            const x = u(lerp(243, 223, focus));
-            const y = u(rowY(d));
-            const color = DIM.map((c, k) => Math.round(lerp(c, LIT[k], focus)));
-            e.style.transform = `translate3d(${x}, calc(${y} - 50%), 0)`;
-            e.style.color = `rgb(${color.join(' ')})`;
-
-            // Titles below the selection pass the frame on their way up; they are not seen through
-            // it.
-            const passing = d > 0 && d < 1;
-            const clear = Math.abs(2 * d - 1) * 2 - 0.8;
-            e.style.opacity = passing ? String(Math.max(0, Math.min(1, clear))) : '1';
-        });
-
-        each('.sm-icons > div', (e, d, row) => {
-            const shown = presence(d);
-            e.style.opacity = String(shown);
-            e.style.pointerEvents = shown > 0.5 ? 'auto' : 'none';
-            e.style.transform = `translate3d(0, ${u(rowY(d) + 112)}, 0)`;
-
-            if (!shown) {
-                return;
+            if (!row) {
+                continue;
             }
 
-            const { pos } = across(row);
+            const node = nodes[i];
+            const d = i - glide.rows.pos;
+            const pos = across(row).pos;
+            const dChanged = force || d !== node.lastD;
+            const posChanged = force || pos !== node.lastPos;
 
-            [...e.children].forEach((child, k) => {
-                const x = k - pos;
-                const style = (child as HTMLElement).style;
-                style.transform = `translate3d(${u(357 + actionX(x))}, 0, 0)`;
-                // Only one action stays visible to the left of the selection.
-                style.opacity = String(Math.max(0, Math.min(1, 2 + x)));
-            });
-        });
+            if (!dChanged && !posChanged) {
+                continue;
+            }
 
-        // The frame never moves. Sideways, artwork slides through it and is cut off at its edges;
-        // up and down it leaves the frame, level with the small icons of its row.
-        each('.sm-window > div', (e, d, row) => {
-            const { pos } = across(row);
             const shown = presence(d);
-            e.style.opacity = String(shown);
+            const isShown = shown > 0;
 
-            [...e.children].forEach((child, k) => {
-                const x = k - pos;
-                const style = (child as HTMLElement).style;
-                const inside = Math.abs(x) < 1 && shown > 0;
-                style.visibility = inside ? 'visible' : 'hidden';
+            if (dChanged) {
+                const focus = near(d);
+                const tx = (lerp(243, 223, focus) * px).toFixed(2);
+                const ty = (rowY(d) * px).toFixed(2);
+                node.title.style.transform = `translate3d(${tx}px, calc(${ty}px - 50%), 0)`;
 
-                if (inside) {
-                    style.transform = `translate3d(${(x * 100).toFixed(2)}%, ${u(shift(d))}, 0)`;
+                if (focus !== node.lastFocus) {
+                    node.dim.style.opacity = String(1 - focus);
+                    node.lit.style.opacity = String(focus);
+                    node.lastFocus = focus;
                 }
-            });
-        });
 
-        each('.sm-labels > div', (e, d, row) => {
-            const { pos } = across(row);
+                // Titles below the selection pass the frame on their way up; they are not seen
+                // through it.
+                const passing = d > 0 && d < 1;
+                const clear = Math.abs(2 * d - 1) * 2 - 0.8;
+                const titleOpacity = passing ? String(Math.max(0, Math.min(1, clear))) : '1';
 
-            [...e.children].forEach((child, k) => {
-                const style = (child as HTMLElement).style;
-                style.opacity = String(Math.max(0, near(k - pos) * 2.2 - 1.2) * presence(d));
-                style.transform = `translate3d(0, ${u(shift(d))}, 0)`;
-            });
-        });
+                if (titleOpacity !== node.lastTitleOpacity) {
+                    node.title.style.opacity = titleOpacity;
+                    node.lastTitleOpacity = titleOpacity;
+                }
+
+                const shownStr = String(shown);
+                const interactive = shown > 0.5;
+                const iconsY = ((rowY(d) + 112) * px).toFixed(2);
+                node.iconsRow.style.opacity = shownStr;
+                node.iconsRow.style.transform = `translate3d(0, ${iconsY}px, 0)`;
+
+                if (force || interactive !== node.lastInteractive) {
+                    node.iconsRow.style.pointerEvents = interactive ? 'auto' : 'none';
+                    node.lastInteractive = interactive;
+                }
+
+                // The frame never moves. Sideways, artwork slides through it and is cut off at its
+                // edges; up and down it leaves the frame, level with the small icons of its row.
+                const dy = (shift(d) * px).toFixed(2);
+                const shiftTransform = `translate3d(0, ${dy}px, 0)`;
+                node.windowRow.style.opacity = shownStr;
+                node.windowRow.style.transform = shiftTransform;
+                node.labelsRow.style.opacity = shownStr;
+                node.labelsRow.style.transform = shiftTransform;
+            }
+
+            if (isShown && (posChanged || !node.lastShown || force)) {
+                for (let k = 0; k < node.icons.length; k++) {
+                    const x = k - pos;
+                    const style = node.icons[k].style;
+                    const iconX = ((357 + actionX(x)) * px).toFixed(2);
+                    style.transform = `translate3d(${iconX}px, 0, 0)`;
+                    // Only one action stays visible to the left of the selection.
+                    style.opacity = String(Math.max(0, Math.min(1, 2 + x)));
+                }
+
+                for (let k = 0; k < node.arts.length; k++) {
+                    const x = k - pos;
+                    const style = node.arts[k].style;
+                    const inside = Math.abs(x) < 1;
+                    style.visibility = inside ? 'visible' : 'hidden';
+
+                    if (inside) {
+                        style.transform = `translate3d(${(x * 100).toFixed(2)}%, 0, 0)`;
+                    }
+                }
+
+                for (let k = 0; k < node.labels.length; k++) {
+                    node.labels[k].style.opacity = String(Math.max(0, near(k - pos) * 2.2 - 1.2));
+                }
+            } else if (!isShown && (node.lastShown || force)) {
+                for (let k = 0; k < node.arts.length; k++) {
+                    node.arts[k].style.visibility = 'hidden';
+                }
+            }
+
+            node.lastD = d;
+            node.lastPos = pos;
+            node.lastShown = isShown;
+        }
     };
 
     const run = () => {
@@ -165,10 +253,19 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
         const tick = (now: number) => {
             const dt = Math.min(0.04, Math.max(0, (now - glide.last) / 1000));
             glide.last = now;
-            const all = [glide.rows, ...glide.actions.values()];
-            all.forEach((g) => g.step(dt));
+            glide.rows.step(dt);
+            let active = !glide.rows.resting && !glide.rows.held;
+
+            for (const g of glide.actions.values()) {
+                g.step(dt);
+
+                if (!g.resting && !g.held) {
+                    active = true;
+                }
+            }
+
             paint();
-            glide.frame = all.every((g) => g.resting || g.held) ? 0 : requestAnimationFrame(tick);
+            glide.frame = active ? requestAnimationFrame(tick) : 0;
         };
 
         glide.frame = requestAnimationFrame(tick);
@@ -215,7 +312,7 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
         // Just far enough to pass the fades at the screen's edges, so no time goes by with nothing
         // in view: the last row ends at 680 and the first begins at 395, the fades are complete at
         // 88 and 748.
-        const spare = Math.max(0, (root.current.clientHeight / unit() - 768) / 2);
+        const spare = Math.max(0, (screenSize.height / unit() - 768) / 2);
         const reach = (side: number) => (side < 0 ? 680 - 88 : 748 - 395) + spare;
         // Tall screens have further to go; they take the same time.
         const haste = 945 / (reach(-1) + reach(1));
@@ -270,11 +367,12 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
 
         if (takeLaunch()) {
             const row = glide.rows.stop;
-            const { strip, rest } = launchMenu(root.current!, row);
-            launching.current = { row, strip };
+            const { strip, rest, close } = launchMenu(root.current!, row);
+            launching.current = { row, strip, close };
 
             return () => {
                 launching.current = null;
+                close();
                 [...strip, ...rest].forEach((a) => a.cancel());
             };
         }
@@ -295,10 +393,12 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
             ]);
 
         // Titles first; the strip follows once they are 70% of the way, which this easing reaches
-        // after 130 ms.
+        // after 130 ms. Only the selected row is visible.
+        const nth = `:nth-child(${glide.rows.stop + 1})`;
+
         const zoom = [
             ...enter('.sm-titles', 0),
-            ...enter('.sm-icons > div, .sm-window > div, .sm-labels > div', 130),
+            ...enter(`:is(.sm-icons, .sm-window, .sm-labels) > div${nth}`, 130),
         ];
 
         return () => zoom.forEach((a) => a.cancel());
@@ -329,6 +429,10 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
 
     // Rows come and go (Now Playing); keep the same one selected.
     useLayoutEffect(() => {
+        if (root.current) {
+            cached.current = collectRows(root.current);
+        }
+
         const kept = rows.findIndex((r) => r.id === place.row);
         glide.rows.count = rows.length;
         glide.rows.to(kept >= 0 ? kept : Math.min(glide.rows.stop, rows.length - 1));
@@ -337,10 +441,17 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
             glide.rows.pos = glide.rows.target;
         }
 
-        paint();
+        paint(true);
         sync();
         run();
     }, [rows]);
+
+    useEffect(() => {
+        const onResize = () => paint(true);
+        window.addEventListener('resize', onResize);
+
+        return () => window.removeEventListener('resize', onResize);
+    }, []);
 
     useEffect(() => {
         const el = root.current!;
@@ -467,7 +578,12 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
                                 key={row.id}
                                 onClick={() => select(r, across(row).stop)}
                             >
-                                <span>{row.title}</span>
+                                <span>
+                                    <span className="sm-dim">{row.title}</span>
+                                    <span className="sm-lit" aria-hidden>
+                                        {row.title}
+                                    </span>
+                                </span>
                             </h2>
                         ))}
                     </div>
@@ -498,6 +614,7 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
                         ))}
                     </div>
                     <button className="sm-frame" ref={frame} data-nav data-still onClick={launch}>
+                        <span className="sm-shadow" aria-hidden />
                         <span className="sm-window">
                             {rows.map((row) => (
                                 <div key={row.id}>

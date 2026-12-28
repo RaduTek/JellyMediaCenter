@@ -31,7 +31,7 @@ const FRAME: Tracks = {
 };
 
 /** The parts of the frame, but not the artwork in it, which belongs to the strip. */
-const FRAME_PARTS = '.sm-frame > :not(.sm-window)';
+const FRAME_PARTS = '.sm-frame > :not(.sm-window):not(.sm-shadow)';
 
 const STRIP: Tracks = {
     scale: [
@@ -53,17 +53,20 @@ const CLOCK: Tracks = {
 
 /** The artwork is larger than the frame at first, and the shadow has nothing to fall from. */
 function openFrame(root: HTMLElement) {
-    const uncut = 'inset(-100vh -100vw)';
-    const window = root.querySelector('.sm-window')!;
-    const frame = root.querySelector('.sm-frame')!;
+    const shadow = root.querySelector('.sm-shadow')!;
+    root.dataset.launching = '';
 
-    const shadow = frame.animate([{ boxShadow: '0 0 0 transparent' }, {}], {
+    const drop = shadow.animate([{ opacity: 0 }, { opacity: 1 }], {
         duration: 450,
         delay: 450,
         fill: 'backwards',
     });
 
-    return { artwork: window.animate({ clipPath: [uncut, uncut] }, 1250), shadow };
+    const close = () => {
+        delete root.dataset.launching;
+    };
+
+    return { shadow: drop, close };
 }
 
 /**
@@ -83,10 +86,17 @@ export function launch(root: HTMLElement, selected: number) {
 
     // Only the selected row has a strip to show.
     const nth = `:nth-child(${selected + 1})`;
-    const { artwork, shadow } = openFrame(root);
-    const strip = [artwork, ...play(`:is(.sm-icons, .sm-window, .sm-labels) > div${nth}`, STRIP)];
+    const { shadow, close } = openFrame(root);
+    const strip = play(`:is(.sm-icons, .sm-window, .sm-labels) > div${nth}`, STRIP);
+
+    if (strip[0]) {
+        strip[0].onfinish = close;
+        strip[0].oncancel = close;
+    } else {
+        close();
+    }
 
     const rest = [...titles, shadow, ...play(FRAME_PARTS, FRAME), ...play('.sm-clock > *', CLOCK)];
 
-    return { strip, rest };
+    return { strip, rest, close };
 }

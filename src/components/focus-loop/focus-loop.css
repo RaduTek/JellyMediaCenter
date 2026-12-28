@@ -8,21 +8,11 @@
     z-index: 1;
     pointer-events: none;
     --fl-edge: calc(-1.9 * var(--u));
-    --fl-tl: 0.85;
-    --fl-tr: 0.75;
-    --fl-b: 0.65;
-    --fl-l: 0.85;
-    --fl-r: 0.65;
     --fl-r-top: calc(13 * var(--u));
 }
 
 .focus-loop.start {
     --fl-edge: calc(-0.9 * var(--u));
-    --fl-tl: 0.75;
-    --fl-tr: 0.65;
-    --fl-b: 0.55;
-    --fl-l: 0.75;
-    --fl-r: 0.55;
     --fl-r-top: calc(38 * var(--u));
 }
 
@@ -132,6 +122,26 @@
         fl-r-op 6s ease-in-out infinite;
 }
 
+.focus-loop.start .fl-tl {
+    animation-name: fl-tl-pos, fl-tl-op-start;
+}
+
+.focus-loop.start .fl-tr {
+    animation-name: fl-tr-pos, fl-tr-op-start;
+}
+
+.focus-loop.start .fl-b {
+    animation-name: fl-b-pos, fl-b-op-start;
+}
+
+.focus-loop.start .fl-l {
+    animation-name: fl-l-pos, fl-l-op-start;
+}
+
+.focus-loop.start .fl-r {
+    animation-name: fl-r-pos, fl-r-op-start;
+}
+
 @keyframes fl-glow-tl {
     0% {
         opacity: 0;
@@ -173,13 +183,17 @@
     }
 }
 
+/*
+ * Percentages are relative to the hotspot's 72u length so keyframes stay free of custom properties
+ * and run on the compositor thread.
+ */
 @keyframes fl-tl-pos {
     0% {
         transform: translate3d(0, 0, 0);
     }
     40.55%,
     100% {
-        transform: translate3d(calc(40 * var(--u)), 0, 0);
+        transform: translate3d(55.56%, 0, 0);
     }
 }
 
@@ -188,7 +202,20 @@
         opacity: 0;
     }
     6.67% {
-        opacity: var(--fl-tl);
+        opacity: 0.85;
+    }
+    40.55%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes fl-tl-op-start {
+    0% {
+        opacity: 0;
+    }
+    6.67% {
+        opacity: 0.75;
     }
     40.55%,
     100% {
@@ -203,7 +230,7 @@
     }
     83.33%,
     100% {
-        transform: translate3d(calc(-40 * var(--u)), 0, 0);
+        transform: translate3d(-55.56%, 0, 0);
     }
 }
 
@@ -213,7 +240,21 @@
         opacity: 0;
     }
     63.33% {
-        opacity: var(--fl-tr);
+        opacity: 0.75;
+    }
+    83.33%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes fl-tr-op-start {
+    0%,
+    47.78% {
+        opacity: 0;
+    }
+    63.33% {
+        opacity: 0.65;
     }
     83.33%,
     100% {
@@ -224,11 +265,11 @@
 @keyframes fl-b-pos {
     0%,
     10% {
-        transform: translate3d(calc(-10 * var(--u)), 0, 0);
+        transform: translate3d(-13.89%, 0, 0);
     }
     47.78%,
     100% {
-        transform: translate3d(calc(60 * var(--u)), 0, 0);
+        transform: translate3d(83.33%, 0, 0);
     }
 }
 
@@ -238,7 +279,21 @@
         opacity: 0;
     }
     31.67% {
-        opacity: var(--fl-b);
+        opacity: 0.65;
+    }
+    47.78%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes fl-b-op-start {
+    0%,
+    14.45% {
+        opacity: 0;
+    }
+    31.67% {
+        opacity: 0.55;
     }
     47.78%,
     100% {
@@ -248,11 +303,11 @@
 
 @keyframes fl-l-pos {
     0% {
-        transform: translate3d(0, calc(-5 * var(--u)), 0);
+        transform: translate3d(0, -6.94%, 0);
     }
     40.55%,
     100% {
-        transform: translate3d(0, calc(30 * var(--u)), 0);
+        transform: translate3d(0, 41.67%, 0);
     }
 }
 
@@ -261,7 +316,20 @@
         opacity: 0;
     }
     6.67% {
-        opacity: var(--fl-l);
+        opacity: 0.85;
+    }
+    40.55%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes fl-l-op-start {
+    0% {
+        opacity: 0;
+    }
+    6.67% {
+        opacity: 0.75;
     }
     40.55%,
     100% {
@@ -276,7 +344,7 @@
     }
     63.33%,
     100% {
-        transform: translate3d(0, calc(-45 * var(--u)), 0);
+        transform: translate3d(0, -62.5%, 0);
     }
 }
 
@@ -286,7 +354,21 @@
         opacity: 0;
     }
     40.55% {
-        opacity: var(--fl-r);
+        opacity: 0.65;
+    }
+    63.33%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes fl-r-op-start {
+    0%,
+    31.67% {
+        opacity: 0;
+    }
+    40.55% {
+        opacity: 0.55;
     }
     63.33%,
     100% {
