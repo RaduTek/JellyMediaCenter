@@ -1,0 +1,32 @@
+/* WaitCursor: Busy.Back.png under a spinning Busy.Front.png, at their original 89 x 89 size. */
+.throbber {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: calc(89 * var(--u));
+    height: calc(89 * var(--u));
+    pointer-events: none;
+}
+.throbber::before,
+.throbber::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: center / 100% 100% no-repeat;
+}
+.throbber::before {
+    background-image: url('/wmc/busy.back.webp');
+}
+/* WaitCursor.Rotate.Show: 0deg to 360deg linearly in 0.5s, looping forever. */
+.throbber::after {
+    background-image: url('/wmc/busy.front.webp');
+    animation: throbber-spin 0.5s linear infinite;
+}
+@keyframes throbber-spin {
+    from {
+        rotate: 0deg;
+    }
+    to {
+        rotate: 360deg;
+    }
+}

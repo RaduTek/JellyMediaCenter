@@ -46,6 +46,8 @@ glow SELECTOR.FOCUSLOOP.HOTSPOT.VERTICAL focus.spot.v 300%
 glow SELECTOR.FOCUSLOOP.GLOW.TOPLEFT focus.glow.tl 200%
 glow SELECTOR.FOCUSLOOP.GLOW.TOPRIGHT focus.glow.tr 200%
 glow SELECTOR.FOCUSLOOP.GLOW.BOTTOMLEFT focus.glow.bl 200%
+glow BUSY.BACK busy.back
+glow BUSY.FRONT busy.front
 # The pictures that stand on it are made by tools/welcome.
 glow FIRSTRUN.WELCOMECAROUSEL.BACKGROUND welcome.floor 100%
 # Waves are repeated sideways: enlarged between two copies, so that the ends still meet.

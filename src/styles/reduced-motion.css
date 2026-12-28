@@ -21,6 +21,7 @@
 html[data-idle] .focus-loop i,
 html[data-idle] .btn:focus::after,
 html[data-idle] .equalizer i,
-html[data-idle] .play-state i {
+html[data-idle] .play-state i,
+html[data-idle] .throbber::after {
     animation-play-state: paused !important;
 }

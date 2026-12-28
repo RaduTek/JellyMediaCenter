@@ -167,8 +167,7 @@
     right: calc(-20 * var(--u));
     transform: rotate(45deg);
 }
-.lib .notice,
-.lib .loading {
+.lib .notice {
     top: calc(330 * var(--u));
     left: calc(225 * var(--u));
     font-size: calc(26 * var(--u));

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Clock } from '../../components/clock/Clock';
+import { Throbber } from '../../components/throbber/Throbber';
 import { VideoHost } from '../../components/video-host/VideoHost';
 import { DIRS } from '../../input/focus';
 import { trembles } from '../../input/mode';
@@ -203,11 +204,7 @@ export function Watching() {
                 <VideoHost />
             </div>
             <Subtitles />
-            {s.error ? (
-                <p className="notice centre">{s.error}</p>
-            ) : (
-                s.loading && <p className="loading centre">Loading</p>
-            )}
+            {s.error ? <p className="notice centre">{s.error}</p> : s.loading && <Throbber />}
             <div className="osd">
                 <Clock />
                 <div className="osd-bar">

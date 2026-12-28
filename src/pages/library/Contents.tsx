@@ -4,6 +4,7 @@ import { Arrival } from '../../components/gallery/arrival';
 import { Gallery } from '../../components/gallery/Gallery';
 import { Shape } from '../../components/gallery/shapes';
 import { useView } from '../../components/gallery/views';
+import { Throbber } from '../../components/throbber/Throbber';
 import { Part } from '../../lib/homeLibraries';
 import { openItem } from '../../lib/openItem';
 import { cameBack } from '../../lib/router';
@@ -40,7 +41,7 @@ export function Contents(p: {
     const view = useView(data?.Items ?? []);
 
     if (!data) {
-        return error ? <p className="notice">{error}</p> : <p className="loading">Loading</p>;
+        return error ? <p className="notice">{error}</p> : <Throbber />;
     }
 
     if (!data.Items.length) {

@@ -91,7 +91,6 @@ svg {
     padding-right: var(--fade);
     mask-image: var(--fade-out);
 }
-.loading,
 .notice {
     position: absolute;
     top: 45%;
@@ -100,16 +99,8 @@ svg {
     font-size: 1.7rem;
     color: var(--dim);
 }
-.loading {
-    animation: pulse 1.4s 0.4s infinite alternate both;
-}
 .centre {
     text-align: center;
-}
-@keyframes pulse {
-    from {
-        opacity: 0;
-    }
 }
 @keyframes appear {
     from {
