@@ -7,18 +7,42 @@ import { mod } from '../../lib/math';
  */
 
 /** How long the key has to be held for it, in milliseconds. */
-export const HOLD = 4000;
+export const HOLD = 3000;
+
+/** Milliseconds that each item stays in front. */
+export const STAY = 1000;
 
 /** Items from one that is shown to the next. Small libraries take ten jumps to go round. */
 const JUMP = 50;
 const JUMPS_AROUND = 10;
 
-/** Seconds that each of them stays. */
-const STAY = 1;
+/** How much of the wall keeps coming round, in pixels of the original. */
+const STRETCH = 5000;
 
-/** Columns that keep coming round behind it. */
-const COLUMNS = 40;
+/** Columns to spare on the left of the screen. */
+const SPARE = 4;
 
+/** The wall as it is when the run starts. Lengths are in pixels of the original. */
+interface Wall {
+    /** The first column in view. */
+    front: number;
+    /** Where the wall is, which may be between two columns. */
+    at: number;
+    /** From the first column to the left and to the right edge of the screen. */
+    left: number;
+    room: number;
+    pitch: number;
+    /** Columns in all. */
+    count: number;
+    /** Where a column stands. */
+    x: (column: number) => number;
+}
+
+/**
+ * The same columns come round again and again: they are too fast to tell, and their pictures are
+ * loaded already. All of them are in the DOM from the start, followed by a copy of the first ones,
+ * so that the wall can run in a loop without anything being rendered (see rush.ts).
+ */
 export class FastRun {
     /** Speed of the wall, in pixels of the original per second. */
     static readonly PACE = 2800;
@@ -26,52 +50,62 @@ export class FastRun {
     static readonly BRAKING = 1000;
 
     index: number;
-    pace = 600;
-    private shownFor = 0;
+    /** Where the wall is at the start. */
+    readonly from: number;
+    /** The loop goes from here as far as the period. */
+    readonly low: number;
+    readonly period: number;
+    /** The places on the wall to fill. */
+    readonly places: number[];
     private readonly jump: number;
     private readonly first: number;
     private readonly span: number;
+    private readonly x: Wall['x'];
 
     constructor(
         private readonly items: Item[],
-        from: number,
+        index: number,
         readonly dir: 1 | -1,
-        /** The first column in view, how many there are up to the right edge, and in all. */
-        wall: { front: number; ahead: number; count: number },
+        wall: Wall,
     ) {
         this.jump = Math.min(JUMP, Math.ceil(items.length / JUMPS_AROUND));
-        this.index = from;
+        this.index = index;
         this.index = this.next;
-        this.span = Math.min(COLUMNS, wall.count);
+
+        const ahead = Math.ceil(wall.room / wall.pitch) + 2;
+        const behind = Math.ceil(wall.left / wall.pitch) + 1;
+        const wanted = Math.max(ahead + SPARE, Math.ceil(STRETCH / wall.pitch));
+        this.span = Math.min(wanted, wall.count);
+
         // Those in view, and behind them the ones that have just gone by.
-        this.first = dir > 0 ? wall.front + wall.ahead - this.span : wall.front - 4;
+        this.first = dir > 0 ? wall.front + ahead - this.span : wall.front - SPARE;
+        this.x = wall.x;
+        this.from = wall.at;
+        this.low = wall.x(this.first) + wall.left;
+        this.period = wall.x(this.first + this.span) - wall.x(this.first);
+
+        const length = this.span + ahead + behind;
+        this.places = Array.from({ length }, (_, i) => this.first + i);
     }
 
     get next() {
         return mod(this.index + this.dir * this.jump, this.items.length);
     }
 
-    /**
-     * The column to show at a place on the wall. The same ones come round again and again: they are
-     * too fast to tell, and their pictures are loaded already. Asking the server for everything
-     * that goes by would be some seventy pictures per second.
-     */
-    column(c: number) {
-        return this.first + mod(c - this.first, this.span);
+    /** The column to show at a place on the wall. */
+    column(place: number) {
+        return this.first + mod(place - this.first, this.span);
     }
 
-    /** Let time pass, in seconds. Tells whether it is the next item's turn. */
-    advance(dt: number) {
-        this.pace += (FastRun.PACE - this.pace) * Math.min(1, dt * 3);
-        this.shownFor += dt;
+    /** Where that place is. */
+    placeX(place: number) {
+        const rounds = Math.floor((place - this.first) / this.span);
 
-        if (this.shownFor < STAY) {
-            return false;
-        }
+        return this.x(this.column(place)) + rounds * this.period;
+    }
 
-        this.shownFor -= STAY;
+    /** It is the next item's turn. */
+    advance() {
         this.index = this.next;
-
-        return true;
     }
 }

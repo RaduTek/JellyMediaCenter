@@ -106,14 +106,6 @@ export class Glide {
         this.v = clamp(velocity, -fastest, fastest);
     }
 
-    /** Move on at a steady pace (stops per second), without a target. */
-    coast(velocity: number, dt: number) {
-        this.held = false;
-        this.v = velocity;
-        this.pos += velocity * dt;
-        this.target = this.pos;
-    }
-
     /**
      * Come to a halt at a stop from this many stops away (negative from the left), starting at the
      * pace that slows down evenly from there.

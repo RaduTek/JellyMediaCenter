@@ -13,6 +13,8 @@ export function GalleryCover(p: {
     shape: Shape;
     col: number;
     row: number;
+    /** Has its picture loaded even while it is out of view. */
+    eager: boolean;
     selected: boolean;
     style: React.CSSProperties;
     onFocus: () => void;
@@ -21,6 +23,7 @@ export function GalleryCover(p: {
 }) {
     const { item, shape, selected } = p;
     const plain = shape === 'text' || shape === 'year';
+    const loading = p.eager ? 'eager' : 'lazy';
     const image = plain ? undefined : primaryImage(item);
     const watched = item.UserData?.Played;
     const progress = item.UserData?.PlayedPercentage;
@@ -53,7 +56,15 @@ export function GalleryCover(p: {
 
     const picture = () => {
         if (named) {
-            return <NamedPicture item={item} numbered={numbered} image={image} marks={marks} />;
+            return (
+                <NamedPicture
+                    item={item}
+                    numbered={numbered}
+                    image={image}
+                    loading={loading}
+                    marks={marks}
+                />
+            );
         }
 
         if (folder) {
@@ -61,7 +72,7 @@ export function GalleryCover(p: {
         }
 
         if (image) {
-            return <img src={image} alt="" loading="lazy" draggable={false} />;
+            return <img src={image} alt="" loading={loading} draggable={false} />;
         }
 
         return <em>{item.Name}</em>;

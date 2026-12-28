@@ -4,6 +4,12 @@
     inherits: false;
     initial-value: 0;
 }
+/* 1 during a fast run, when the covers are dimmed and fade out towards the bottom. */
+@property --gallery-dusk {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
 /* Steps back as a whole: a little smaller, dimmed and faded from the top (BrowsePage.mcml).
    Reaches past both sides of the screen, so that more covers come into view when it does. */
 .gallery {
@@ -18,11 +24,15 @@
     transition:
         transform 0.3s cubic-bezier(0.18, 0.66, 0.4, 0.96),
         opacity 0.3s linear,
-        --gallery-fade 0.267s linear;
+        --gallery-fade 0.267s linear,
+        --gallery-dusk 0.267s linear;
+    /* In a fast run half of it is left at the top of the covers, and nothing at their bottom. */
+    --gallery-top: calc(1 - 0.7 * var(--gallery-dusk));
     mask-image: linear-gradient(
-        rgb(0 0 0 / calc(1 - var(--gallery-fade)))
+        rgb(0 0 0 / calc(var(--gallery-top) * (1 - var(--gallery-fade))))
             calc((-146 + 350 * var(--gallery-fade)) * var(--u)),
-        #000 calc((204 + 350 * var(--gallery-fade)) * var(--u))
+        rgb(0 0 0 / var(--gallery-top)) calc((204 + 350 * var(--gallery-fade)) * var(--u)),
+        rgb(0 0 0 / calc(1 - var(--gallery-dusk))) calc(574 * var(--u))
     );
 }
 .lib:has(.lib-head :focus) .gallery {

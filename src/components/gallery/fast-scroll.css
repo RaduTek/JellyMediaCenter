@@ -1,9 +1,8 @@
-/* A fast run: the wall is dimmed, and one item at a time comes to the front. */
-.gallery-track {
-    transition: opacity 0.4s;
-}
-.gallery.fast .gallery-track {
-    opacity: 0.25;
+/* A fast run: the wall fades out towards the bottom, and one item at a time comes to the front.
+   Measures are those of TurboForeground in BrowseTurbo.mcml, whose top is at 204. Everything that
+   moves does so by transform and opacity only, which needs no work from the page. */
+.gallery.fast {
+    --gallery-dusk: 1;
 }
 .fast-scroll {
     --side: 1;
@@ -17,77 +16,90 @@
 }
 .fast-item {
     position: absolute;
-    left: 0;
-    right: 0;
-    top: calc(388 * var(--u));
-    height: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: calc(36 * var(--u));
-    /* Turbo.Item.Audio.ContentShow: half a second to arrive, then it drifts on. */
+    inset: 0 calc(189 * var(--u)) auto calc(212 * var(--u));
+}
+.fast-item > * {
+    --small: 0.5;
+    position: absolute;
+    will-change: transform, opacity;
+    /* Turbo.Item.ContentShow: half a second to arrive, then it drifts on. */
     animation:
         fast-arrive 0.5s cubic-bezier(0.1, 0.7, 0.2, 1) both,
         fast-drift 0.5s 0.5s linear forwards;
 }
-.fast-item.leaving {
+.fast-item.leaving > * {
     animation: fast-leave 0.25s ease-in-out both;
 }
+/* Above the line. */
 .fast-item .art {
-    flex: none;
-    width: calc(253 * var(--u));
-    height: calc(253 * var(--u));
+    --width: 300;
+    top: calc(211.5 * var(--u));
+    left: calc(50% - var(--width) / 2 * var(--u));
+    width: calc(var(--width) * var(--u));
+    height: calc(300 * var(--u));
     box-shadow: 0 calc(10 * var(--u)) calc(40 * var(--u)) calc(4 * var(--u)) rgb(0 6 30 / 0.7);
 }
-.fast-scroll.poster .art {
-    width: calc(183 * var(--u));
+.fast-scroll:is(.poster, .large) .art {
+    --width: 200;
 }
-.fast-scroll.video .art {
-    width: calc(288 * var(--u));
-    height: calc(216 * var(--u));
-}
-.fast-scroll:is(.text, .year) .art {
-    display: none;
+.fast-scroll:is(.video, .episode) .art {
+    --width: 400;
 }
 .fast-item .art em {
     font-size: calc(36 * var(--u));
     padding: calc(10 * var(--u));
 }
-.fast-item b {
-    /* Wide enough for most pairs of letters, so that the picture stays in one place. */
-    min-width: calc(260 * var(--u));
-    font-size: calc(190 * var(--u));
-    font-weight: 300;
-    line-height: 1;
-    white-space: pre;
-    color: #e6f3ff;
-    text-shadow: calc(2 * var(--u)) calc(2 * var(--u)) calc(12 * var(--u)) rgb(0 6 30 / 0.8);
-}
-.fast-scroll:is(.text, .year) b {
+.fast-item span {
+    top: calc(336.5 * var(--u));
+    inset-inline: 0;
+    overflow: hidden;
+    font-size: calc(37.3 * var(--u));
+    line-height: calc(50 * var(--u));
     text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #f2f2f2;
+}
+/* Below it. */
+.fast-item b {
+    --small: 1;
+    top: calc(542 * var(--u));
+    inset-inline: 0;
+    font-size: calc(89.3 * var(--u));
+    font-weight: 400;
+    line-height: calc(119 * var(--u));
+    text-align: center;
+    white-space: pre;
+    color: #f2f2f2;
 }
 /* TurboScroll.PositionIndicator: how far through the library it is. */
 .fast-place {
     position: absolute;
-    left: calc(50% - 491.5 * var(--u));
-    top: calc(628 * var(--u));
-    width: calc(983 * var(--u));
+    inset-inline: calc(193 * var(--u)) calc(219 * var(--u));
+    top: calc(536 * var(--u));
     height: calc(3 * var(--u));
     background: url('/wmc/turbo.bar.webp') center / 100% 100%;
 }
+/* As wide as the line, so that a transform in percent moves the light along it. */
 .fast-place i {
     position: absolute;
+    inset: 0;
+    will-change: transform;
+    transition: transform 0.5s cubic-bezier(0.1, 0.7, 0.2, 1);
+}
+.fast-place i::before {
+    content: '';
+    position: absolute;
     top: calc(-33 * var(--u));
+    left: calc(-60.5 * var(--u));
     width: calc(121 * var(--u));
     height: calc(69 * var(--u));
-    margin-left: calc(-60.5 * var(--u));
     background: url('/wmc/turbo.thumb.webp') center / 100% 100%;
-    transition: left 0.5s cubic-bezier(0.1, 0.7, 0.2, 1);
 }
 @keyframes fast-arrive {
     from {
         opacity: 0;
-        transform: translateX(calc(600 * var(--side) * var(--u))) scale(0.5);
+        transform: translateX(calc(600 * var(--side) * var(--u))) scale(var(--small));
     }
     to {
         opacity: 1;

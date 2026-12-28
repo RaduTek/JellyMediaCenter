@@ -19,7 +19,8 @@ import { FastScroll } from './FastScroll';
 import { GalleryCover } from './GalleryCover';
 import { Info } from './Info';
 import { animateGalleryArrival, Arrival, GalleryArrivalHandle } from './arrival';
-import { FastRun, HOLD } from './fastRun';
+import { FastRun, HOLD, STAY } from './fastRun';
+import { rush } from './rush';
 import { Shape, shapeOf, SHAPES } from './shapes';
 
 // Layout is in pixels of the original at 1366 x 768 ("u").
@@ -128,13 +129,21 @@ export function Gallery(p: {
     /** What the fast run shows; "index" is the item in front. */
     const [shownRun, setRun] = useState<{ run: FastRun; index: number } | null>(null);
 
+    /** The covers of the fast run under way. */
+    const rushing = useRef<{ run: FastRun; covers: React.ReactNode } | null>(null);
+
     const x = (c: number) => c * pitch + Math.floor(c / cols) * SEAM;
 
-    const paint = () => {
+    /** Where the wall is, in pixels of the original. */
+    const wallAt = () => {
         const from = Math.floor(glide.pos);
-        const at = x(from) + (x(from + 1) - x(from)) * (glide.pos - from);
-        track.current!.style.transform = `translate3d(${u(-at)}, 0, 0)`;
-        setBase(from);
+
+        return x(from) + (x(from + 1) - x(from)) * (glide.pos - from);
+    };
+
+    const paint = () => {
+        track.current!.style.transform = `translate3d(${u(-wallAt())}, 0, 0)`;
+        setBase(Math.floor(glide.pos));
     };
 
     const run = () => {
@@ -147,27 +156,27 @@ export function Gallery(p: {
         f.last = performance.now();
 
         const tick = (now: number) => {
-            const dt = Math.min(0.04, Math.max(0, (now - f.last) / 1000));
-            const fastRun = fast.current;
-            f.last = now;
+            // A fast run needs no frames from here, see rush.ts.
+            if (fast.current) {
+                f.id = 0;
 
-            if (fastRun) {
-                live.current.rush(fastRun, dt);
-            } else {
-                glide.step(dt);
+                return;
             }
 
+            const dt = Math.min(0.04, Math.max(0, (now - f.last) / 1000));
+            f.last = now;
+            glide.step(dt);
             live.current.paint();
 
             if (!glide.held && Math.abs(glide.pos - glide.target) < STOPPED) {
                 live.current.land();
             }
 
-            if (!fastRun && Math.abs(glide.pos - glide.target) < 0.1) {
+            if (Math.abs(glide.pos - glide.target) < 0.1) {
                 delete box.current?.dataset.moving;
             }
 
-            const done = !fastRun && (glide.resting || glide.held);
+            const done = glide.resting || glide.held;
             f.id = done ? 0 : requestAnimationFrame(tick);
         };
 
@@ -343,27 +352,17 @@ export function Gallery(p: {
         };
     };
 
-    /** One frame of a fast run. */
-    const rush = (fastRun: FastRun, dt: number) => {
-        const jumped = fastRun.advance(dt);
-
-        if (!still()) {
-            glide.coast((fastRun.dir * fastRun.pace) / pitch, dt);
-        }
-
-        if (jumped) {
-            void sound('move');
-            setRun({ run: fastRun, index: fastRun.index });
-        }
-    };
-
     const startFast = (dir: 1 | -1) => {
         const from = mod(sel.c, cols) * rows + sel.r;
 
         const fastRun = new FastRun(items, from, dir, {
             front: Math.round(glide.target),
-            ahead: Math.ceil(room / pitch) + 2,
+            at: wallAt(),
+            left: LEFT,
+            room,
+            pitch,
             count: cols,
+            x,
         });
 
         fast.current = fastRun;
@@ -371,7 +370,6 @@ export function Gallery(p: {
         box.current!.dataset.moving = '';
         void sound('move');
         setRun({ run: fastRun, index: fastRun.index });
-        run();
     };
 
     /** The item in front becomes the selected one, and the wall slows down until it is there. */
@@ -401,6 +399,9 @@ export function Gallery(p: {
             // At this pace nobody sees that the wall skips to the last stretch before the item.
             glide.brake(wall, (-dir * FastRun.BRAKING) / pitch, FastRun.PACE / pitch);
         }
+
+        // The animation that moved the wall is gone by the next frame.
+        paint();
     };
 
     /** Left or right is down. Tells whether a fast run takes care of it. */
@@ -426,7 +427,6 @@ export function Gallery(p: {
         along,
         fit,
         run,
-        rush,
         endFast,
         land,
         rangeFrom,
@@ -462,6 +462,27 @@ export function Gallery(p: {
             window.removeEventListener('blur', onBlur);
         };
     }, []);
+
+    const fastRun = shownRun?.run;
+
+    useLayoutEffect(() => {
+        if (!fastRun) {
+            return;
+        }
+
+        const animations = still() ? [] : rush(track.current!, fastRun);
+
+        const timer = setInterval(() => {
+            fastRun.advance();
+            void sound('move');
+            setRun({ run: fastRun, index: fastRun.index });
+        }, STAY);
+
+        return () => {
+            clearInterval(timer);
+            animations.forEach((a) => a.cancel());
+        };
+    }, [fastRun]);
 
     useEffect(() => onModeChange(() => live.current.fit()), []);
 
@@ -719,7 +740,9 @@ export function Gallery(p: {
 
     const shown: number[] = [];
 
-    if (loops) {
+    if (fastRun) {
+        shown.push(...fastRun.places);
+    } else if (loops) {
         for (let c = base - 3; c <= base + Math.ceil(room / pitch) + 1; c++) {
             shown.push(c);
         }
@@ -742,7 +765,7 @@ export function Gallery(p: {
     const index = shownRun ? shownRun.index : selected;
 
     /** Which column of the library stands at a place on the wall. */
-    const columnAt = (c: number) => mod(shownRun ? shownRun.run.column(c) : c, cols);
+    const columnAt = (c: number) => mod(fastRun ? fastRun.column(c) : c, cols);
 
     /** Covers in the outer rows grow towards the middle. */
     const leanOf = (r: number) => {
@@ -759,7 +782,7 @@ export function Gallery(p: {
         const style = {
             width: u(w),
             height: u(h),
-            left: u(x(c) - hang),
+            left: u((fastRun ? fastRun.placeX(c) : x(c)) - hang),
             top: u(r * (h + GAP)),
             '--pop': pop,
             '--lean': u(leanOf(r)),
@@ -772,7 +795,8 @@ export function Gallery(p: {
                 shape={shape}
                 col={c}
                 row={r}
-                selected={!shownRun && c === sel.c && r === sel.r}
+                eager={!!fastRun}
+                selected={!fastRun && c === sel.c && r === sel.r}
                 style={style}
                 onFocus={() => onFocus(c, r)}
                 onClick={(e) => onClick(e, item)}
@@ -781,7 +805,22 @@ export function Gallery(p: {
         );
     };
 
-    const classes = ['gallery', shownRun && 'fast'];
+    const covers = () =>
+        shown.flatMap((c) => {
+            const count = Math.max(0, inColumn(columnAt(c)));
+
+            return Array.from({ length: count }, (_, r) => cover(c, r));
+        });
+
+    // They stay the same during a fast run, so there is no need to go through them for every item
+    // that comes to the front.
+    if (!fastRun) {
+        rushing.current = null;
+    } else if (rushing.current?.run !== fastRun) {
+        rushing.current = { run: fastRun, covers: covers() };
+    }
+
+    const classes = ['gallery', fastRun && 'fast'];
 
     return (
         <>
@@ -794,11 +833,7 @@ export function Gallery(p: {
                 onPointerDownCapture={onPointerDown}
             >
                 <div className="gallery-track" ref={track}>
-                    {shown.flatMap((c) => {
-                        const count = Math.max(0, inColumn(columnAt(c)));
-
-                        return Array.from({ length: count }, (_, r) => cover(c, r));
-                    })}
+                    {rushing.current?.covers ?? covers()}
                 </div>
             </div>
             {typed && (
@@ -806,8 +841,8 @@ export function Gallery(p: {
                     <span>{typed}</span>
                 </p>
             )}
-            <FastScroll items={items} shown={shownRun} video={shape === 'video'} />
-            {!shownRun && items[index] && <Info ref={infoRef} item={items[index]} shape={shape} />}
+            <FastScroll items={items} shown={shownRun} shape={shape} />
+            {!fastRun && items[index] && <Info ref={infoRef} item={items[index]} shape={shape} />}
             <p className="gallery-count" ref={countRef}>
                 <b>{index + 1}</b>
                 <i />

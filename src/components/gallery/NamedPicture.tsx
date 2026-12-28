@@ -7,6 +7,7 @@ export function NamedPicture(p: {
     /** Has the number in front of the picture. Without one its place stays empty. */
     numbered: boolean;
     image?: string;
+    loading: 'eager' | 'lazy';
     /** Watched, and how far. They belong on the picture. */
     marks: React.ReactNode;
 }) {
@@ -21,7 +22,7 @@ export function NamedPicture(p: {
                 <span className={long ? 'cover-number long' : 'cover-number'}>{number}</span>
             )}
             <span className="cover-thumb">
-                {p.image && <img src={p.image} alt="" loading="lazy" draggable={false} />}
+                {p.image && <img src={p.image} alt="" loading={p.loading} draggable={false} />}
                 {p.marks}
             </span>
             <span className="cover-name">
