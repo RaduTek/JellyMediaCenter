@@ -33,6 +33,7 @@ export function Tile({ x, y, deal }: { x: number; y: number; deal: () => Item })
             className={loaded ? 'fallen' : ''}
             src={src}
             alt=""
+            decoding="async"
             draggable={false}
             onLoad={() => setLoaded(true)}
             style={style}

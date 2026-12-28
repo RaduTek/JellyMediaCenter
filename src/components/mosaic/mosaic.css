@@ -26,13 +26,8 @@
     inset: 0;
     /* The covers have an order among themselves, which must not lift them above the page. */
     isolation: isolate;
-    /* 4 of the original's pixels every 2 seconds; a lap is one row. */
-    animation: drift 62s linear infinite;
-}
-@keyframes drift {
-    to {
-        transform: translateY(calc(124 * var(--u)));
-    }
+    contain: layout style;
+    will-change: transform;
 }
 .mosaic-wall img {
     position: absolute;
@@ -48,7 +43,7 @@
     animation: fall 1.5s var(--delay) linear backwards;
 }
 .mosaic-wall.static {
-    animation: none;
+    will-change: auto;
 }
 .mosaic-wall.static img.fallen {
     animation: appear 0.5s;

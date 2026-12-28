@@ -20,90 +20,14 @@
     visibility: visible;
     transition: opacity 0.5s;
 }
-/*
- * All of them swing around the middle of the screen. They are one wave longer than it, for the
- * drift, with a thin tip at both ends that is only seen while they come in.
- */
-.waves i {
+.waves-canvas {
     position: absolute;
-    top: calc(50% - var(--height) / 2);
-    --tip: calc(350 * var(--u));
-    left: calc(-1 * var(--tip));
-    width: calc(100% + var(--length) + 2 * var(--tip));
-    height: var(--height);
-    background: url('/wmc/wave.small.webp') var(--tip) 0 / var(--length) 100% repeat-x;
-    mask-image: linear-gradient(
-        to right,
-        transparent,
-        #000 var(--tip),
-        #000 calc(100% - var(--tip)),
-        transparent
-    );
-    opacity: 0.05;
-    transform-origin: 0 50%;
-    animation:
-        wave-drift var(--time) linear infinite,
-        wave-swell calc(var(--time) * 0.37) ease-in-out infinite alternate;
-    animation-play-state: paused;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s;
 }
-/* They rush in from the side they drift from, taller than usual, and settle into the slow drift.
-   However late they start, all have arrived after two seconds. */
-.waves.on i {
-    animation:
-        wave-drift var(--time) linear infinite,
-        wave-swell calc(var(--time) * 0.37) ease-in-out infinite alternate,
-        wave-enter calc(2s - var(--late, 0s)) var(--late, 0s) cubic-bezier(0.3, 0.5, 0.4, 1)
-            backwards;
-}
-.waves .thick {
-    --length: calc(1300 * var(--u));
-    --height: calc(76 * var(--u));
-    --time: 70s;
-    background-image: url('/wmc/wave.large.webp');
-}
-.waves i:nth-child(2) {
-    --length: calc(630 * var(--u));
-    --height: calc(156 * var(--u));
-    --time: 46s;
-    --late: 0.12s;
-    --side: 100%;
-    animation-direction: reverse, alternate, normal;
-}
-.waves i:nth-child(3) {
-    --length: calc(790 * var(--u));
-    --height: calc(200 * var(--u));
-    --time: 62s;
-    --late: 0.06s;
-}
-.waves i:nth-child(4) {
-    --length: calc(880 * var(--u));
-    --height: calc(92 * var(--u));
-    --time: 54s;
-    --late: 0.2s;
-    --side: 100%;
-    animation-direction: reverse, alternate-reverse, normal;
-}
-.waves i:nth-child(5) {
-    --length: calc(1120 * var(--u));
-    --height: calc(132 * var(--u));
-    --time: 83s;
-    --late: 0.28s;
-}
-@keyframes wave-drift {
-    from {
-        translate: calc(-1 * var(--length));
-    }
-}
-@keyframes wave-enter {
-    from {
-        transform: translateX(var(--side, -100%)) scaleY(2.2);
-    }
-}
-@keyframes wave-swell {
-    from {
-        scale: 1 1.1;
-    }
-    to {
-        scale: 1 0.6;
-    }
+.waves.on .waves-canvas {
+    opacity: 1;
 }

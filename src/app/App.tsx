@@ -88,13 +88,17 @@ export function App() {
         return start ? 'start' : null;
     };
 
+    const mosaicMode = mosaic();
+    const film = !!item && start && !audio;
+    const backdropPaused = video || waves || film || !!mosaicMode;
+
     return (
         <div className={classes.filter(Boolean).join(' ')}>
             <Defs aria-hidden />
-            <Backdrop />
+            <Backdrop paused={backdropPaused} />
             <Waves on={waves} />
             {item && start && <Film shown={!audio} />}
-            <Mosaic on={mosaic()} />
+            <Mosaic on={mosaicMode} />
             <div className={deck ? 'base behind' : 'base'} inert={deck || receded}>
                 <Screen route={page} />
                 {inset && <Inset />}

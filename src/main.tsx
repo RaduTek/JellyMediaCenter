@@ -6,8 +6,10 @@ import { createRoot } from 'react-dom/client';
 import { Root } from './app/Root';
 import { watchControllers } from './input/controller';
 import { limitKeyRepeat } from './input/repeat';
+import { watchActivity } from './lib/activity';
 import { keepPreloaded } from './lib/preload';
 
+watchActivity();
 keepPreloaded();
 limitKeyRepeat();
 watchControllers();

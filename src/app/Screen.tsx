@@ -30,8 +30,12 @@ export function Screen({ route }: { route: string[] }) {
                     filter={c}
                 />
             );
-        case 'folder':
-            return <FolderScreen key={`${a}.${b ?? ''}`} id={a} part={partOf(b)} />;
+        case 'folder': {
+            const part = partOf(b);
+            const pivot = part ? c : b;
+
+            return <FolderScreen key={`${a}.${part ?? ''}`} id={a} part={part} pivot={pivot} />;
+        }
         case 'series':
             return <SeriesScreen key={a} id={a} seasonId={b} />;
         case 'year':
