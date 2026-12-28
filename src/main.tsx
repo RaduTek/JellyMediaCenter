@@ -8,10 +8,12 @@ import { watchControllers } from './input/controller';
 import { limitKeyRepeat } from './input/repeat';
 import { watchActivity } from './lib/activity';
 import { keepPreloaded } from './lib/preload';
+import { watchMediaSession } from './player/mediaSession';
 
 watchActivity();
 keepPreloaded();
 limitKeyRepeat();
 watchControllers();
+watchMediaSession();
 
 createRoot(document.getElementById('root')!).render(<Root />);
