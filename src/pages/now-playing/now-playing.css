@@ -10,10 +10,12 @@
 .playing.audio {
     background: none;
 }
-.playing.audio .stage {
+.playing.audio .stage,
+.playing.viz .stage {
     visibility: hidden;
 }
 /* While watching, the cursor goes together with the other controls. Music has none to go with. */
-.playing:not(.audio, .shown) {
+.playing:not(.audio, .viz, .shown),
+html[data-idle] .playing.viz {
     cursor: none;
 }

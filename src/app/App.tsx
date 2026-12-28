@@ -59,6 +59,7 @@ export function App() {
     const start = page.length === 0;
     const full = route[0] === 'playing';
     const audio = item?.MediaType === 'Audio';
+    const visualizing = full && audio && page[1] === 'visualize';
     const video = full && !audio;
     // The start menu has its own Now Playing row, and the player shows the real thing.
     const inset = item && !full && !start;
@@ -69,7 +70,7 @@ export function App() {
     const classes = [
         'app',
         inset && 'has-inset',
-        video && 'video',
+        (video || visualizing) && 'video',
         (menu || dialog) && 'with-front',
         receded && 'receded',
         asking && 'asking',
@@ -77,7 +78,7 @@ export function App() {
 
     /** The wall of covers belongs to music, on the player and on the start menu. */
     const mosaic = () => {
-        if (!audio || deck || musicBackground() === 'none') {
+        if (!audio || deck || visualizing || musicBackground() === 'none') {
             return null;
         }
 
@@ -90,7 +91,7 @@ export function App() {
 
     const mosaicMode = mosaic();
     const film = !!item && start && !audio;
-    const backdropPaused = video || waves || film || !!mosaicMode;
+    const backdropPaused = video || visualizing || waves || film || !!mosaicMode;
 
     return (
         <div className={classes.filter(Boolean).join(' ')}>

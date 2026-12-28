@@ -44,6 +44,7 @@
 @import '../pages/now-playing/subtitles.css';
 @import '../components/mosaic/mosaic.css';
 @import '../pages/now-playing/music.css';
+@import '../pages/now-playing/visualize.css';
 @import '../pages/now-playing/seek-bar.css';
 @import '../pages/now-playing/details.css';
 @import '../pages/now-playing/watching.css';

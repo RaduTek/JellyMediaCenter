@@ -1,0 +1,114 @@
+.viz {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    overflow: hidden;
+    touch-action: pan-y;
+}
+.viz-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+/* Overscan-safe overlay container matching Audio.Visualize.xml Margin="Rect(30, 34, 30, 34)". */
+.viz-chrome {
+    position: absolute;
+    inset: calc(34 * var(--u)) calc(30 * var(--u));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+}
+/* Translucent dark glass panel styled after Overlays.Outline.png. */
+.viz-panel {
+    color: #f2f2f2;
+    border: calc(1.5 * var(--u)) solid rgb(165 170 178 / 0.55);
+    border-radius: calc(4 * var(--u));
+    background: linear-gradient(
+        162deg,
+        rgb(88 92 98 / 0.78) 0%,
+        rgb(52 55 60 / 0.78) 44%,
+        rgb(24 26 30 / 0.86) 46%,
+        rgb(32 34 38 / 0.84) 100%
+    );
+    box-shadow: 0 calc(4 * var(--u)) calc(18 * var(--u)) rgb(0 0 0 / 0.55);
+    opacity: 0;
+    transform: translateY(calc(-6 * var(--u)));
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease;
+}
+.viz-panel.shown {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* Top visualization name bar: Panel.Audio.Visualizations.VizInfoBar (height 40, width 971). */
+.viz-info {
+    display: flex;
+    align-items: center;
+    min-height: calc(40 * var(--u));
+    max-width: min(calc(971 * var(--u)), 100%);
+    padding: calc(6 * var(--u)) calc(14 * var(--u));
+    font-size: calc(24 * var(--u));
+    line-height: 1.15;
+    text-shadow: calc(1 * var(--u)) calc(1 * var(--u)) 0 #000;
+}
+.viz-info span {
+    white-space: nowrap;
+    overflow: hidden;
+    padding-right: var(--fade);
+    mask-image: var(--fade-out);
+}
+/* Bottom song info bar: Panel.Audio.SongInfoBar.Root (width 665, height 163). */
+.viz-song {
+    display: flex;
+    align-items: center;
+    gap: calc(18 * var(--u));
+    width: min(calc(665 * var(--u)), 100%);
+    min-height: calc(163 * var(--u));
+    padding: calc(10 * var(--u)) calc(14 * var(--u));
+    transform: translateY(calc(6 * var(--u)));
+}
+.viz-cover {
+    width: calc(100 * var(--u));
+    height: calc(100 * var(--u));
+    flex-shrink: 0;
+    overflow: hidden;
+    background: #0d2f66;
+    box-shadow: 0 calc(2 * var(--u)) calc(10 * var(--u)) rgb(0 0 0 / 0.55);
+}
+.viz-cover img,
+.viz-note {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.viz-note {
+    background: linear-gradient(160deg, #3f86cf, #164a8f 55%, #0d2f66);
+    fill: rgb(190 212 236 / 0.55);
+    stroke: rgb(225 238 250 / 0.8);
+    stroke-width: 3;
+}
+.viz-meta {
+    min-width: 0;
+    flex: 1;
+    display: grid;
+    gap: calc(4 * var(--u));
+}
+.viz-line {
+    font-size: calc(24 * var(--u));
+    line-height: calc(33 * var(--u));
+    color: #f2f2f2;
+    text-shadow: calc(1 * var(--u)) calc(1 * var(--u)) 0 #000;
+    white-space: nowrap;
+    overflow: hidden;
+    padding-right: var(--fade);
+    mask-image: var(--fade-out);
+}
+.viz-album {
+    font-style: italic;
+}

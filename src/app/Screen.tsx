@@ -53,7 +53,7 @@ export function Screen({ route }: { route: string[] }) {
         case 'queue':
             return <Queue part={a} />;
         case 'playing':
-            return <NowPlaying />;
+            return <NowPlaying mode={a} />;
         default:
             return <Start />;
     }

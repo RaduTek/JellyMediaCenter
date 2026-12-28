@@ -206,6 +206,7 @@ export function Music({ item }: { item: Item }) {
                 <Cover item={item} resting={place === 'menu' ? null : place} onSwipe={onSwipe} />
                 <div className="np-menu" ref={menu} inert={place !== 'menu'}>
                     {command('View Song List', () => go('queue'))}
+                    {command('Visualise', () => go('playing', 'visualize'))}
                     {command('Shuffle', () => player.toggleShuffle(), s.shuffle)}
                     {command('Repeat', () => player.toggleRepeat(), s.repeat)}
                 </div>

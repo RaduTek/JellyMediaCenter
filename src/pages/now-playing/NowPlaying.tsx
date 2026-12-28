@@ -5,9 +5,10 @@ import { player } from '../../player/Player';
 import { usePlayer } from '../../player/usePlayer';
 import { Music } from './Music';
 import { useTapToHide } from './useTapToHide';
+import { Visualize } from './Visualize';
 import { Watching } from './Watching';
 
-export function NowPlaying() {
+export function NowPlaying({ mode }: { mode?: string }) {
     const { item } = usePlayer();
     const tap = useTapToHide({});
     // Kept after playback ends, so the screen does not change while it is being left.
@@ -39,12 +40,14 @@ export function NowPlaying() {
         return <Watching />;
     }
 
+    const visualizing = mode === 'visualize';
+
     return (
-        <main className="screen playing audio" {...tap}>
+        <main className={visualizing ? 'screen playing viz' : 'screen playing audio'} {...tap}>
             <div className="stage">
                 <VideoHost />
             </div>
-            <Music item={last.current} />
+            {visualizing ? <Visualize item={last.current} /> : <Music item={last.current} />}
         </main>
     );
 }
