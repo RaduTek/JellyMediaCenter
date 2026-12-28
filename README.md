@@ -94,7 +94,7 @@ The app lists these itself, under Tasks > Help, together with a picture of the c
 
 | Key | Action |
 | --- | --- |
-| Arrows, Enter | Move, select; a held arrow moves ten items per second. Left or right held for 10 seconds in a gallery rushes through it 50 items at a time, until the key is let go |
+| Arrows, Enter | Move, select; a held arrow moves ten items per second. Left or right held for 3 seconds in a gallery rushes through it 50 items at a time, until the key is let go |
 | Esc or Backspace | Back (playback continues in the corner). In a text field, Backspace goes back once it is empty |
 | Letters and digits in a gallery | Jump to the item with that name; keep typing to narrow it down, Backspace takes a letter back |
 | Enter on a song | Its details, where it can be played or added to what is playing. In the list of what is playing, it plays the song (or pauses and resumes the one that is playing) |

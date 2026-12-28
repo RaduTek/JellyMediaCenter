@@ -40,7 +40,7 @@ export const KEYBOARD: { title: string; keys: Key[] }[] = [
         title: 'In a gallery',
         keys: [
             ['Letters and digits', 'Jump to the item with that name, instead of F, M and P'],
-            ['Left or Right, held', 'Rush through the gallery after 10 seconds'],
+            ['Left or Right, held', 'Rush through the gallery after 3 seconds'],
         ],
     },
     {
