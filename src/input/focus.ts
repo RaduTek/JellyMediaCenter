@@ -60,6 +60,7 @@ export function moveFocus(dir: Dir) {
     if (!from || !all.includes(from)) {
         const first = root.querySelector<HTMLElement>('[data-autofocus]') ?? all[0];
         first?.focus({ preventScroll: true });
+        first?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
 
         return;
     }
@@ -116,7 +117,7 @@ export function moveFocus(dir: Dir) {
 
     if (best) {
         best.focus({ preventScroll: true });
-        best.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+        best.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
         void sound('move');
     }
 }
@@ -144,7 +145,7 @@ export function pageFocus(by: 1 | -1) {
     }
 
     to.focus({ preventScroll: true });
-    to.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    to.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     void sound('move');
 
     return true;
