@@ -66,17 +66,20 @@ html[data-titlebar] .titlebar-drag {
     height: var(--titlebar-height, 0px);
     background: #071a40;
     box-shadow:
-        0 0 calc(24 * var(--u)) calc(12 * var(--u)) #071a40,
-        0 0 calc(64 * var(--u)) calc(28 * var(--u)) rgb(7 26 64 / 0.9),
-        0 0 calc(110 * var(--u)) calc(44 * var(--u)) rgb(7 26 64 / 0.6);
+        0 calc(-4 * var(--u)) calc(12 * var(--u)) calc(4 * var(--u)) #071a40,
+        0 calc(-8 * var(--u)) calc(22 * var(--u)) calc(8 * var(--u)) rgb(7 26 64 / 0.85),
+        calc(var(--dir) * 24 * var(--u)) calc(-14 * var(--u)) calc(36 * var(--u)) calc(6 * var(--u))
+            rgb(7 26 64 / 0.7);
     pointer-events: none;
 }
 html[data-titlebar='left'] .titlebar-drag::before {
+    --dir: 1;
     display: block;
     left: calc(-1 * var(--titlebar-left-width, 0px));
     width: var(--titlebar-left-width, 0px);
 }
 html[data-titlebar-right] .titlebar-drag::after {
+    --dir: -1;
     display: block;
     right: calc(-1 * var(--titlebar-right-width, 0px));
     width: var(--titlebar-right-width, 0px);

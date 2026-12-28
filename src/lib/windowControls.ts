@@ -10,6 +10,11 @@ interface NavigatorWithOverlay extends Navigator {
 }
 
 const root = document.documentElement;
+const fullscreenMedia = window.matchMedia('(display-mode: fullscreen)');
+
+function inFullscreen() {
+    return !!document.fullscreenElement || fullscreenMedia.matches;
+}
 
 function clear() {
     delete root.dataset.titlebar;
@@ -21,7 +26,7 @@ function clear() {
 }
 
 function measure(overlay: WindowControlsOverlay) {
-    if (!overlay.visible) {
+    if (!overlay.visible || inFullscreen()) {
         clear();
 
         return;
@@ -75,4 +80,6 @@ export function watchWindowControls() {
     update();
     overlay.addEventListener('geometrychange', update);
     window.addEventListener('resize', update);
+    document.addEventListener('fullscreenchange', update);
+    fullscreenMedia.addEventListener('change', update);
 }
