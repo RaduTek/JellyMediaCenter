@@ -5,6 +5,8 @@
     z-index: 20;
     display: flex;
     align-items: center;
+    -webkit-app-region: no-drag;
+    app-region: no-drag;
     transition:
         opacity 0.25s,
         visibility 0.25s;
@@ -13,6 +15,10 @@ html[data-input='keys'] .overlay,
 html[data-idle] .video .overlay {
     opacity: 0;
     visibility: hidden;
+}
+/* In Window Controls Overlay mode, the OS provides its own window controls. */
+html[data-titlebar] .overlay.window {
+    display: none;
 }
 /*
  * The page runs on behind a notch and the status bar, but the controls stay clear of them. Held to
@@ -26,7 +32,7 @@ html[data-aspect='full'] .overlay {
 }
 .overlay.top {
     --left: max(calc(15 * var(--k)), var(--safe-left, 0px));
-    --top: max(calc(9 * var(--k)), var(--safe-top, 0px));
+    --top: max(calc(9 * var(--k) + var(--titlebar-left-top, 0px)), var(--safe-top, 0px));
     left: var(--left);
     top: var(--top);
     gap: calc(15 * var(--k));

@@ -40,6 +40,47 @@ body {
 #root:empty {
     background: #000;
 }
+/* Lets the desktop PWA window be dragged when Window Controls Overlay hides the title bar. */
+.titlebar-drag {
+    display: none;
+    position: fixed;
+    z-index: 12;
+    top: env(titlebar-area-y, 0px);
+    left: env(titlebar-area-x, 0px);
+    width: env(titlebar-area-width, 100%);
+    height: env(titlebar-area-height, 0px);
+    -webkit-app-region: drag;
+    app-region: drag;
+}
+html[data-titlebar] .titlebar-drag {
+    display: block;
+}
+/* Opaque corner glows matching theme-color so the native window controls blend into the screen. */
+.titlebar-drag::before,
+.titlebar-drag::after {
+    content: '';
+    display: none;
+    position: absolute;
+    z-index: -1;
+    top: calc(-1 * env(titlebar-area-y, 0px));
+    height: var(--titlebar-height, 0px);
+    background: #071a40;
+    box-shadow:
+        0 0 calc(24 * var(--u)) calc(12 * var(--u)) #071a40,
+        0 0 calc(64 * var(--u)) calc(28 * var(--u)) rgb(7 26 64 / 0.9),
+        0 0 calc(110 * var(--u)) calc(44 * var(--u)) rgb(7 26 64 / 0.6);
+    pointer-events: none;
+}
+html[data-titlebar='left'] .titlebar-drag::before {
+    display: block;
+    left: calc(-1 * var(--titlebar-left-width, 0px));
+    width: var(--titlebar-left-width, 0px);
+}
+html[data-titlebar-right] .titlebar-drag::after {
+    display: block;
+    right: calc(-1 * var(--titlebar-right-width, 0px));
+    width: var(--titlebar-right-width, 0px);
+}
 body {
     color: var(--text);
     font:

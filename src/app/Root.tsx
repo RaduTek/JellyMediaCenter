@@ -15,6 +15,7 @@ export function Root() {
     // The opening comes first, so that it sees keys and clicks before the app does.
     return (
         <>
+            <div className="titlebar-drag" aria-hidden />
             <Opening />
             <App />
         </>

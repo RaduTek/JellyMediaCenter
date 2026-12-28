@@ -8,10 +8,12 @@ import { watchControllers } from './input/controller';
 import { limitKeyRepeat } from './input/repeat';
 import { watchActivity } from './lib/activity';
 import { keepPreloaded } from './lib/preload';
+import { watchWindowControls } from './lib/windowControls';
 import { watchMediaSession } from './player/mediaSession';
 
 watchActivity();
 keepPreloaded();
+watchWindowControls();
 limitKeyRepeat();
 watchControllers();
 watchMediaSession();

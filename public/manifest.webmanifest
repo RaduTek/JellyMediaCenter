@@ -6,6 +6,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["window-controls-overlay"],
   "theme_color": "#071a40",
   "background_color": "#04164a",
   "categories": ["entertainment", "music", "video"],
