@@ -14,6 +14,8 @@
 @import '../components/volume-panel/volume-panel.css';
 @import './button.css';
 @import './cover.css';
+@import '../components/focus-loop/focus-loop.css';
+@import '../components/selection-frame/selection-frame.css';
 @import '../pages/start/start.css';
 @import '../components/clock/clock.css';
 @import '../pages/library/library.css';

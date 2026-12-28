@@ -1,0 +1,50 @@
+/*
+ * Shared WMC selection frame (Selector.png + SelectorFocusLoop): dark navy inner hairline around
+ * the artwork, translucent white outer rim with a smooth diagonal gradient, subtle inner gloss,
+ * and the animated edge shine.
+ */
+.selection-frame {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.selection-frame::before,
+.selection-frame::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+}
+
+.selection-frame::before {
+    inset: 0;
+    border-radius: calc(0.8 * var(--u));
+    background: linear-gradient(155deg, rgb(255 255 255 / 0.22), transparent 45%);
+    box-shadow: 0 0 0 calc(1 * var(--u)) rgb(4 31 72 / 0.9);
+}
+
+.selection-frame::after {
+    inset: calc(-3.2 * var(--u));
+    padding: calc(2.2 * var(--u));
+    border-radius: calc(3 * var(--u));
+    background: linear-gradient(
+        135deg,
+        rgb(255 255 255 / 0.55),
+        rgb(255 255 255 / 0.73) 30%,
+        rgb(255 255 255 / 0.45) 60%,
+        rgb(255 255 255 / 0.2)
+    );
+    backdrop-filter: blur(2px);
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+}
+
+.selection-frame > .focus-loop {
+    inset: calc(-3.2 * var(--u));
+    z-index: 1;
+}

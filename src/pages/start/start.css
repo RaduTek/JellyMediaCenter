@@ -119,14 +119,14 @@
 }
 .sm-window {
     position: absolute;
-    inset: calc(2 * var(--u));
+    inset: calc(3 * var(--u));
     /* Cut off left and right only. */
     clip-path: inset(-100vh 0);
 }
 .sm-window > div {
     position: absolute;
     inset: 0;
-    transform-origin: calc(-2 * var(--u)) calc(-2 * var(--u));
+    transform-origin: calc(-3 * var(--u)) calc(-3 * var(--u));
 }
 .sm-art,
 .sm-art > * {
@@ -146,129 +146,6 @@
     inset: 0;
     width: 100%;
     height: 100%;
-}
-
-/*
- * The focus loop: one faint light circling the frame, seen as a halo outside it, a hotspot on the
- * rim and a sheen on the glass. It only surfaces around the top right and bottom left corners.
- */
-.sm-halo,
-.sm-rim,
-.sm-sheen {
-    position: absolute;
-    pointer-events: none;
-}
-.sm-halo i,
-.sm-rim i,
-.sm-sheen i {
-    position: absolute;
-    border-radius: 50%;
-    opacity: 0;
-    animation:
-        loop 15s linear infinite,
-        corners 15s ease-in-out infinite;
-    will-change: transform, opacity;
-}
-/* Everything but the inside of the frame. */
-.sm-halo {
-    inset: calc(-80 * var(--u));
-    padding: calc(80 * var(--u));
-    mask:
-        linear-gradient(#000 0 0) content-box,
-        linear-gradient(#000 0 0);
-    mask-composite: exclude;
-}
-.sm-halo i {
-    left: 0;
-    top: 0;
-    width: calc(160 * var(--u));
-    height: calc(160 * var(--u));
-    background: radial-gradient(
-        closest-side,
-        rgb(214 236 255 / 0.2),
-        rgb(160 212 255 / 0.1) 36%,
-        rgb(110 185 255 / 0.03) 68%,
-        transparent
-    );
-}
-/* Only the rim itself. */
-.sm-rim {
-    inset: 0;
-    padding: calc(2.2 * var(--u));
-    border-radius: calc(3 * var(--u));
-    overflow: hidden;
-    mask:
-        linear-gradient(#000 0 0) content-box,
-        linear-gradient(#000 0 0);
-    mask-composite: exclude;
-}
-.sm-rim i {
-    left: calc(-36 * var(--u));
-    top: calc(-36 * var(--u));
-    width: calc(72 * var(--u));
-    height: calc(72 * var(--u));
-    background: radial-gradient(
-        closest-side,
-        rgb(255 255 255 / 0.6),
-        rgb(190 238 255 / 0.3) 50%,
-        transparent
-    );
-}
-/* Only the upper, glossy part of the glass, along its curve. */
-.sm-sheen {
-    inset: calc(2 * var(--u));
-    overflow: hidden;
-    clip-path: polygon(0 0, 100% 0, 100% 19%, 80% 19.5%, 60% 23%, 40% 29%, 20% 37.5%, 0 46.5%);
-}
-.sm-sheen i {
-    left: calc(-88 * var(--u));
-    top: calc(-88 * var(--u));
-    width: calc(176 * var(--u));
-    height: calc(176 * var(--u));
-    background: radial-gradient(
-        closest-side,
-        rgb(255 255 255 / 0.12),
-        rgb(255 255 255 / 0.04) 50%,
-        transparent
-    );
-}
-/* Constant speed: each side takes its share of the perimeter. */
-@keyframes loop {
-    0%,
-    100% {
-        transform: translate(0, 0);
-    }
-    32.240% {
-        transform: translate(calc(256 * var(--u)), 0);
-    }
-    50% {
-        transform: translate(calc(256 * var(--u)), calc(141 * var(--u)));
-    }
-    82.240% {
-        transform: translate(0, calc(141 * var(--u)));
-    }
-}
-
-/* Same clock as the loop: zero at the middle of each side, brightest on the two corners. */
-@keyframes corners {
-    0%,
-    16.120% {
-        opacity: 0;
-    }
-    32.240% {
-        opacity: 1;
-    }
-    41.120%,
-    66.120% {
-        opacity: 0;
-    }
-    82.240% {
-        opacity: 1;
-    }
-    91.120%,
-    100% {
-        opacity: 0;
-    }
 }
 
 .sm-labels {

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { primaryImage } from '../../api/images';
 import { facts } from '../../lib/format';
 import { go } from '../../lib/router';
@@ -6,6 +6,7 @@ import { sound } from '../../lib/sound';
 import { usePlayer } from '../../player/usePlayer';
 import { menuFor } from '../context-menu/menuFor';
 import { PlayState } from '../play-state/PlayState';
+import { SelectionFrame } from '../selection-frame/SelectionFrame';
 import { VideoHost } from '../video-host/VideoHost';
 
 const open = () => go('playing');
@@ -19,6 +20,7 @@ export function Inset() {
     const { item } = s;
     /** The press under way opens it, instead of only selecting it. */
     const opens = useRef(true);
+    const [focused, setFocused] = useState(false);
 
     if (!item) {
         return null;
@@ -50,6 +52,8 @@ export function Inset() {
         <button
             className={audio ? 'inset audio' : 'inset'}
             data-nav
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
             onPointerDown={onPointerDown}
             onClick={onClick}
             onContextMenu={menuFor(item, { open })}
@@ -59,6 +63,7 @@ export function Inset() {
                 <VideoHost />
                 {audio && (art ? <img src={art} alt="" /> : <span className="disc" />)}
             </span>
+            <SelectionFrame active={focused} />
             {/* Not in the picture, because its glow reaches over the edge. */}
             <PlayState />
             <span className="inset-text">

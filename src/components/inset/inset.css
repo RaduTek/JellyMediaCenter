@@ -66,10 +66,15 @@
     border-radius: calc(3 * var(--u));
 }
 .inset:focus .inset-picture {
-    border: calc(2.4 * var(--u)) solid #c9d9ea;
-    box-shadow:
-        0 0 calc(5 * var(--u)) rgb(190 225 255 / 0.6),
-        calc(8 * var(--u)) calc(10 * var(--u)) calc(20 * var(--u)) rgb(0 6 30 / 0.65);
+    border: none;
+    border-radius: calc(0.8 * var(--u));
+    box-shadow: calc(8 * var(--u)) calc(10 * var(--u)) calc(20 * var(--u)) rgb(0 6 30 / 0.65);
+}
+.inset:focus > .selection-frame {
+    opacity: 1;
+}
+.inset > .play-state {
+    z-index: 2;
 }
 .inset .video-host,
 .inset img,

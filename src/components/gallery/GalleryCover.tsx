@@ -1,6 +1,7 @@
 import { primaryImage } from '../../api/images';
 import { Item } from '../../api/types';
 import { WatchedBall } from '../../icons';
+import { SelectionFrame } from '../selection-frame/SelectionFrame';
 import { NamedPicture } from './NamedPicture';
 import { VideoFolder } from './VideoFolder';
 import { Shape } from './shapes';
@@ -83,6 +84,7 @@ export function GalleryCover(p: {
         >
             {picture()}
             {!named && marks}
+            {selected && !plain && <SelectionFrame />}
         </button>
     );
 }

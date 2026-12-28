@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 141" preserveAspectRatio="none">
-    <path d="M2 2H254V28.500C170 26.500 84 36 2 66Z" fill="url(#tileGloss)" />
-    <path d="M2 66C84 36 170 26.500 254 28.500V64C170 46 84 60 2 88Z" fill="url(#tileGlossLow)" />
+    <path d="M3 3H253V28.500C170 26.500 84 36 3 66Z" fill="url(#tileGloss)" />
+    <path d="M3 66C84 36 170 26.500 253 28.500V64C170 46 84 60 3 88Z" fill="url(#tileGlossLow)" />
     <rect x=".5" y=".5" width="255" height="140" rx="3" fill="none" stroke="#000a24" stroke-opacity=".75" />
-    <rect x="1.500" y="1.500" width="253" height="138" rx="2.500" fill="none" stroke="url(#tileRim)" stroke-width="1.200" />
+    <rect x="2.100" y="2.100" width="251.800" height="136.800" rx="2.500" fill="none" stroke="url(#tileRim)" stroke-width="2.200" />
 </svg>

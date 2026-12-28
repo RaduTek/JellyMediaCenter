@@ -1,0 +1,295 @@
+/*
+ * Idle edge shine of the selected frame, from WMC's SelectorFocusLoop and StartFocusLoop: five
+ * thin hotspots gliding along the rim and three corner glows breathing outside it on a 6 s loop.
+ */
+.focus-loop {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    --fl-edge: calc(-1.9 * var(--u));
+    --fl-tl: 0.85;
+    --fl-tr: 0.75;
+    --fl-b: 0.65;
+    --fl-l: 0.85;
+    --fl-r: 0.65;
+    --fl-r-top: calc(13 * var(--u));
+}
+
+.focus-loop.start {
+    --fl-edge: calc(-0.9 * var(--u));
+    --fl-tl: 0.75;
+    --fl-tr: 0.65;
+    --fl-b: 0.55;
+    --fl-l: 0.75;
+    --fl-r: 0.55;
+    --fl-r-top: calc(38 * var(--u));
+}
+
+.focus-loop i {
+    position: absolute;
+    opacity: 0;
+    background-size: 100% 100%;
+    will-change: transform, opacity;
+}
+
+/* Soft outer glows scaled to the frame (200 x 200 ScaleLayout in FocusAnimation.mcml). */
+.fl-glow-tl,
+.fl-glow-tr,
+.fl-glow-bl {
+    mix-blend-mode: screen;
+}
+
+.fl-glow-tl {
+    left: -9%;
+    top: -9.5%;
+    width: 84%;
+    height: 40%;
+    background-image: url('/wmc/focus.glow.tl.webp');
+    animation: fl-glow-tl 6s ease-in-out infinite;
+}
+
+.fl-glow-tr {
+    right: -15.5%;
+    top: -16.5%;
+    width: 40.5%;
+    height: 60.5%;
+    background-image: url('/wmc/focus.glow.tr.webp');
+    animation: fl-glow-tr 6s ease-in-out infinite;
+}
+
+.fl-glow-bl {
+    left: -11.5%;
+    bottom: -15%;
+    width: 83.5%;
+    height: 33%;
+    background-image: url('/wmc/focus.glow.bl.webp');
+    animation: fl-glow-bl 6s ease-in-out infinite;
+}
+
+/* Horizontal and vertical hotspots: 48 x 4 scaled 1.5x along their length around the centre. */
+.fl-tl,
+.fl-tr,
+.fl-b,
+.fl-l,
+.fl-r {
+    mix-blend-mode: plus-lighter;
+    filter: drop-shadow(0 0 calc(2.5 * var(--u)) rgb(170 235 255 / 0.85));
+}
+
+.fl-tl,
+.fl-tr,
+.fl-b {
+    width: calc(72 * var(--u));
+    height: calc(6 * var(--u));
+    background-image: url('/wmc/focus.spot.h.webp');
+}
+
+.fl-l,
+.fl-r {
+    width: calc(6 * var(--u));
+    height: calc(72 * var(--u));
+    background-image: url('/wmc/focus.spot.v.webp');
+}
+
+.fl-tl {
+    left: calc(-12 * var(--u));
+    top: var(--fl-edge);
+    animation:
+        fl-tl-pos 6s linear infinite,
+        fl-tl-op 6s ease-in-out infinite;
+}
+
+.fl-tr {
+    right: calc(-12 * var(--u));
+    top: var(--fl-edge);
+    animation:
+        fl-tr-pos 6s linear infinite,
+        fl-tr-op 6s ease-in-out infinite;
+}
+
+.fl-b {
+    left: calc(-12 * var(--u));
+    bottom: var(--fl-edge);
+    animation:
+        fl-b-pos 6s linear infinite,
+        fl-b-op 6s ease-in-out infinite;
+}
+
+.fl-l {
+    left: var(--fl-edge);
+    top: calc(-12 * var(--u));
+    animation:
+        fl-l-pos 6s linear infinite,
+        fl-l-op 6s ease-in-out infinite;
+}
+
+.fl-r {
+    right: var(--fl-edge);
+    top: var(--fl-r-top);
+    animation:
+        fl-r-pos 6s linear infinite,
+        fl-r-op 6s ease-in-out infinite;
+}
+
+@keyframes fl-glow-tl {
+    0% {
+        opacity: 0;
+    }
+    15.55% {
+        opacity: 0.24;
+    }
+    40.55%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes fl-glow-tr {
+    0%,
+    15.55% {
+        opacity: 0;
+    }
+    47.78% {
+        opacity: 0.24;
+    }
+    63.33%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes fl-glow-bl {
+    0%,
+    14.45% {
+        opacity: 0;
+    }
+    31.67% {
+        opacity: 0.24;
+    }
+    47.78%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes fl-tl-pos {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    40.55%,
+    100% {
+        transform: translate3d(calc(40 * var(--u)), 0, 0);
+    }
+}
+
+@keyframes fl-tl-op {
+    0% {
+        opacity: 0;
+    }
+    6.67% {
+        opacity: var(--fl-tl);
+    }
+    40.55%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes fl-tr-pos {
+    0%,
+    47.78% {
+        transform: translate3d(0, 0, 0);
+    }
+    83.33%,
+    100% {
+        transform: translate3d(calc(-40 * var(--u)), 0, 0);
+    }
+}
+
+@keyframes fl-tr-op {
+    0%,
+    47.78% {
+        opacity: 0;
+    }
+    63.33% {
+        opacity: var(--fl-tr);
+    }
+    83.33%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes fl-b-pos {
+    0%,
+    10% {
+        transform: translate3d(calc(-10 * var(--u)), 0, 0);
+    }
+    47.78%,
+    100% {
+        transform: translate3d(calc(60 * var(--u)), 0, 0);
+    }
+}
+
+@keyframes fl-b-op {
+    0%,
+    14.45% {
+        opacity: 0;
+    }
+    31.67% {
+        opacity: var(--fl-b);
+    }
+    47.78%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes fl-l-pos {
+    0% {
+        transform: translate3d(0, calc(-5 * var(--u)), 0);
+    }
+    40.55%,
+    100% {
+        transform: translate3d(0, calc(30 * var(--u)), 0);
+    }
+}
+
+@keyframes fl-l-op {
+    0% {
+        opacity: 0;
+    }
+    6.67% {
+        opacity: var(--fl-l);
+    }
+    40.55%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes fl-r-pos {
+    0%,
+    31.67% {
+        transform: translate3d(0, 0, 0);
+    }
+    63.33%,
+    100% {
+        transform: translate3d(0, calc(-45 * var(--u)), 0);
+    }
+}
+
+@keyframes fl-r-op {
+    0%,
+    31.67% {
+        opacity: 0;
+    }
+    40.55% {
+        opacity: var(--fl-r);
+    }
+    63.33%,
+    100% {
+        opacity: 0;
+    }
+}

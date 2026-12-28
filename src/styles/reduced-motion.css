@@ -18,9 +18,7 @@
 }
 
 /* Pause ambient animations while the window is unfocused or hidden. */
-html[data-idle] .sm-halo i,
-html[data-idle] .sm-rim i,
-html[data-idle] .sm-sheen i,
+html[data-idle] .focus-loop i,
 html[data-idle] .btn:focus::after,
 html[data-idle] .equalizer i,
 html[data-idle] .play-state i {

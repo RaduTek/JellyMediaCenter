@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Clock } from '../../components/clock/Clock';
+import { FocusLoop } from '../../components/focus-loop/FocusLoop';
 import { Orb, START, TileGlass } from '../../icons';
 import { DIRS } from '../../input/focus';
 import { gestures } from '../../input/gestures';
@@ -497,9 +498,6 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
                         ))}
                     </div>
                     <button className="sm-frame" ref={frame} data-nav data-still onClick={launch}>
-                        <span className="sm-halo" aria-hidden>
-                            <i />
-                        </span>
                         <span className="sm-window">
                             {rows.map((row) => (
                                 <div key={row.id}>
@@ -512,12 +510,7 @@ export function Menu({ rows, error }: { rows: Row[]; error?: string }) {
                             ))}
                         </span>
                         <TileGlass className="glass" />
-                        <span className="sm-sheen" aria-hidden>
-                            <i />
-                        </span>
-                        <span className="sm-rim" aria-hidden>
-                            <i />
-                        </span>
+                        <FocusLoop variant="start" />
                     </button>
                     <div className="sm-labels">
                         {rows.map((row) => (
